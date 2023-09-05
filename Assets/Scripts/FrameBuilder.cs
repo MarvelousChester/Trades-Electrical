@@ -7,16 +7,17 @@ using UnityEngine.ProBuilder.MeshOperations;
 public class FrameBuilder : MonoBehaviour
 {
     [SerializeField]
-    Material material1, material2, material3;
+    public Material material1, material2, material3;
+
     [SerializeField]
-    float boardThickness = 0.038f, topPlateThicknessMultiplier = 2, studDistance = 0.4f, portalHeight = 2.119f;
+    public bool isExterior = false;
+
     [SerializeField]
-    Transform[] cornerLocators;
+    public float boardThickness = 0.038f, topPlateThicknessMultiplier = 2, studDistance = 0.4f, headerThickness = 0.184f;
+    //[SerializeField]
+    public Transform[] cornerLocators;
 
-
-    public float sectionLength;
-
-    public float remainder;
+    public float sectionLength, remainder, waitTime;
 
     public List<Vector3> studMarkers;
 
@@ -25,11 +26,8 @@ public class FrameBuilder : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        CreateBottom();
-        CreateTop();
-        PlaceStudMarkers();
-        GetComponent<MeshRenderer>().enabled = false;
-        //Destroy(this.gameObject);
+        StartCoroutine(WaitForTime());
+        isExterior = isExterior;
     }
 
     //a base function that was used to generate teh other functions in this document. This exact function was not used. 
@@ -116,6 +114,10 @@ public class FrameBuilder : MonoBehaviour
         quad.Refresh();
         quad.ToMesh();
         quad.CenterPivot(new int[] {0, 1, 2, 3, 4, 5, 6, 7} );
+
+        quad.name = "BottomPlate";
+        quad.tag = "Plate";
+        //quad.transform.parent = this.gameObject.transform;
     }
 
     //build the top plate of the wall section
@@ -159,9 +161,13 @@ public class FrameBuilder : MonoBehaviour
         quad.Refresh();
         quad.ToMesh();
         quad.CenterPivot(new int[] { 0, 1, 2, 3, 4, 5, 6, 7 });
+
+        quad.name = "TopPlate";
+        quad.tag = "Plate";
+        //quad.transform.parent = this.gameObject.transform;
     }
 
-    //create locators along the lenth of the object to create studs at in the future
+    //create locators along the lenth of the object to create studs at
     public void PlaceStudMarkers()
     {
         //store the length of the placeholder volume and find the position of the 0th locator for reference
@@ -234,7 +240,7 @@ public class FrameBuilder : MonoBehaviour
                 new Face(new int[] {7, 5, 1} )
         });
         quad.gameObject.AddComponent<MeshCollider>();
-        quad.gameObject.tag = "Stud";
+  
         RandomMaterial(quad);
         quad.Refresh();
         quad.ToMesh();
@@ -244,6 +250,10 @@ public class FrameBuilder : MonoBehaviour
             do something to blow up any overlapping studs;
         }*/
         CheckPortalOverlap(quad);
+
+        quad.name = "Stud" + markerLocation.z;
+        quad.gameObject.tag = "Stud";
+        //quad.transform.parent = this.gameObject.transform;
     }
 
     //check if a window puncher is overlapping each stud. Shorten the studs that are bisecting window punchers
@@ -251,13 +261,126 @@ public class FrameBuilder : MonoBehaviour
     {
         Collider[] bisectors = Physics.OverlapBox(quad.transform.position, quad.GetComponent<MeshCollider>().bounds.extents);
 
+        Vector3[] vertArray = quad.VerticesInWorldSpace();
+
         foreach (Collider bisectingObject in bisectors)
         {
-            if (bisectingObject.gameObject.tag == "WindowPuncher")
+            PortalBuilder bisectorsPortalBuilder = bisectingObject.gameObject.GetComponent<PortalBuilder>();
+
+            //If a stud bisects a jackstud or kingstud, destroy th overlapping generic stud.
+            if (bisectingObject.tag == "KingStud" || bisectingObject.tag == "JackStud")
             {
-                quad.TranslateVertices(new int[] {0, 1, 4, 5}, new Vector3(0, portalHeight + (boardThickness/2), 0));
-                quad.CenterPivot(new int[] { 0, 1, 2, 3, 4, 5, 6, 7 });
+                Destroy(quad.gameObject);
+                return;
             }
+
+            //If two studs are placed inside one anotehr (perhaps because the final stud was less than the stud distance apart), destroy the OTHER object, not the one performing the test
+            if (bisectingObject.tag == "Stud")
+            {
+                Destroy(bisectingObject.gameObject);
+                return;
+            }
+
+
+            if (bisectorsPortalBuilder != null)
+            {
+                Plane topOfSill = new();
+                topOfSill.Set3Points(bisectorsPortalBuilder.headerStud[2], bisectorsPortalBuilder.headerStud[6], bisectorsPortalBuilder.headerStud[3]);
+
+                ProBuilderMesh quadTop = ProBuilderMesh.Create(
+                new Vector3[] {
+                //definate a square in space
+                topOfSill.ClosestPointOnPlane(vertArray[2]),
+                topOfSill.ClosestPointOnPlane(vertArray[3]),
+                vertArray[2],
+                vertArray[3],
+                //define a second square in space
+                topOfSill.ClosestPointOnPlane(vertArray[6]),
+                topOfSill.ClosestPointOnPlane(vertArray[7]),
+                vertArray[6],
+                vertArray[7]
+                },
+                new Face[] {
+                //draw the front quad
+                new Face(new int[] {0, 2, 1} ),
+                new Face(new int[] {2, 3, 1} ),
+                //draw the bottom quad
+                new Face(new int[] {4, 0, 5} ),
+                new Face(new int[] {0, 1, 5} ),
+                //draw the back quad
+                new Face(new int[] {6, 4, 7} ),
+                new Face(new int[] {4, 5, 7} ),
+                //draw the top quad
+                new Face(new int[] {2, 6, 3} ),
+                new Face(new int[] {6, 7, 3} ),
+                //draw the left quad
+                new Face(new int[] {0, 4, 2} ),
+                new Face(new int[] {4, 6, 2} ),
+                //draw the right quad
+                new Face(new int[] {3, 7, 1} ),
+                new Face(new int[] {7, 5, 1} )
+                });
+                RandomMaterial(quadTop);
+                quadTop.Refresh();
+                quadTop.ToMesh();
+                quadTop.CenterPivot(new int[] { 0, 1, 2, 3, 4, 5, 6, 7 });
+
+                quadTop.name = "TopCrippleStud";
+                quadTop.tag = "CrippleStud";
+                //quadTop.transform.parent = this.gameObject.transform;
+
+                //build the bottom cripple studs, but only if the object is a window
+                if (bisectorsPortalBuilder.isWindow)
+                {
+                    Plane bottomOfSill = new();
+                    bottomOfSill.Set3Points(bisectorsPortalBuilder.sillStud[0], bisectorsPortalBuilder.sillStud[4], bisectorsPortalBuilder.sillStud[1]);
+
+                    ProBuilderMesh quadBottom = ProBuilderMesh.Create(
+                    new Vector3[] {
+                //definate a square in space
+                vertArray[0],
+                vertArray[1],
+                bottomOfSill.ClosestPointOnPlane(vertArray[0]),
+                bottomOfSill.ClosestPointOnPlane(vertArray[1]),
+
+                //define a second square in space
+                vertArray[4],
+                vertArray[5],
+                bottomOfSill.ClosestPointOnPlane(vertArray[4]),
+                bottomOfSill.ClosestPointOnPlane(vertArray[5])
+                    },
+                    new Face[] {
+                //draw the front quad
+                new Face(new int[] {0, 2, 1} ),
+                new Face(new int[] {2, 3, 1} ),
+                //draw the bottom quad
+                new Face(new int[] {4, 0, 5} ),
+                new Face(new int[] {0, 1, 5} ),
+                //draw the back quad
+                new Face(new int[] {6, 4, 7} ),
+                new Face(new int[] {4, 5, 7} ),
+                //draw the top quad
+                new Face(new int[] {2, 6, 3} ),
+                new Face(new int[] {6, 7, 3} ),
+                //draw the left quad
+                new Face(new int[] {0, 4, 2} ),
+                new Face(new int[] {4, 6, 2} ),
+                //draw the right quad
+                new Face(new int[] {3, 7, 1} ),
+                new Face(new int[] {7, 5, 1} )
+                    });
+                    RandomMaterial(quadBottom);
+                    quadBottom.Refresh();
+                    quadBottom.ToMesh();
+                    quadBottom.CenterPivot(new int[] { 0, 1, 2, 3, 4, 5, 6, 7 });
+
+                    quadBottom.name = "BottomCrippleStud";
+                    quadBottom.tag = "CrippleStud";
+                    //quadBottom.transform.parent = this.gameObject.transform;
+                }
+                Destroy(quad.gameObject);
+            }
+            
         }
     }
 
@@ -281,4 +404,16 @@ public class FrameBuilder : MonoBehaviour
                 break;
         }
     }
+    IEnumerator WaitForTime()
+    {
+        Debug.Log("Please wait " + waitTime + " second(s)");
+        yield return new WaitForSeconds(waitTime);
+        this.GetComponent<BoxCollider>().enabled = false;
+        CreateBottom();
+        CreateTop();
+        PlaceStudMarkers();
+        GetComponent<MeshRenderer>().enabled = false;
+        yield return null;
+    }
+
 }
