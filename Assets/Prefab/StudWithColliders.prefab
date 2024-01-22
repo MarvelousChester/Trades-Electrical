@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3925691503008648746}
   m_Layer: 0
   m_Name: LeftCollider
-  m_TagString: HoverCheck
+  m_TagString: LeftOfStud
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 3879161962810013842}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.0419}
+  m_LocalPosition: {x: 0, y: 0, z: -0.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -51,7 +51,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.14, y: 2.65, z: 0.05}
+  m_Size: {x: 0.14, y: 2.65, z: 0.17}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7091222537360147603
 GameObject:
@@ -65,7 +65,7 @@ GameObject:
   - component: {fileID: 4827146450891690191}
   m_Layer: 0
   m_Name: RightCollider
-  m_TagString: HoverCheck
+  m_TagString: RightOfStud
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -79,7 +79,7 @@ Transform:
   m_GameObject: {fileID: 7091222537360147603}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.0372}
+  m_LocalPosition: {x: 0, y: 0, z: 0.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -104,7 +104,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.14, y: 2.65, z: 0.05}
+  m_Size: {x: 0.14, y: 2.65, z: 0.17}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7121946021129227935
 GameObject:
@@ -119,6 +119,7 @@ GameObject:
   - component: {fileID: 2083965336946882838}
   - component: {fileID: 7816578904902203303}
   - component: {fileID: 6408656571665725363}
+  - component: {fileID: 7282375864951597516}
   m_Layer: 0
   m_Name: StudWithColliders
   m_TagString: Stud
@@ -418,3 +419,15 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &7282375864951597516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7121946021129227935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4f21fda16e11b64ab449b6ae2ebbc74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
