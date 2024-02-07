@@ -8,9 +8,11 @@ namespace VARLab.DLX
         {
             None = -1,
             GangBox,
+            CeilingBox,
         }
 
-        public static ItemFactory Instance { get; private set; }
+        [SerializeField]
+        private Transform gangBox;
 
         public Transform Item
         {
@@ -25,21 +27,11 @@ namespace VARLab.DLX
             }
         }
 
-        [SerializeField]
-        private Transform gangBox;
-
         private ItemType itemType = ItemType.None;
 
-        private void Awake()
+        public void SetItemType(int type)
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
-            else if (Instance != this)
-            {
-                Destroy(gameObject);
-            }
+            itemType = (ItemType)type;
         }
 
         public void SetItemType(ItemType type)
@@ -51,7 +43,7 @@ namespace VARLab.DLX
         {
             return type switch
             {
-                ItemType.GangBox => gangBox,
+                ItemType.GangBox => Instantiate(gangBox),
                 _ => null,
             };
         }
