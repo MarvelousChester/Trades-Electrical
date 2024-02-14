@@ -2,11 +2,9 @@ using UnityEngine;
 
 namespace VARLab.DLX
 {
+    [RequireComponent(typeof(ItemFactory))]
     public class ItemPlacementHandler : MonoBehaviour
     {
-        [SerializeField]
-        private ItemFactory itemFactory;
-
         private const string LeftStudTag = "LeftOfStud";
         private const string RightStudTag = "RightOfStud";
         private Vector3 itemScale = new();
@@ -35,7 +33,7 @@ namespace VARLab.DLX
 
         public void PlaceNewComponent()
         {
-            currentItem = itemFactory.Item;
+            currentItem = GetComponent<ItemFactory>().Item;
             itemScale = currentItem.localScale;
             shouldFixOnStud = false;
         }

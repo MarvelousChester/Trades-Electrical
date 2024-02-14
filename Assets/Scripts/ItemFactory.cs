@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 
 namespace VARLab.DLX
@@ -11,19 +12,11 @@ namespace VARLab.DLX
             CeilingBox,
         }
 
-        [SerializeField]
-        private Transform gangBox;
-
         public Transform Item
         {
             get
             {
-                if (itemType != ItemType.None)
-                {
-                    return GetItem(itemType);
-                }
-
-                return null;
+                return LoadPrefabItem(itemType);
             }
         }
 
@@ -39,13 +32,27 @@ namespace VARLab.DLX
             itemType = type;
         }
 
-        private Transform GetItem(ItemType type)
+        private Transform LoadPrefabItem(ItemType type)
         {
-            return type switch
+            const string TwoGangBoxPath = "Assets/Prefab/Equipment/2GangBox.prefab";
+
+            string prefabAssetPath = type switch
             {
-                ItemType.GangBox => Instantiate(gangBox),
-                _ => null,
+                ItemType.GangBox => TwoGangBoxPath,
+                _ => "",
             };
+
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabAssetPath);
+            if (prefab == null)
+            {
+                Debug.LogError($"Failed to load {prefabAssetPath}!");
+                return null;
+            }
+
+            GameObject prefabInstance = Instantiate(prefab);
+            prefabInstance.name = prefab.name;
+
+            return prefabInstance.transform;
         }
     }
 }
