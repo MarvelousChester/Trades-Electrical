@@ -15,6 +15,7 @@ public class ItemPlacementHandlerV2 : MonoBehaviour
     public enum PlaceableComponents
     {
         GangBox,
+        CeilingBox,
     }
 
     public static ItemPlacementHandlerV2 Singleton;

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Splines;
@@ -75,30 +74,32 @@ namespace VARLab.DLX
         public void OnComponentClick(GameObject obj)
         {
             Debug.Log("Click on component " + obj.name);
-            const float NewPointOffsetY = 0.2f;
+            // TODO: Hack - Added to avoid forming weird shapes on initial connection points
             const float NewPointOffsetZ = 0.01f;
+            const float ExtraConnectionPointOffset = 0.15f;
 
-            Vector3 connectionPoint = obj.GetComponentInChildren<ConnectionPoint>().transform.position;
+            Transform connectionPoint = obj.GetComponentInChildren<ConnectionPoint>().transform;
+            Vector3 offset = connectionPoint.forward * ExtraConnectionPointOffset;
 
             if (wireConnectionState == ConnectionState.Idle)
             {
                 wireConnectionState = ConnectionState.ConnectionStarted;
 
-                var startPoint = connectionPoint;
+                var startPoint = connectionPoint.position;
                 wire = CreateNewWire(startPoint);
                 
                 wire.AddWirePoint(startPoint, TangentMode.Linear);
-                Vector3 newPoint = new(startPoint.x, startPoint.y - NewPointOffsetY, startPoint.z + NewPointOffsetZ);
-                wire.AddWirePoint(newPoint);
+                Vector3 newPoint = new(startPoint.x, startPoint.y, startPoint.z + NewPointOffsetZ);
+                wire.AddWirePoint(newPoint + offset);
             }
             else if (wireConnectionState == ConnectionState.ConnectionStarted)
             {
                 wireConnectionState = ConnectionState.ConnectionFinished;
                 wireButtonImage.color = defaultButtonColor;
 
-                var endPoint = connectionPoint;
-                Vector3 newPoint = new(endPoint.x, endPoint.y - NewPointOffsetY, endPoint.z);
-                wire.AddWirePoint(newPoint);
+                var endPoint = connectionPoint.position;
+                Vector3 newPoint = new(endPoint.x, endPoint.y, endPoint.z);
+                wire.AddWirePoint(newPoint + offset);
                 wire.AddWirePoint(endPoint, TangentMode.Linear);
             }
         }
@@ -138,7 +139,24 @@ namespace VARLab.DLX
             {
                 Vector3 hitPos = hit.point;
                 Vector3 studPos = hit.transform.position;
-                Vector3 clickPoint = new(studPos.x, hitPos.y, studPos.z);
+                float posX, posY, posZ;
+                // Stud's up is parrallel with world up
+                if (Vector3.Dot(hit.transform.up, Vector3.up) == 1)
+                {
+                    posX = studPos.x;
+                    posY = hitPos.y;
+                    posZ = studPos.z;
+                }
+                else
+                {
+                    posX = hitPos.x;
+                    posY = studPos.y;
+                    // TODO: Find a way to make this shift generic. This could be on either side of
+                    // the stud.
+                    const float CeilingWirePointShift = 0.03f;
+                    posZ = studPos.z - CeilingWirePointShift;
+                }
+                Vector3 clickPoint = new(posX, posY, posZ);
 
                 ShowDebugAxisInEditor(clickPoint, hit.transform);
                 clickPos = clickPoint;
