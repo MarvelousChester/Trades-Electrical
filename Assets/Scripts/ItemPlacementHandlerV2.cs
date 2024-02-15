@@ -49,6 +49,7 @@ public class ItemPlacementHandlerV2 : MonoBehaviour
                     if (obj == hitPoint.collider.gameObject)
                     {
                         obj.GetComponent<MaterialSwapper>().isPlacingComponent = false;
+                        obj.GetComponent<AnimationHandler>().TriggerAnim();
                     }
                     else
                     {
