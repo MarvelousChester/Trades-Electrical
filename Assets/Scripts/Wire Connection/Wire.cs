@@ -41,10 +41,10 @@ namespace VARLab.DLX
             {
                 points.Add(point);
 
-                float knotX = point.x - points[0].x;
-                float knotY = point.y - points[0].y;
-                float knotZ = point.z - points[0].z;
-                newKnot = new BezierKnot(new float3(knotX, knotY, knotZ));
+                float3 knotPoint = new(point.x - points[0].x,
+                                       point.y - points[0].y,
+                                       point.z - points[0].z);
+                newKnot = new BezierKnot(knotPoint);
                 spline.Add(newKnot, mode);
             }
 
@@ -52,6 +52,15 @@ namespace VARLab.DLX
             extrude.Container = splineContainer;
             extrude.Rebuild();
             extrude.enabled = true;
+        }
+
+        public void UpdatePreviousWirePoint(Vector3 updatedPosition)
+        {
+            float3 updatedPoint = new(updatedPosition.x - points[0].x,
+                                      updatedPosition.y - points[0].y,
+                                      updatedPosition.z - points[0].z);
+            spline[^2] = new BezierKnot(updatedPoint);
+            extrude.Rebuild();
         }
 
         public void RemoveLastWirePoint()
@@ -72,10 +81,10 @@ namespace VARLab.DLX
                 Vector3 currentPoint = points[i];
                 Vector3 initialPoint = points[0];
 
-                float knotX = currentPoint.x - initialPoint.x;
-                float knotY = currentPoint.y - initialPoint.y;
-                float knotZ = currentPoint.z - initialPoint.z;
-                knots[i] = new BezierKnot(new float3(knotX, knotY, knotZ));
+                float3 knotPoint = new(currentPoint.x - initialPoint.x,
+                                       currentPoint.y - initialPoint.y,
+                                       currentPoint.z - initialPoint.z);
+                knots[i] = new BezierKnot(knotPoint);
 
                 bool isEdgeKnot = (i == 0 || i == points.Count - 1);
                 TangentMode tangentMode = isEdgeKnot ? TangentMode.Linear : TangentMode.AutoSmooth;

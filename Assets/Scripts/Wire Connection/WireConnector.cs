@@ -118,8 +118,7 @@ namespace VARLab.DLX
                 {
                     if (hit.transform.gameObject.CompareTag("Stud"))
                     {
-                        GetClickPointOnStud(hit, out Vector3 clickPosOnStud, out _);
-                        wire.AddWirePoint(clickPosOnStud);
+                        GetClickPointOnStud(hit, out _);
                     }
                 }
 
@@ -130,13 +129,13 @@ namespace VARLab.DLX
             }
         }
 
-        private void GetClickPointOnStud(RaycastHit hit, out Vector3 clickPos, out Transform stud)
+        private void GetClickPointOnStud(RaycastHit hit, out Vector3 clickPos)
         {
             clickPos = Vector3.zero;
-            stud = null;
 
             if (hit.transform.gameObject.CompareTag("Stud"))
             {
+                var currentStud = hit.transform;
                 Vector3 hitPos = hit.point;
                 Vector3 studPos = hit.transform.position;
                 float posX, posY, posZ;
@@ -145,22 +144,25 @@ namespace VARLab.DLX
                 {
                     posX = studPos.x;
                     posY = hitPos.y;
-                    posZ = studPos.z;
                 }
                 else
                 {
                     posX = hitPos.x;
                     posY = studPos.y;
-                    // TODO: Find a way to make this shift generic. This could be on either side of
-                    // the stud.
-                    const float CeilingWirePointShift = 0.03f;
-                    posZ = studPos.z - CeilingWirePointShift;
                 }
+                posZ = studPos.z;
                 Vector3 clickPoint = new(posX, posY, posZ);
 
-                ShowDebugAxisInEditor(clickPoint, hit.transform);
+                // Adding a tiny variance to avoid forming weird shapes on connection points.
+                // Also it makes the wire looks more natural.
+                const float MaxOffsetVariance = 0.01f;
+                const float WirePointShift = 0.03f;
+                float wirePointOffset = Random.value % MaxOffsetVariance + WirePointShift;
+                Vector3 offset = currentStud.forward * wirePointOffset;
+                wire.AddWirePoint(clickPoint - offset);
+
+                //ShowDebugAxisInEditor(clickPoint, hit.transform);
                 clickPos = clickPoint;
-                stud = hit.transform;
             }
         }
 
