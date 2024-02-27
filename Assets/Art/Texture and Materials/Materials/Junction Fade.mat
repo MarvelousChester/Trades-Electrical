@@ -22,8 +22,7 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap:
     RenderType: Transparent
-  disabledShaderPasses:
-  - DepthOnly
+  disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -185,15 +184,15 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 1
-    - _Transparency_Fuzziness: 5.63
-    - _Transparency_Intensity: -0.189
-    - _Transparency_Range: -0.97
+    - _Transparency_Fuzziness: 0
+    - _Transparency_Intensity: 0.5
+    - _Transparency_Range: -1
     - _Transparency_Threshold: 0
     - _Use_Mask: 0
     - _WorkflowMode: 1
     - _ZTest: 4
-    - _ZWrite: 0
-    - _ZWriteControl: 0
+    - _ZWrite: 1
+    - _ZWriteControl: 1
     m_Colors:
     - _AO_Offset: {r: 0, g: 0, b: 0, a: 0}
     - _AO_Tiling: {r: 1, g: 1, b: 0, a: 0}

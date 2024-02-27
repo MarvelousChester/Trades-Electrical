@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 6339824930247712495}
   - component: {fileID: 2544210388537791337}
   - component: {fileID: 5908414847251409097}
-  - component: {fileID: 704209421661236470}
-  - component: {fileID: 5764096409325752371}
+  - component: {fileID: 6126995169403355129}
   - component: {fileID: 3981314748872969449}
   - component: {fileID: 3432128812517549559}
+  - component: {fileID: 7880433498413536132}
   m_Layer: 0
   m_Name: Ceiling Fixture Box
   m_TagString: Component
@@ -89,29 +89,7 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &704209421661236470
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3027574060803825344}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4466678866609723511, guid: e1d359bd13461354a847aa344954e47f, type: 3}
---- !u!114 &5764096409325752371
+--- !u!114 &6126995169403355129
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -120,13 +98,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3027574060803825344}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 43b6c5603b0b8d44b916ee08c2bc1e6c, type: 3}
+  m_Script: {fileID: 11500000, guid: 75156ede2f775a544b96065467e7c244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fadeMaterials:
-  - {fileID: 2100000, guid: 62955e26ec284ed4cb4af0e32a1ef684, type: 2}
-  - {fileID: 2100000, guid: 75972baa2019c604ea861df20aba71c7, type: 2}
-  isPlacingComponent: 0
 --- !u!114 &3981314748872969449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,6 +136,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &7880433498413536132
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3027574060803825344}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.15783781, y: 0.15852459, z: 0.11681645}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3552303074983030167
 GameObject:
   m_ObjectHideFlags: 0
