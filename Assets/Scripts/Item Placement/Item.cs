@@ -5,44 +5,49 @@ namespace VARLab.TradesElectrical
 {
     public class Item : MonoBehaviour
     {
-        public bool Attached { get; private set; } = false;
+        [SerializeField] private GameObject marker;
+
+        public bool IsMounted { get; private set; } = false;
 
         private ItemCollection parentCollection;
+        private MeshRenderer mesh;
 
         private void Awake()
         {
             parentCollection = GetComponentInParent<ItemCollection>(true);
+            mesh = GetComponent<MeshRenderer>();
         }
 
         private void OnEnable()
         {
-            SetMaterialTransparent(true);
             DetectOverlappingItems();
+            mesh.enabled = false;
         }
 
         private void OnMouseEnter()
         {
-            if (Attached) { return; }
-            SetMaterialTransparent(false);
+            if (IsMounted) { return; }
+            mesh.enabled = true;
+            marker.SetActive(false);
         }
 
         private void OnMouseExit()
         {
-            if (Attached) { return; }
-            SetMaterialTransparent(true);
+            if (IsMounted) { return; }
+            mesh.enabled = false;
+            marker.SetActive(true);
         }
 
         private void OnMouseUp()
         {
-            if (Attached) { return; }
+            if (IsMounted) { return; }
 
-            Attached = true;
-            SetMaterialTransparent(false);
+            IsMounted = true;
 
             // Deactivate the rest
             foreach (Item item in parentCollection.ChildItems)
             {
-                if (item != this && !item.Attached)
+                if (item != this && !item.IsMounted)
                 {
                     item.gameObject.SetActive(false);
                 }
@@ -53,7 +58,7 @@ namespace VARLab.TradesElectrical
         {
             var thisCollider = GetComponent<BoxCollider>();
 
-            const int BufferLength = 3;
+            const int BufferLength = 4;
             Collider[] neighbours = new Collider[BufferLength];
             Physics.OverlapBoxNonAlloc(transform.position, thisCollider.size / 2, neighbours);
             foreach (var collider in neighbours)
@@ -70,6 +75,12 @@ namespace VARLab.TradesElectrical
                     continue;
                 }
 
+                // Ignore the marker collider
+                if (collider.CompareTag("ItemMarker"))
+                {
+                    continue;
+                }
+
                 if (collider != thisCollider)
                 {
                     Debug.Log("Overlap detected between: " + name + " and " + collider.name);
@@ -79,15 +90,6 @@ namespace VARLab.TradesElectrical
 
             const int StartingIndex = 0;
             Array.Clear(neighbours, StartingIndex, BufferLength);
-        }
-
-        private void SetMaterialTransparent(bool transparent)
-        {
-            Material material = GetComponent<MeshRenderer>().material;
-            material.SetFloat("_Surface", transparent ? 0 : 1);
-            material.SetFloat("_Transparency_Intensity", transparent ? 0.5f : -0.1f);
-            material.SetShaderPassEnabled("SHADOWCASTER", !transparent);
-            material.renderQueue = transparent ? 3000 : 2000;
         }
     }
 }
