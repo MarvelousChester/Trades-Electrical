@@ -16,7 +16,9 @@ namespace VARLab.DLX
         {
             get
             {
-                return LoadPrefabItem(itemType);
+                // Commented because WebGL build is failing due to the usage of AssetDatabase
+                //return LoadPrefabItem(itemType);
+                return new GameObject().transform;
             }
         }
 
@@ -32,27 +34,29 @@ namespace VARLab.DLX
             itemType = type;
         }
 
-        private Transform LoadPrefabItem(ItemType type)
-        {
-            const string TwoGangBoxPath = "Assets/Prefab/Equipment/2GangBox.prefab";
+        // Commented because WebGL build is failing due to the usage of AssetDatabase
+        // The whole ItemFactory class will be deleted in the futute.
+        //private Transform LoadPrefabItem(ItemType type)
+        //{
+        //    const string TwoGangBoxPath = "Assets/Prefab/Equipment/2GangBox.prefab";
 
-            string prefabAssetPath = type switch
-            {
-                ItemType.GangBox => TwoGangBoxPath,
-                _ => "",
-            };
+        //    string prefabAssetPath = type switch
+        //    {
+        //        ItemType.GangBox => TwoGangBoxPath,
+        //        _ => "",
+        //    };
 
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabAssetPath);
-            if (prefab == null)
-            {
-                Debug.LogError($"Failed to load {prefabAssetPath}!");
-                return null;
-            }
+        //    GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabAssetPath);
+        //    if (prefab == null)
+        //    {
+        //        Debug.LogError($"Failed to load {prefabAssetPath}!");
+        //        return null;
+        //    }
 
-            GameObject prefabInstance = Instantiate(prefab);
-            prefabInstance.name = prefab.name;
+        //    GameObject prefabInstance = Instantiate(prefab);
+        //    prefabInstance.name = prefab.name;
 
-            return prefabInstance.transform;
-        }
+        //    return prefabInstance.transform;
+        //}
     }
 }
