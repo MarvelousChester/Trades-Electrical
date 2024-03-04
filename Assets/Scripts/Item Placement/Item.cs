@@ -24,6 +24,11 @@ namespace VARLab.TradesElectrical
             mesh.enabled = false;
         }
 
+        private void OnDisable()
+        {
+            mesh.enabled = true;
+        }
+
         private void OnMouseEnter()
         {
             if (IsMounted) { return; }
@@ -41,17 +46,10 @@ namespace VARLab.TradesElectrical
         private void OnMouseUp()
         {
             if (IsMounted) { return; }
-
             IsMounted = true;
-
-            // Deactivate the rest
-            foreach (Item item in parentCollection.ChildItems)
-            {
-                if (item != this && !item.IsMounted)
-                {
-                    item.gameObject.SetActive(false);
-                }
-            }
+            parentCollection.EnableItems(false); // Deactivate the rest
+            // TODO: Play animations. Has to clean up AnimationHandler
+            //GetComponent<AnimationHandler>().TriggerAnim();
         }
 
         private void DetectOverlappingItems()

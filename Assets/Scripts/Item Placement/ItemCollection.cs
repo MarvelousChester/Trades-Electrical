@@ -27,7 +27,10 @@ namespace VARLab.TradesElectrical
         {
             foreach (var item in childItems)
             {
-                item.gameObject.SetActive(enable);
+                if (!item.IsMounted)
+                {
+                    item.gameObject.SetActive(enable);
+                }
             }
         }
     }

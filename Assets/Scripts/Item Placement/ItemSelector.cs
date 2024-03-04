@@ -6,6 +6,7 @@ namespace VARLab.TradesElectrical
     public class ItemSelector : MonoBehaviour
     {
         private readonly Dictionary<ItemCollectionProperties, ItemCollection> itemCollectionMap = new();
+        private ItemCollectionProperties previousCollectionProperties = ItemCollectionProperties.Undefined;
 
         private void Start()
         {
@@ -26,13 +27,21 @@ namespace VARLab.TradesElectrical
             // Delete this once we have a method to get current area. Added this for debugging purposes.
             ItemLocation currentLocation = ItemLocation.Bathroom;
 
-            ItemCollectionProperties properties = new((ItemType)selectedType, currentLocation);
-            DisplayItems(true, properties);
+            ItemCollectionProperties currentProperties = new((ItemType)selectedType, currentLocation);
+
+            if (previousCollectionProperties != ItemCollectionProperties.Undefined &&
+                previousCollectionProperties != currentProperties)
+            {
+                DisplayMountingOptions(false, itemCollectionMap[previousCollectionProperties]);
+            }
+
+            DisplayMountingOptions(true, itemCollectionMap[currentProperties]);
+            previousCollectionProperties = currentProperties;
         }
 
-        private void DisplayItems(bool display, ItemCollectionProperties collectionProperties)
+        private void DisplayMountingOptions(bool display, ItemCollection itemCollection)
         {
-            itemCollectionMap[collectionProperties].EnableItems(display);
+            itemCollection.EnableItems(display);
         }
     }
 }
