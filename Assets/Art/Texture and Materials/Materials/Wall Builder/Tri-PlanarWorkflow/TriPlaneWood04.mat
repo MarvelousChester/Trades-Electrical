@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TriPlaneWood04
-  m_Shader: {fileID: -6465566751694194690, guid: 192a0ed3945dabc4783db5abd8766c7f,
+  m_Shader: {fileID: -6465566751694194690, guid: 50aaef87662202245aed4ba0924e9933,
     type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -17,8 +17,9 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
@@ -30,6 +31,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Color_Map:
+        m_Texture: {fileID: 2800000, guid: a79fb27cb2386b543ba0e9b68a64f29e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Colour_Map:
@@ -49,6 +54,14 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Emissive_Map:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Emissive_Mask:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -92,6 +105,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Three_Channel_Tint_Mask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Top_Map:
         m_Texture: {fileID: 2800000, guid: 44eec49f64ef415499d87059009b2900, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -114,45 +131,116 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AOBlend: 1
+    - _AOTiling: 1
     - _AO_Intensity: 1
     - _AlphaClip: 0
+    - _AlphaToMask: 0
+    - _BUILTIN_AlphaClip: 0
+    - _BUILTIN_Blend: 0
+    - _BUILTIN_CullMode: 2
+    - _BUILTIN_DstBlend: 0
+    - _BUILTIN_QueueControl: -1
+    - _BUILTIN_QueueOffset: 0
+    - _BUILTIN_SrcBlend: 1
+    - _BUILTIN_Surface: 1
+    - _BUILTIN_ZTest: 4
+    - _BUILTIN_ZWrite: 0
+    - _BUILTIN_ZWriteControl: 0
     - _Blend: 2
+    - _BlendModePreserveSpecular: 0
+    - _Blue_Channel_Mask_Fuzziness: 0
+    - _Blue_Channel_Mask_Range: 1
     - _BumpScale: 1
+    - _CastShadows: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
+    - _ColorMapBlend: 1
+    - _ColorMapTiling: 1
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
+    - _EmissionBlend: 0
+    - _EmissionTiling: 0
+    - _Emission_Fuzziness: 1
+    - _Emission_Range: 0
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _Green_Channel_Mask_Fuzziness: 0
+    - _Green_Channel_Mask_Range: 1
+    - _Has_Blue_Channel_Tint: 0
+    - _Has_Green_Channel_Tint: 0
+    - _Has_Red_Channel_Tint: 0
+    - _Has_Rim_Lighting: 0
+    - _Invert_Blue_Channel_Mask: 0
+    - _Invert_Green_Channel_Mask: 0
+    - _Invert_Red_Channel_Mask: 0
+    - _Is_Emissive: 0
     - _Metallic: 0
+    - _MetallicBlend: 1
+    - _MetallicTiling: 1
     - _Metallic_Intensity: -1
-    - _Normal_Intensity: 0.688
+    - _NormalMapBlend: 1
+    - _NormalMapTiling: 1
+    - _Normal_Intensity: 1.128
     - _OcclusionStrength: 1
     - _Parallax: 0.005
+    - _Preserve_Black_Blue_Channel_Mask: 0.3
+    - _Preserve_Black_Green_Channel_Mask: 0.3
+    - _Preserve_Black_Red_Channel_Mask: 0.3
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Roughness_Intensity: 2
+    - _Red_Channel_Mask_Fuzziness: 0
+    - _Red_Channel_Mask_Range: 1
+    - _Rim_Level: 1
+    - _Rim_Power: 4
+    - _RoughnessBlend: 1
+    - _RoughnessTiling: 1
+    - _Roughness_Intensity: 1
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _Surface: 0
     - _Tiling: 2
+    - _Transparency_Fuzziness: 0
+    - _Transparency_Intensity: -0.01
+    - _Transparency_Range: -1
+    - _Transparency_Threshold: 0
+    - _Use_Mask: 0
     - _WorkflowMode: 1
+    - _ZTest: 4
     - _ZWrite: 1
+    - _ZWriteControl: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Blue_Channel_Tint_Colour: {r: 1, g: 1, b: 1, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _Green_Channel_Tint_Colour: {r: 1, g: 1, b: 1, a: 0}
+    - _Red_Channel_Tint_Colour: {r: 1, g: 1, b: 1, a: 1}
+    - _Rim_Colour: {r: 1, g: 1, b: 1, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _Tint: {r: 0.7830189, g: 0.5774411, b: 0.380429, a: 1}
   m_BuildTextureStacks: []
+--- !u!114 &1667698408704069357
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639247ca83abc874e893eb93af2b5e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 0
 --- !u!114 &3806711555663940209
 MonoBehaviour:
   m_ObjectHideFlags: 11
