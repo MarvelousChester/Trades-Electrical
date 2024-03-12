@@ -74,7 +74,7 @@ namespace VARLab.TradesElectrical
                 }
 
                 // Ignore the marker collider
-                if (collider.CompareTag("ItemMarker"))
+                if (collider.CompareTag("ItemMarker") || collider.CompareTag("Stud"))
                 {
                     continue;
                 }

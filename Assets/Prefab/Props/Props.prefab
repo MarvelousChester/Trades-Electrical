@@ -14,7 +14,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2465745954940504216
 Transform:
@@ -46,7 +46,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4581970779838221698
 Transform:
@@ -86,7 +86,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4325656768487735087
 Transform:
@@ -121,7 +121,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &8444599949387692511
 Transform:
@@ -136,8 +136,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6937321956619212371}
-  - {fileID: 4327398836208072764}
   - {fileID: 4497408322817255488}
   - {fileID: 7296928919405335094}
   - {fileID: 5873304843236363524}
@@ -146,80 +144,6 @@ Transform:
   - {fileID: 4840328826472211208}
   m_Father: {fileID: 4581970779838221698}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &81860507352318151
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8444599949387692511}
-    m_Modifications:
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -2.691
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.0025999993
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.31200027
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.4952655
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.86874175
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -120.626
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5084430010723176163, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_Name
-      value: Stripped Wire (14)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 684e77c301b2a7f4184356ac0d6ef8d8, type: 3}
---- !u!4 &4327398836208072764 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-    type: 3}
-  m_PrefabInstance: {fileID: 81860507352318151}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &804905843352727146
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -302,6 +226,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: WireCoil (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337375738691475056, guid: deaafbaffe9a52749ac4cdc7bf6028a7,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -392,6 +321,11 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -5712150336457989025, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -2886872177830045193, guid: e811ec21517dd2f46b43ff65ebe1994f,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -402,11 +336,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bucket
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 1614668433201311594, guid: e811ec21517dd2f46b43ff65ebe1994f,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 9f82ea254e2e8ac40a6fa51078b5ed61, type: 2}
+    - target: {fileID: 1923271084732555716, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2849472973514071653, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6707702826929371175, guid: e811ec21517dd2f46b43ff65ebe1994f,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -502,6 +451,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wooden Stud Prop (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6655186379939682084, guid: ba8cf98a9b19f2a468f2fe45aeaa2cbb,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -525,6 +479,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Stripped Wire (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5695514478593794425, guid: 8a227320e4f0ff3408ccc640fed1f98b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 8201827493270788998, guid: 8a227320e4f0ff3408ccc640fed1f98b,
         type: 3}
@@ -576,7 +535,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8015650133287753126, guid: 8a227320e4f0ff3408ccc640fed1f98b, type: 3}
+    - {fileID: 9088330525135879265, guid: 8a227320e4f0ff3408ccc640fed1f98b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -599,6 +560,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Stripped Wire (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5695514478593794425, guid: 8a227320e4f0ff3408ccc640fed1f98b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 8201827493270788998, guid: 8a227320e4f0ff3408ccc640fed1f98b,
         type: 3}
@@ -650,7 +616,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8015650133287753126, guid: 8a227320e4f0ff3408ccc640fed1f98b, type: 3}
+    - {fileID: 9088330525135879265, guid: 8a227320e4f0ff3408ccc640fed1f98b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -739,6 +707,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wooden Stud Prop (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 6655186379939682084, guid: ba8cf98a9b19f2a468f2fe45aeaa2cbb,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -762,6 +735,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Stripped Wire (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7829006395916553985, guid: 4e08489f11591eb4cb182f397a68c0a5,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 8463099997490613009, guid: 4e08489f11591eb4cb182f397a68c0a5,
         type: 3}
@@ -813,7 +791,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -1.4880066
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1516192506501401519, guid: 4e08489f11591eb4cb182f397a68c0a5, type: 3}
+    - {fileID: 7263184017423249150, guid: 4e08489f11591eb4cb182f397a68c0a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -902,6 +882,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wooden Stud Prop (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6655186379939682084, guid: ba8cf98a9b19f2a468f2fe45aeaa2cbb,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -925,6 +910,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Stripped Wire (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7829006395916553985, guid: 4e08489f11591eb4cb182f397a68c0a5,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 8463099997490613009, guid: 4e08489f11591eb4cb182f397a68c0a5,
         type: 3}
@@ -976,7 +966,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1516192506501401519, guid: 4e08489f11591eb4cb182f397a68c0a5, type: 3}
+    - {fileID: 7263184017423249150, guid: 4e08489f11591eb4cb182f397a68c0a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -998,22 +990,22 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.484603
+      value: -1.305
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.031342387
+      value: 0.029
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -13.904492
+      value: -13.712
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9238793
+      value: 0.82222694
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
@@ -1023,7 +1015,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.3826841
+      value: -0.56915987
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
@@ -1038,7 +1030,7 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -45
+      value: -69.383
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
@@ -1090,15 +1082,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.x
       value: 80.738
       objectReference: {fileID: 0}
+    - target: {fileID: -3311743450573447396, guid: 4283e060aee1f0a45ab72808069d16f3,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -2001496963424984923, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 5d27951b214fd4f4bbbd285ff075cf4f, type: 2}
+    - target: {fileID: -1751480086967751553, guid: 4283e060aee1f0a45ab72808069d16f3,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_Name
       value: metalbox
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4283e060aee1f0a45ab72808069d16f3,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1088619777609266644, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
@@ -1135,6 +1142,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.x
       value: 81.298
       objectReference: {fileID: 0}
+    - target: {fileID: 1188256223936568184, guid: 4283e060aee1f0a45ab72808069d16f3,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 1701301799562459933, guid: 4283e060aee1f0a45ab72808069d16f3,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -1159,10 +1171,35 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4581970779838221698}
     m_Modifications:
+    - target: {fileID: 1225756490085265735, guid: ad36e079eaca2fd48b3f79350253126b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 1611295859998580345, guid: ad36e079eaca2fd48b3f79350253126b,
         type: 3}
       propertyPath: m_Name
       value: Folding ladder
+      objectReference: {fileID: 0}
+    - target: {fileID: 1611295859998580345, guid: ad36e079eaca2fd48b3f79350253126b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2678321834009864122, guid: ad36e079eaca2fd48b3f79350253126b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4368965490767570743, guid: ad36e079eaca2fd48b3f79350253126b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789671477083503015, guid: ad36e079eaca2fd48b3f79350253126b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6606062826423538305, guid: ad36e079eaca2fd48b3f79350253126b,
         type: 3}
@@ -1308,6 +1345,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: WireCoil
       objectReference: {fileID: 0}
+    - target: {fileID: 5337375738691475056, guid: deaafbaffe9a52749ac4cdc7bf6028a7,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1318,80 +1360,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4669283509834741598, guid: deaafbaffe9a52749ac4cdc7bf6028a7,
     type: 3}
   m_PrefabInstance: {fileID: 6437905398298160235}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &6731333822732758696
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8444599949387692511}
-    m_Modifications:
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.45
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.0025999993
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.66
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.94379765
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0.33052394
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: -38.601
-      objectReference: {fileID: 0}
-    - target: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5084430010723176163, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-        type: 3}
-      propertyPath: m_Name
-      value: Stripped Wire
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 684e77c301b2a7f4184356ac0d6ef8d8, type: 3}
---- !u!4 &6937321956619212371 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4408128908113787131, guid: 684e77c301b2a7f4184356ac0d6ef8d8,
-    type: 3}
-  m_PrefabInstance: {fileID: 6731333822732758696}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7195830547809167680
 PrefabInstance:
@@ -1480,6 +1448,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Stripped Wire (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3882429757655873536, guid: deceea6957821ef48a6cf818f6df69ec,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 126
+      objectReference: {fileID: 0}
     - target: {fileID: 6364719375466410139, guid: deceea6957821ef48a6cf818f6df69ec,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1530,7 +1503,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1613308147043104080, guid: deceea6957821ef48a6cf818f6df69ec, type: 3}
+    - {fileID: 7002940286299090635, guid: deceea6957821ef48a6cf818f6df69ec, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1553,6 +1528,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Stripped Wire (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7829006395916553985, guid: 4e08489f11591eb4cb182f397a68c0a5,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 8463099997490613009, guid: 4e08489f11591eb4cb182f397a68c0a5,
         type: 3}
@@ -1604,7 +1584,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1516192506501401519, guid: 4e08489f11591eb4cb182f397a68c0a5, type: 3}
+    - {fileID: 7263184017423249150, guid: 4e08489f11591eb4cb182f397a68c0a5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1692,6 +1674,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Wooden Stud Prop
+      objectReference: {fileID: 0}
+    - target: {fileID: 6655186379939682084, guid: ba8cf98a9b19f2a468f2fe45aeaa2cbb,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1782,6 +1769,11 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -5712150336457989025, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: -2886872177830045193, guid: e811ec21517dd2f46b43ff65ebe1994f,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -1792,11 +1784,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bucket (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 1614668433201311594, guid: e811ec21517dd2f46b43ff65ebe1994f,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 9f82ea254e2e8ac40a6fa51078b5ed61, type: 2}
+    - target: {fileID: 1923271084732555716, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2849472973514071653, guid: e811ec21517dd2f46b43ff65ebe1994f,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 6707702826929371175, guid: e811ec21517dd2f46b43ff65ebe1994f,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
