@@ -3,10 +3,13 @@ using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
+    [RequireComponent(typeof(AnimationHandler))]
+    [RequireComponent(typeof(Collider))]
     public class Item : MonoBehaviour
     {
         [SerializeField] private GameObject marker;
 
+        
         public bool IsMounted { get; private set; } = false;
 
         private ItemCollection parentCollection;
@@ -48,8 +51,7 @@ namespace VARLab.TradesElectrical
             if (IsMounted) { return; }
             IsMounted = true;
             parentCollection.EnableItems(false); // Deactivate the rest
-            // TODO: Play animations. Has to clean up AnimationHandler
-            //GetComponent<AnimationHandler>().TriggerAnim();
+            GetComponent<AnimationHandler>().TriggerAnim();
         }
 
         private void DetectOverlappingItems()
