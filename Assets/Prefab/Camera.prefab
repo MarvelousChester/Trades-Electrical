@@ -31,7 +31,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2253269225144993043}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.00030402557, y: 0.9990239, z: -0.04361833, w: 0.0069633117}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -210,7 +210,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   horizontalPanLimit: -1
-  verticalPanLimit: 30
+  verticalPanLimit: 60
   mouseSensitivity: 1
   useZoomScaling: 1
   OnPanning:
