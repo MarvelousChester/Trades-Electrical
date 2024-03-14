@@ -532,6 +532,7 @@ GameObject:
   - component: {fileID: 8421010309678435816}
   - component: {fileID: 3216456895618170456}
   - component: {fileID: 6191614062860527927}
+  - component: {fileID: 4976567995366654057}
   m_Layer: 0
   m_Name: Gang Box Option 1
   m_TagString: Component
@@ -580,6 +581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 3392579106647728660}
+  measurementSystem: {fileID: 0}
 --- !u!65 &4710308639833961784
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -679,6 +681,25 @@ MonoBehaviour:
   anim: {fileID: 3216456895618170456}
   animSet: 0
   HasAnim: 1
+--- !u!114 &4976567995366654057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1329338820183443803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints: []
+  measurementPointStart: []
+  measurementvalue:
+  - 
+  - 
+  - 
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &1427133799402869848
 GameObject:
   m_ObjectHideFlags: 0
@@ -762,6 +783,68 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1625623577224804397
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9146595847942358110}
+  m_Layer: 0
+  m_Name: Point 1
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9146595847942358110
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625623577224804397}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.056, y: 0, z: 0.038999557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6021302679752323117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1752878146112524765
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4890951088540795799}
+  m_Layer: 0
+  m_Name: Point 3
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4890951088540795799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752878146112524765}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.002, y: 0.044, z: 0.038999557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6021302679752323117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1987201803455377879
 GameObject:
   m_ObjectHideFlags: 0
@@ -935,6 +1018,7 @@ GameObject:
   - component: {fileID: 3133429347085352979}
   - component: {fileID: 7023124003717287059}
   - component: {fileID: 8488063908631306645}
+  - component: {fileID: 7755442484308555162}
   m_Layer: 0
   m_Name: Gang Box Option 2
   m_TagString: Component
@@ -960,6 +1044,8 @@ Transform:
   - {fileID: 5870828672935606625}
   - {fileID: 234993183743981110}
   - {fileID: 8564666020086261286}
+  - {fileID: 1544454733163689399}
+  - {fileID: 6021302679752323117}
   m_Father: {fileID: 7922316382885329273}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8313939032625684469
@@ -983,6 +1069,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 1987201803455377879}
+  measurementSystem: {fileID: 0}
 --- !u!65 &5215749358643984806
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1082,6 +1169,31 @@ MonoBehaviour:
   anim: {fileID: 7023124003717287059}
   animSet: 1
   HasAnim: 1
+--- !u!114 &7755442484308555162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2465065240482866090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints:
+  - {fileID: 7093960887400757244}
+  - {fileID: 6885966128691734319}
+  - {fileID: 5731526233020358140}
+  measurementPointStart:
+  - {fileID: 1625623577224804397}
+  - {fileID: 7586317510329218048}
+  - {fileID: 1752878146112524765}
+  measurementvalue:
+  - 1.22m
+  - 1.22m
+  - 1.22m
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &2858989490539926288
 GameObject:
   m_ObjectHideFlags: 0
@@ -1145,6 +1257,7 @@ GameObject:
   - component: {fileID: 1336471374048093874}
   - component: {fileID: 7173727424243072380}
   - component: {fileID: 7480240905433281989}
+  - component: {fileID: 7058780104449751876}
   m_Layer: 0
   m_Name: Fan Box Option 1
   m_TagString: Component
@@ -1233,6 +1346,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 4591223034566238367}
+  measurementSystem: {fileID: 0}
 --- !u!114 &1336471374048093874
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1290,6 +1404,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15783781, y: 0.15852459, z: 0.11681645}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7058780104449751876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3303589947335811804}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints: []
+  measurementPointStart: []
+  measurementvalue:
+  - 
+  - 
+  - 
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &3392579106647728660
 GameObject:
   m_ObjectHideFlags: 0
@@ -1523,6 +1656,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   location: 0
+--- !u!1 &3920700257260557744
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1544454733163689399}
+  m_Layer: 0
+  m_Name: End Points
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1544454733163689399
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3920700257260557744}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1549297306870195067}
+  - {fileID: 8697412553397596852}
+  - {fileID: 1659400148683215650}
+  m_Father: {fileID: 3207094340195578957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3945083985381783434
 GameObject:
   m_ObjectHideFlags: 0
@@ -1567,6 +1734,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87ee9cead6956b94f9b167a90e77d4af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &4027847220738302673
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6021302679752323117}
+  m_Layer: 0
+  m_Name: 'Start Points '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6021302679752323117
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4027847220738302673}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9146595847942358110}
+  - {fileID: 7202426190029559905}
+  - {fileID: 4890951088540795799}
+  m_Father: {fileID: 3207094340195578957}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4308696487700239481
 GameObject:
   m_ObjectHideFlags: 0
@@ -1613,6 +1814,7 @@ GameObject:
   - component: {fileID: 3315314632832138734}
   - component: {fileID: 710083986076331245}
   - component: {fileID: 4184956517791357734}
+  - component: {fileID: 7164974895752389090}
   m_Layer: 0
   m_Name: Fan Box Option 1 (1)
   m_TagString: Component
@@ -1701,6 +1903,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 698447302568788432}
+  measurementSystem: {fileID: 0}
 --- !u!114 &3315314632832138734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1758,6 +1961,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15783781, y: 0.15852459, z: 0.11681645}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7164974895752389090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4316727925607596308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints: []
+  measurementPointStart: []
+  measurementvalue:
+  - 
+  - 
+  - 
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &4582135112729780564
 GameObject:
   m_ObjectHideFlags: 0
@@ -2104,6 +2326,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemType: 0
+--- !u!1 &5731526233020358140
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1659400148683215650}
+  m_Layer: 0
+  m_Name: Point 3
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1659400148683215650
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5731526233020358140}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.002, y: 0.948, z: 0.038999557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1544454733163689399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6274843055293756614
 GameObject:
   m_ObjectHideFlags: 0
@@ -2485,6 +2738,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &6885966128691734319
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8697412553397596852}
+  m_Layer: 0
+  m_Name: Point 2
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8697412553397596852
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6885966128691734319}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.004, y: -0.402, z: 0.038999557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1544454733163689399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6923229347136327277
 GameObject:
   m_ObjectHideFlags: 0
@@ -2728,6 +3012,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87ee9cead6956b94f9b167a90e77d4af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &7093960887400757244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1549297306870195067}
+  m_Layer: 0
+  m_Name: Point 1
+  m_TagString: Untagged
+  m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1549297306870195067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7093960887400757244}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.596, y: 0, z: 0.039}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1544454733163689399}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7365576642601812317
 GameObject:
   m_ObjectHideFlags: 0
@@ -2774,6 +3089,7 @@ GameObject:
   - component: {fileID: 8298748913240528740}
   - component: {fileID: 2288751349163983273}
   - component: {fileID: 7006570247335725744}
+  - component: {fileID: 8235905384526712089}
   m_Layer: 0
   m_Name: Fan Box Option 1 (2)
   m_TagString: Component
@@ -2862,6 +3178,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 4582135112729780564}
+  measurementSystem: {fileID: 0}
 --- !u!114 &8298748913240528740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2919,6 +3236,56 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15783781, y: 0.15852459, z: 0.11681645}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8235905384526712089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7396070100598065955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints: []
+  measurementPointStart: []
+  measurementvalue:
+  - 
+  - 
+  - 
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
+--- !u!1 &7586317510329218048
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7202426190029559905}
+  m_Layer: 0
+  m_Name: Point 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 7174288486110832750, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7202426190029559905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7586317510329218048}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.004, y: -0.05, z: 0.038999557}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6021302679752323117}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7622713040697092867
 GameObject:
   m_ObjectHideFlags: 0
@@ -2996,6 +3363,7 @@ GameObject:
   - component: {fileID: 8637381833564851188}
   - component: {fileID: 1634098727807972672}
   - component: {fileID: 1196176994394100079}
+  - component: {fileID: 6579782255580170528}
   m_Layer: 0
   m_Name: Fan Box Option 2
   m_TagString: Component
@@ -3084,6 +3452,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 915793956987783335}
+  measurementSystem: {fileID: 0}
 --- !u!114 &8637381833564851188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3141,6 +3510,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.15783781, y: 0.15852459, z: 0.11681645}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6579782255580170528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7762057057131194328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints: []
+  measurementPointStart: []
+  measurementvalue:
+  - 
+  - 
+  - 
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &7780882014722399826
 GameObject:
   m_ObjectHideFlags: 0
@@ -3156,6 +3544,7 @@ GameObject:
   - component: {fileID: 9074399513883193204}
   - component: {fileID: 3214018112985866448}
   - component: {fileID: 9125740725929321464}
+  - component: {fileID: 3327485300642570052}
   m_Layer: 0
   m_Name: Gang Box Option 3
   m_TagString: Component
@@ -3204,6 +3593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   marker: {fileID: 8688564047364630027}
+  measurementSystem: {fileID: 0}
 --- !u!65 &1150288481108719770
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3303,6 +3693,25 @@ MonoBehaviour:
   anim: {fileID: 3214018112985866448}
   animSet: 0
   HasAnim: 1
+--- !u!114 &3327485300642570052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7780882014722399826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  measurementPoints: []
+  measurementPointStart: []
+  measurementvalue:
+  - 
+  - 
+  - 
+  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &8044161852510941448
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,8 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private GameObject marker;
 
+        [SerializeField] MeasurementSystem measurementSystem;
+
         
         public bool IsMounted { get; private set; } = false;
 
@@ -19,6 +21,7 @@ namespace VARLab.TradesElectrical
         {
             parentCollection = GetComponentInParent<ItemCollection>(true);
             mesh = GetComponent<MeshRenderer>();
+            measurementSystem = GetComponent<MeasurementSystem>();
         }
 
         private void OnEnable()
@@ -37,6 +40,7 @@ namespace VARLab.TradesElectrical
             if (IsMounted) { return; }
             mesh.enabled = true;
             marker.SetActive(false);
+            measurementSystem.DisplayMeasurements(true);
         }
 
         private void OnMouseExit()
@@ -44,6 +48,7 @@ namespace VARLab.TradesElectrical
             if (IsMounted) { return; }
             mesh.enabled = false;
             marker.SetActive(true);
+            measurementSystem.DisplayMeasurements(false);
         }
 
         private void OnMouseUp()
@@ -52,6 +57,7 @@ namespace VARLab.TradesElectrical
             IsMounted = true;
             parentCollection.EnableItems(false); // Deactivate the rest
             GetComponent<AnimationHandler>().TriggerAnim();
+            measurementSystem.DisplayMeasurements(false);
         }
 
         private void DetectOverlappingItems()
