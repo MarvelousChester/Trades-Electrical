@@ -11,8 +11,7 @@ namespace VARLab.TradesElectrical
 
         [SerializeField] MeasurementSystem measurementSystem;
 
-        public Action<Item> Confirming;
-
+        
         public bool IsMounted { get; private set; } = false;
 
         private ItemCollection parentCollection;
@@ -41,36 +40,23 @@ namespace VARLab.TradesElectrical
             if (IsMounted) { return; }
             mesh.enabled = true;
             marker.SetActive(false);
+            measurementSystem.DisplayMeasurements(true);
         }
 
         private void OnMouseExit()
         {
             if (IsMounted) { return; }
-            UndoPlacement();
+            mesh.enabled = false;
+            marker.SetActive(true);
+            measurementSystem.DisplayMeasurements(false);
         }
 
         private void OnMouseUp()
         {
             if (IsMounted) { return; }
-            Confirming?.Invoke(this);
             IsMounted = true;
             parentCollection.EnableItems(false); // Deactivate the rest
-            measurementSystem.DisplayMeasurements(true);
-        }
-
-        public void ConfirmPlacement()
-        {
             GetComponent<AnimationHandler>().TriggerAnim();
-            measurementSystem.DisplayMeasurements(false);
-            marker.SetActive(false);
-        }
-
-        public void UndoPlacement()
-        {
-            IsMounted = false;
-            mesh.enabled = false;
-            marker.SetActive(true);
-            parentCollection.EnableItems(true);
             measurementSystem.DisplayMeasurements(false);
         }
 
