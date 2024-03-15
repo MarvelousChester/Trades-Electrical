@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -28,18 +27,12 @@ namespace VARLab.TradesElectrical
 
         private VisualElement rootContainer;
 
-        private const string TemplateRoot = "Assets/UI Toolkit/";
-        private const string ButtonTemplatePath = TemplateRoot + "Item Selection/OptionButton.uxml";
-
-        private VisualTreeAsset buttonTemplate;
-
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
 
         private void Start()
         {
-            buttonTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(ButtonTemplatePath);
             InitUI();
             DisplayMenu(false);
         }
@@ -137,24 +130,6 @@ namespace VARLab.TradesElectrical
             element.style.borderRightColor = color;
             element.style.borderBottomColor = color;
             element.style.borderLeftColor = color;
-        }
-
-        private Button AddOptionButton(VisualElement dest, string label = null, Sprite image = null, string name = null)
-        {
-            TemplateContainer buttonContainer = buttonTemplate.Instantiate();
-            buttonContainer.name = name ?? "OptionButton";
-
-            Button button = buttonContainer.ElementAt(0) as Button;
-            button.text = label ?? button.text;
-
-            if (image != null)
-            {
-                button.style.backgroundImage = new StyleBackground(image);
-            }
-
-            dest.Add(buttonContainer);
-
-            return button;
         }
     }
 }
