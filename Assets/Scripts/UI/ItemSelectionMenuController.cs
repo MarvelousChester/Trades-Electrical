@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -17,15 +18,27 @@ namespace VARLab.TradesElectrical
         private Sprite closeButtonWhite;
 
         [SerializeField]
-        private UnityEvent<ItemType> itemSelected;
+        private UnityEvent<ItemType> itemSelected = new();
+        public UnityEvent<ItemType> ItemSelected { get => itemSelected; }
 
         [SerializeField]
-        private UnityEvent menuOpened;
+        private UnityEvent menuOpened = new();
+        public UnityEvent MenuOpened { get => menuOpened; }
 
         [SerializeField]
-        private UnityEvent menuClosed;
+        private UnityEvent menuClosed = new();
+        public UnityEvent MenuClosed { get => menuClosed; }
+
+        [SerializeField]
+        private UnityEvent closeButtonPressed = new();
+        public UnityEvent CloseButtonPressed { get => closeButtonPressed; }
 
         private VisualElement rootContainer;
+        private TemplateContainer bodyMain;
+        private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
+        private TemplateContainer currentSubMenu = null;
+
+        private VisualElement backButtonContainer;
 
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
@@ -49,14 +62,24 @@ namespace VARLab.TradesElectrical
             }
 
             rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
+            bodyMain.style.display = DisplayStyle.Flex;
+            HideSubMenus();
         }
 
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
+            bodyMain = rootContainer.Q<TemplateContainer>("BodyMain");
+            // Setup each sub menu
+            rootContainer.Query<TemplateContainer>(className: "sub").ForEach(subMenu =>
+            {
+                bodySubMenus.Add(subMenu.name, subMenu);
+                // Hide each sub menu initially
+                subMenu.style.display = DisplayStyle.None;
+            });
 
             // Close button events
-            VisualElement closeButton = rootContainer.Q<VisualElement>("CloseButton");
+            Button closeButton = rootContainer.Q<Button>("CloseButton");
             closeButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
                 closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
@@ -67,13 +90,14 @@ namespace VARLab.TradesElectrical
                 closeButton.style.backgroundImage = new StyleBackground(closeButtonBlack);
             });
 
-            closeButton.RegisterCallback<MouseUpEvent>((evt) =>
+            closeButton.clicked += () =>
             {
+                closeButtonPressed?.Invoke();
                 DisplayMenu(false);
-            });
+            };
 
             // Back button events
-            VisualElement backButton = rootContainer.Q<VisualElement>("BackButton");
+            Button backButton = rootContainer.Q<Button>("BtnBack");
             backButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
                 backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
@@ -84,33 +108,19 @@ namespace VARLab.TradesElectrical
                 backButton.style.backgroundImage = new StyleBackground(backButtonBlack);
             });
 
+            backButton.clicked += () => GoBack();
+
+            backButtonContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
+            backButtonContainer.style.display = DisplayStyle.None;
+
             // Categorized option buttons events
-            rootContainer.Query<Button>().ForEach((button) =>
+            rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
             {
                 button.RegisterCallback<MouseDownEvent>((evt) =>
                 {
                     button.style.backgroundColor = LightGrey;
                     UpdateBorderColor(button, Color.white);
                 }, TrickleDown.TrickleDown);
-
-                button.RegisterCallback<MouseUpEvent>((evt) =>
-                {
-                    button.style.backgroundColor = DarkGrey;
-                    UpdateBorderColor(button, LightOrange);
-
-                    switch(button.name)
-                    {
-                        case "Btn2GangBox":
-                            itemSelected?.Invoke(ItemType.TwoGangBox);
-                            DisplayMenu(false);
-                            break;
-
-                        case "BtnLightBox":
-                            itemSelected?.Invoke(ItemType.LightBox);
-                            DisplayMenu(false);
-                            break;
-                    }
-                });
 
                 button.RegisterCallback<MouseOverEvent>((evt) =>
                 {
@@ -119,9 +129,63 @@ namespace VARLab.TradesElectrical
 
                 button.RegisterCallback<MouseOutEvent>((evt) =>
                 {
+                    button.style.backgroundColor = DarkGrey;
                     UpdateBorderColor(button, Color.black);
                 });
+
+                button.clicked += () =>
+                {
+                    button.style.backgroundColor = DarkGrey;
+                    UpdateBorderColor(button, LightOrange);
+                    HandleButtonClick(button.name);
+                };
             });
+        }
+
+        private void HandleButtonClick(string buttonName)
+        {
+            switch (buttonName)
+            {
+                case "BtnTypeBoxes":
+                    OpenSubMenu(bodySubMenus["BodySubBoxes"]);
+                    break;
+
+                case "Btn2GangBox":
+                    itemSelected?.Invoke(ItemType.TwoGangBox);
+                    DisplayMenu(false);
+                    break;
+
+                case "BtnLightBox":
+                    itemSelected?.Invoke(ItemType.LightBox);
+                    DisplayMenu(false);
+                    break;
+            }
+        }
+
+        private void OpenSubMenu(TemplateContainer subMenu)
+        {
+            bodyMain.style.display = DisplayStyle.None;
+            subMenu.style.display = DisplayStyle.Flex;
+            backButtonContainer.style.display = DisplayStyle.Flex;
+            currentSubMenu = subMenu;
+        }
+
+        private void HideSubMenus()
+        {
+            foreach (TemplateContainer subMenuBody in bodySubMenus.Values)
+            {
+                subMenuBody.style.display = DisplayStyle.None;
+            }
+            currentSubMenu = null;
+            backButtonContainer.style.display = DisplayStyle.None;
+        }
+
+        private void GoBack()
+        {
+            currentSubMenu.style.display = DisplayStyle.None;
+            currentSubMenu = null;
+            backButtonContainer.style.display = DisplayStyle.None;
+            bodyMain.style.display = DisplayStyle.Flex;
         }
 
         private void UpdateBorderColor(VisualElement element, Color color)

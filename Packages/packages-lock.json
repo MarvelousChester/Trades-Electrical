@@ -160,6 +160,16 @@
       },
       "url": "https://packages.unity.com"
     },
+    "com.varlab.core.interfaces": {
+      "version": "ssh://git@bitbucket.org/VARLab/core-interfaces.git#upm",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.textmeshpro": "3.0.6",
+        "com.unity.nuget.newtonsoft-json": "3.0.2"
+      },
+      "hash": "95eb7f6ecb21d00e12e9607e2e8b3ae0193c8cee"
+    },
     "com.varlab.corecinema": {
       "version": "0.1.4",
       "depth": 0,

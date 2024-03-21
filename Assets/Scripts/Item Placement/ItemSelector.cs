@@ -7,6 +7,7 @@ namespace VARLab.TradesElectrical
     {
         private readonly Dictionary<ItemCollectionProperties, ItemCollection> itemCollectionMap = new();
         private ItemCollectionProperties previousCollectionProperties = ItemCollectionProperties.Undefined;
+        private ItemCollectionProperties currentProperties = ItemCollectionProperties.Undefined;
 
         private void Start()
         {
@@ -27,7 +28,7 @@ namespace VARLab.TradesElectrical
             // Delete this once we have a method to get current area. Added this for debugging purposes.
             ItemLocation currentLocation = ItemLocation.Bathroom;
 
-            ItemCollectionProperties currentProperties = new(selectedType, currentLocation);
+            currentProperties = new(selectedType, currentLocation);
 
             if (previousCollectionProperties != ItemCollectionProperties.Undefined &&
                 previousCollectionProperties != currentProperties)
@@ -37,6 +38,15 @@ namespace VARLab.TradesElectrical
 
             DisplayMountingOptions(true, itemCollectionMap[currentProperties]);
             previousCollectionProperties = currentProperties;
+        }
+
+        public void OnItemToolbarClose()
+        {
+            if (currentProperties != ItemCollectionProperties.Undefined &&
+                previousCollectionProperties == currentProperties)
+            {
+                DisplayMountingOptions(false, itemCollectionMap[currentProperties]);
+            }
         }
 
         private void DisplayMountingOptions(bool display, ItemCollection itemCollection)
