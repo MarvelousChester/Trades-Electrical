@@ -19,6 +19,13 @@ public class ItemSelectionMenuUITests
     private bool isCloseButtonPressedEventInvoked = false;
     private ItemType selectedItem = ItemType.None;
 
+    private const string BackButtonName = "BtnBack";
+    private const string CloseButtonName = "BtnClose";
+    private const string MainBodyName = "BodyMain";
+    private const string BoxesBodyName = "BodyTypeBoxes";
+    private const string BoxesButtonName = "BtnTypeBoxes";
+    private const string TwoGangBoxButtonName = "BtnTwoGangBox";
+
     [UnitySetUp]
     public IEnumerator Setup()
     {
@@ -103,15 +110,15 @@ public class ItemSelectionMenuUITests
     [UnityTest]
     public IEnumerator OpenSubMenuTest()
     {
-        var bodyMain = rootContainer.Q<TemplateContainer>("BodyMain");
-        var bodySubMenu = rootContainer.Q<TemplateContainer>("BodySubBoxes");
+        var bodyMain = rootContainer.Q<TemplateContainer>(MainBodyName);
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(BoxesBodyName);
 
         uiController.DisplayMenu(true);
         yield return null;
         Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
 
-        Button btnBoxes = rootContainer.Q<Button>("BtnTypeBoxes");
+        Button btnBoxes = rootContainer.Q<Button>(BoxesButtonName);
         var btnBoxesClick = new NavigationSubmitEvent() { target = btnBoxes };
         // Click on Select Type - Boxes button on main menu
         btnBoxes.SendEvent(btnBoxesClick);
@@ -124,15 +131,15 @@ public class ItemSelectionMenuUITests
     [UnityTest]
     public IEnumerator GoBackFromSubMenuTest()
     {
-        var bodyMain = rootContainer.Q<TemplateContainer>("BodyMain");
-        var bodySubMenu = rootContainer.Q<TemplateContainer>("BodySubBoxes");
+        var bodyMain = rootContainer.Q<TemplateContainer>(MainBodyName);
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(BoxesBodyName);
 
         yield return OpenSubMenu();
 
         var backBtnContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
         Assert.AreEqual(backBtnContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
 
-        Button backBtn = rootContainer.Q<Button>("BtnBack");
+        Button backBtn = rootContainer.Q<Button>(BackButtonName);
         var backBtnClick = new NavigationSubmitEvent() { target = backBtn };
         // Click on back button on sub menu
         backBtn.SendEvent(backBtnClick);
@@ -155,7 +162,7 @@ public class ItemSelectionMenuUITests
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
         
-        Button btnClose = rootContainer.Q<Button>("CloseButton");
+        Button btnClose = rootContainer.Q<Button>(CloseButtonName);
         var btnCloseClick = new NavigationSubmitEvent() { target = btnClose };
         // Click on close button on main menu
         btnClose.SendEvent(btnCloseClick);
@@ -170,7 +177,7 @@ public class ItemSelectionMenuUITests
         yield return OpenSubMenu();
         Assert.AreEqual(selectedItem, ItemType.None);
 
-        Button btn2GangBox = rootContainer.Q<Button>("Btn2GangBox");
+        Button btn2GangBox = rootContainer.Q<Button>(TwoGangBoxButtonName);
         var btn2GangBoxClick = new NavigationSubmitEvent() { target = btn2GangBox };
         // Click on "2-1/2" 2-Gang Box" button on "Select a Box" sub menu
         btn2GangBox.SendEvent(btn2GangBoxClick);
@@ -184,7 +191,7 @@ public class ItemSelectionMenuUITests
     {
         uiController.DisplayMenu(true);
 
-        Button btnBoxes = rootContainer.Q<Button>("BtnTypeBoxes");
+        Button btnBoxes = rootContainer.Q<Button>(BoxesButtonName);
         var btnBoxesClick = new NavigationSubmitEvent() { target = btnBoxes };
         // Click on Select Type - Boxes button on main menu
         btnBoxes.SendEvent(btnBoxesClick);

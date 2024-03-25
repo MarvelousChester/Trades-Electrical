@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -44,6 +45,9 @@ namespace VARLab.TradesElectrical
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
 
+        private const string BackButtonName = "BtnBack";
+        private const string CloseButtonName = "BtnClose";
+
         private void Start()
         {
             InitUI();
@@ -79,7 +83,7 @@ namespace VARLab.TradesElectrical
             });
 
             // Close button events
-            Button closeButton = rootContainer.Q<Button>("CloseButton");
+            Button closeButton = rootContainer.Q<Button>(CloseButtonName);
             closeButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
                 closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
@@ -97,7 +101,7 @@ namespace VARLab.TradesElectrical
             };
 
             // Back button events
-            Button backButton = rootContainer.Q<Button>("BtnBack");
+            Button backButton = rootContainer.Q<Button>(BackButtonName);
             backButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
                 backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
@@ -144,21 +148,18 @@ namespace VARLab.TradesElectrical
 
         private void HandleButtonClick(string buttonName)
         {
-            switch (buttonName)
+            string postfix = buttonName[3..]; // Btn + postfix
+            if (Enum.TryParse(postfix, out ItemType item))
             {
-                case "BtnTypeBoxes":
-                    OpenSubMenu(bodySubMenus["BodySubBoxes"]);
-                    break;
-
-                case "Btn2GangBox":
-                    itemSelected?.Invoke(ItemType.TwoGangBox);
-                    DisplayMenu(false);
-                    break;
-
-                case "BtnLightBox":
-                    itemSelected?.Invoke(ItemType.LightBox);
-                    DisplayMenu(false);
-                    break;
+                // Item/equipment option button clicked
+                itemSelected?.Invoke(item);
+                DisplayMenu(false);
+            }
+            else
+            {
+                // Item/equipment type button clicked
+                string subMenuName = "Body" + postfix;
+                OpenSubMenu(bodySubMenus[subMenuName]);
             }
         }
 
