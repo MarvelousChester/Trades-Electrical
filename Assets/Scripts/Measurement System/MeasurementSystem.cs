@@ -12,6 +12,7 @@ namespace VARLab.TradesElectrical
         private readonly List<LineRenderer> activeLines = new();
         private Item[] items;
         private Camera mainCam;
+        private bool isImperial = false;
 
         private void Awake()
         {
@@ -67,8 +68,9 @@ namespace VARLab.TradesElectrical
 
                 bool isDisplayValuesEmpty = marker.displayValueMetric.IsNullOrEmpty() &&
                     marker.displayValueImperial.IsNullOrEmpty();
-                string displayValue =
-                    isDisplayValuesEmpty ? marker.length.ToString() : marker.displayValueMetric.ToString();
+                string overridenValue = isImperial ? marker.displayValueImperial : marker.displayValueMetric;
+                string displayValue = isDisplayValuesEmpty ? marker.length.ToString() : overridenValue;
+                
                 // TODO: Find a way to clone multiple tooltips. Currently tooltips are working for a single
                 // measurement line.
                 tooltipRef.SetLabel($"{displayValue} {marker.displayText}");
@@ -87,6 +89,11 @@ namespace VARLab.TradesElectrical
             }
             activeLines.Clear();
             tooltipRef.Hide();
+        }
+
+        public void ToggleUnits()
+        {
+            isImperial = !isImperial;
         }
     }
 }

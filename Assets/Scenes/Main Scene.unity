@@ -417,6 +417,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 809654762266265069, guid: ca28f0a53aef43940b6509e5218b9ea4,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1671425229}
     - target: {fileID: 926478500884114534, guid: ca28f0a53aef43940b6509e5218b9ea4,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -471,26 +476,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Item Placement Bathroom
-      objectReference: {fileID: 0}
-    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
-        type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8697262219628582586, guid: ca28f0a53aef43940b6509e5218b9ea4,
         type: 3}
@@ -837,6 +822,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 690a886e440a8e64f8fd0a20e5dbe985, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1671425229 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5607663280343822374, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1987088468 stripped
