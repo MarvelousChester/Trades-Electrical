@@ -36,7 +36,7 @@ namespace VARLab.TradesElectrical
             if (IsMounted) { return; }
             SetMeshVisibility(true);
             marker.SetActive(false);
-            //measurementSystem.DisplayMeasurements(true);
+            item.DisplayMeasurementMarkers?.Invoke(GetComponentInParent<MeasurementMarkers>());
         }
 
         private void OnMouseExit()
@@ -44,7 +44,7 @@ namespace VARLab.TradesElectrical
             if (IsMounted) { return; }
             SetMeshVisibility(false);
             marker.SetActive(true);
-            //measurementSystem.DisplayMeasurements(false);
+            item.HideMeasurementMarkers?.Invoke();
         }
 
         private void OnMouseDown()
@@ -53,7 +53,7 @@ namespace VARLab.TradesElectrical
             IsMounted = true;
             item.ParentCollection.EnableItems(false); // Deactivate the rest
             item.AnimationHandler.TriggerAnim();
-            //measurementSystem.DisplayMeasurements(false);
+            item.HideMeasurementMarkers?.Invoke();
         }
 
         private void DetectOverlappingItems()

@@ -689,10 +689,39 @@ PrefabInstance:
       propertyPath: m_Name
       value: 2 Gang Box Option 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downLength
+      value: 1.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: leftLength
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 1.39
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 1220mm
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2797835321452398194, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8977721293633235392}
   m_SourcePrefab: {fileID: 100100000, guid: 5ed9b4ed34368c944b855a8d53c9b080, type: 3}
 --- !u!4 &2048745726070993303 stripped
 Transform:
@@ -700,6 +729,54 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 326923474399997235}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2475466095091198785 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2797835321452398194, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+    type: 3}
+  m_PrefabInstance: {fileID: 326923474399997235}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8977721293633235392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2475466095091198785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ca07bd14aa5e7478287d8a69f23271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  downMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  upMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  rightMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  leftMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  frontMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  backMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
 --- !u!1001 &505202273049438979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -762,6 +839,41 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: 2 Gang Box Option 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downLength
+      value: 1.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 1.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: upMarker.displayText
+      value: ASS
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: leftMarker.displayText
+      value: AFK
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: rightMarker.displayText
+      value: ADF
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 920mm
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -852,6 +964,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: 2 Gang Box Option 5
       objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downLength
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 1520mm
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -926,6 +1058,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: 2 Gang Box Option 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downLength
+      value: 0.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: above countertop
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 100mm
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -999,6 +1151,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: 2 Gang Box Option 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downLength
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 1.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 6729523723285504280, guid: 5ed9b4ed34368c944b855a8d53c9b080,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 1220mm
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

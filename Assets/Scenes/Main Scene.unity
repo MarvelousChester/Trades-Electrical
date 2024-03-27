@@ -223,6 +223,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 60e714ebd14dae249b384fb13b35ee64, type: 3}
+--- !u!1001 &266924255
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4482086439660784113, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_Name
+      value: Systems
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 389ae4d4a58e3de469590923b921219f, type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,6 +471,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Item Placement Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4630359995861598240, guid: ca28f0a53aef43940b6509e5218b9ea4,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8697262219628582586, guid: ca28f0a53aef43940b6509e5218b9ea4,
         type: 3}
@@ -855,3 +943,4 @@ SceneRoots:
   - {fileID: 1141294012}
   - {fileID: 727505192}
   - {fileID: 211478651}
+  - {fileID: 266924255}

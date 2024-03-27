@@ -1266,6 +1266,7 @@ GameObject:
   - component: {fileID: 1237268141926007168}
   - component: {fileID: 2964221543792282011}
   - component: {fileID: 7764454847224238671}
+  - component: {fileID: 4614148164140332626}
   m_Layer: 0
   m_Name: Octagonal Box
   m_TagString: Untagged
@@ -1340,6 +1341,36 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4614148164140332626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6615878718941660517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ca07bd14aa5e7478287d8a69f23271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frontLength: 0
+  frontDisplayValue: 0
+  frontDisplayText: 
+  backLength: 0
+  backDisplayValue: 0
+  backDisplayText: 
+  upLength: 0
+  upDisplayValue: 0
+  upDisplayText: 
+  downLength: 0
+  downDisplayValue: 0
+  downDisplayText: 
+  rightLength: 0
+  rightDisplayValue: 0
+  rightDisplayText: 
+  leftLength: 0
+  leftDisplayValue: 0
+  leftDisplayText: 
 --- !u!1 &7050036306970444304
 GameObject:
   m_ObjectHideFlags: 0

@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 4457410574192377704}
   - component: {fileID: 3542097392165729827}
   - component: {fileID: 3142564707045188876}
+  - component: {fileID: 6729523723285504280}
   m_Layer: 0
   m_Name: 2 Gang Box
   m_TagString: Untagged
@@ -160,6 +161,36 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6729523723285504280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2797835321452398194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ca07bd14aa5e7478287d8a69f23271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frontLength: 0
+  frontDisplayValue: 0
+  frontDisplayText: 
+  backLength: 0
+  backDisplayValue: 0
+  backDisplayText: 
+  upLength: 0
+  upDisplayValue: 0
+  upDisplayText: 
+  downLength: 0
+  downDisplayValue: 0
+  downDisplayText: 
+  rightLength: 0
+  rightDisplayValue: 0
+  rightDisplayText: 
+  leftLength: 0
+  leftDisplayValue: 0
+  leftDisplayText: 
 --- !u!1 &2835401044424356423
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -8,11 +9,14 @@ namespace VARLab.TradesElectrical
         public ItemCollection ParentCollection
         {
             get => GetComponentInParent<ItemCollection>(true);
-        }   
+        }
         public AnimationHandler AnimationHandler
         {
             get => GetComponent<AnimationHandler>();
         }
-        public bool IsMounted { get => meshHandler.IsMounted; }    
+        public bool IsMounted { get => meshHandler.IsMounted; }
+
+        public Action<MeasurementMarkers> DisplayMeasurementMarkers;
+        public Action HideMeasurementMarkers;
     }
 }
