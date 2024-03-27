@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TriPlaneWood03
-  m_Shader: {fileID: -6465566751694194690, guid: 192a0ed3945dabc4783db5abd8766c7f,
+  m_Shader: {fileID: -6465566751694194690, guid: d732a486076d74b4c9fc476d01fdb155,
     type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -52,8 +52,32 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _F_B_Color_Map:
+        m_Texture: {fileID: 2800000, guid: a79fb27cb2386b543ba0e9b68a64f29e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _F_B_MRO_Map:
+        m_Texture: {fileID: 2800000, guid: 47166cf1f0fa38442ab2c6b278a60d64, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _F_B_Normal_Map:
+        m_Texture: {fileID: 2800000, guid: 9d2966c7e3c525446b52c16bea87b9bf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Front_Map:
         m_Texture: {fileID: 2800000, guid: 0d7b5cca0e89ae6408531729bbca819b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _L_R_Color_Map:
+        m_Texture: {fileID: 2800000, guid: a79fb27cb2386b543ba0e9b68a64f29e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _L_R_MRO_Map:
+        m_Texture: {fileID: 2800000, guid: 47166cf1f0fa38442ab2c6b278a60d64, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _L_R_Normal_Map:
+        m_Texture: {fileID: 2800000, guid: 9d2966c7e3c525446b52c16bea87b9bf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MRO_Map:
@@ -92,6 +116,18 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _T_B_Color_Map:
+        m_Texture: {fileID: 2800000, guid: a79fb27cb2386b543ba0e9b68a64f29e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_B_MRO_Map:
+        m_Texture: {fileID: 2800000, guid: 47166cf1f0fa38442ab2c6b278a60d64, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _T_B_Normal_Map:
+        m_Texture: {fileID: 2800000, guid: 9d2966c7e3c525446b52c16bea87b9bf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _Top_Map:
         m_Texture: {fileID: 2800000, guid: 44eec49f64ef415499d87059009b2900, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -117,6 +153,7 @@ Material:
     - _AO_Intensity: 1
     - _AlphaClip: 0
     - _Blend: 2
+    - _Blend_Sharpness: 1
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
@@ -126,9 +163,23 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _EnvironmentReflections: 1
+    - _F_B_AO_Intensity: 0
+    - _F_B_Maps_Rotation: 0
+    - _F_B_Metalic_Intensity: 0
+    - _F_B_Normal_Intensity: 0.5
+    - _F_B_Roughness_Intensity: 0.3
+    - _F_B_Tile_X: 2
+    - _F_B_Tile_Y: 2
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _L_R_AO_Intensity: 0
+    - _L_R_Maps_Rotation: 90
+    - _L_R_Metalic_Intensity: 0
+    - _L_R_Normal_Intensity: 0.5
+    - _L_R_Roughness_Intensity: 0.3
+    - _L_R_Tile_X: 2
+    - _L_R_Tile_Y: 2
     - _Metallic: 0
     - _Metallic_Intensity: -1
     - _Normal_Intensity: 0.688
@@ -143,14 +194,25 @@ Material:
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _Surface: 0
+    - _T_B_AO_Intensity: 0
+    - _T_B_Maps_Rotation: 0
+    - _T_B_Metalic_Intensity: 0
+    - _T_B_Normal_Intensity: 0.5
+    - _T_B_Roughness_Intensity: 0.3
+    - _T_B_Tile_X: 2
+    - _T_B_Tile_Y: 2
     - _Tiling: 2
+    - _UseLocal: 1
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _F_B_Tint: {r: 0.83137256, g: 0.7294118, b: 0.5921569, a: 0}
+    - _L_R_Tint: {r: 0.83137256, g: 0.7294118, b: 0.5921569, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _T_B_Tint: {r: 0.83137256, g: 0.7294118, b: 0.5921569, a: 0}
     - _Tint: {r: 0.8301887, g: 0.7297526, b: 0.59131366, a: 1}
   m_BuildTextureStacks: []
 --- !u!114 &3806711555663940209
