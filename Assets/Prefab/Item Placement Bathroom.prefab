@@ -1092,6 +1092,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8947784329895190995}
     m_Modifications:
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 2.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 2500mm
+      objectReference: {fileID: 0}
     - target: {fileID: 6615878718941660517, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_Name
@@ -1100,12 +1115,12 @@ PrefabInstance:
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.3675
+      value: 2.3717
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.921
+      value: 2.9022
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
@@ -1270,6 +1285,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7843699973356965668, guid: eddcde0f6f5d8914bba5abee295c13c2,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 2500mm
       objectReference: {fileID: 0}
     - target: {fileID: 8982399117999564912, guid: eddcde0f6f5d8914bba5abee295c13c2,
         type: 3}
@@ -1457,6 +1477,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8947784329895190995}
     m_Modifications:
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 2.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 2500mm
+      objectReference: {fileID: 0}
     - target: {fileID: 6615878718941660517, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_Name
@@ -1480,12 +1515,12 @@ PrefabInstance:
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.6333001
+      value: -0.6417
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.9303002
+      value: 2.9109
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}

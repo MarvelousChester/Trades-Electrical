@@ -286,7 +286,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75156ede2f775a544b96065467e7c244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  marker: {fileID: 5278730975063013750}
   meshHandler: {fileID: 0}
 --- !u!114 &431719306451832646
 MonoBehaviour:
@@ -357,10 +356,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  measurementPoints: []
-  measurementPointStart: []
-  measurementvalue: []
-  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &1299503671061289753
 GameObject:
   m_ObjectHideFlags: 0
@@ -636,7 +631,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75156ede2f775a544b96065467e7c244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  marker: {fileID: 8818997504987484293}
   meshHandler: {fileID: 0}
 --- !u!114 &74581260070720470
 MonoBehaviour:
@@ -707,10 +701,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  measurementPoints: []
-  measurementPointStart: []
-  measurementvalue: []
-  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &2359128215927277967
 GameObject:
   m_ObjectHideFlags: 0
@@ -1127,7 +1117,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75156ede2f775a544b96065467e7c244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  marker: {fileID: 9180500283217697266}
   meshHandler: {fileID: 0}
 --- !u!114 &6400898573738452428
 MonoBehaviour:
@@ -1198,10 +1187,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  measurementPoints: []
-  measurementPointStart: []
-  measurementvalue: []
-  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &6224041054421051592
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,7 +1334,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75156ede2f775a544b96065467e7c244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  marker: {fileID: 5287682566034847933}
   meshHandler: {fileID: 0}
 --- !u!114 &7231316328537947792
 MonoBehaviour:
@@ -1420,10 +1404,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a352a3a9790541d4bbf1d1e1ae692270, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  measurementPoints: []
-  measurementPointStart: []
-  measurementvalue: []
-  lineMaterial: {fileID: 2100000, guid: 6139dca0276cf1e4d83d52a0fc184dbf, type: 2}
 --- !u!1 &6608904893306076661
 GameObject:
   m_ObjectHideFlags: 0
@@ -1743,6 +1723,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 791006471089601009}
     m_Modifications:
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 2.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: AFF
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 2200mm
+      objectReference: {fileID: 0}
     - target: {fileID: 6615878718941660517, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_Name
@@ -1751,17 +1746,17 @@ PrefabInstance:
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.9436
+      value: -3.9714
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.9331
+      value: 2.9023
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.64900017
+      value: 0.6484
       objectReference: {fileID: 0}
     - target: {fileID: 8182316367496539252, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
@@ -1817,6 +1812,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 791006471089601009}
     m_Modifications:
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.length
+      value: 1.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayText
+      value: above countertop
+      objectReference: {fileID: 0}
+    - target: {fileID: 4614148164140332626, guid: 670ea1d7683187a458d9ff1a7ab6886e,
+        type: 3}
+      propertyPath: downMarker.displayValueMetric
+      value: 1220mm
+      objectReference: {fileID: 0}
     - target: {fileID: 6615878718941660517, guid: 670ea1d7683187a458d9ff1a7ab6886e,
         type: 3}
       propertyPath: m_Name
