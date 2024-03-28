@@ -25,12 +25,15 @@ namespace VARLab.TradesElectrical
 
         private void OnDrawGizmos()
         {
-            Gizmos.DrawLine(transform.position, transform.position + (Vector3.forward * frontMarker.length));
-            Gizmos.DrawLine(transform.position, transform.position + (-Vector3.forward * backMarker.length));
-            Gizmos.DrawLine(transform.position, transform.position + (Vector3.up * upMarker.length));
-            Gizmos.DrawLine(transform.position, transform.position + (-Vector3.up * downMarker.length));
-            Gizmos.DrawLine(transform.position, transform.position + (Vector3.right * rightMarker.length));
-            Gizmos.DrawLine(transform.position, transform.position + (-Vector3.right * leftMarker.length));
+            Collider itemCollider = GetComponentInChildren<Collider>();
+            Vector3 itemCenter = itemCollider.bounds.center;
+
+            Gizmos.DrawLine(itemCenter, itemCenter + (Vector3.forward * frontMarker.length));
+            Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.forward * backMarker.length));
+            Gizmos.DrawLine(itemCenter, itemCenter + (Vector3.up * upMarker.length));
+            Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.up * downMarker.length));
+            Gizmos.DrawLine(itemCenter, itemCenter + (Vector3.right * rightMarker.length));
+            Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.right * leftMarker.length));
         }
 
         public Dictionary<Vector3, MeasurementMarker> GetMarkers()

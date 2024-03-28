@@ -49,16 +49,23 @@ namespace VARLab.TradesElectrical
 
         private void OnMouseDown()
         {
-            if (item.IsMounted) { return; }
+            if (IsMounted) { return; }
             IsMounted = true;
             item.ParentCollection.EnableItems(false); // Deactivate the rest
             item.AnimationHandler.TriggerAnim();
             item.HideMeasurementMarkers?.Invoke();
         }
 
+        private void FixedUpdate()
+        {
+            DetectOverlappingItems();
+        }
+
         private void DetectOverlappingItems()
         {
-            const int BufferLength = 4;
+            if (IsMounted) { return; }
+
+            const int BufferLength = 20;
             Collider[] neighbours = new Collider[BufferLength];
             Physics.OverlapBoxNonAlloc(transform.position, thisCollider.size / 2, neighbours);
             foreach (var collider in neighbours)
@@ -83,8 +90,9 @@ namespace VARLab.TradesElectrical
 
                 if (collider != thisCollider)
                 {
-                    Debug.Log("Overlap detected between: " + name + " and " + collider.name);
-                    gameObject.SetActive(false);
+                    Debug.Log("Overlap detected between: " + transform.parent.name + " and " +
+                        collider.transform.parent.name);
+                    transform.parent.gameObject.SetActive(false);
                 }
             }
 

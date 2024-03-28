@@ -44,10 +44,10 @@ namespace VARLab.TradesElectrical
 
         private void OnDisplayMeasurements(MeasurementMarkers markers)
         {
-            Transform objectTransform = markers.gameObject.transform;
-            Vector3 objectPosition = objectTransform.position;
+            Collider itemCollider = markers.GetComponentInChildren<Collider>();
+            Vector3 objectCenter = itemCollider.bounds.center;
             // Half-sized bounding box of the object collider
-            Vector3 objectHalfSize = markers.GetComponentInChildren<BoxCollider>().bounds.extents;
+            Vector3 objectHalfSize = itemCollider.bounds.size / 2;
 
             Dictionary<Vector3, MeasurementMarker> markerMap = markers.GetMarkers();
             foreach(var kvp in markerMap)
@@ -61,8 +61,8 @@ namespace VARLab.TradesElectrical
                 float distance = marker.length;
 
                 Vector3 startingOffset = Vector3.Scale(objectHalfSize, direction);
-                line.SetPosition(0, objectPosition + startingOffset);
-                line.SetPosition(1, objectPosition + direction * distance);
+                line.SetPosition(0, objectCenter + startingOffset);
+                line.SetPosition(1, objectCenter + direction * distance);
 
                 activeLines.Add(line);
 
@@ -74,7 +74,7 @@ namespace VARLab.TradesElectrical
                 // TODO: Find a way to clone multiple tooltips. Currently tooltips are working for a single
                 // measurement line.
                 tooltipRef.SetLabel($"{displayValue} {marker.displayText}");
-                var tooltipPos = objectPosition + startingOffset;
+                var tooltipPos = objectCenter + startingOffset;
                 var screenPos = mainCam.WorldToScreenPoint(tooltipPos);
                 tooltipRef.Move(new Rect(screenPos.x, screenPos.y, 0.0f, 0.0f), ITooltip.TooltipFloat.Bottom);
                 tooltipRef.Show();
