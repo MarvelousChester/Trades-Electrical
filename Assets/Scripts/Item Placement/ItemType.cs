@@ -9,5 +9,6 @@ namespace VARLab.TradesElectrical
         FourGangBox,
         OctagonalBox,
         SquareBox,
+        RoundBox,
     }
 }
