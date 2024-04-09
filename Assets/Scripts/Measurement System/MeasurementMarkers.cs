@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -23,6 +24,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private MeasurementMarker frontMarker;
         [SerializeField] private MeasurementMarker backMarker;
 
+        [Conditional("UNITY_EDITOR")]
         private void OnDrawGizmos()
         {
             Collider itemCollider = GetComponentInChildren<Collider>();

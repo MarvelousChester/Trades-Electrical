@@ -8,7 +8,10 @@ namespace VARLab.TradesElectrical
         private ItemType itemType;
         public ItemType ItemType { get => itemType; }
 
-        public ItemLocation LocatedArea { get; set; } = ItemLocation.Undefined;
+        public ItemLocation LocatedArea { get; private set; } = ItemLocation.Undefined;
+
+        // Only use this in Editor scripts
+        public ItemLocation LocatedAreaNonCached { get => GetComponentInParent<LocationMarker>().Location; }
 
         private Item[] childItems;
         public Item[] ChildItems { get => childItems; }
@@ -16,6 +19,7 @@ namespace VARLab.TradesElectrical
         private void Awake()
         {
             childItems = GetComponentsInChildren<Item>(includeInactive: true);
+            LocatedArea = GetComponentInParent<LocationMarker>().Location;
         }
 
         private void Start()

@@ -72,12 +72,8 @@ namespace VARLab.TradesElectrical
             {
                 if (collider == null) { break; }
 
-                if (collider.TryGetComponent(out LocationMarker currentLocation))
+                if (collider.TryGetComponent(out LocationMarker _))
                 {
-                    if (item.ParentCollection.LocatedArea == ItemLocation.Undefined)
-                    {
-                        item.ParentCollection.LocatedArea = currentLocation.Location;
-                    }
                     // No need to check overlaps with the area collider, go to the next iteration
                     continue;
                 }
