@@ -10,5 +10,6 @@ namespace VARLab.TradesElectrical
         OctagonalBox,
         SquareBox,
         RoundBox,
+        FanBox
     }
 }
