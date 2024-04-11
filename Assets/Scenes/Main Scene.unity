@@ -601,6 +601,7 @@ Transform:
   - {fileID: 8563262918798197003}
   - {fileID: 4719840048718388810}
   - {fileID: 2703527419091686238}
+  - {fileID: 7406177919450738460}
   - {fileID: 4150112402913211526}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -678,6 +679,74 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 4167020979705388978}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1914475285306428080
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 926478500501075278}
+    m_Modifications:
+    - target: {fileID: 1647087075673110743, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_Name
+      value: Fan Boxes Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.20324415
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.01670289
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.014657974
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 87ccbac044132194d9646eb94d56a373, type: 3}
 --- !u!4 &2703527419091686238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5193466260033999402, guid: 80e978ba5002f8e40a7cf51f84bc2068,
@@ -692,6 +761,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3816132147998805996, guid: 67508707e77f08a4b9d3318a1bd61620,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6948050220272487674, guid: 67508707e77f08a4b9d3318a1bd61620,
         type: 3}
       propertyPath: m_Name
@@ -782,6 +856,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Round Boxes Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 1389775022635395843, guid: 80e978ba5002f8e40a7cf51f84bc2068,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5193466260033999402, guid: 80e978ba5002f8e40a7cf51f84bc2068,
         type: 3}
@@ -1030,6 +1109,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Square Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 4878187935891440934, guid: 5cce96c888741184ab3cfd16e0bec1b8,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8104561752430481490, guid: 5cce96c888741184ab3cfd16e0bec1b8,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1153,6 +1237,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: de969fc294182834d91431cef814815b, type: 3}
+--- !u!4 &7406177919450738460 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
+    type: 3}
+  m_PrefabInstance: {fileID: 1914475285306428080}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8563262918798197002
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1215,6 +1305,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Octagonal Boxes Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 4076313530835630970, guid: eddcde0f6f5d8914bba5abee295c13c2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
