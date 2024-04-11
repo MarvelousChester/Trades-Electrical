@@ -20,7 +20,11 @@ namespace VARLab.TradesElectrical
 
         private void Awake()
         {
-            navHandler.Player.transform.position = startingWaypoint.transform.position;
+            Vector3 startingWpPos = startingWaypoint.transform.position;
+            Vector3 playerPos =
+                new(startingWpPos.x, navHandler.Player.transform.position.y, startingWpPos.z);
+            navHandler.Player.transform.position = playerPos;
+
             povCamera = navHandler.PovCam;
             recomposer = povCamera.GetComponent<CinemachineRecomposer>();
         }
