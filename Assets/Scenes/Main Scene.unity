@@ -185,16 +185,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2625442074119161306, guid: 60e714ebd14dae249b384fb13b35ee64,
         type: 3}
-      propertyPath: menuClosed.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 970407588}
-    - target: {fileID: 2625442074119161306, guid: 60e714ebd14dae249b384fb13b35ee64,
-        type: 3}
-      propertyPath: menuOpened.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 970407588}
-    - target: {fileID: 2625442074119161306, guid: 60e714ebd14dae249b384fb13b35ee64,
-        type: 3}
       propertyPath: itemSelected.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 266924256}
@@ -208,6 +198,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI
       objectReference: {fileID: 0}
+    - target: {fileID: 6757995906318585408, guid: 60e714ebd14dae249b384fb13b35ee64,
+        type: 3}
+      propertyPath: navHandler
+      value: 
+      objectReference: {fileID: 266924259}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -221,6 +216,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1907843139817883349, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1907843139817883349, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1907843139817883349, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1907843139817883349, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4070918793365204627, guid: 389ae4d4a58e3de469590923b921219f,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -281,6 +296,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Systems
       objectReference: {fileID: 0}
+    - target: {fileID: 5134584844450115541, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5134584844450115541, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5134584844450115541, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5134584844450115541, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -298,6 +333,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 919bca26b12140f43b2cf3e1f76b2ee1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &266924257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7320774519997593031, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e68112a74f26a1e4ba9717f2472223f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &266924258 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7045642099446791850, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e68112a74f26a1e4ba9717f2472223f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &266924259 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5130039528911005111, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &266924260 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6501832280032269937, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &266924261 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4371641596756006079, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &266924262 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 363431303267498529, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &266924263 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3141263497248377437, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &873599360
 GameObject:
   m_ObjectHideFlags: 0
@@ -366,18 +461,12 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &970407588 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 650663209859585106, guid: 066442ac7683a5f4d82b843302e5bfc2,
+--- !u!4 &915946781 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8835450335022004248, guid: 389ae4d4a58e3de469590923b921219f,
     type: 3}
-  m_PrefabInstance: {fileID: 1014256760987671569}
+  m_PrefabInstance: {fileID: 266924255}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1141294012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -446,6 +535,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce93bde5952201c4d910c1604c50ac2a, type: 3}
+--- !u!4 &1234906266 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1976935578873533573, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 266924255}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1434885561
 GameObject:
   m_ObjectHideFlags: 0
@@ -602,77 +697,8 @@ Transform:
   - {fileID: 4719840048718388810}
   - {fileID: 2703527419091686238}
   - {fileID: 7406177919450738460}
-  - {fileID: 4150112402913211526}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1014256760987671569
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2218127765542661827, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_Name
-      value: Navigation
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 066442ac7683a5f4d82b843302e5bfc2, type: 3}
 --- !u!4 &1460742428116569095 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4812343523587385876, guid: 1489ecf969b53cf47a8e83f05c43ad37,
@@ -687,6 +713,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 926478500501075278}
     m_Modifications:
+    - target: {fileID: 1351884135525834266, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 1351884135525834266, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 1351884135525834266, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 915946781}
+    - target: {fileID: 1351884135525834266, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 1234906266}
     - target: {fileID: 1647087075673110743, guid: 87ccbac044132194d9646eb94d56a373,
         type: 3}
       propertyPath: m_Name
@@ -852,15 +898,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 926478500501075278}
     m_Modifications:
+    - target: {fileID: 1378048817745025905, guid: 80e978ba5002f8e40a7cf51f84bc2068,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 1378048817745025905, guid: 80e978ba5002f8e40a7cf51f84bc2068,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 1378048817745025905, guid: 80e978ba5002f8e40a7cf51f84bc2068,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924261}
+    - target: {fileID: 1378048817745025905, guid: 80e978ba5002f8e40a7cf51f84bc2068,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924260}
     - target: {fileID: 1389775022635395843, guid: 80e978ba5002f8e40a7cf51f84bc2068,
         type: 3}
       propertyPath: m_Name
       value: Round Boxes Bathroom
-      objectReference: {fileID: 0}
-    - target: {fileID: 1389775022635395843, guid: 80e978ba5002f8e40a7cf51f84bc2068,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5193466260033999402, guid: 80e978ba5002f8e40a7cf51f84bc2068,
         type: 3}
@@ -923,37 +984,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 6522510238155058289}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3737169734787624543
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4150112402913211526}
-  m_Layer: 2
-  m_Name: Bathroom Area Collider
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4150112402913211526
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3737169734787624543}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.549, y: 1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 926478500501075278}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &4167020979705388978
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1012,6 +1042,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5637596553641113872, guid: 1489ecf969b53cf47a8e83f05c43ad37,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 5637596553641113872, guid: 1489ecf969b53cf47a8e83f05c43ad37,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 5637596553641113872, guid: 1489ecf969b53cf47a8e83f05c43ad37,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924263}
+    - target: {fileID: 5637596553641113872, guid: 1489ecf969b53cf47a8e83f05c43ad37,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924262}
     - target: {fileID: 7754135061529155600, guid: 1489ecf969b53cf47a8e83f05c43ad37,
         type: 3}
       propertyPath: m_Name
@@ -1085,6 +1135,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: 3 Gang Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 4647718238808124942, guid: f083ccd2d6d94a745bff14d66035f30d,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 4647718238808124942, guid: f083ccd2d6d94a745bff14d66035f30d,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 4647718238808124942, guid: f083ccd2d6d94a745bff14d66035f30d,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924263}
+    - target: {fileID: 4647718238808124942, guid: f083ccd2d6d94a745bff14d66035f30d,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924262}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1104,15 +1174,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 926478500501075278}
     m_Modifications:
+    - target: {fileID: 3749525766580157460, guid: 5cce96c888741184ab3cfd16e0bec1b8,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 3749525766580157460, guid: 5cce96c888741184ab3cfd16e0bec1b8,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 3749525766580157460, guid: 5cce96c888741184ab3cfd16e0bec1b8,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924261}
+    - target: {fileID: 3749525766580157460, guid: 5cce96c888741184ab3cfd16e0bec1b8,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924260}
     - target: {fileID: 4878187935891440934, guid: 5cce96c888741184ab3cfd16e0bec1b8,
         type: 3}
       propertyPath: m_Name
       value: Square Boxes Bathroom
-      objectReference: {fileID: 0}
-    - target: {fileID: 4878187935891440934, guid: 5cce96c888741184ab3cfd16e0bec1b8,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8104561752430481490, guid: 5cce96c888741184ab3cfd16e0bec1b8,
         type: 3}
@@ -1177,6 +1262,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 926478500501075278}
     m_Modifications:
+    - target: {fileID: 1834319232321527647, guid: de969fc294182834d91431cef814815b,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 1834319232321527647, guid: de969fc294182834d91431cef814815b,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 1834319232321527647, guid: de969fc294182834d91431cef814815b,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924263}
+    - target: {fileID: 1834319232321527647, guid: de969fc294182834d91431cef814815b,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924262}
     - target: {fileID: 6174100408563441356, guid: de969fc294182834d91431cef814815b,
         type: 3}
       propertyPath: m_Name
@@ -1306,11 +1411,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: Octagonal Boxes Bathroom
       objectReference: {fileID: 0}
-    - target: {fileID: 4076313530835630970, guid: eddcde0f6f5d8914bba5abee295c13c2,
+    - target: {fileID: 8000828819140389931, guid: eddcde0f6f5d8914bba5abee295c13c2,
         type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 8000828819140389931, guid: eddcde0f6f5d8914bba5abee295c13c2,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 8000828819140389931, guid: eddcde0f6f5d8914bba5abee295c13c2,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924261}
+    - target: {fileID: 8000828819140389931, guid: eddcde0f6f5d8914bba5abee295c13c2,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924260}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1385,6 +1505,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: 2 Gang Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 7316434301464239625, guid: d3a443c2f98317b43aafb950fb9b5d23,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
+      value: 
+      objectReference: {fileID: 266924258}
+    - target: {fileID: 7316434301464239625, guid: d3a443c2f98317b43aafb950fb9b5d23,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].waypoint
+      value: 
+      objectReference: {fileID: 266924257}
+    - target: {fileID: 7316434301464239625, guid: d3a443c2f98317b43aafb950fb9b5d23,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[0].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924263}
+    - target: {fileID: 7316434301464239625, guid: d3a443c2f98317b43aafb950fb9b5d23,
+        type: 3}
+      propertyPath: <CameraConfigList>k__BackingField.Array.data[1].lookAtTarget
+      value: 
+      objectReference: {fileID: 266924262}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1442,4 +1582,3 @@ SceneRoots:
   - {fileID: 211478651}
   - {fileID: 266924255}
   - {fileID: 1540875292}
-  - {fileID: 1014256760987671569}

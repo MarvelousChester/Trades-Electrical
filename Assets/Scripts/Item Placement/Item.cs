@@ -16,6 +16,7 @@ namespace VARLab.TradesElectrical
         }
         public bool IsMounted { get => meshHandler.IsMounted; }
 
+        public Action Mounted;
         public Action<MeasurementMarkers> DisplayMeasurementMarkers;
         public Action HideMeasurementMarkers;
     }

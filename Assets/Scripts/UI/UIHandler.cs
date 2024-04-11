@@ -1,9 +1,11 @@
 using UnityEngine;
+using VARLab.Navigation.PointClick;
 
 namespace VARLab.TradesElectrical
 {
     public class UIHandler : MonoBehaviour
     {
+        [SerializeField] private PointClickNavigation navHandler;
         private Collider[] components;
 
         //Finding Objects with "Collider" component, this includes inactive objects as well.
@@ -19,6 +21,8 @@ namespace VARLab.TradesElectrical
             {
                 collider.GetComponent<Collider>().enabled = false;
             }
+            navHandler.EnableNavigation(false);
+            navHandler.EnableCameraPanAndZoom(false);
         }
 
         //Enabling all colliders when UI is closed.
@@ -28,6 +32,8 @@ namespace VARLab.TradesElectrical
             {
                 collider.GetComponent<Collider>().enabled = true;
             }
+            navHandler.EnableNavigation(true);
+            navHandler.EnableCameraPanAndZoom(true);
         }
     }
 }

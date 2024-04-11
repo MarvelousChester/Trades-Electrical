@@ -54,6 +54,7 @@ namespace VARLab.TradesElectrical
             item.ParentCollection.EnableItems(false); // Deactivate the rest
             item.AnimationHandler.TriggerAnim();
             item.HideMeasurementMarkers?.Invoke();
+            item.Mounted?.Invoke();
         }
 
         private void FixedUpdate()

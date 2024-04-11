@@ -16,7 +16,7 @@ namespace VARLab.TradesElectrical
         {
             this.waypoint = waypoint;
             lookAtTarget = null;
-            zoomScale = 0.5f;
+            zoomScale = 1f;
         }
     }
 }

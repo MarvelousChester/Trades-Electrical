@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,6 +6,10 @@ namespace VARLab.TradesElectrical
 {
     public class ItemSelector : MonoBehaviour
     {
+        public ItemCollection CurrentItemCollection { get; private set; } = null;
+        public Action<ItemCollection> ItemSelected;
+        public Action ToolbarClosed;
+
         private readonly Dictionary<ItemCollectionProperties, ItemCollection> itemCollectionMap = new();
         private ItemCollectionProperties previousCollectionProperties = ItemCollectionProperties.Undefined;
         private ItemCollectionProperties currentProperties = ItemCollectionProperties.Undefined;
@@ -19,6 +24,13 @@ namespace VARLab.TradesElectrical
             {
                 ItemCollectionProperties properties = new(collection.ItemType, collection.LocatedArea);
                 itemCollectionMap.Add(properties, collection);
+            }
+
+            Item[] items = FindObjectsByType<Item>(sortMode: FindObjectsSortMode.None,
+                findObjectsInactive: FindObjectsInactive.Include);
+            foreach (Item item in items)
+            {
+                item.Mounted += () => CurrentItemCollection = null;
             }
         }
 
@@ -36,8 +48,11 @@ namespace VARLab.TradesElectrical
                 DisplayMountingOptions(false, itemCollectionMap[previousCollectionProperties]);
             }
 
-            DisplayMountingOptions(true, itemCollectionMap[currentProperties]);
+            CurrentItemCollection = itemCollectionMap[currentProperties];
+            DisplayMountingOptions(true, CurrentItemCollection);
             previousCollectionProperties = currentProperties;
+
+            ItemSelected?.Invoke(CurrentItemCollection);
         }
 
         public void OnItemToolbarClose()
@@ -47,6 +62,8 @@ namespace VARLab.TradesElectrical
             {
                 DisplayMountingOptions(false, itemCollectionMap[currentProperties]);
             }
+            CurrentItemCollection = null;
+            ToolbarClosed?.Invoke();
         }
 
         private void DisplayMountingOptions(bool display, ItemCollection itemCollection)

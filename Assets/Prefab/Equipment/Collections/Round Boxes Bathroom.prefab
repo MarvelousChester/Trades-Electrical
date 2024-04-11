@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5193466260033999402}
   - component: {fileID: 5085762135288465109}
+  - component: {fileID: 1378048817745025905}
   m_Layer: 0
   m_Name: Round Boxes Bathroom
   m_TagString: Untagged
@@ -49,6 +50,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemType: 6
+--- !u!114 &1378048817745025905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1389775022635395843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c8414a12df816b4da432a0bd7368d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <CameraConfigList>k__BackingField:
+  - waypoint: {fileID: 0}
+    lookAtTarget: {fileID: 0}
+    zoomScale: 1
+  - waypoint: {fileID: 0}
+    lookAtTarget: {fileID: 0}
+    zoomScale: 0.9
 --- !u!1001 &5557279200739802569
 PrefabInstance:
   m_ObjectHideFlags: 0

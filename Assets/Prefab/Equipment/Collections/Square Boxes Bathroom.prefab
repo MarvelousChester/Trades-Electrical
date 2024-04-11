@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8104561752430481490}
   - component: {fileID: 883188293247372617}
+  - component: {fileID: 3749525766580157460}
   m_Layer: 0
   m_Name: Square Boxes Bathroom
   m_TagString: Untagged
@@ -49,6 +50,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemType: 5
+--- !u!114 &3749525766580157460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4878187935891440934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c8414a12df816b4da432a0bd7368d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <CameraConfigList>k__BackingField:
+  - waypoint: {fileID: 0}
+    lookAtTarget: {fileID: 0}
+    zoomScale: 1
+  - waypoint: {fileID: 0}
+    lookAtTarget: {fileID: 0}
+    zoomScale: 0.9
 --- !u!1001 &4306535185936668482
 PrefabInstance:
   m_ObjectHideFlags: 0

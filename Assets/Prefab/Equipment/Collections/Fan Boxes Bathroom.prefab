@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7894610132844362973}
   - component: {fileID: 7743073413071619783}
+  - component: {fileID: 1351884135525834266}
   m_Layer: 0
   m_Name: Fan Boxes Bathroom
   m_TagString: Untagged
@@ -50,6 +51,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   itemType: 7
+--- !u!114 &1351884135525834266
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1647087075673110743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c8414a12df816b4da432a0bd7368d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <CameraConfigList>k__BackingField:
+  - waypoint: {fileID: 0}
+    lookAtTarget: {fileID: 0}
+    zoomScale: 0.7
+  - waypoint: {fileID: 0}
+    lookAtTarget: {fileID: 0}
+    zoomScale: 0.9
 --- !u!1001 &3840412174895723237
 PrefabInstance:
   m_ObjectHideFlags: 0
