@@ -149,8 +149,8 @@ Material:
     - _CastShadows: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _ColorMapBlend: 3
-    - _ColorMapTiling: 3
+    - _ColorMapBlend: 1
+    - _ColorMapTiling: 1
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -182,10 +182,10 @@ Material:
     - _Metallic: 0
     - _MetallicBlend: 1
     - _MetallicTiling: 1
-    - _Metallic_Intensity: 0.504
-    - _NormalMapBlend: 1
-    - _NormalMapTiling: 1
-    - _Normal_Intensity: 1.561
+    - _Metallic_Intensity: 1
+    - _NormalMapBlend: 2
+    - _NormalMapTiling: 2
+    - _Normal_Intensity: 0.28
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _Preserve_Black: 0.3
@@ -201,7 +201,7 @@ Material:
     - _Rim_Power: 4.11
     - _RoughnessBlend: 1
     - _RoughnessTiling: 1
-    - _Roughness_Intensity: 0.13
+    - _Roughness_Intensity: -0.04
     - _Smoothness: 1
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
