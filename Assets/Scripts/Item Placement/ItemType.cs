@@ -12,5 +12,6 @@ namespace VARLab.TradesElectrical
         RoundBox,
         FanBox,
         DeviceBoxLowDepth,
+        UtilityBox,
     }
 }
