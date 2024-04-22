@@ -10,6 +10,7 @@ namespace VARLab.TradesElectrical
         OctagonalBox,
         SquareBox,
         RoundBox,
-        FanBox
+        FanBox,
+        DeviceBoxLowDepth,
     }
 }
