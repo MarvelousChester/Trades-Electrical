@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -5,8 +6,12 @@ namespace VARLab.TradesElectrical
     public class EquipmentMounter : MonoBehaviour
     {
         [SerializeField] private EquipmentFactory factory;
+
+        public Action<MountLocation> Mounted;
+        public Mountable Mountable { get; private set; } = Mountable.None;
+
         private const float MaxRaycastDistance = 5f;
-        private MountPoint currentMountPoint = null;
+        private MountLocation currentMountLocation = null;
 
         private void Update()
         {
@@ -16,7 +21,8 @@ namespace VARLab.TradesElectrical
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit, MaxRaycastDistance))
                 {
-                    currentMountPoint = hit.transform.GetComponent<MountPoint>();
+                    currentMountLocation = null;
+                    currentMountLocation = hit.transform.GetComponent<MountLocation>();
                 }
             }
             else if (Input.GetMouseButtonUp(LeftMouseButton))
@@ -24,17 +30,21 @@ namespace VARLab.TradesElectrical
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit, MaxRaycastDistance))
                 {
-                    // TODO: Automate this using currently selected box
-                    Mount(ItemType.DeviceBox, hit.collider, hit.transform);
+                    Mount(Mountable, hit.collider, hit.transform);
                 }
             }
         }
 
-        private void Mount(ItemType mountableType, Collider destCollider, Transform destTransform)
+        public void OnMountableSelection(Mountable selectedMountable)
         {
-            if (!destTransform.TryGetComponent(out MountPoint mountPoint) ||
-                mountPoint != currentMountPoint ||
-                mountPoint.MountedItem != ItemType.None)
+            Mountable = selectedMountable;
+        }
+
+        private void Mount(Mountable mountable, Collider destCollider, Transform destTransform)
+        {
+            if (!destTransform.TryGetComponent(out MountLocation destMountLocation) ||
+                destMountLocation != currentMountLocation ||
+                destMountLocation.MountedItem != Mountable.None)
             {
                 return;
             }
@@ -43,23 +53,26 @@ namespace VARLab.TradesElectrical
             Vector3 offsetSide = Vector3.Scale(colliderHalfSize, -destTransform.right);
             Vector3 offsetFront = Vector3.Scale(colliderHalfSize, destTransform.forward);
 
-            if (mountPoint.MountingSides[mountableType] == MountingSide.Left)
+            if (destMountLocation.MountingSides[mountable] == MountingSide.Left)
             {
                 offsetSide = -offsetSide;
             }
 
-            GameObject mountable = factory.Spawn(mountableType);
-            mountable.SetActive(true);
-            mountable.transform.position = destTransform.position + offsetSide + offsetFront;
-            mountable.transform.forward = destTransform.forward;
+            GameObject mountableObj = factory.Spawn(mountable);
+            mountableObj.name = $"{mountable} - {destTransform.name}";
+            mountableObj.SetActive(true);
+            mountableObj.transform.position = destTransform.position + offsetSide + offsetFront;
+            mountableObj.transform.forward = destTransform.forward;
 
-            if (mountPoint.MountingSides[mountableType] == MountingSide.Left)
+            if (destMountLocation.MountingSides[mountable] == MountingSide.Left)
             {
-                mountable.transform.Rotate(0f, 0f, 180f);
+                mountableObj.transform.Rotate(0f, 0f, 180f);
             }
 
-            mountPoint.MountedItem = mountableType;
-            currentMountPoint = null;
+            destMountLocation.MountedItem = mountable;
+            destMountLocation.Display(false);
+            Mounted?.Invoke(destMountLocation);
+            currentMountLocation = null;
         }
     }
 }

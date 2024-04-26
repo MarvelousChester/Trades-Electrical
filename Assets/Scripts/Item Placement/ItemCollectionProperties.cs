@@ -2,18 +2,18 @@
 {
     public struct ItemCollectionProperties
     {
-        public ItemType item;
+        public Mountable item;
         public ItemLocation location;
 
         private static readonly ItemCollectionProperties undefinedProperties =
-            new(ItemType.None, ItemLocation.Undefined);
+            new(Mountable.None, ItemLocation.Undefined);
 
         public static ItemCollectionProperties Undefined
         {
             get => undefinedProperties;
         }
 
-        public ItemCollectionProperties(ItemType item, ItemLocation location)
+        public ItemCollectionProperties(Mountable item, ItemLocation location)
         {
             this.item = item;
             this.location = location;

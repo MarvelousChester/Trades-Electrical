@@ -15,20 +15,20 @@ namespace VARLab.TradesElectrical
         [SerializeField] private GameObject deviceBoxLowDepth;
         [SerializeField] private GameObject utilityBox;
 
-        public GameObject Spawn(ItemType type)
+        public GameObject Spawn(Mountable mountable)
         {
-            return type switch
+            return mountable switch
             {
-                ItemType.DeviceBox => Instantiate(deviceBox),
-                ItemType.TwoGangBox => Instantiate(twoGangBox),
-                ItemType.ThreeGangBox => Instantiate(threeGangBox),
-                ItemType.FourGangBox => Instantiate(fourGangBox),
-                ItemType.OctagonalBox => Instantiate(octagonalBox),
-                ItemType.SquareBox => Instantiate(squareBox),
-                ItemType.RoundBox => Instantiate(roundBox),
-                ItemType.FanBox => Instantiate(fanBox),
-                ItemType.DeviceBoxLowDepth => Instantiate(deviceBoxLowDepth),
-                ItemType.UtilityBox => Instantiate(utilityBox),
+                Mountable.DeviceBox => Instantiate(deviceBox),
+                Mountable.TwoGangBox => Instantiate(twoGangBox),
+                Mountable.ThreeGangBox => Instantiate(threeGangBox),
+                Mountable.FourGangBox => Instantiate(fourGangBox),
+                Mountable.OctagonalBox => Instantiate(octagonalBox),
+                Mountable.SquareBox => Instantiate(squareBox),
+                Mountable.RoundBox => Instantiate(roundBox),
+                Mountable.FanBox => Instantiate(fanBox),
+                Mountable.DeviceBoxLowDepth => Instantiate(deviceBoxLowDepth),
+                Mountable.UtilityBox => Instantiate(utilityBox),
                 _ => null,
             };
         }

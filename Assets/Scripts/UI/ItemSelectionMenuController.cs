@@ -18,9 +18,8 @@ namespace VARLab.TradesElectrical
         [SerializeField]
         private Sprite closeButtonWhite;
 
-        [SerializeField]
-        private UnityEvent<ItemType> itemSelected = new();
-        public UnityEvent<ItemType> ItemSelected { get => itemSelected; }
+        [field: SerializeField]
+        public UnityEvent<Mountable> ItemSelected { get; private set; }
 
         [SerializeField]
         private UnityEvent menuOpened = new();
@@ -149,10 +148,10 @@ namespace VARLab.TradesElectrical
         private void HandleButtonClick(string buttonName)
         {
             string postfix = buttonName[3..]; // Btn + postfix
-            if (Enum.TryParse(postfix, out ItemType item))
+            if (Enum.TryParse(postfix, out Mountable item))
             {
                 // Item/equipment option button clicked
-                itemSelected?.Invoke(item);
+                ItemSelected?.Invoke(item);
                 DisplayMenu(false);
             }
             else

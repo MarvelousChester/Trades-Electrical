@@ -1,6 +1,6 @@
 namespace VARLab.TradesElectrical
 {
-    public enum ItemType
+    public enum Mountable
     {
         None = -1,
         DeviceBox,

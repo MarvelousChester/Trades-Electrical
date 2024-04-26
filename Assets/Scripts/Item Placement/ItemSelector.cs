@@ -34,13 +34,13 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        public void OnItemToolbarButtonClick(ItemType selectedType)
+        public void OnItemToolbarButtonClick(Mountable selectedMountable)
         {
             // TODO: Set currentArea by determining the current player/camera position.
             // Delete this once we have a method to get current area. Added this for debugging purposes.
             ItemLocation currentLocation = ItemLocation.Bathroom;
 
-            currentProperties = new(selectedType, currentLocation);
+            currentProperties = new(selectedMountable, currentLocation);
 
             if (previousCollectionProperties != ItemCollectionProperties.Undefined &&
                 previousCollectionProperties != currentProperties)

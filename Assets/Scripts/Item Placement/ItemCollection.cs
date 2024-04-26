@@ -5,8 +5,8 @@ namespace VARLab.TradesElectrical
     public class ItemCollection : MonoBehaviour
     {
         [SerializeField]
-        private ItemType itemType;
-        public ItemType ItemType { get => itemType; }
+        private Mountable itemType;
+        public Mountable ItemType { get => itemType; }
 
         public ItemLocation LocatedArea { get; private set; } = ItemLocation.Undefined;
 
