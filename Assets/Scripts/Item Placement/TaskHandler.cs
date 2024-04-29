@@ -8,11 +8,13 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private UnityEvent showEquipmentSelectionMenu = new();
         [SerializeField] private EquipmentMounter mounter;
+        [SerializeField] private GameObject locationMarker;
 
         private readonly Dictionary<UserTask, MountingTask> mountingTaskMap = new();
         private readonly HashSet<UserTask> completedMountingTasks = new();
         private MountLocation[] mountLocations;
         private UserTask currentTask = UserTask.None;
+        private Mountable mountable = Mountable.None;
 
         private void Awake()
         {
@@ -49,7 +51,22 @@ namespace VARLab.TradesElectrical
                 return;
             }
             showEquipmentSelectionMenu?.Invoke();
-            DisplayTaskSpecificLocations(currentTask);
+            EnableTaskSpecificLocations(currentTask);
+        }
+
+        public void OnMountableSelection(Mountable selectedMountable)
+        {
+            mountable = selectedMountable;
+            mounter.Mountable = mountable;
+
+            MountingTask mountingTask = mountingTaskMap[currentTask];
+            foreach (MountLocation mountLoc in mountingTask.LocationOptions)
+            {
+                if (mountLoc.MountedItem == Mountable.None)
+                {
+                    mountLoc.SpawnOptionMarker(locationMarker, mountable);
+                }
+            }
         }
 
         public void OnIncompleteEquipmentSelection()
@@ -58,7 +75,7 @@ namespace VARLab.TradesElectrical
             HideAllMountLocations();
         }
 
-        private void OnEquipmentMounted(MountLocation location)
+        private void OnEquipmentMounted(MountLocation location, GameObject mountedObj)
         {
             if (currentTask == UserTask.None)
             {
@@ -66,22 +83,25 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            mountingTaskMap[currentTask].SelectedLocation = location;
-            mountingTaskMap[currentTask].SelectedMountable = location.MountedItem;
+            MountingTask mountingTask = mountingTaskMap[currentTask];
+            mountingTask.SelectedLocation = location;
+            mountingTask.SelectedMountable = location.MountedItem;
+            mountingTask.MountedObjRef = mountedObj;
+
             completedMountingTasks.Add(currentTask);
             currentTask = UserTask.None;
 
             HideAllMountLocations();
         }
 
-        private void DisplayTaskSpecificLocations(UserTask task)
+        private void EnableTaskSpecificLocations(UserTask task)
         {
             MountingTask mountingTask = mountingTaskMap[task];
-            foreach (MountLocation mountPoint in mountingTask.LocationOptions)
+            foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                if (mountPoint.MountedItem == Mountable.None)
+                if (mountLoc.MountedItem == Mountable.None)
                 {
-                    mountPoint.Display(true);
+                    mountLoc.Enable(true);
                 }
             }
         }
@@ -90,7 +110,7 @@ namespace VARLab.TradesElectrical
         {
             foreach (MountLocation location in mountLocations)
             {
-                location.Display(false);
+                location.Enable(false);
             }
         }
     }

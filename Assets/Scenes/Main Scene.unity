@@ -196,7 +196,7 @@ PrefabInstance:
         type: 3}
       propertyPath: <ItemSelected>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1134414733}
+      objectReference: {fileID: 974462454}
     - target: {fileID: 4975530252326329987, guid: 60e714ebd14dae249b384fb13b35ee64,
         type: 3}
       propertyPath: m_Name
@@ -220,6 +220,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 924830327803959745, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 924830327803959745, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 924830327803959745, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 924830327803959745, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4070918793365204627, guid: 389ae4d4a58e3de469590923b921219f,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -279,6 +319,66 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Systems
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857445070809513811, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857445070809513811, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857445070809513811, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5857445070809513811, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564817511712574066, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564817511712574066, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564817511712574066, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564817511712574066, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515705587739210702, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515705587739210702, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515705587739210702, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8515705587739210702, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8710167803637243707, guid: 389ae4d4a58e3de469590923b921219f,
         type: 3}
@@ -522,18 +622,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1057567879}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1134414733 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5146219402385849464, guid: 389ae4d4a58e3de469590923b921219f,
-    type: 3}
-  m_PrefabInstance: {fileID: 266924255}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19196cad0e47d2b4a85ae500adc9c0a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1141294012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -806,6 +894,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fan Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 1647087075673110743, guid: 87ccbac044132194d9646eb94d56a373,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7894610132844362973, guid: 87ccbac044132194d9646eb94d56a373,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -986,6 +1079,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Round Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 1389775022635395843, guid: 80e978ba5002f8e40a7cf51f84bc2068,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5193466260033999402, guid: 80e978ba5002f8e40a7cf51f84bc2068,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1130,6 +1228,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Device Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 7754135061529155600, guid: 1489ecf969b53cf47a8e83f05c43ad37,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1198,6 +1301,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: 3 Gang Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 3887072518923253092, guid: f083ccd2d6d94a745bff14d66035f30d,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4647718238808124942, guid: f083ccd2d6d94a745bff14d66035f30d,
         type: 3}
       propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
@@ -1261,6 +1369,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Square Boxes Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 4878187935891440934, guid: 5cce96c888741184ab3cfd16e0bec1b8,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8104561752430481490, guid: 5cce96c888741184ab3cfd16e0bec1b8,
         type: 3}
@@ -1349,6 +1462,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: 4 Gang Boxes Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 6174100408563441356, guid: de969fc294182834d91431cef814815b,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7105098361488092758, guid: de969fc294182834d91431cef814815b,
         type: 3}
@@ -1474,6 +1592,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Octagonal Boxes Bathroom
       objectReference: {fileID: 0}
+    - target: {fileID: 4076313530835630970, guid: eddcde0f6f5d8914bba5abee295c13c2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8000828819140389931, guid: eddcde0f6f5d8914bba5abee295c13c2,
         type: 3}
       propertyPath: <CameraConfigList>k__BackingField.Array.data[0].waypoint
@@ -1567,6 +1690,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: 2 Gang Boxes Bathroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 3958227877320208378, guid: d3a443c2f98317b43aafb950fb9b5d23,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7316434301464239625, guid: d3a443c2f98317b43aafb950fb9b5d23,
         type: 3}

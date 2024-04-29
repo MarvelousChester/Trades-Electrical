@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6856789281484819536}
   m_Layer: 0
   m_Name: Beside Toilet/Window
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -47,11 +47,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 3
-  - mountable: 1
-    side: 3
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &855615483521913056
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -67,7 +66,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98204834701849582}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -138,7 +137,7 @@ GameObject:
   - component: {fileID: 902129933167035456}
   m_Layer: 0
   m_Name: Behind Vanity
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -170,11 +169,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &5247565251620813566
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -190,7 +188,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144421591193358040}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -261,7 +259,7 @@ GameObject:
   - component: {fileID: 1301624807389605470}
   m_Layer: 0
   m_Name: Above Window
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -293,11 +291,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 3
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &8381307706176717403
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -313,7 +310,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 340553905084386193}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -437,7 +434,7 @@ GameObject:
   - component: {fileID: 8367075840353009045}
   m_Layer: 0
   m_Name: Above Entry Door
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -469,11 +466,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 3
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &1791862938190233452
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -489,7 +485,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1764337132952072004}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -596,7 +592,7 @@ GameObject:
   - component: {fileID: 4577473465080795356}
   m_Layer: 0
   m_Name: Corner of Vanity
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -628,11 +624,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 3
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &7438024924607060264
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -648,7 +643,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2027337043946076548}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -764,7 +759,7 @@ GameObject:
   - component: {fileID: 7193390527612534891}
   m_Layer: 0
   m_Name: Beside Bathtub
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -796,11 +791,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 3
-  - mountable: 1
-    side: 3
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &6837820499033071086
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -816,7 +810,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2398661590217443377}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -887,7 +881,7 @@ GameObject:
   - component: {fileID: 8145580832708654866}
   m_Layer: 0
   m_Name: Above Vanity
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -919,11 +913,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &5516242673193460389
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -939,7 +932,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3642569833959461604}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1010,7 +1003,7 @@ GameObject:
   - component: {fileID: 1888717203511628352}
   m_Layer: 0
   m_Name: Centre of Room
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1042,11 +1035,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &1015980825842618869
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1062,7 +1054,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4097178410612529830}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1185,7 +1177,7 @@ GameObject:
   - component: {fileID: 5250737036862444709}
   m_Layer: 0
   m_Name: Above and Between Bathtub/Toilet
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1217,11 +1209,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 3
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &2337937696384805236
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1237,7 +1228,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5864677713979221460}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1308,7 +1299,7 @@ GameObject:
   - component: {fileID: 5383579312852276133}
   m_Layer: 0
   m_Name: Right of Entry Door
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1340,11 +1331,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 3
-  - mountable: 1
-    side: 3
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &938647445903300408
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1360,7 +1350,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6917205292928134205}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1431,7 +1421,7 @@ GameObject:
   - component: {fileID: 1748535768371309198}
   m_Layer: 0
   m_Name: Center of Room Beside Shower
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1463,11 +1453,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 3
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &1848169803435639259
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1483,7 +1472,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6961166983195928746}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1554,7 +1543,7 @@ GameObject:
   - component: {fileID: 6382447345096352537}
   m_Layer: 0
   m_Name: Above Bathtub
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1586,11 +1575,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &7092724737539412313
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1606,7 +1594,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7302001027303271547}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1783,7 +1771,7 @@ GameObject:
   - component: {fileID: 8774937106997288896}
   m_Layer: 0
   m_Name: Opposite Window
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1815,11 +1803,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 2
-  - mountable: 1
-    side: 2
+  <DefaultMountingSide>k__BackingField: 3
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &5444440142653446668
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1835,7 +1822,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8790651333470819170}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1906,7 +1893,7 @@ GameObject:
   - component: {fileID: 8228637440060289181}
   m_Layer: 0
   m_Name: Opposite Entry Door
-  m_TagString: MountablePoint
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1938,11 +1925,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Mountables:
-  - mountable: 0
-    side: 3
-  - mountable: 1
-    side: 3
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
 --- !u!33 &6415841322932225642
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1958,7 +1944,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8925501000039673129}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1

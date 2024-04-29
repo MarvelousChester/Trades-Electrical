@@ -194,7 +194,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
         m_MethodName: OnMountableSelection
         m_Mode: 0
         m_Arguments:
@@ -210,8 +210,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6757995906318585408}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: DisableGameObjectInteraction
-        m_Mode: 1
+        m_MethodName: EnableSceneInteraction
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -225,8 +225,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6757995906318585408}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableGameObjectInteraction
-        m_Mode: 1
+        m_MethodName: EnableSceneInteraction
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine

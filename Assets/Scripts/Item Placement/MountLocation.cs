@@ -5,22 +5,64 @@ namespace VARLab.TradesElectrical
 {
     public class MountLocation : MonoBehaviour
     {
-        [SerializeField] private MountProperties[] Mountables;
+        [field: SerializeField] public MountingSide DefaultMountingSide { get; private set; }
+        [SerializeField] private MountProperties[] mountingSideOverrides;
 
         public Mountable MountedItem { get; set; } = Mountable.None;
-        public Dictionary<Mountable, MountingSide> MountingSides { get; private set; } = new();
+        public Dictionary<Mountable, MountingSide> OverriddenSides { get; private set; } = new();
+
+        private GameObject markerObj = null;
 
         private void Awake()
         {
-            foreach (MountProperties properties in Mountables)
+            foreach (MountProperties properties in mountingSideOverrides)
             {
-                MountingSides.Add(properties.mountable, properties.side);
+                OverriddenSides.Add(properties.mountable, properties.side);
             }
         }
 
-        public void Display(bool display)
+        public void Enable(bool enable)
         {
-            gameObject.SetActive(display);
+            gameObject.SetActive(enable);
+
+            if (!enable && markerObj != null)
+            {
+                Destroy(markerObj);
+            }
+        }
+
+        public void SpawnOptionMarker(GameObject markerRef, Mountable selectedMountable)
+        {
+            const float OffsetBoost = 0.08f;
+
+            BoxCollider thisCollider = transform.GetComponent<BoxCollider>();
+            Vector3 colliderHalfSize = thisCollider.bounds.size / 2;
+
+            Vector3 offsetSide = Vector3.zero;
+            Vector3 offsetFront = Vector3.Scale(colliderHalfSize, transform.forward);
+            MountingSide mountingSide = OverriddenSides.ContainsKey(selectedMountable) ?
+                OverriddenSides[selectedMountable] : DefaultMountingSide;
+
+            switch (mountingSide)
+            {
+                case MountingSide.Left:
+                    offsetSide = Vector3.Scale(colliderHalfSize, -transform.right);
+                    offsetSide += (-transform.right * OffsetBoost);
+                    break;
+                case MountingSide.Right:
+                    offsetSide = Vector3.Scale(colliderHalfSize, transform.right);
+                    offsetSide += (transform.right * OffsetBoost);
+                    break;
+                case MountingSide.Front:
+                    offsetFront += (transform.forward * OffsetBoost);
+                    break;
+            }
+
+            markerObj = Instantiate(markerRef);
+            markerObj.name = "Location Marker";
+            markerObj.transform.parent = transform;
+            markerObj.SetActive(true);
+            markerObj.transform.position = transform.position + offsetSide + offsetFront;
         }
     }
 }
