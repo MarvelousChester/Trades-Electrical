@@ -24,8 +24,11 @@ namespace VARLab.TradesElectrical
         public void Enable(bool enable)
         {
             gameObject.SetActive(enable);
+        }
 
-            if (!enable && markerObj != null)
+        public void DestroyMarker()
+        {
+            if (markerObj != null)
             {
                 Destroy(markerObj);
             }

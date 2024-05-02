@@ -7,21 +7,15 @@ namespace VARLab.TradesElectrical
     public class TaskHandler : MonoBehaviour
     {
         [SerializeField] private UnityEvent showEquipmentSelectionMenu = new();
-        [SerializeField] private EquipmentMounter mounter;
+        [SerializeField] private UnityEvent<UserTask> taskCompleted = new();
         [SerializeField] private GameObject locationMarker;
 
         private readonly Dictionary<UserTask, MountingTask> mountingTaskMap = new();
         private readonly HashSet<UserTask> completedMountingTasks = new();
-        private MountLocation[] mountLocations;
         private UserTask currentTask = UserTask.None;
-        private Mountable mountable = Mountable.None;
 
         private void Awake()
         {
-            mountLocations =
-                FindObjectsByType<MountLocation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            HideAllMountLocations();
-
             MountingTask[] tasks =
                 FindObjectsByType<MountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (MountingTask task in tasks)
@@ -30,20 +24,11 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void OnEnable()
-        {
-            mounter.Mounted += OnEquipmentMounted;
-        }
-
-        private void OnDisable()
-        {
-            mounter.Mounted -= OnEquipmentMounted;
-        }
-
+        /// <summary>
+        /// Invoked by Task Handler -> Canvas -> Button Container Left button's OnClick events/>
+        /// </summary>
         public void OnMountingTaskClick(int taskValue)
         {
-            HideAllMountLocations();
-
             currentTask = (UserTask)taskValue;
             if (completedMountingTasks.Contains(currentTask))
             {
@@ -54,28 +39,35 @@ namespace VARLab.TradesElectrical
             EnableTaskSpecificLocations(currentTask);
         }
 
+        /// <summary>
+        /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
+        /// </summary>
         public void OnMountableSelection(Mountable selectedMountable)
         {
-            mountable = selectedMountable;
-            mounter.Mountable = mountable;
-
             MountingTask mountingTask = mountingTaskMap[currentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
                 if (mountLoc.MountedItem == Mountable.None)
                 {
-                    mountLoc.SpawnOptionMarker(locationMarker, mountable);
+                    mountLoc.SpawnOptionMarker(locationMarker, selectedMountable);
                 }
             }
         }
 
+        /// <summary>
+        /// Invoked by <see cref="ItemSelectionMenuController.menuClosed"/>
+        /// </summary>
         public void OnIncompleteEquipmentSelection()
         {
             currentTask = UserTask.None;
-            HideAllMountLocations();
         }
 
-        private void OnEquipmentMounted(MountLocation location, GameObject mountedObj)
+        /// <summary>
+        /// Invoked by <see cref="EquipmentMounter.mountingFinalized"/>
+        /// </summary>
+        /// <param name="location">Mounted location</param>
+        /// <param name="mountedObj">Reference to mounted GameObject</param>
+        public void OnEquipmentMounted(MountLocation location, GameObject mountedObj)
         {
             if (currentTask == UserTask.None)
             {
@@ -89,9 +81,16 @@ namespace VARLab.TradesElectrical
             mountingTask.MountedObjRef = mountedObj;
 
             completedMountingTasks.Add(currentTask);
+            taskCompleted?.Invoke(currentTask);
             currentTask = UserTask.None;
+        }
 
-            HideAllMountLocations();
+        /// <summary>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
+        /// </summary>
+        public void OnMountRedo()
+        {
+            EnableTaskSpecificLocations(currentTask);
         }
 
         private void EnableTaskSpecificLocations(UserTask task)
@@ -103,14 +102,6 @@ namespace VARLab.TradesElectrical
                 {
                     mountLoc.Enable(true);
                 }
-            }
-        }
-
-        private void HideAllMountLocations()
-        {
-            foreach (MountLocation location in mountLocations)
-            {
-                location.Enable(false);
             }
         }
     }

@@ -1,5 +1,5 @@
-using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace VARLab.TradesElectrical
 {
@@ -7,13 +7,32 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private EquipmentFactory factory;
 
-        public Action<MountLocation, GameObject> Mounted;
+        [SerializeField, Header("Events")]
+        private UnityEvent previewMounting = new();
+
+        [SerializeField]
+        private UnityEvent<MountLocation, GameObject> mountingFinalized = new();
+
+        /// <summary>
+        /// Set by <see cref="ItemSelectionMenuController.ItemSelected"/>
+        /// </summary>
         public Mountable Mountable { get; set; } = Mountable.None;
+        public MountLocation[] MountLocations { get; private set; }
 
         private const string LocationMarkerTag = "LocationMarker";
-        private const float MaxRaycastDistance = 5f;
+        private const float MaxRaycastDistance = 10f;
+
+        private GameObject mountedObj = null;
+        private MountLocation currentMountLoc = null;
         // This flag is used to avoid unintentional mouse clicks on location markers when panning
-        private Transform currentMountLoc = null;
+        private Transform currentLocationMarker = null;
+
+        private void Awake()
+        {
+            MountLocations =
+                FindObjectsByType<MountLocation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            HideAllMountLocations(shouldDestroy: true);
+        }
 
         private void Update()
         {
@@ -24,8 +43,8 @@ namespace VARLab.TradesElectrical
                 if (Physics.Raycast(ray, out RaycastHit hit, MaxRaycastDistance) &&
                     hit.transform.CompareTag(LocationMarkerTag))
                 {
-                    currentMountLoc = null;
-                    currentMountLoc = hit.transform;
+                    currentLocationMarker = null;
+                    currentLocationMarker = hit.transform;
                 }
             }
             else if (Input.GetMouseButtonUp(LeftMouseButton))
@@ -33,27 +52,64 @@ namespace VARLab.TradesElectrical
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit, MaxRaycastDistance) &&
                     hit.transform.CompareTag(LocationMarkerTag) &&
-                    hit.transform == currentMountLoc)
+                    hit.transform == currentLocationMarker)
                 {
                     Transform parent = hit.transform.parent;
                     Collider parentCollider = parent.GetComponent<Collider>();
                     Mount(Mountable, parentCollider, parent);
                 }
 
-                currentMountLoc = null;
+                currentLocationMarker = null;
             }
+        }
+
+        /// <summary>
+        /// Invoked from <see cref="ItemSelectionMenuController.CloseButtonPressed"/>
+        /// Invoked from <see cref="ItemSelectionMenuController.MenuOpened"/>
+        /// Invoked from <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
+        /// </summary>
+        public void HideAllMountLocations(bool shouldDestroy)
+        {
+            foreach (MountLocation location in MountLocations)
+            {
+                location.Enable(false);
+
+                if (shouldDestroy)
+                {
+                    location.DestroyMarker();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.confirmButtonPressed"/>
+        /// </summary>
+        public void OnMountConfirm()
+        {
+            currentMountLoc.MountedItem = Mountable;
+            mountingFinalized?.Invoke(currentMountLoc, mountedObj);
+            HideAllMountLocations(shouldDestroy: true);
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
+        /// </summary>
+        public void OnMountRedo()
+        {
+            currentMountLoc.MountedItem = Mountable.None;
+            Destroy(mountedObj);
         }
 
         private void Mount(Mountable mountable, Collider destCollider, Transform destTransform)
         {
-            if (!destTransform.TryGetComponent(out MountLocation destMountLoc) ||
-                destMountLoc.MountedItem != Mountable.None)
+            if (!destTransform.TryGetComponent(out currentMountLoc) ||
+                currentMountLoc.MountedItem != Mountable.None)
             {
                 return;
             }
 
-            MountingSide mountingSide = destMountLoc.OverriddenSides.ContainsKey(mountable) ?
-                destMountLoc.OverriddenSides[mountable] : destMountLoc.DefaultMountingSide;
+            MountingSide mountingSide = currentMountLoc.OverriddenSides.ContainsKey(mountable) ?
+                currentMountLoc.OverriddenSides[mountable] : currentMountLoc.DefaultMountingSide;
 
             Vector3 colliderHalfSize = destCollider.bounds.size / 2;
             Vector3 offsetSide = Vector3.Scale(colliderHalfSize, destTransform.right);
@@ -68,21 +124,20 @@ namespace VARLab.TradesElectrical
                 offsetSide = Vector3.zero;
             }
 
-            GameObject mountableObj = factory.Spawn(mountable);
-            mountableObj.name = $"{mountable} - {destTransform.name}";
-            mountableObj.SetActive(true);
-            mountableObj.transform.position = destTransform.position + offsetSide + offsetFront;
-            mountableObj.transform.forward = destTransform.forward;
+            mountedObj = factory.Spawn(mountable);
+            mountedObj.name = $"{mountable} - {destTransform.name}";
+            mountedObj.SetActive(true);
+            mountedObj.transform.position = destTransform.position + offsetSide + offsetFront;
+            mountedObj.transform.forward = destTransform.forward;
 
             if (mountingSide == MountingSide.Left)
             {
-                mountableObj.transform.Rotate(0f, 0f, 180f);
+                mountedObj.transform.Rotate(0f, 0f, 180f);
             }
 
-            destMountLoc.MountedItem = mountable;
-            destMountLoc.Enable(false);
-            Mounted?.Invoke(destMountLoc, mountableObj);
-            currentMountLoc = null;
+            HideAllMountLocations(shouldDestroy: false);
+            previewMounting?.Invoke();
+            currentLocationMarker = null;
         }
     }
 }
