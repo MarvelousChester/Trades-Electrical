@@ -1,4 +1,3 @@
-using ArchUnitNET.Domain.Extensions;
 using System.Collections.Generic;
 using UnityEngine;
 using VARLab.StandardUILibrary;
@@ -10,47 +9,51 @@ namespace VARLab.TradesElectrical
         private LineRenderer lineRendererRef;
         private TooltipSimple tooltipRef;
         private readonly List<LineRenderer> activeLines = new();
-        private Item[] items;
         private Camera mainCam;
         private bool isImperial = false;
+        private bool shouldTooltipsVisible = false;
+        private readonly Dictionary<MeasurementMarker, Vector3> tooltipPositionMap = new();
+        private Renderer objectRenderer = null;
 
         private void Awake()
         {
             lineRendererRef = GetComponentInChildren<LineRenderer>(true);
             tooltipRef = GetComponentInChildren<TooltipSimple>(true);
-            items = FindObjectsByType<Item>(
-                sortMode: FindObjectsSortMode.None,
-                findObjectsInactive: FindObjectsInactive.Include);
             mainCam = Camera.main;
         }
 
-        private void OnEnable()
+        private void Update()
         {
-            foreach (Item item in items)
+            // This is to hide the mirrored tooltip behind the camera. To learn more about this, read
+            // https://forum.unity.com/threads/help-to-understand-worldtoscreenpoint.1252557/#post-7962132
+            if (objectRenderer != null && !objectRenderer.isVisible)
             {
-                item.DisplayMeasurementMarkers += OnDisplayMeasurements;
-                item.HideMeasurementMarkers += OnHideMarkers;
+                tooltipRef.Hide();
+                return;
+            }
+
+            if (shouldTooltipsVisible)
+            {
+                UpdateTooltips();
             }
         }
 
-        private void OnDisable()
+        /// <summary>
+        /// Invoked by <see cref="EquipmentMounter.showMeasurements"/>
+        /// </summary>
+        /// <param name="markers">Measurement markers to display</param>
+        /// <param name="objectCollider">Collider of the mountable object</param>
+        public void OnDisplayMeasurements(MeasurementMarkers markers, Collider objectCollider)
         {
-            foreach (Item item in items)
-            {
-                item.DisplayMeasurementMarkers -= OnDisplayMeasurements;
-                item.HideMeasurementMarkers -= OnHideMarkers;
-            }
-        }
+            shouldTooltipsVisible = true;
+            objectRenderer = objectCollider.GetComponentInChildren<Renderer>();
 
-        private void OnDisplayMeasurements(MeasurementMarkers markers)
-        {
-            Collider itemCollider = markers.GetComponentInChildren<Collider>();
-            Vector3 objectCenter = itemCollider.bounds.center;
+            Vector3 objectCenter = objectCollider.transform.position;
             // Half-sized bounding box of the object collider
-            Vector3 objectHalfSize = itemCollider.bounds.size / 2;
+            Vector3 objectHalfSize = objectCollider.bounds.size / 2;
 
             Dictionary<Vector3, MeasurementMarker> markerMap = markers.GetMarkers();
-            foreach(var kvp in markerMap)
+            foreach (var kvp in markerMap)
             {
                 LineRenderer line = Instantiate(lineRendererRef, transform);
                 line.name = "Measurement Marker Line";
@@ -66,22 +69,16 @@ namespace VARLab.TradesElectrical
 
                 activeLines.Add(line);
 
-                bool isDisplayValuesEmpty = marker.displayValueMetric.IsNullOrEmpty() &&
-                    marker.displayValueImperial.IsNullOrEmpty();
-                string overridenValue = isImperial ? marker.displayValueImperial : marker.displayValueMetric;
-                string displayValue = isDisplayValuesEmpty ? marker.length.ToString() : overridenValue;
-                
-                // TODO: Find a way to clone multiple tooltips. Currently tooltips are working for a single
-                // measurement line.
-                tooltipRef.SetLabel($"{displayValue} {marker.displayText}");
-                var tooltipPos = objectCenter + startingOffset;
-                var screenPos = mainCam.WorldToScreenPoint(tooltipPos);
-                tooltipRef.Move(new Rect(screenPos.x, screenPos.y, 0.0f, 0.0f), ITooltip.TooltipFloat.Bottom);
-                tooltipRef.Show();
+                Vector3 tooltipPos = objectCenter + startingOffset;
+                tooltipPositionMap.Add(marker, tooltipPos);
             }
         }
 
-        private void OnHideMarkers()
+        /// <summary>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.RedoButtonPressed"/>
+        /// </summary>
+        public void OnHideMarkers()
         {
             foreach(LineRenderer line in activeLines)
             {
@@ -89,11 +86,35 @@ namespace VARLab.TradesElectrical
             }
             activeLines.Clear();
             tooltipRef.Hide();
+
+            shouldTooltipsVisible = false;
+            tooltipPositionMap.Clear();
+            objectRenderer = null;
         }
 
         public void ToggleUnits()
         {
             isImperial = !isImperial;
+        }
+
+        private void UpdateTooltips()
+        {
+            foreach (var kvp in tooltipPositionMap)
+            {
+                MeasurementMarker marker = kvp.Key;
+                bool isDisplayValuesEmpty = string.IsNullOrEmpty(marker.displayValueMetric) &&
+                    string.IsNullOrEmpty(marker.displayValueImperial);
+                string overridenValue = isImperial ? marker.displayValueImperial : marker.displayValueMetric;
+                string displayValue = isDisplayValuesEmpty ? marker.length.ToString() : overridenValue;
+                // TODO: Find a way to clone multiple tooltips. Currently tooltips are working for a single
+                // measurement line.
+                tooltipRef.SetLabel($"{displayValue} {marker.displayText}");
+
+                Vector3 tooltipPos = kvp.Value;
+                Vector3 screenPos = mainCam.WorldToScreenPoint(tooltipPos);
+                tooltipRef.Move(new Rect(screenPos.x, screenPos.y, 0.0f, 0.0f), ITooltip.TooltipFloat.Bottom);
+                tooltipRef.Show();
+            }
         }
     }
 }

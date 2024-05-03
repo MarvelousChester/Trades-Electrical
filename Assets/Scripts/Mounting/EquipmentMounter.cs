@@ -13,6 +13,9 @@ namespace VARLab.TradesElectrical
         [SerializeField]
         private UnityEvent<MountLocation, GameObject> mountingFinalized = new();
 
+        [SerializeField]
+        private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
+
         /// <summary>
         /// Set by <see cref="ItemSelectionMenuController.ItemSelected"/>
         /// </summary>
@@ -137,6 +140,8 @@ namespace VARLab.TradesElectrical
 
             HideAllMountLocations(shouldDestroy: false);
             previewMounting?.Invoke();
+            showMeasurements?.Invoke(destTransform.GetComponent<MeasurementMarkers>(),
+                mountedObj.GetComponentInChildren<Collider>());
             currentLocationMarker = null;
         }
     }
