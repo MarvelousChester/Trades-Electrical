@@ -689,6 +689,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4492838507239124483}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: OnEquipmentSelected
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   menuOpened:
     m_PersistentCalls:
       m_Calls:
@@ -761,6 +773,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1367293677016303921}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskButtonHandler, VARLab.TradesElectrical
         m_MethodName: ResetButtons
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 4492838507239124483}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: ResetCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2625,6 +2649,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  taskStarted:
+    m_PersistentCalls:
+      m_Calls: []
   taskCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -2632,6 +2659,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskButtonHandler, VARLab.TradesElectrical
         m_MethodName: OnTaskCompletion
         m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4492838507239124483}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: ResetCamera
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3463,11 +3502,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4459144410179286737}
     m_Modifications:
+    - target: {fileID: 650663209859585106, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <WalkStarted>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4492838507239124483}
+    - target: {fileID: 650663209859585106, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <WalkCompleted>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4492838507239124483}
     - target: {fileID: 1921896492665680045, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+      propertyPath: taskHandler
+      value: 
+      objectReference: {fileID: 8710167803637243707}
     - target: {fileID: 2218127765542661827, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
       propertyPath: m_Name
@@ -3523,10 +3572,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 6956145948508171511, guid: 066442ac7683a5f4d82b843302e5bfc2, type: 3}
+    - {fileID: 416032897444366484, guid: 066442ac7683a5f4d82b843302e5bfc2, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 8934949945531989025, guid: 066442ac7683a5f4d82b843302e5bfc2, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8589229441061513094, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4492838507239124483}
   m_SourcePrefab: {fileID: 100100000, guid: 066442ac7683a5f4d82b843302e5bfc2, type: 3}
 --- !u!4 &90462882094811957 stripped
 Transform:
@@ -3534,18 +3590,58 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5635711193083245029}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4108694443184821859 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8589229441061513094, guid: 066442ac7683a5f4d82b843302e5bfc2,
+    type: 3}
+  m_PrefabInstance: {fileID: 5635711193083245029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4492838507239124483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4108694443184821859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  navHandler: {fileID: 5130039528911005111}
+  taskHandler: {fileID: 8710167803637243707}
+  startingWaypoint: {fileID: 7045642099446791850}
+  defaultLookAtTarget: {fileID: 8082046579835094805}
 --- !u!114 &5130039528911005111 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 650663209859585106, guid: 066442ac7683a5f4d82b843302e5bfc2,
     type: 3}
   m_PrefabInstance: {fileID: 5635711193083245029}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4108694443184821859}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &7045642099446791850 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3454603207793921871, guid: 066442ac7683a5f4d82b843302e5bfc2,
+    type: 3}
+  m_PrefabInstance: {fileID: 5635711193083245029}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e68112a74f26a1e4ba9717f2472223f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &8082046579835094805 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4476336084188411632, guid: 066442ac7683a5f4d82b843302e5bfc2,
+    type: 3}
+  m_PrefabInstance: {fileID: 5635711193083245029}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6091146426289629145
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -9,20 +9,21 @@ using VARLab.TradesElectrical;
 
 public class MeasurementSystemIntegrationTests
 {
-    private Item item;
     private VisualElement tooltipBody;
     private Label tooltipLabel;
+    private MeasurementSystem measurementSystem;
+    private GameObject mountableObj;
+    private MeasurementMarkers markers;
 
     private const float ActualMarkerLength = 1.39f;
 
     [UnitySetUp]
     public IEnumerator BeforeTest()
     {
-        // Create the item GameObject
-        GameObject itemObj = new("Item Object");
-        item = itemObj.AddComponent<Item>();
-        itemObj.transform.position = new(0f, 1f, 0f);
-        MeasurementMarkers markers = itemObj.AddComponent<MeasurementMarkers>();
+        // Create the mountable GameObject
+        mountableObj = new("Mountable Object");
+        mountableObj.transform.position = new(0f, 1f, 0f);
+        markers = mountableObj.AddComponent<MeasurementMarkers>();
 
         SerializedObject markersSo = new(markers);
         markersSo.FindProperty("downMarker.length").floatValue = ActualMarkerLength;
@@ -30,17 +31,17 @@ public class MeasurementSystemIntegrationTests
 
         // Add Meshes GameObject with a Box Collider
         GameObject meshesObj = new("Meshes");
-        meshesObj.transform.parent = itemObj.transform;
+        meshesObj.transform.parent = mountableObj.transform;
         meshesObj.AddComponent<BoxCollider>();
         meshesObj.SetActive(true);
 
-        itemObj.SetActive(true);
+        mountableObj.SetActive(true);
         yield return null;
 
         // Create a Main Camera
         GameObject mainCamObj = new("Main Camera");
         mainCamObj.transform.position = new(0f, 0f, 2f);
-        mainCamObj.transform.LookAt(itemObj.transform, Vector3.up);
+        mainCamObj.transform.LookAt(mountableObj.transform, Vector3.up);
         Camera cam = mainCamObj.AddComponent<Camera>();
         cam.tag = "MainCamera";
         mainCamObj.SetActive(true);
@@ -81,7 +82,7 @@ public class MeasurementSystemIntegrationTests
         tooltipSo.FindProperty("_margin").intValue = 70;
         tooltipSo.ApplyModifiedProperties();
 
-        measurementSysObj.AddComponent<MeasurementSystem>();
+        measurementSystem = measurementSysObj.AddComponent<MeasurementSystem>();
         measurementSysObj.SetActive(true);
         yield return null;
     }
@@ -91,7 +92,7 @@ public class MeasurementSystemIntegrationTests
     {
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, tooltipBody.style.display);
 
-        item.DisplayMeasurementMarkers?.Invoke(item.GetComponent<MeasurementMarkers>());
+        measurementSystem.OnDisplayMeasurements(markers, mountableObj.GetComponentInChildren<Collider>());
         yield return null;
 
         Assert.IsNotNull(GameObject.Find("Measurement Marker Line"));
@@ -99,7 +100,7 @@ public class MeasurementSystemIntegrationTests
 
         StringAssert.Contains(ActualMarkerLength.ToString(), tooltipLabel.text);
 
-        item.HideMeasurementMarkers?.Invoke();
+        measurementSystem.OnHideMarkers();
         yield return null;
 
         Assert.IsNull(GameObject.Find("Measurement Marker Line"));

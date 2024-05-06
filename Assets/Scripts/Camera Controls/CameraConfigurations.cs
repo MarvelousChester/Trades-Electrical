@@ -3,47 +3,18 @@ using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
-    [RequireComponent(typeof(ItemCollection))]
     public class CameraConfigurations : MonoBehaviour
     {
-        [field: SerializeField]
-        public List<CameraConfigPerWP> CameraConfigList { get; private set; } = new();
+        [SerializeField] private List<CameraConfigPerTask> cameraConfigList = new();
 
-        public HashSet<int> WaypointInstanceSet { get; } = new();
-
-        private ItemCollection itemCollection;
+        public Dictionary<UserTask, CameraSettings> CameraSettingsMap { get; private set; } = new();
 
         private void Awake()
         {
-            itemCollection = GetComponent<ItemCollection>();
-            RemoveInvalidElementsFromList();
-        }
-
-        private void Reset()
-        {
-            ClearDataContainers();
-        }
-
-        private void RemoveInvalidElementsFromList()
-        {
-            CameraConfigList.RemoveAll((config) => config.waypoint == null);
-
-            if (CameraConfigList.Count > 0)
+            foreach(CameraConfigPerTask config in cameraConfigList)
             {
-                ItemLocation waypointLoc =
-                    CameraConfigList[0].waypoint.GetComponentInParent<WaypointCollection>().LocatedArea;
-                ItemLocation itemLoc = itemCollection.LocatedAreaNonCached;
-                if (waypointLoc != itemLoc)
-                {
-                    ClearDataContainers();
-                }
+                CameraSettingsMap.Add(config.task, config.cameraSettings);
             }
-        }
-
-        private void ClearDataContainers()
-        {
-            CameraConfigList.Clear();
-            WaypointInstanceSet.Clear();
         }
     }
 }

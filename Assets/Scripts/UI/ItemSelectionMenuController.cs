@@ -19,7 +19,7 @@ namespace VARLab.TradesElectrical
         private Sprite closeButtonWhite;
 
         [field: SerializeField]
-        public UnityEvent<Mountable> ItemSelected { get; private set; }
+        public UnityEvent<Mountable> ItemSelected { get; private set; } = new();
 
         [SerializeField]
         private UnityEvent menuOpened = new();

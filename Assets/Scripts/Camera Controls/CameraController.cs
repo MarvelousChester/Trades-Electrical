@@ -1,0 +1,103 @@
+using Cinemachine;
+using System.Collections;
+using UnityEngine;
+using VARLab.Navigation.PointClick;
+
+namespace VARLab.TradesElectrical
+{
+    [RequireComponent(typeof(PointClickNavigation))]
+    public class CameraController : MonoBehaviour
+    {
+        [SerializeField] private TaskHandler taskHandler;
+        [SerializeField] private Waypoint startingWaypoint;
+        [SerializeField] private Transform defaultLookAtTarget;
+
+        private PointClickNavigation navHandler;
+        private const float DefaultZoomScale = 1f;
+        private Waypoint currentWaypoint = null;
+        private CinemachineVirtualCamera povCamera;
+        private CinemachineRecomposer recomposer;
+
+        private void Awake()
+        {
+            navHandler = GetComponent<PointClickNavigation>();
+
+            currentWaypoint = startingWaypoint;
+            Vector3 startingWpPos = startingWaypoint.transform.position;
+            Vector3 playerPos =
+                new(startingWpPos.x, navHandler.Player.transform.position.y, startingWpPos.z);
+            navHandler.Player.transform.position = playerPos;
+
+            povCamera = navHandler.PovCam;
+            recomposer = povCamera.GetComponent<CinemachineRecomposer>();
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
+        /// </summary>
+        public void OnEquipmentSelected()
+        {
+            if (currentWaypoint.TryGetComponent(out CameraConfigurations configs))
+            {
+                CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
+                navHandler.LookAt(settings.lookAtTarget);
+                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
+            }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="PointClickNavigation.WalkStarted"/>
+        /// </summary>
+        /// <param name="destination">Destination waypoint</param>
+        public void OnWalkStart(Waypoint destination)
+        {
+            currentWaypoint = destination;
+            if (taskHandler.CurrentTask != UserTask.None &&
+                currentWaypoint.TryGetComponent(out CameraConfigurations configs))
+            {
+                CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
+                navHandler.LookAtAfterWalking = settings.lookAtTarget;
+                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
+            }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="PointClickNavigation.WalkCompleted"/>
+        /// </summary>
+        public void OnWalkCompleted()
+        {
+            navHandler.LookAtAfterWalking = null;
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="TaskHandler.taskCompleted"/>
+        /// Invoked by <see cref="ItemSelectionMenuController.closeButtonPressed"/>
+        /// </summary>
+        public void ResetCamera()
+        {
+            StartCoroutine(UpdateZoomSmoothly(DefaultZoomScale));
+        }
+
+        /// <summary>
+        /// Smoothly change current zoom scale to a given value within a given time duration
+        /// </summary>
+        /// <param name="newZoomScale">Desired camera zoom scale</param>
+        /// <param name="duration">Duration in seconds</param>
+        /// <returns></returns>
+        private IEnumerator UpdateZoomSmoothly(float newZoomScale, float duration = 0.5f)
+        {
+            float elapsedTime = 0f;
+            float startZoom = recomposer.m_ZoomScale;
+            float endZoom = newZoomScale;
+
+            while (recomposer.m_ZoomScale != endZoom)
+            {
+                elapsedTime += Time.deltaTime;
+                float percentageCompleted = elapsedTime / duration;
+                recomposer.m_ZoomScale = Mathf.Lerp(startZoom, endZoom, percentageCompleted);
+
+                yield return null;
+            }
+        }
+    }
+}

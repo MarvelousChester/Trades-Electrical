@@ -7,12 +7,14 @@ namespace VARLab.TradesElectrical
     public class TaskHandler : MonoBehaviour
     {
         [SerializeField] private UnityEvent showEquipmentSelectionMenu = new();
+        [SerializeField] private UnityEvent<UserTask> taskStarted = new();
         [SerializeField] private UnityEvent<UserTask> taskCompleted = new();
         [SerializeField] private GameObject locationMarker;
 
+        public UserTask CurrentTask { get; private set; } = UserTask.None;
+
         private readonly Dictionary<UserTask, MountingTask> mountingTaskMap = new();
         private readonly HashSet<UserTask> completedMountingTasks = new();
-        private UserTask currentTask = UserTask.None;
 
         private void Awake()
         {
@@ -29,14 +31,15 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountingTaskClick(int taskValue)
         {
-            currentTask = (UserTask)taskValue;
-            if (completedMountingTasks.Contains(currentTask))
+            CurrentTask = (UserTask)taskValue;
+            if (completedMountingTasks.Contains(CurrentTask))
             {
-                Debug.LogWarning($"Task: {currentTask} already completed!");
+                Debug.LogWarning($"Task: {CurrentTask} already completed!");
                 return;
             }
             showEquipmentSelectionMenu?.Invoke();
-            EnableTaskSpecificLocations(currentTask);
+            EnableTaskSpecificLocations(CurrentTask);
+            taskStarted?.Invoke(CurrentTask);
         }
 
         /// <summary>
@@ -44,7 +47,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountableSelection(Mountable selectedMountable)
         {
-            MountingTask mountingTask = mountingTaskMap[currentTask];
+            MountingTask mountingTask = mountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
                 if (mountLoc.MountedItem == Mountable.None)
@@ -59,7 +62,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnIncompleteEquipmentSelection()
         {
-            currentTask = UserTask.None;
+            CurrentTask = UserTask.None;
         }
 
         /// <summary>
@@ -69,20 +72,20 @@ namespace VARLab.TradesElectrical
         /// <param name="mountedObj">Reference to mounted GameObject</param>
         public void OnEquipmentMounted(MountLocation location, GameObject mountedObj)
         {
-            if (currentTask == UserTask.None)
+            if (CurrentTask == UserTask.None)
             {
                 Debug.LogError("Trying to mount an item without a task!");
                 return;
             }
 
-            MountingTask mountingTask = mountingTaskMap[currentTask];
+            MountingTask mountingTask = mountingTaskMap[CurrentTask];
             mountingTask.SelectedLocation = location;
             mountingTask.SelectedMountable = location.MountedItem;
             mountingTask.MountedObjRef = mountedObj;
 
-            completedMountingTasks.Add(currentTask);
-            taskCompleted?.Invoke(currentTask);
-            currentTask = UserTask.None;
+            completedMountingTasks.Add(CurrentTask);
+            taskCompleted?.Invoke(CurrentTask);
+            CurrentTask = UserTask.None;
         }
 
         /// <summary>
@@ -90,7 +93,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountRedo()
         {
-            EnableTaskSpecificLocations(currentTask);
+            EnableTaskSpecificLocations(CurrentTask);
         }
 
         private void EnableTaskSpecificLocations(UserTask task)
