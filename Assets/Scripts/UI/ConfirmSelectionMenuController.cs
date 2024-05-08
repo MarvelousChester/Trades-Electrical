@@ -69,18 +69,12 @@ namespace VARLab.TradesElectrical
             Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);
             confirmButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
-                confirmButton.style.borderBottomColor = Color.white;
-                confirmButton.style.borderTopColor = Color.white;
-                confirmButton.style.borderRightColor = Color.white;
-                confirmButton.style.borderLeftColor = Color.white;
+                UIHelper.UpdateBorderColor(confirmButton, Color.white);
             });
 
             confirmButton.RegisterCallback<MouseOutEvent>((evt) =>
             {
-                confirmButton.style.borderBottomColor = yellow;
-                confirmButton.style.borderTopColor = yellow;
-                confirmButton.style.borderRightColor = yellow;
-                confirmButton.style.borderLeftColor = yellow;
+                UIHelper.UpdateBorderColor(confirmButton, yellow);
             });
 
             confirmButton.clicked += () =>

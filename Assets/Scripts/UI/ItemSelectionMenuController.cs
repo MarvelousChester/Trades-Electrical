@@ -122,24 +122,24 @@ namespace VARLab.TradesElectrical
                 button.RegisterCallback<MouseDownEvent>((evt) =>
                 {
                     button.style.backgroundColor = LightGrey;
-                    UpdateBorderColor(button, Color.white);
+                    UIHelper.UpdateBorderColor(button, Color.white);
                 }, TrickleDown.TrickleDown);
 
                 button.RegisterCallback<MouseOverEvent>((evt) =>
                 {
-                    UpdateBorderColor(button, LightOrange);
+                    UIHelper.UpdateBorderColor(button, LightOrange);
                 });
 
                 button.RegisterCallback<MouseOutEvent>((evt) =>
                 {
                     button.style.backgroundColor = DarkGrey;
-                    UpdateBorderColor(button, Color.black);
+                    UIHelper.UpdateBorderColor(button, Color.black);
                 });
 
                 button.clicked += () =>
                 {
                     button.style.backgroundColor = DarkGrey;
-                    UpdateBorderColor(button, LightOrange);
+                    UIHelper.UpdateBorderColor(button, LightOrange);
                     HandleButtonClick(button.name);
                 };
             });
@@ -186,14 +186,6 @@ namespace VARLab.TradesElectrical
             currentSubMenu = null;
             backButtonContainer.style.display = DisplayStyle.None;
             bodyMain.style.display = DisplayStyle.Flex;
-        }
-
-        private void UpdateBorderColor(VisualElement element, Color color)
-        {
-            element.style.borderTopColor = color;
-            element.style.borderRightColor = color;
-            element.style.borderBottomColor = color;
-            element.style.borderLeftColor = color;
         }
     }
 }

@@ -1293,6 +1293,74 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5171153297160861286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5042303370984628165}
+  - component: {fileID: 528684201768286768}
+  - component: {fileID: 8597716795494872519}
+  m_Layer: 0
+  m_Name: Edit Mounted Object Dialog
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5042303370984628165
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5171153297160861286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &528684201768286768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5171153297160861286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 82c9728d9677cf541b9c42e5acbc77b6,
+    type: 3}
+  m_SortingOrder: 0
+--- !u!114 &8597716795494872519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5171153297160861286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ac2e783a636a174db7ecece6fc77e6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <DialogOpened>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <DialogClosed>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5581523160970837686
 GameObject:
   m_ObjectHideFlags: 0
@@ -2244,6 +2312,7 @@ Transform:
   m_Children:
   - {fileID: 5227234778916125879}
   - {fileID: 3730475019833355082}
+  - {fileID: 5042303370984628165}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4064380466818369359
@@ -3608,7 +3677,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  navHandler: {fileID: 5130039528911005111}
   taskHandler: {fileID: 8710167803637243707}
   startingWaypoint: {fileID: 7045642099446791850}
   defaultLookAtTarget: {fileID: 8082046579835094805}
