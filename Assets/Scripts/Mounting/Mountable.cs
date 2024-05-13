@@ -13,5 +13,6 @@ namespace VARLab.TradesElectrical
         FanBox,
         DeviceBoxLowDepth,
         UtilityBox,
+        OctagonalBracketBox,
     }
 }
