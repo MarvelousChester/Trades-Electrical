@@ -7,7 +7,7 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private List<CameraConfigPerTask> cameraConfigList = new();
 
-        public Dictionary<UserTask, CameraSettings> CameraSettingsMap { get; private set; } = new();
+        public Dictionary<Task, CameraSettings> CameraSettingsMap { get; private set; } = new();
 
         private void Awake()
         {

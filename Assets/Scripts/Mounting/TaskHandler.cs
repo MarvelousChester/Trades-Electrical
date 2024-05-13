@@ -6,15 +6,24 @@ namespace VARLab.TradesElectrical
 {
     public class TaskHandler : MonoBehaviour
     {
-        [SerializeField] private UnityEvent showEquipmentSelectionMenu = new();
-        [SerializeField] private UnityEvent<UserTask> taskStarted = new();
-        [SerializeField] private UnityEvent<UserTask> taskCompleted = new();
         [SerializeField] private GameObject locationMarker;
 
-        public UserTask CurrentTask { get; private set; } = UserTask.None;
+        [Header("Events")]
+        [SerializeField] private UnityEvent showEquipmentSelectionMenu = new();
+        [SerializeField] private UnityEvent<Task> taskStarted = new();
+        [SerializeField] private UnityEvent<Task> taskCompleted = new();
+        [SerializeField] private UnityEvent<MountableType> mountableUpdated = new();
+        [SerializeField] private UnityEvent<MountingTask, MountableType> swapMountable = new();
 
-        private readonly Dictionary<UserTask, MountingTask> mountingTaskMap = new();
-        private readonly HashSet<UserTask> completedMountingTasks = new();
+        public Task CurrentTask { get; private set; } = Task.None;
+        // Even though MountingTask also has a reference to the mounted Mountable, this
+        // dictionary is defined for faster access to mounting tasks via Mountable references
+        public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
+
+        private readonly Dictionary<Task, MountingTask> mountingTaskMap = new();
+        private readonly HashSet<Task> completedMountingTasks = new();
+
+        private bool isEditingInProgress = false;
 
         private void Awake()
         {
@@ -31,7 +40,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountingTaskClick(int taskValue)
         {
-            CurrentTask = (UserTask)taskValue;
+            CurrentTask = (Task)taskValue;
             if (completedMountingTasks.Contains(CurrentTask))
             {
                 Debug.LogWarning($"Task: {CurrentTask} already completed!");
@@ -45,16 +54,18 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
         /// </summary>
-        public void OnMountableSelection(Mountable selectedMountable)
+        public void OnMountableSelected(MountableType selectedMountableType)
         {
             MountingTask mountingTask = mountingTaskMap[CurrentTask];
-            foreach (MountLocation mountLoc in mountingTask.LocationOptions)
+
+            if (isEditingInProgress)
             {
-                if (mountLoc.MountedItem == Mountable.None)
-                {
-                    mountLoc.SpawnOptionMarker(locationMarker, selectedMountable);
-                }
+                swapMountable?.Invoke(mountingTask, selectedMountableType);
+                return;
             }
+
+            mountableUpdated?.Invoke(selectedMountableType);
+            SpawnLocationMarkers(selectedMountableType);
         }
 
         /// <summary>
@@ -62,17 +73,17 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnIncompleteEquipmentSelection()
         {
-            CurrentTask = UserTask.None;
+            CurrentTask = Task.None;
         }
 
         /// <summary>
         /// Invoked by <see cref="EquipmentMounter.mountingFinalized"/>
         /// </summary>
         /// <param name="location">Mounted location</param>
-        /// <param name="mountedObj">Reference to mounted GameObject</param>
-        public void OnEquipmentMounted(MountLocation location, GameObject mountedObj)
+        /// <param name="mountedObj">Reference to the mounted Mountable</param>
+        public void OnEquipmentMounted(MountLocation location, Mountable mountedObj)
         {
-            if (CurrentTask == UserTask.None)
+            if (CurrentTask == Task.None)
             {
                 Debug.LogError("Trying to mount an item without a task!");
                 return;
@@ -80,12 +91,14 @@ namespace VARLab.TradesElectrical
 
             MountingTask mountingTask = mountingTaskMap[CurrentTask];
             mountingTask.SelectedLocation = location;
-            mountingTask.SelectedMountable = location.MountedItem;
-            mountingTask.MountedObjRef = mountedObj;
+            mountingTask.SelectedMountable = mountedObj;
 
             completedMountingTasks.Add(CurrentTask);
+            MountedObjectMap[mountedObj] = mountingTask;
+
             taskCompleted?.Invoke(CurrentTask);
-            CurrentTask = UserTask.None;
+            CurrentTask = Task.None;
+            isEditingInProgress = false;
         }
 
         /// <summary>
@@ -96,12 +109,46 @@ namespace VARLab.TradesElectrical
             EnableTaskSpecificLocations(CurrentTask);
         }
 
-        private void EnableTaskSpecificLocations(UserTask task)
+        public void OnMountableMove(MountingTask task)
+        {
+            isEditingInProgress = true;
+            mountableUpdated?.Invoke(task.SelectedMountable.Type);
+
+            CurrentTask = task.UserTask;
+            EnableTaskSpecificLocations(CurrentTask);
+
+            task.SelectedLocation.MountedItem = MountableType.None;
+            task.SelectedLocation = null;
+            Destroy(task.SelectedMountable.transform.parent.gameObject);
+
+            SpawnLocationMarkers(task.SelectedMountable.Type);
+        }
+
+        public void OnMountableReplace(MountingTask task)
+        {
+            isEditingInProgress = true;
+            CurrentTask = task.UserTask;
+            showEquipmentSelectionMenu?.Invoke();
+        }
+
+        private void SpawnLocationMarkers(MountableType mountableType)
+        {
+            MountingTask mountingTask = mountingTaskMap[CurrentTask];
+            foreach (MountLocation mountLoc in mountingTask.LocationOptions)
+            {
+                if (mountLoc.MountedItem == MountableType.None)
+                {
+                    mountLoc.SpawnOptionMarker(locationMarker, mountableType);
+                }
+            }
+        }
+
+        private void EnableTaskSpecificLocations(Task task)
         {
             MountingTask mountingTask = mountingTaskMap[task];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                if (mountLoc.MountedItem == Mountable.None)
+                if (mountLoc.MountedItem == MountableType.None)
                 {
                     mountLoc.Enable(true);
                 }

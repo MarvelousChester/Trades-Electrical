@@ -546,7 +546,7 @@ MonoBehaviour:
   - {fileID: 4224846970252542230}
   - {fileID: 1480958370607734826}
   - {fileID: 253731059265085745}
-  correctMountable: 0
+  correctMountableType: 0
   correctLocation: {fileID: 8407333933610992936}
 --- !u!1 &1764337132952072004
 GameObject:
@@ -1504,7 +1504,7 @@ MonoBehaviour:
   - {fileID: 4586973607909627531}
   - {fileID: 7683177388966786680}
   - {fileID: 2736664216324706803}
-  correctMountable: 4
+  correctMountableType: -1
   correctLocation: {fileID: 7683177388966786680}
 --- !u!1 &5864677713979221460
 GameObject:
@@ -2217,7 +2217,7 @@ MonoBehaviour:
   - {fileID: 4224846970252542230}
   - {fileID: 1480958370607734826}
   - {fileID: 253731059265085745}
-  correctMountable: 1
+  correctMountableType: 1
   correctLocation: {fileID: 1549974239180330194}
 --- !u!1 &7850418047688723532
 GameObject:
@@ -2270,7 +2270,7 @@ MonoBehaviour:
   - {fileID: 7874045052751575048}
   - {fileID: 2944329344872210745}
   - {fileID: 4567780589821686543}
-  correctMountable: 7
+  correctMountableType: 7
   correctLocation: {fileID: 458313060993043286}
 --- !u!1 &8790651333470819170
 GameObject:

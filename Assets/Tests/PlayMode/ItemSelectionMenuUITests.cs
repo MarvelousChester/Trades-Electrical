@@ -17,7 +17,7 @@ public class ItemSelectionMenuUITests
     private bool isMenuOpenedEventInvoked = false;
     private bool isMenuClosedEventInvoked = false;
     private bool isCloseButtonPressedEventInvoked = false;
-    private Mountable selectedItem = Mountable.None;
+    private MountableType selectedItem = MountableType.None;
 
     private const string BackButtonName = "BtnBack";
     private const string CloseButtonName = "BtnClose";
@@ -60,7 +60,7 @@ public class ItemSelectionMenuUITests
         isCloseButtonPressedEventInvoked = false;
         uiController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
 
-        selectedItem = Mountable.None;
+        selectedItem = MountableType.None;
         uiController.ItemSelected.AddListener((item) => { selectedItem = item; });
     }
 
@@ -70,7 +70,7 @@ public class ItemSelectionMenuUITests
         isMenuOpenedEventInvoked = false;
         isMenuClosedEventInvoked = false;
         isCloseButtonPressedEventInvoked = false;
-        selectedItem = Mountable.None;
+        selectedItem = MountableType.None;
 
         Object.Destroy(objMenu);
         objMenu = null;
@@ -175,7 +175,7 @@ public class ItemSelectionMenuUITests
     public IEnumerator SelectItemFromOptionsTest()
     {
         yield return OpenSubMenu();
-        Assert.AreEqual(selectedItem, Mountable.None);
+        Assert.AreEqual(selectedItem, MountableType.None);
 
         Button btn2GangBox = rootContainer.Q<Button>(TwoGangBoxButtonName);
         var btn2GangBoxClick = new NavigationSubmitEvent() { target = btn2GangBox };
@@ -184,7 +184,7 @@ public class ItemSelectionMenuUITests
         yield return null;
 
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.AreEqual(selectedItem, Mountable.TwoGangBox);
+        Assert.AreEqual(selectedItem, MountableType.TwoGangBox);
     }
 
     private IEnumerator OpenSubMenu()

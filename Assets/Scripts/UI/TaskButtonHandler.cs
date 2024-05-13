@@ -11,17 +11,17 @@ namespace VARLab.TradesElectrical
         [SerializeField] private Button mountLightBoxTask;
         [SerializeField] private Button mountFanBoxTask;
 
-        private Dictionary<UserTask, Button> buttonMap;
-        private readonly HashSet<UserTask> completedTasks = new();
+        private Dictionary<Task, Button> buttonMap;
+        private readonly HashSet<Task> completedTasks = new();
 
         private void Start()
         {
             buttonMap = new()
             {
-                {UserTask.MountOutletBox, mountOutletBoxTask},
-                {UserTask.MountGangBox, mountGangBoxTask},
-                {UserTask.MountLightBox, mountLightBoxTask},
-                {UserTask.MountFanBox, mountFanBoxTask},
+                {Task.MountOutletBox, mountOutletBoxTask},
+                {Task.MountGangBox, mountGangBoxTask},
+                {Task.MountLightBox, mountLightBoxTask},
+                {Task.MountFanBox, mountFanBoxTask},
             };
 
             foreach (Button button in buttonMap.Values)
@@ -33,7 +33,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by <see cref="TaskHandler.taskCompleted"/>
         /// </summary>
-        public void OnTaskCompletion(UserTask completedTask)
+        public void OnTaskCompletion(Task completedTask)
         {
             completedTasks.Add(completedTask);
         }

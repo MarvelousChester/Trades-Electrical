@@ -1,36 +1,31 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
     public class EquipmentFactory : MonoBehaviour
     {
-        [SerializeField] private GameObject deviceBox;
-        [SerializeField] private GameObject twoGangBox;
-        [SerializeField] private GameObject threeGangBox;
-        [SerializeField] private GameObject fourGangBox;
-        [SerializeField] private GameObject octagonalBox;
-        [SerializeField] private GameObject squareBox;
-        [SerializeField] private GameObject roundBox;
-        [SerializeField] private GameObject fanBox;
-        [SerializeField] private GameObject deviceBoxLowDepth;
-        [SerializeField] private GameObject utilityBox;
+        [SerializeField] private GameObject[] mountablePrefabs;
 
-        public GameObject Spawn(Mountable mountable)
+        private readonly Dictionary<MountableType, GameObject> prefabMap = new();
+
+        private void Start()
         {
-            return mountable switch
+            foreach (GameObject prefabInstance in mountablePrefabs)
             {
-                Mountable.DeviceBox => Instantiate(deviceBox),
-                Mountable.TwoGangBox => Instantiate(twoGangBox),
-                Mountable.ThreeGangBox => Instantiate(threeGangBox),
-                Mountable.FourGangBox => Instantiate(fourGangBox),
-                Mountable.OctagonalBox => Instantiate(octagonalBox),
-                Mountable.SquareBox => Instantiate(squareBox),
-                Mountable.RoundBox => Instantiate(roundBox),
-                Mountable.FanBox => Instantiate(fanBox),
-                Mountable.DeviceBoxLowDepth => Instantiate(deviceBoxLowDepth),
-                Mountable.UtilityBox => Instantiate(utilityBox),
-                _ => null,
-            };
+                Mountable mountable = prefabInstance.GetComponentInChildren<Mountable>();
+                if (mountable == null)
+                {
+                    Debug.LogError($"{prefabInstance.name} is an invalid mountable prefab!");
+                    continue;
+                }
+                prefabMap.Add(mountable.Type, prefabInstance);
+            }
+        }
+
+        public GameObject Spawn(MountableType mountable)
+        {
+            return Instantiate(prefabMap[mountable]);
         }
     }
 }

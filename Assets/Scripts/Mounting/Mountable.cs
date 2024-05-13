@@ -1,18 +1,10 @@
+using UnityEngine;
+
 namespace VARLab.TradesElectrical
 {
-    public enum Mountable
+    public class Mountable : MonoBehaviour
     {
-        None = -1,
-        DeviceBox,
-        TwoGangBox,
-        ThreeGangBox,
-        FourGangBox,
-        OctagonalBox,
-        SquareBox,
-        RoundBox,
-        FanBox,
-        DeviceBoxLowDepth,
-        UtilityBox,
-        OctagonalBracketBox,
+        [field: SerializeField]
+        public MountableType Type { get; private set; }
     }
 }

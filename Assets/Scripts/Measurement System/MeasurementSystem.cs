@@ -39,7 +39,9 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="EquipmentMounter.showMeasurements"/>
+        /// Invoked by:
+        /// <see cref="EquipmentMounter.showMeasurements"/>
+        /// <see cref="EditMountedObject.showMeasurements"/>
         /// </summary>
         /// <param name="markers">Measurement markers to display</param>
         /// <param name="objectCollider">Collider of the mountable object</param>
@@ -75,8 +77,10 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.RedoButtonPressed"/>
+        /// Invoked:
+        /// <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
+        /// <see cref="ConfirmSelectionMenuController.RedoButtonPressed"/>
+        /// <see cref="EditMountedObject.hideEditDialog"/>
         /// </summary>
         public void OnHideMarkers()
         {

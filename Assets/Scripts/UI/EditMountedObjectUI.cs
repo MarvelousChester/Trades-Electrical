@@ -25,6 +25,8 @@ namespace VARLab.TradesElectrical
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
 
         private VisualElement rootElement;
+        private Button btnMove;
+        private Button btnReplace;
 
         private void Start()
         {
@@ -32,6 +34,11 @@ namespace VARLab.TradesElectrical
             Display(false);
         }
 
+        /// <summary>
+        /// Invoked by:
+        /// <see cref="EditMountedObject.StartEditing"/>
+        /// <see cref="EditMountedObject.hideEditDialog"/>
+        /// </summary>
         public void Display(bool display)
         {
             if (display)
@@ -46,14 +53,27 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObject.StartEditing"/>
+        /// </summary>
+        /// <param name="mountingTask">The MountingTask that created the object being edited</param>
+        public void SetTaskText(MountingTask mountingTask)
+        {
+            Label moveText = btnMove.Q<Label>("Text");
+            Label replaceText = btnReplace.Q<Label>("Text");
+
+            moveText.text = $"Move {UIHelper.ToDescription(mountingTask.UserTask)}";
+            replaceText.text = $"Replace {UIHelper.ToDescription(mountingTask.UserTask)}";
+        }
+
         private void InitUI()
         {
             rootElement = GetComponent<UIDocument>().rootVisualElement;
 
-            Button btnMove = rootElement.Q<Button>(MoveButtonName);
+            btnMove = rootElement.Q<Button>(MoveButtonName);
             SetupButton(btnMove, MoveButtonPressed);
 
-            Button btnReplace = rootElement.Q<Button>(ReplaceButtonName);
+            btnReplace = rootElement.Q<Button>(ReplaceButtonName);
             SetupButton(btnReplace, ReplaceButtonPressed);
         }
 

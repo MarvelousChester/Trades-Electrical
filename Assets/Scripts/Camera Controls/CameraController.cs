@@ -37,6 +37,8 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnEquipmentSelected()
         {
+            if (taskHandler.CurrentTask == Task.None) { return; }
+
             if (currentWaypoint.TryGetComponent(out CameraConfigurations configs))
             {
                 CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
@@ -52,7 +54,7 @@ namespace VARLab.TradesElectrical
         public void OnWalkStart(Waypoint destination)
         {
             currentWaypoint = destination;
-            if (taskHandler.CurrentTask != UserTask.None &&
+            if (taskHandler.CurrentTask != Task.None &&
                 currentWaypoint.TryGetComponent(out CameraConfigurations configs))
             {
                 CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];

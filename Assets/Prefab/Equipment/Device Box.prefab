@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3456441826309174873}
   - component: {fileID: 4554523463196512238}
+  - component: {fileID: 4962107638361778710}
   m_Layer: 0
   m_Name: Meshes
   m_TagString: Untagged
@@ -54,6 +55,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.07, y: 0.09, z: 0.08}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4962107638361778710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5004791523896617833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34561501519ce74cbb1ae8ca603d73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Type>k__BackingField: 0
 --- !u!1 &7098076023966509197
 GameObject:
   m_ObjectHideFlags: 0

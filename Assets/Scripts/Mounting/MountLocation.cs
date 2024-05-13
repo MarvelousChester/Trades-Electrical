@@ -8,8 +8,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public MountingSide DefaultMountingSide { get; private set; }
         [SerializeField] private MountProperties[] mountingSideOverrides;
 
-        public Mountable MountedItem { get; set; } = Mountable.None;
-        public Dictionary<Mountable, MountingSide> OverriddenSides { get; private set; } = new();
+        public MountableType MountedItem { get; set; } = MountableType.None;
+        public Dictionary<MountableType, MountingSide> OverriddenSides { get; private set; } = new();
 
         private GameObject markerObj = null;
 
@@ -34,7 +34,7 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        public void SpawnOptionMarker(GameObject markerRef, Mountable selectedMountable)
+        public void SpawnOptionMarker(GameObject markerRef, MountableType selectedMountableType)
         {
             const float OffsetBoost = 0.08f;
 
@@ -43,8 +43,8 @@ namespace VARLab.TradesElectrical
 
             Vector3 offsetSide = Vector3.zero;
             Vector3 offsetFront = Vector3.Scale(colliderHalfSize, transform.forward);
-            MountingSide mountingSide = OverriddenSides.ContainsKey(selectedMountable) ?
-                OverriddenSides[selectedMountable] : DefaultMountingSide;
+            MountingSide mountingSide = OverriddenSides.ContainsKey(selectedMountableType) ?
+                OverriddenSides[selectedMountableType] : DefaultMountingSide;
 
             switch (mountingSide)
             {

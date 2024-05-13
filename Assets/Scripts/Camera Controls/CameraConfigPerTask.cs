@@ -5,10 +5,10 @@ namespace VARLab.TradesElectrical
     [Serializable]
     public struct CameraConfigPerTask
     {
-        public UserTask task;
+        public Task task;
         public CameraSettings cameraSettings;
 
-        public CameraConfigPerTask(UserTask task)
+        public CameraConfigPerTask(Task task)
         {
             this.task = task;
             cameraSettings = new CameraSettings(null, 1f);
