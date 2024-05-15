@@ -1,5 +1,6 @@
 using Cinemachine;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using VARLab.Navigation.PointClick;
 
@@ -12,15 +13,42 @@ namespace VARLab.TradesElectrical
         [SerializeField] private Waypoint startingWaypoint;
         [SerializeField] private Transform defaultLookAtTarget;
 
+        /// <summary>
+        /// Set by:
+        /// <see cref="ConfirmSelectionMenuController.confirmButtonPressed"/>
+        /// <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
+        /// </summary>
+        public bool IsPreviewing
+        {
+            get => isPreviewing;
+            set
+            {
+                isPreviewing = value;
+                foreach (var waypoint in waypoints)
+                {
+                    // Disable waypoints when previewing a mountable
+                    waypoint.Marker.gameObject.SetActive(!isPreviewing);
+                }
+            }
+        }
+
         private PointClickNavigation navHandler;
         private const float DefaultZoomScale = 1f;
         private Waypoint currentWaypoint = null;
         private CinemachineVirtualCamera povCamera;
         private CinemachineRecomposer recomposer;
+        private readonly Dictionary<MountLocation, Waypoint> closestWaypointMap = new();
+        private bool isPreviewing = false;
+        private Waypoint[] waypoints;
+        private MountLocation[] locations;
 
-        private void Awake()
+        private void Start()
         {
             navHandler = GetComponent<PointClickNavigation>();
+
+            waypoints = FindObjectsByType<Waypoint>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            locations = FindObjectsByType<MountLocation>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            SortClosestWaypoints();
 
             currentWaypoint = startingWaypoint;
             Vector3 startingWpPos = startingWaypoint.transform.position;
@@ -35,7 +63,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
         /// </summary>
-        public void OnEquipmentSelected()
+        public void OnPreviewMountLocations()
         {
             if (taskHandler.CurrentTask == Task.None) { return; }
 
@@ -44,6 +72,25 @@ namespace VARLab.TradesElectrical
                 CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
                 navHandler.LookAt(settings.lookAtTarget);
                 StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
+            }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="EquipmentMounter.previewMounting"/>
+        /// </summary>
+        /// <param name="mountLocation">Mounted location</param>
+        public void OnPreviewMountable(MountLocation mountLocation)
+        {
+            IsPreviewing = true;
+            Waypoint closestWp = closestWaypointMap[mountLocation];
+            if (currentWaypoint != closestWp)
+            {
+                navHandler.Walk(closestWp);
+                navHandler.LookAtAfterWalking = mountLocation.transform;
+            }
+            else
+            {
+                navHandler.LookAt(mountLocation.transform);
             }
         }
 
@@ -58,7 +105,10 @@ namespace VARLab.TradesElectrical
                 currentWaypoint.TryGetComponent(out CameraConfigurations configs))
             {
                 CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
-                navHandler.LookAtAfterWalking = settings.lookAtTarget;
+                if (!IsPreviewing)
+                {
+                    navHandler.LookAtAfterWalking = settings.lookAtTarget;
+                }
                 StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
             }
         }
@@ -78,6 +128,22 @@ namespace VARLab.TradesElectrical
         public void ResetCamera()
         {
             StartCoroutine(UpdateZoomSmoothly(DefaultZoomScale));
+        }
+
+        private void SortClosestWaypoints()
+        {
+            SortedList<float, Waypoint> sortedWaypoints = new();
+
+            foreach (MountLocation loc in locations)
+            {
+                foreach (Waypoint waypoint in waypoints)
+                {
+                    float distance = Vector3.Distance(waypoint.transform.position, loc.transform.position);
+                    sortedWaypoints.Add(distance, waypoint);
+                }
+                closestWaypointMap.Add(loc, sortedWaypoints.Values[0]);
+                sortedWaypoints.Clear();
+            }
         }
 
         /// <summary>

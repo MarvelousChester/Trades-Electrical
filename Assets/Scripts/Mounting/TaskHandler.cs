@@ -22,7 +22,6 @@ namespace VARLab.TradesElectrical
 
         private readonly Dictionary<Task, MountingTask> mountingTaskMap = new();
         private readonly HashSet<Task> completedMountingTasks = new();
-
         private bool isEditingInProgress = false;
 
         private void Awake()
@@ -80,8 +79,7 @@ namespace VARLab.TradesElectrical
         /// Invoked by <see cref="EquipmentMounter.mountingFinalized"/>
         /// </summary>
         /// <param name="location">Mounted location</param>
-        /// <param name="mountedObj">Reference to the mounted Mountable</param>
-        public void OnEquipmentMounted(MountLocation location, Mountable mountedObj)
+        public void OnEquipmentMounted(MountLocation location)
         {
             if (CurrentTask == Task.None)
             {
@@ -91,10 +89,10 @@ namespace VARLab.TradesElectrical
 
             MountingTask mountingTask = mountingTaskMap[CurrentTask];
             mountingTask.SelectedLocation = location;
-            mountingTask.SelectedMountable = mountedObj;
+            mountingTask.SelectedMountable = location.MountedItem;
 
             completedMountingTasks.Add(CurrentTask);
-            MountedObjectMap[mountedObj] = mountingTask;
+            MountedObjectMap[location.MountedItem] = mountingTask;
 
             taskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
@@ -117,7 +115,6 @@ namespace VARLab.TradesElectrical
             CurrentTask = task.UserTask;
             EnableTaskSpecificLocations(CurrentTask);
 
-            task.SelectedLocation.MountedItem = MountableType.None;
             task.SelectedLocation = null;
             Destroy(task.SelectedMountable.transform.parent.gameObject);
 
@@ -136,7 +133,7 @@ namespace VARLab.TradesElectrical
             MountingTask mountingTask = mountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                if (mountLoc.MountedItem == MountableType.None)
+                if (!mountLoc.MountedItem)
                 {
                     mountLoc.SpawnOptionMarker(locationMarker, mountableType);
                 }
@@ -148,7 +145,7 @@ namespace VARLab.TradesElectrical
             MountingTask mountingTask = mountingTaskMap[task];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                if (mountLoc.MountedItem == MountableType.None)
+                if (!mountLoc.MountedItem)
                 {
                     mountLoc.Enable(true);
                 }

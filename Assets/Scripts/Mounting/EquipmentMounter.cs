@@ -7,31 +7,24 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private EquipmentFactory factory;
 
-        [SerializeField, Header("Events")]
-        private UnityEvent previewMounting = new();
-
-        [SerializeField]
-        private UnityEvent<MountLocation, Mountable> mountingFinalized = new();
-
-        [SerializeField]
-        private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
+        [SerializeField, Header("Events")] private UnityEvent<MountLocation> previewMounting = new();
+        [SerializeField] private UnityEvent<MountLocation> mountingFinalized = new();
+        [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
 
         /// <summary>
         /// Set by <see cref="TaskHandler.mountableUpdated"/>
         /// </summary>
         public MountableType Mountable { get; set; } = MountableType.None;
-        public MountLocation[] MountLocations { get; private set; }
 
-        private const string LocationMarkerTag = "LocationMarker";
-
+        private MountLocation[] mountLocations;
         private GameObject mountedObj = null;
-        private MountLocation currentMountLoc = null;
+        private MountLocation mountLoc = null;
         // This flag is used to avoid unintentional mouse clicks on location markers when panning
         private Transform currentLocationMarker = null;
 
         private void Awake()
         {
-            MountLocations =
+            mountLocations =
                 FindObjectsByType<MountLocation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             HideAllMountLocations(shouldDestroy: true);
         }
@@ -43,7 +36,7 @@ namespace VARLab.TradesElectrical
             {
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform.CompareTag(LocationMarkerTag))
+                    hit.transform.parent.TryGetComponent(out MountLocation _))
                 {
                     currentLocationMarker = hit.transform;
                 }
@@ -52,12 +45,11 @@ namespace VARLab.TradesElectrical
             {
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform.CompareTag(LocationMarkerTag) &&
-                    hit.transform == currentLocationMarker)
+                    hit.transform == currentLocationMarker &&
+                    hit.transform.parent.TryGetComponent(out MountLocation mountLocation))
                 {
-                    Transform parent = hit.transform.parent;
-                    Collider parentCollider = parent.GetComponent<Collider>();
-                    Mount(Mountable, parentCollider, parent);
+                    mountLoc = mountLocation;
+                    PreviewMountedObject(Mountable, mountLoc);
                 }
 
                 currentLocationMarker = null;
@@ -71,7 +63,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void HideAllMountLocations(bool shouldDestroy)
         {
-            foreach (MountLocation location in MountLocations)
+            foreach (MountLocation location in mountLocations)
             {
                 location.Enable(false);
 
@@ -87,8 +79,8 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountConfirm()
         {
-            currentMountLoc.MountedItem = Mountable;
-            mountingFinalized?.Invoke(currentMountLoc, mountedObj.GetComponentInChildren<Mountable>());
+            mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
+            mountingFinalized?.Invoke(mountLoc);
             HideAllMountLocations(shouldDestroy: true);
         }
 
@@ -97,7 +89,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountRedo()
         {
-            currentMountLoc.MountedItem = MountableType.None;
+            mountLoc.MountedItem = null;
             Destroy(mountedObj);
         }
 
@@ -108,7 +100,6 @@ namespace VARLab.TradesElectrical
         /// <param name="newMountableType">Mountable type that will replace the old mountable</param>
         public void SwapMountedObject(MountingTask task, MountableType newMountableType)
         {
-            task.SelectedLocation.MountedItem = newMountableType;
             Transform oldMountable = task.SelectedMountable.transform.parent;
 
             GameObject newObj = factory.Spawn(newMountableType);
@@ -117,24 +108,21 @@ namespace VARLab.TradesElectrical
             newObj.SetActive(true);
             Destroy(oldMountable.gameObject);
 
-            mountingFinalized?.Invoke(task.SelectedLocation, newObj.GetComponentInChildren<Mountable>());
+            task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
+            mountingFinalized?.Invoke(task.SelectedLocation);
         }
 
-        private void Mount(MountableType mountable, Collider locatorCollider, Transform locatorTransform)
+        private void PreviewMountedObject(MountableType objType, MountLocation location)
         {
-            if (!locatorTransform.TryGetComponent(out currentMountLoc) ||
-                currentMountLoc.MountedItem != MountableType.None)
-            {
-                return;
-            }
+            if (location.MountedItem) { return; }
 
-            MountingSide mountingSide = currentMountLoc.OverriddenSides.ContainsKey(mountable) ?
-                currentMountLoc.OverriddenSides[mountable] : currentMountLoc.DefaultMountingSide;
-
-            Vector3 colliderHalfSize = locatorCollider.bounds.size / 2;
+            Transform locatorTransform = location.transform;
+            Vector3 colliderHalfSize = location.LocationCollider.bounds.size / 2;
             Vector3 offsetSide = Vector3.Scale(colliderHalfSize, locatorTransform.right);
             Vector3 offsetFront = Vector3.Scale(colliderHalfSize, locatorTransform.forward);
 
+            MountingSide mountingSide = location.OverriddenSides.ContainsKey(objType) ?
+                location.OverriddenSides[objType] : location.DefaultMountingSide;
             if (mountingSide == MountingSide.Left)
             {
                 offsetSide = -offsetSide;
@@ -144,8 +132,8 @@ namespace VARLab.TradesElectrical
                 offsetSide = Vector3.zero;
             }
 
-            mountedObj = factory.Spawn(mountable);
-            mountedObj.name = $"{mountable} - {locatorTransform.name}";
+            mountedObj = factory.Spawn(objType);
+            mountedObj.name = $"{objType} - {locatorTransform.name}";
             mountedObj.SetActive(true);
             mountedObj.transform.position = locatorTransform.position + offsetSide + offsetFront;
             mountedObj.transform.forward = locatorTransform.forward;
@@ -156,9 +144,8 @@ namespace VARLab.TradesElectrical
             }
 
             HideAllMountLocations(shouldDestroy: false);
-            previewMounting?.Invoke();
-            showMeasurements?.Invoke(locatorTransform.GetComponent<MeasurementMarkers>(),
-                mountedObj.GetComponentInChildren<Collider>());
+            previewMounting?.Invoke(location);
+            showMeasurements?.Invoke(location.Measurements, mountedObj.GetComponentInChildren<Collider>());
             currentLocationMarker = null;
         }
     }

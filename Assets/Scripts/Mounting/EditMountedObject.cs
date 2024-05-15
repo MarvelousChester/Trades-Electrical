@@ -47,7 +47,7 @@ namespace VARLab.TradesElectrical
                 {
                     MountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable];
                     showMeasurements?.Invoke(
-                        mountingTask.SelectedLocation.GetComponent<MeasurementMarkers>(),
+                        mountingTask.SelectedLocation.Measurements,
                         mountingTask.SelectedMountable.GetComponent<Collider>());
                     StartEditing?.Invoke(mountingTask);
                     currentlyEditingTask = mountingTask;

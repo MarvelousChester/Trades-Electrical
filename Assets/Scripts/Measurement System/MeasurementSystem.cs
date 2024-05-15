@@ -15,9 +15,11 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<MeasurementMarker, Vector3> tooltipPositionMap = new();
         private Renderer objectRenderer = null;
 
-        private void Awake()
+        private void Start()
         {
             lineRendererRef = GetComponentInChildren<LineRenderer>(true);
+            lineRendererRef.startWidth = 0.004f;
+            lineRendererRef.endWidth = 0.004f;
             tooltipRef = GetComponentInChildren<TooltipSimple>(true);
             mainCam = Camera.main;
         }

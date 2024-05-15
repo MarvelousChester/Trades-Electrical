@@ -237,7 +237,7 @@ Transform:
   m_GameObject: {fileID: 2375575434919585597}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.34, y: 2.676, z: -0.097}
+  m_LocalPosition: {x: -1.159, y: 2.338, z: -0.317}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -430,7 +430,7 @@ Transform:
   m_GameObject: {fileID: 4362770897276365101}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.642, y: 2.84, z: 0.896}
+  m_LocalPosition: {x: 0.088, y: 2.697, z: 0.247}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -785,7 +785,7 @@ MonoBehaviour:
     m_InputAxisName: 
     m_InputAxisValue: 0
     m_InvertInput: 0
-    m_MinValue: -70
+    m_MinValue: -90
     m_MaxValue: 60
     m_Wrap: 0
     m_Recentering:
@@ -1070,6 +1070,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8768900279054156341}
   - component: {fileID: 1921896492665680045}
+  - component: {fileID: 5037678963111931470}
+  - component: {fileID: 5086885648221561252}
   m_Layer: 0
   m_Name: Camera Controller
   m_TagString: Untagged
@@ -1104,10 +1106,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  navHandler: {fileID: 650663209859585106}
   taskHandler: {fileID: 0}
   startingWaypoint: {fileID: 3454603207793921871}
   defaultLookAtTarget: {fileID: 4476336084188411632}
+--- !u!114 &5037678963111931470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8934949945531989025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a081f6c0206d3c4a8d89cefca859c45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5086885648221561252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8934949945531989025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lookAtAfterWalking: {fileID: 0}
+  minDistanceToLookAt: 1
+  <CameraRecenteringHeight>k__BackingField: 1.4
+  <WalkStarted>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <WalkCompleted>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <Player>k__BackingField: {fileID: 0}
+  <PovCam>k__BackingField: {fileID: 0}
 --- !u!1 &9020449938916403488
 GameObject:
   m_ObjectHideFlags: 0
@@ -1420,7 +1456,7 @@ MonoBehaviour:
   - task: 2
     cameraSettings:
       lookAtTarget: {fileID: 1444872053522343828}
-      zoomScale: 0.9
+      zoomScale: 0.6
   - task: 3
     cameraSettings:
       lookAtTarget: {fileID: 6150066714974217568}
