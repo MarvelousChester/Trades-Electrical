@@ -13,8 +13,7 @@ namespace VARLab.TradesElectrical
         public Dictionary<MountableType, MountingSide> OverriddenSides { get; private set; } = new();
         public Collider LocationCollider { get; private set; } = null;
         public MeasurementMarkers Measurements { get; private set; } = null;
-
-        private GameObject markerObj = null;
+        public GameObject MarkerObj { get; private set; } = null;
 
         private void Awake()
         {
@@ -34,9 +33,9 @@ namespace VARLab.TradesElectrical
 
         public void DestroyMarker()
         {
-            if (markerObj)
+            if (MarkerObj)
             {
-                Destroy(markerObj);
+                Destroy(MarkerObj);
             }
         }
 
@@ -67,11 +66,10 @@ namespace VARLab.TradesElectrical
                     break;
             }
 
-            markerObj = Instantiate(markerRef);
-            markerObj.name = "Location Marker";
-            markerObj.transform.parent = transform;
-            markerObj.SetActive(true);
-            markerObj.transform.position = transform.position + offsetSide + offsetFront;
+            MarkerObj = Instantiate(markerRef, transform, true);
+            MarkerObj.name = "Location Marker";
+            MarkerObj.SetActive(true);
+            MarkerObj.transform.position = transform.position + offsetSide + offsetFront;
         }
     }
 }

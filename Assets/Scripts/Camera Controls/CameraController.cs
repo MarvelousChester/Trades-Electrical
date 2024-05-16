@@ -61,7 +61,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
+        /// Invoked by <see cref="TaskHandler.previewingMountLocations"/>
         /// </summary>
         public void OnPreviewMountLocations()
         {

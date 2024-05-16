@@ -14,6 +14,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> taskCompleted = new();
         [SerializeField] private UnityEvent<MountableType> mountableUpdated = new();
         [SerializeField] private UnityEvent<MountingTask, MountableType> swapMountable = new();
+        [SerializeField] private UnityEvent previewingMountLocations = new();
 
         public Task CurrentTask { get; private set; } = Task.None;
         // Even though MountingTask also has a reference to the mounted Mountable, this
@@ -46,7 +47,6 @@ namespace VARLab.TradesElectrical
                 return;
             }
             showEquipmentSelectionMenu?.Invoke();
-            EnableTaskSpecificLocations(CurrentTask);
             taskStarted?.Invoke(CurrentTask);
         }
 
@@ -64,7 +64,7 @@ namespace VARLab.TradesElectrical
             }
 
             mountableUpdated?.Invoke(selectedMountableType);
-            SpawnLocationMarkers(selectedMountableType);
+            PreviewMountLocations(selectedMountableType);
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountRedo()
         {
-            EnableTaskSpecificLocations(CurrentTask);
+            PreviewMountLocations();
         }
 
         public void OnMountableMove(MountingTask task)
@@ -113,12 +113,11 @@ namespace VARLab.TradesElectrical
             mountableUpdated?.Invoke(task.SelectedMountable.Type);
 
             CurrentTask = task.UserTask;
-            EnableTaskSpecificLocations(CurrentTask);
 
             task.SelectedLocation = null;
             Destroy(task.SelectedMountable.transform.parent.gameObject);
 
-            SpawnLocationMarkers(task.SelectedMountable.Type);
+            PreviewMountLocations(task.SelectedMountable.Type);
         }
 
         public void OnMountableReplace(MountingTask task)
@@ -128,28 +127,20 @@ namespace VARLab.TradesElectrical
             showEquipmentSelectionMenu?.Invoke();
         }
 
-        private void SpawnLocationMarkers(MountableType mountableType)
+        private void PreviewMountLocations(MountableType mountableType = MountableType.None)
         {
             MountingTask mountingTask = mountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                if (!mountLoc.MountedItem)
+                if (mountLoc.MountedItem) { continue; }
+
+                mountLoc.Enable(true);
+                if (mountableType != MountableType.None && !mountLoc.MarkerObj)
                 {
                     mountLoc.SpawnOptionMarker(locationMarker, mountableType);
                 }
             }
-        }
-
-        private void EnableTaskSpecificLocations(Task task)
-        {
-            MountingTask mountingTask = mountingTaskMap[task];
-            foreach (MountLocation mountLoc in mountingTask.LocationOptions)
-            {
-                if (!mountLoc.MountedItem)
-                {
-                    mountLoc.Enable(true);
-                }
-            }
+            previewingMountLocations?.Invoke();
         }
     }
 }
