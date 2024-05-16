@@ -56,6 +56,7 @@ namespace VARLab.TradesElectrical
                 new(startingWpPos.x, navHandler.Player.transform.position.y, startingWpPos.z);
             navHandler.Player.transform.position = playerPos;
 
+            WebGLCameraSensitivityHack();
             povCamera = navHandler.PovCam;
             recomposer = povCamera.GetComponent<CinemachineRecomposer>();
         }
@@ -166,6 +167,21 @@ namespace VARLab.TradesElectrical
 
                 yield return null;
             }
+        }
+
+        /// <summary>
+        /// TODO: Find a proper way to fix the camera sensitivity
+        /// </summary>
+        private void WebGLCameraSensitivityHack()
+        {
+            CinemachinePOV cmPov = navHandler.PovCam.GetCinemachineComponent<CinemachinePOV>();
+#if UNITY_EDITOR
+            cmPov.m_VerticalAxis.m_MaxSpeed = 450f;
+            cmPov.m_HorizontalAxis.m_MaxSpeed = 450f;
+#else
+            cmPov.m_VerticalAxis.m_MaxSpeed = 150f;
+            cmPov.m_HorizontalAxis.m_MaxSpeed = 150f;
+#endif
         }
     }
 }
