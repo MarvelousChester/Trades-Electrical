@@ -47,6 +47,8 @@ namespace VARLab.TradesElectrical
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
 
+        private Task currentTask = Task.None;
+        
         private void Start()
         {
             InitUI();
@@ -62,11 +64,18 @@ namespace VARLab.TradesElectrical
             else
             {
                 menuClosed?.Invoke();
+                currentTask = Task.None;
             }
 
             rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
             bodyMain.style.display = DisplayStyle.Flex;
             HideSubMenus();
+        }
+
+        public void DisplayMenu(Task task)
+        {
+            DisplayMenu(true);
+            currentTask = task;
         }
 
         private void InitUI()
@@ -147,8 +156,9 @@ namespace VARLab.TradesElectrical
 
         private void HandleButtonClick(string buttonName)
         {
-            string postfix = buttonName[3..]; // Btn + postfix
-            if (Enum.TryParse(postfix, out MountableType item))
+            // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
+            string buttonType = buttonName[3..];
+            if (Enum.TryParse(buttonType, out MountableType item))
             {
                 // Item/equipment option button clicked
                 ItemSelected?.Invoke(item);
@@ -157,7 +167,9 @@ namespace VARLab.TradesElectrical
             else
             {
                 // Item/equipment type button clicked
-                string subMenuName = "Body" + postfix;
+                // Construct the submenu name by clicked button type and current task. This
+                // enables the submenu to only display appropriate options for the current task.
+                string subMenuName = "Body" + buttonType + currentTask;
                 OpenSubMenu(bodySubMenus[subMenuName]);
             }
         }

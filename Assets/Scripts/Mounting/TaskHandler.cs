@@ -9,7 +9,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private GameObject locationMarker;
 
         [Header("Events")]
-        [SerializeField] private UnityEvent showEquipmentSelectionMenu = new();
+        [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> taskStarted = new();
         [SerializeField] private UnityEvent<Task> taskCompleted = new();
         [SerializeField] private UnityEvent<MountableType> mountableUpdated = new();
@@ -46,7 +46,7 @@ namespace VARLab.TradesElectrical
                 Debug.LogWarning($"Task: {CurrentTask} already completed!");
                 return;
             }
-            showEquipmentSelectionMenu?.Invoke();
+            showEquipmentSelectionMenu?.Invoke(CurrentTask);
             taskStarted?.Invoke(CurrentTask);
         }
 
@@ -73,6 +73,7 @@ namespace VARLab.TradesElectrical
         public void OnIncompleteEquipmentSelection()
         {
             CurrentTask = Task.None;
+            isEditingInProgress = false;
         }
 
         /// <summary>
@@ -124,7 +125,7 @@ namespace VARLab.TradesElectrical
         {
             isEditingInProgress = true;
             CurrentTask = task.UserTask;
-            showEquipmentSelectionMenu?.Invoke();
+            showEquipmentSelectionMenu?.Invoke(CurrentTask);
         }
 
         private void PreviewMountLocations(MountableType mountableType = MountableType.None)

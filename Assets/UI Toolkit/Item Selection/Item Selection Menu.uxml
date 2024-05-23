@@ -1,6 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="MainBody" src="project://database/Assets/UI%20Toolkit/Item%20Selection/BodyMain.uxml?fileID=9197481963319205126&amp;guid=d5620e31bb10946428eedd710f36e652&amp;type=3#BodyMain" />
-    <ui:Template name="SubBodyBoxes" src="project://database/Assets/UI%20Toolkit/Item%20Selection/BodySubBoxes.uxml?fileID=9197481963319205126&amp;guid=1d869487ff9cd0c46a007439e9be2faa&amp;type=3#BodySubBoxes" />
+    <ui:Template name="BodySubBoxesGangBox" src="project://database/Assets/UI%20Toolkit/Item%20Selection/BodySubBoxesGangBox.uxml?fileID=9197481963319205126&amp;guid=cbf42085431361d4abcefe370545e392&amp;type=3#BodySubBoxesGangBox" />
+    <ui:Template name="BodySubBoxesOutletBox" src="project://database/Assets/UI%20Toolkit/Item%20Selection/BodySubBoxesOutletBox.uxml?fileID=9197481963319205126&amp;guid=f110e6c093921ff4eae534b4ca72a871&amp;type=3#BodySubBoxesOutletBox" />
+    <ui:Template name="BodySubBoxesFanBox" src="project://database/Assets/UI%20Toolkit/Item%20Selection/BodySubBoxesFanBox.uxml?fileID=9197481963319205126&amp;guid=7b47a76b389dc8a418a2c8fe42867a88&amp;type=3#BodySubBoxesFanBox" />
+    <ui:Template name="BodySubBoxesLightBox" src="project://database/Assets/UI%20Toolkit/Item%20Selection/BodySubBoxesLightBox.uxml?fileID=9197481963319205126&amp;guid=9c333a6f9a558624c8b614a8f2cb7e14&amp;type=3#BodySubBoxesLightBox" />
     <ui:VisualElement name="WindowContainer" style="flex-grow: 1; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.7);">
         <ui:VisualElement name="Window" style="flex-grow: initial; background-color: rgb(0, 0, 0); width: 1180px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-top-left-radius: 10px; border-bottom-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; height: 900px; flex-shrink: initial; position: relative; left: auto; right: auto;">
             <ui:VisualElement name="TopBar" style="flex-grow: 1; background-color: rgba(99, 111, 110, 0); overflow: hidden; opacity: 1; position: absolute; right: auto; bottom: auto; top: 0; width: 100%; height: 48px;">
@@ -15,7 +18,10 @@
                     <ui:Label tabindex="-1" text="Go back" parse-escape-sequences="true" display-tooltip-when-elided="true" style="align-self: auto; flex-direction: column; left: 8px; -unity-font: url(&apos;project://database/Packages/com.varlab.standarduilibrary/Runtime/Fonts/Lato-Regular.ttf?fileID=12800000&amp;guid=876a9438552962342bf2cea71952e2be&amp;type=3#Lato-Regular&apos;); -unity-font-definition: url(&apos;project://database/Packages/com.varlab.standarduilibrary/Runtime/Fonts/Lato-Regular%20SDF.asset?fileID=11400000&amp;guid=12ab6caf9aeda374381504c0d923ca08&amp;type=2#Lato-Regular SDF&apos;); color: rgb(255, 255, 255); -unity-text-align: middle-left; font-size: 18px;" />
                 </ui:VisualElement>
                 <ui:Instance template="MainBody" name="BodyMain" class="body-container main" style="position: relative; left: auto; top: auto; right: auto; bottom: auto; display: flex; flex-grow: 1;" />
-                <ui:Instance template="SubBodyBoxes" name="BodyTypeBoxes" class="body-container sub" style="position: relative; left: auto; top: auto; right: auto; flex-grow: 1; display: flex;" />
+                <ui:Instance template="BodySubBoxesGangBox" name="BodyTypeBoxesMountGangBox" class="sub body-container" />
+                <ui:Instance template="BodySubBoxesOutletBox" name="BodyTypeBoxesMountOutletBox" class="sub body-container" />
+                <ui:Instance template="BodySubBoxesFanBox" name="BodyTypeBoxesMountFanBox" class="sub body-container" />
+                <ui:Instance template="BodySubBoxesLightBox" name="BodyTypeBoxesMountLightBox" class="sub body-container" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
