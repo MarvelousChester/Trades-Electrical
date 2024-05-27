@@ -1,26 +1,28 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 using VARLab.StandardUILibrary;
 
 namespace VARLab.TradesElectrical
 {
     public class MeasurementSystem : MonoBehaviour
     {
-        private LineRenderer lineRendererRef;
-        private TooltipSimple tooltipRef;
+        [SerializeField] private LineRenderer lineRendererRef;
+        [SerializeField] private TooltipSimple tooltipRef;
         private readonly List<LineRenderer> activeLines = new();
+        private readonly List<TooltipSimple> activeTooltips = new();
+        private readonly Dictionary<VisualElement, Vector3> tooltipPositionMap = new();
         private Camera mainCam;
         private bool isImperial = false;
         private bool shouldTooltipsVisible = false;
-        private readonly Dictionary<MeasurementMarker, Vector3> tooltipPositionMap = new();
+        private bool isWallMounted = false;
         private Renderer objectRenderer = null;
+        private Dictionary<MeasurementMarker, Vector3> currentMarkerMap = null;
 
         private void Start()
         {
-            lineRendererRef = GetComponentInChildren<LineRenderer>(true);
-            lineRendererRef.startWidth = 0.004f;
-            lineRendererRef.endWidth = 0.004f;
-            tooltipRef = GetComponentInChildren<TooltipSimple>(true);
+            lineRendererRef.startWidth = 0.005f;
+            lineRendererRef.endWidth = 0.005f;
             mainCam = Camera.main;
         }
 
@@ -28,15 +30,18 @@ namespace VARLab.TradesElectrical
         {
             // This is to hide the mirrored tooltip behind the camera. To learn more about this, read
             // https://forum.unity.com/threads/help-to-understand-worldtoscreenpoint.1252557/#post-7962132
-            if (objectRenderer != null && !objectRenderer.isVisible)
+            if (objectRenderer && !objectRenderer.isVisible)
             {
-                tooltipRef.Hide();
+                foreach (var tooltip in activeTooltips)
+                {
+                    tooltip.Hide();
+                }
                 return;
             }
 
             if (shouldTooltipsVisible)
             {
-                UpdateTooltips();
+                UpdateTooltipPositions();
             }
         }
 
@@ -50,31 +55,36 @@ namespace VARLab.TradesElectrical
         public void OnDisplayMeasurements(MeasurementMarkers markers, Collider objectCollider)
         {
             shouldTooltipsVisible = true;
+            isWallMounted = ParallelVectors(Vector3.up, markers.transform.up);
             objectRenderer = objectCollider.GetComponentInChildren<Renderer>();
 
-            Vector3 objectCenter = objectCollider.transform.position;
+            Vector3 objectCenter = objectCollider.bounds.center;
             // Half-sized bounding box of the object collider
             Vector3 objectHalfSize = objectCollider.bounds.size / 2;
 
-            Dictionary<Vector3, MeasurementMarker> markerMap = markers.GetMarkers();
-            foreach (var kvp in markerMap)
+            currentMarkerMap = markers.GetMarkers();
+            foreach (var kvp in currentMarkerMap)
             {
                 LineRenderer line = Instantiate(lineRendererRef, transform);
                 line.name = "Measurement Marker Line";
                 line.gameObject.SetActive(true);
 
-                Vector3 direction = kvp.Key;
-                MeasurementMarker marker = kvp.Value;
+                Vector3 direction = kvp.Value;
+                MeasurementMarker marker = kvp.Key;
                 float distance = marker.length;
 
                 Vector3 startingOffset = Vector3.Scale(objectHalfSize, direction);
                 line.SetPosition(0, objectCenter + startingOffset);
                 line.SetPosition(1, objectCenter + direction * distance);
-
                 activeLines.Add(line);
 
-                Vector3 tooltipPos = objectCenter + startingOffset;
-                tooltipPositionMap.Add(marker, tooltipPos);
+                TooltipSimple newTooltip = Instantiate(tooltipRef, transform);
+                newTooltip.name = "Measurement Tooltip";
+                VisualElement tooltipRoot = newTooltip.GetComponent<UIDocument>().rootVisualElement;
+                Vector3 tooltipPos = objectCenter + direction * 0.2f;
+                tooltipPositionMap.Add(tooltipRoot, tooltipPos);
+                activeTooltips.Add(newTooltip);
+                UpdateTooltipText(newTooltip, marker, isImperial);
             }
         }
 
@@ -91,36 +101,98 @@ namespace VARLab.TradesElectrical
                 Destroy(line.gameObject);
             }
             activeLines.Clear();
-            tooltipRef.Hide();
+
+            foreach (var tooltip in activeTooltips)
+            {
+                Destroy(tooltip.gameObject);
+            }
+            activeTooltips.Clear();
 
             shouldTooltipsVisible = false;
             tooltipPositionMap.Clear();
+            isWallMounted = false;
             objectRenderer = null;
+            currentMarkerMap = null;
         }
 
         public void ToggleUnits()
         {
             isImperial = !isImperial;
+
+            if (activeTooltips.Count == 0) { return; }
+            int i = 0;
+            foreach (MeasurementMarker marker in currentMarkerMap.Keys)
+            {
+                UpdateTooltipText(activeTooltips[i++], marker, isImperial);
+            }
         }
 
-        private void UpdateTooltips()
+        private void UpdateTooltipText(TooltipSimple tooltip, MeasurementMarker marker, bool isUnitImperial)
         {
+            bool isDisplayValuesEmpty = string.IsNullOrEmpty(marker.displayValueMetric) &&
+                                        string.IsNullOrEmpty(marker.displayValueImperial);
+            string overridenValue = isUnitImperial ? marker.displayValueImperial : marker.displayValueMetric;
+            string displayValue = isDisplayValuesEmpty ? marker.length.ToString() : overridenValue;
+            tooltip.SetLabel($"{displayValue} {marker.displayText}");
+        }
+
+        /// <summary>
+        /// Update the position and alignment (anchor point) of each tooltip
+        /// </summary>
+        private void UpdateTooltipPositions()
+        {
+            // TODO: Adjust margins according to the camera distance and zoom
+            int i = 0;
             foreach (var kvp in tooltipPositionMap)
             {
-                MeasurementMarker marker = kvp.Key;
-                bool isDisplayValuesEmpty = string.IsNullOrEmpty(marker.displayValueMetric) &&
-                    string.IsNullOrEmpty(marker.displayValueImperial);
-                string overridenValue = isImperial ? marker.displayValueImperial : marker.displayValueMetric;
-                string displayValue = isDisplayValuesEmpty ? marker.length.ToString() : overridenValue;
-                // TODO: Find a way to clone multiple tooltips. Currently tooltips are working for a single
-                // measurement line.
-                tooltipRef.SetLabel($"{displayValue} {marker.displayText}");
+                VisualElement tooltipRoot = kvp.Key;
+                VisualElement tooltipBody = tooltipRoot.Q("Tooltip");
+                Vector2 tooltipSize = tooltipRoot.panel.visualTree.layout.size;
 
                 Vector3 tooltipPos = kvp.Value;
                 Vector3 screenPos = mainCam.WorldToScreenPoint(tooltipPos);
-                tooltipRef.Move(new Rect(screenPos.x, screenPos.y, 0.0f, 0.0f), ITooltip.TooltipFloat.Bottom);
-                tooltipRef.Show();
+                Vector2 tooltipScreenPos = TooltipHelper.ConvertToEditorCoordinates(
+                    new Rect(screenPos.x, screenPos.y, 0.0f, 0.0f), tooltipSize, Screen.width, Screen.height);
+
+                Vector3 lineStartPoint = activeLines[i].GetPosition(0);
+                Vector3 startPoint = mainCam.WorldToScreenPoint(lineStartPoint);
+                Vector2 posStart = TooltipHelper.ConvertToEditorCoordinates(
+                        new Rect(startPoint.x, startPoint.y, 0.0f, 0.0f), tooltipSize, Screen.width, Screen.height);
+
+                Vector3 lineEndPoint = activeLines[i].GetPosition(1);
+                Vector3 endPoint = mainCam.WorldToScreenPoint(lineEndPoint);
+                Vector2 posEnd = TooltipHelper.ConvertToEditorCoordinates(
+                        new Rect(endPoint.x, endPoint.y, 0.0f, 0.0f), tooltipSize, Screen.width, Screen.height);
+
+                // Set anchor points according to the horizontal position on screen
+                tooltipBody.style.translate = posStart.x > posEnd.x ?
+                    // end <--------- start (Anchor point at right)
+                    new Translate(Length.Percent(-100), Length.Percent(-50)) :
+                    // start ---------> end (Anchor point at left)
+                    new Translate(0, Length.Percent(-50));
+
+                if (isWallMounted)
+                {
+                    var lineDirection = (lineStartPoint - lineEndPoint).normalized;
+                    tooltipBody.style.translate =
+                        // Check if the tooltip is on Y (up/down) axis
+                        Mathf.Approximately(Mathf.Abs(Vector3.Dot(lineDirection, Vector3.up)), 1f) ?
+                        // Anchor point at center
+                        new Translate(Length.Percent(-50), Length.Percent(-50)) :
+                        // Anchor point at a bit below bottom
+                        new Translate(tooltipBody.style.translate.value.x, Length.Percent(-110));
+                }
+
+                tooltipRoot.transform.position = tooltipScreenPos;
+                activeTooltips[i].Show();
+
+                i++;
             }
+        }
+
+        private static bool ParallelVectors(Vector3 vecA, Vector3 vecB)
+        {
+            return Mathf.Approximately(Vector3.Dot(vecA, vecB), 1.0f);
         }
     }
 }

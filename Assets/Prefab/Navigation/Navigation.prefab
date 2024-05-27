@@ -205,7 +205,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8768900279054156341}
   - {fileID: 6022065626794674614}
   - {fileID: 7433590810851488969}
   - {fileID: 7153248762694986074}
@@ -976,6 +975,7 @@ GameObject:
   - component: {fileID: 6022065626794674614}
   - component: {fileID: 7810971503884083055}
   - component: {fileID: 650663209859585106}
+  - component: {fileID: 8101929180536791014}
   m_Layer: 0
   m_Name: Navigation Handler
   m_TagString: Untagged
@@ -1031,7 +1031,7 @@ MonoBehaviour:
   <WalkStarted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1921896492665680045}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: OnWalkStart
         m_Mode: 0
@@ -1046,7 +1046,7 @@ MonoBehaviour:
   <WalkCompleted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1921896492665680045}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: OnWalkCompleted
         m_Mode: 1
@@ -1060,47 +1060,13 @@ MonoBehaviour:
         m_CallState: 2
   <Player>k__BackingField: {fileID: 1757958930424607811}
   <PovCam>k__BackingField: {fileID: 6460397701966063814}
---- !u!1 &8934949945531989025
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8768900279054156341}
-  - component: {fileID: 1921896492665680045}
-  - component: {fileID: 5037678963111931470}
-  - component: {fileID: 5086885648221561252}
-  m_Layer: 0
-  m_Name: Camera Controller
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &8768900279054156341
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8934949945531989025}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5726171876153490128}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1921896492665680045
+--- !u!114 &8101929180536791014
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8934949945531989025}
+  m_GameObject: {fileID: 8589229441061513094}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
@@ -1109,41 +1075,6 @@ MonoBehaviour:
   taskHandler: {fileID: 0}
   startingWaypoint: {fileID: 3454603207793921871}
   defaultLookAtTarget: {fileID: 4476336084188411632}
---- !u!114 &5037678963111931470
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8934949945531989025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a081f6c0206d3c4a8d89cefca859c45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &5086885648221561252
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8934949945531989025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  lookAtAfterWalking: {fileID: 0}
-  minDistanceToLookAt: 1
-  <CameraRecenteringHeight>k__BackingField: 1.4
-  <WalkStarted>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  <WalkCompleted>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  <Player>k__BackingField: {fileID: 0}
-  <PovCam>k__BackingField: {fileID: 0}
 --- !u!1 &9020449938916403488
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
+    // TODO: Consider converting this to a class since we need to pass references of this.
     [Serializable]
     public struct MeasurementMarker
     {
@@ -38,16 +39,16 @@ namespace VARLab.TradesElectrical
             Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.right * leftMarker.length));
         }
 
-        public Dictionary<Vector3, MeasurementMarker> GetMarkers()
+        public Dictionary<MeasurementMarker, Vector3> GetMarkers()
         {
-            Dictionary<Vector3, MeasurementMarker> markers = new();
+            Dictionary<MeasurementMarker, Vector3> markers = new();
 
-            if (frontMarker.length > 0) { markers.Add(Vector3.forward, frontMarker); }
-            if (backMarker.length > 0) { markers.Add(-Vector3.forward, backMarker); }
-            if (upMarker.length > 0) { markers.Add(Vector3.up, upMarker); }
-            if (downMarker.length > 0) { markers.Add(-Vector3.up, downMarker); }
-            if (rightMarker.length > 0) { markers.Add(Vector3.right, rightMarker); }
-            if (leftMarker.length > 0) { markers.Add(-Vector3.right, leftMarker); }
+            if (frontMarker.length > 0) { markers.Add(frontMarker, Vector3.forward); }
+            if (backMarker.length > 0) { markers.Add(backMarker, -Vector3.forward); }
+            if (upMarker.length > 0) { markers.Add(upMarker,Vector3.up); }
+            if (downMarker.length > 0) { markers.Add(downMarker, -Vector3.up); }
+            if (rightMarker.length > 0) { markers.Add(rightMarker, Vector3.right); }
+            if (leftMarker.length > 0) { markers.Add(leftMarker, -Vector3.right); }
 
             return markers;
         }

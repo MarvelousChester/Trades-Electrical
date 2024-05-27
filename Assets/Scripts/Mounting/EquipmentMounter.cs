@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -145,8 +146,25 @@ namespace VARLab.TradesElectrical
 
             HideAllMountLocations(shouldDestroy: false);
             previewMounting?.Invoke(location);
-            showMeasurements?.Invoke(location.Measurements, mountedObj.GetComponentInChildren<Collider>());
+            ShowMeasurementsAfterColliderEnables(location);
             currentLocationMarker = null;
+        }
+
+        /// <summary>
+        /// Measurement system is using mounted object's collider bounds to draw measurement lines.
+        /// To get bounds, the collider should be active and enabled. However, colliders are not
+        /// immediately become active once the host GameObject become active. Therefore, we are
+        /// giving a bit of time to enable colliders to show measurements.
+        /// </summary>
+        private void ShowMeasurementsAfterColliderEnables(MountLocation location)
+        {
+            StartCoroutine(ShowMeasurementsAfterDelayCoroutine(location));
+        }
+
+        private IEnumerator ShowMeasurementsAfterDelayCoroutine(MountLocation location)
+        {
+            yield return new WaitForSeconds(0.1f);
+            showMeasurements?.Invoke(location.Measurements, mountedObj.GetComponentInChildren<Collider>());
         }
     }
 }

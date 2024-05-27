@@ -613,10 +613,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
   upMarker:
     length: 0
     displayValueMetric: 
@@ -628,10 +628,10 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   leftMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 0.48
+    displayValueMetric: 470mm
+    displayValueImperial: 18"
+    displayText: to doorway
   frontMarker:
     length: 0
     displayValueMetric: 
@@ -1189,10 +1189,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 1.22
-    displayValueMetric: 1220mm
-    displayValueImperial: 48"
-    displayText: above countertop
+    length: 2.08
+    displayValueMetric: 1980mm
+    displayValueImperial: 77"
+    displayText: to floor
   upMarker:
     length: 0
     displayValueMetric: 
@@ -1204,10 +1204,10 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   leftMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 2.44
+    displayValueMetric: 2350mm
+    displayValueImperial: 92"
+    displayText: to wall
   frontMarker:
     length: 0
     displayValueMetric: 
@@ -1354,20 +1354,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
   upMarker:
     length: 0
     displayValueMetric: 
     displayValueImperial: 
     displayText: 
   rightMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 4.48
+    displayValueMetric: 3810mm
+    displayValueImperial: 150"
+    displayText: from rear wall
   leftMarker:
     length: 0
     displayValueMetric: 
@@ -1379,10 +1379,10 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   backMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 1.48
+    displayValueMetric: 1270mm
+    displayValueImperial: 50"
+    displayText: to ext wall
 --- !u!33 &1015980825842618869
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -2031,7 +2031,7 @@ Transform:
   m_GameObject: {fileID: 7302001027303271547}
   serializedVersion: 2
   m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
-  m_LocalPosition: {x: 2.3911, y: 2.9528, z: -0.1847}
+  m_LocalPosition: {x: 2.8915, y: 2.9528, z: -0.587}
   m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2066,20 +2066,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
   upMarker:
     length: 0
     displayValueMetric: 
     displayValueImperial: 
     displayText: 
   rightMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 0.48
+    displayValueMetric: 304mm
+    displayValueImperial: 12"
+    displayText: from rear wall
   leftMarker:
     length: 0
     displayValueMetric: 
@@ -2091,10 +2091,10 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   backMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 0.94
+    displayValueMetric: 812mm
+    displayValueImperial: 32"
+    displayText: to ext wall
 --- !u!33 &7092724737539412313
 MeshFilter:
   m_ObjectHideFlags: 0
