@@ -8,7 +8,9 @@ namespace VARLab.TradesElectrical
 {
     public class ConfirmSelectionMenuController : MonoBehaviour
     {
-
+        [field: SerializeField]
+        public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
+        
         [SerializeField]
         private UnityEvent confirmButtonPressed = new();
         public UnityEvent ConfirmButtonPressed { get => confirmButtonPressed; }
@@ -36,7 +38,6 @@ namespace VARLab.TradesElectrical
         private const string RedoButtonName = "BtnRedo";
         private const string QMarkButtonName = "BtnQMark";
 
-
         private void Start()
         {
             InitUI();
@@ -62,6 +63,7 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
+            MenuInitialized?.Invoke(rootContainer);
             bodyMain = rootContainer.Q<VisualElement>("BodyMain");
             Color yellow = new(1, 0.8f, 0.2f, 1);
             Color darkYellow = new(0.408f, 0.325f, 0.071f, 1);
@@ -103,7 +105,7 @@ namespace VARLab.TradesElectrical
             {
                 QMarkButtonPressed.Invoke();
             };
-
         }
     }
+
 }

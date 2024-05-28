@@ -8,6 +8,9 @@ namespace VARLab.TradesElectrical
     public class EditMountedObjectUI : MonoBehaviour
     {
         [field: SerializeField]
+        public UnityEvent<VisualElement> DialogInitialized { get; private set; } = new();
+
+        [field: SerializeField]
         public UnityEvent DialogOpened { get; private set; } = new();
 
         [field: SerializeField]
@@ -69,6 +72,7 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootElement = GetComponent<UIDocument>().rootVisualElement;
+            DialogInitialized?.Invoke(rootElement);
 
             btnMove = rootElement.Q<Button>(MoveButtonName);
             SetupButton(btnMove, MoveButtonPressed);
