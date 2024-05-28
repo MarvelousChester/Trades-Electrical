@@ -7,6 +7,8 @@ namespace VARLab.TradesElectrical
 {
     public class MeasurementSystem : MonoBehaviour
     {
+        private const float TooltipOffset = 0.15f;
+
         [SerializeField] private LineRenderer lineRendererRef;
         [SerializeField] private TooltipSimple tooltipRef;
         private readonly List<LineRenderer> activeLines = new();
@@ -73,15 +75,15 @@ namespace VARLab.TradesElectrical
                 MeasurementMarker marker = kvp.Key;
                 float distance = marker.length;
 
-                Vector3 startingOffset = Vector3.Scale(objectHalfSize, direction);
-                line.SetPosition(0, objectCenter + startingOffset);
-                line.SetPosition(1, objectCenter + direction * distance);
+                Vector3 startingPoint = objectCenter + Vector3.Scale(objectHalfSize, direction);
+                line.SetPosition(0, startingPoint);
+                line.SetPosition(1, startingPoint + direction * distance);
                 activeLines.Add(line);
 
                 TooltipSimple newTooltip = Instantiate(tooltipRef, transform);
                 newTooltip.name = "Measurement Tooltip";
                 VisualElement tooltipRoot = newTooltip.GetComponent<UIDocument>().rootVisualElement;
-                Vector3 tooltipPos = objectCenter + direction * 0.2f;
+                Vector3 tooltipPos = startingPoint + direction * TooltipOffset;
                 tooltipPositionMap.Add(tooltipRoot, tooltipPos);
                 activeTooltips.Add(newTooltip);
                 UpdateTooltipText(newTooltip, marker, isImperial);
