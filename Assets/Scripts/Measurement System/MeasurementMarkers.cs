@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
-    // TODO: Consider converting this to a class since we need to pass references of this.
     [Serializable]
     public struct MeasurementMarker
     {
@@ -29,28 +28,71 @@ namespace VARLab.TradesElectrical
         private void OnDrawGizmos()
         {
             Collider itemCollider = GetComponentInChildren<Collider>();
-            Vector3 itemCenter = itemCollider.bounds.center;
 
-            Gizmos.DrawLine(itemCenter, itemCenter + (Vector3.forward * frontMarker.length));
-            Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.forward * backMarker.length));
-            Gizmos.DrawLine(itemCenter, itemCenter + (Vector3.up * upMarker.length));
-            Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.up * downMarker.length));
-            Gizmos.DrawLine(itemCenter, itemCenter + (Vector3.right * rightMarker.length));
-            Gizmos.DrawLine(itemCenter, itemCenter + (-Vector3.right * leftMarker.length));
+            if (!Mathf.Approximately(downMarker.length, 0))
+            {
+                DrawLineInEditor(downMarker.length, -Vector3.up, itemCollider.bounds);
+            }
+            if (!Mathf.Approximately(upMarker.length, 0))
+            {
+                DrawLineInEditor(upMarker.length, Vector3.up, itemCollider.bounds);
+            }
+            if (!Mathf.Approximately(frontMarker.length, 0))
+            {
+                DrawLineInEditor(frontMarker.length, Vector3.forward, itemCollider.bounds);
+            }
+            if (!Mathf.Approximately(backMarker.length, 0))
+            {
+                DrawLineInEditor(backMarker.length, -Vector3.forward, itemCollider.bounds);
+            }
+            if (!Mathf.Approximately(rightMarker.length, 0))
+            {
+                DrawLineInEditor(rightMarker.length, Vector3.right, itemCollider.bounds);
+            }
+            if (!Mathf.Approximately(leftMarker.length, 0))
+            {
+                DrawLineInEditor(leftMarker.length, -Vector3.right, itemCollider.bounds);
+            }
         }
 
         public Dictionary<MeasurementMarker, Vector3> GetMarkers()
         {
             Dictionary<MeasurementMarker, Vector3> markers = new();
 
-            if (frontMarker.length > 0) { markers.Add(frontMarker, Vector3.forward); }
-            if (backMarker.length > 0) { markers.Add(backMarker, -Vector3.forward); }
-            if (upMarker.length > 0) { markers.Add(upMarker,Vector3.up); }
-            if (downMarker.length > 0) { markers.Add(downMarker, -Vector3.up); }
-            if (rightMarker.length > 0) { markers.Add(rightMarker, Vector3.right); }
-            if (leftMarker.length > 0) { markers.Add(leftMarker, -Vector3.right); }
+            if (!Mathf.Approximately(downMarker.length, 0))
+            {
+                markers.Add(downMarker, -Vector3.up);
+            }
+            if (!Mathf.Approximately(upMarker.length, 0))
+            {
+                markers.Add(upMarker,Vector3.up);
+            }
+            if (!Mathf.Approximately(frontMarker.length, 0))
+            {
+                markers.Add(frontMarker, Vector3.forward);
+            }
+            if (!Mathf.Approximately(backMarker.length, 0))
+            {
+                markers.Add(backMarker, -Vector3.forward);
+            }
+            if (!Mathf.Approximately(rightMarker.length, 0))
+            {
+                markers.Add(rightMarker, Vector3.right);
+            }
+            if (!Mathf.Approximately(leftMarker.length, 0))
+            {
+                markers.Add(leftMarker, -Vector3.right);
+            }
 
             return markers;
+        }
+
+        private void DrawLineInEditor(float length, Vector3 direction, Bounds bounds)
+        {
+            Vector3 itemCenter = bounds.center;
+            Vector3 objectHalfSize = bounds.size / 2;
+            Vector3 startingPoint = itemCenter + Vector3.Scale(objectHalfSize, direction);
+            Gizmos.DrawLine(startingPoint, startingPoint + (direction * length));
         }
     }
 }

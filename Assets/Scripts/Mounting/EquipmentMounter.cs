@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 namespace VARLab.TradesElectrical
 {
@@ -32,12 +33,14 @@ namespace VARLab.TradesElectrical
 
         private void Update()
         {
+            bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject != null;
             const int LeftMouseButton = 0;
             if (Input.GetMouseButtonDown(LeftMouseButton))
             {
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform.parent.TryGetComponent(out MountLocation _))
+                    hit.transform.parent.TryGetComponent(out MountLocation _) &&
+                    !clickTakenOnUI)
                 {
                     currentLocationMarker = hit.transform;
                 }
@@ -47,7 +50,9 @@ namespace VARLab.TradesElectrical
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
                     hit.transform == currentLocationMarker &&
-                    hit.transform.parent.TryGetComponent(out MountLocation mountLocation))
+                    hit.transform.parent.TryGetComponent(out MountLocation mountLocation) &&
+                    !clickTakenOnUI)
+
                 {
                     mountLoc = mountLocation;
                     PreviewMountedObject(Mountable, mountLoc);

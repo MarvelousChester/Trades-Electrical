@@ -5,6 +5,8 @@ using UnityEngine.UIElements;
 [RequireComponent(typeof(UIDocument))]
 public class ToastMessageUI : MonoBehaviour
 {
+    [field: SerializeField]
+    public UnityEvent<VisualElement> ToastInitialized { get; private set; } = new();
     [field: SerializeField] public UnityEvent ToastOpened { get; private set; } = new();
     [field: SerializeField] public UnityEvent ToastClosed { get; private set; } = new();
 
@@ -15,6 +17,7 @@ public class ToastMessageUI : MonoBehaviour
     private void Start()
     {
         rootElement = GetComponent<UIDocument>().rootVisualElement;
+        ToastInitialized?.Invoke(rootElement);
         msgLabel = rootElement.Q<Label>("Message");
         icon = rootElement.Q<VisualElement>("Icon");
         Display(false);

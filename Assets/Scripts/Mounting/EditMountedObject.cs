@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 namespace VARLab.TradesElectrical
 {
@@ -21,13 +22,15 @@ namespace VARLab.TradesElectrical
 
         private void Update()
         {
+            bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject != null;
             const int LeftMouseButton = 0;
             if (Input.GetMouseButtonDown(LeftMouseButton))
             {
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
                     hit.transform.TryGetComponent(out Mountable mountable) &&
-                    taskHandler.CurrentTask == Task.None)
+                    taskHandler.CurrentTask == Task.None &&
+                    !clickTakenOnUI)
                 {
                     currentMountable = mountable;
                 }
@@ -43,7 +46,8 @@ namespace VARLab.TradesElectrical
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
                     hit.transform.TryGetComponent(out Mountable mountable) &&
                     mountable == currentMountable &&
-                    taskHandler.CurrentTask == Task.None)
+                    taskHandler.CurrentTask == Task.None &&
+                    !clickTakenOnUI)
                 {
                     MountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable];
                     showMeasurements?.Invoke(
