@@ -34,7 +34,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent CloseButtonPressed { get => closeButtonPressed; }
 
         private VisualElement rootContainer;
-        private TemplateContainer bodyMain;
+        private VisualElement bodyMain;
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private TemplateContainer currentSubMenu = null;
 
@@ -68,7 +68,7 @@ namespace VARLab.TradesElectrical
             }
 
             rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
-            bodyMain.style.display = DisplayStyle.Flex;
+            bodyMain.style.display = DisplayStyle.Flex ;
             HideSubMenus();
         }
 
@@ -81,7 +81,7 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            bodyMain = rootContainer.Q<TemplateContainer>("BodyMain");
+            bodyMain = rootContainer.Q<VisualElement>("BodyMain");
             // Setup each sub menu
             rootContainer.Query<TemplateContainer>(className: "sub").ForEach(subMenu =>
             {
@@ -123,7 +123,7 @@ namespace VARLab.TradesElectrical
             backButton.clicked += () => GoBack();
 
             backButtonContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
-            backButtonContainer.style.display = DisplayStyle.None;
+            backButtonContainer.style.display = DisplayStyle.Flex;
 
             // Categorized option buttons events
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
