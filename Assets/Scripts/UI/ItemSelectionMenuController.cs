@@ -45,12 +45,14 @@ namespace VARLab.TradesElectrical
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
-        private readonly Color transparent = new(0, 0, 0, 0);
         private readonly Color TextGrey = new(0.70196f, 0.70196f, 0.70196f);
+        private readonly Color Transparent = new(0.0f, 0.0f, 0.0f, 0.0f);
+
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
 
-        private Dictionary<string, Task> tabOptionsDict = new();
+        private readonly Dictionary<Task, ButtonLabelPair> buttonLabelPairs = new();
+        private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
 
         private Task currentTask = Task.None;
@@ -171,46 +173,41 @@ namespace VARLab.TradesElectrical
                 // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
                 string buttonType = button.name[3..];
 
-                // Construct the label name to query based on button type
+                // Construct the label object to query based on button type
                 string labelName = buttonType + "TabLabel";
-
-                Debug.Log($"labelName: {labelName}");
-
                 Label tabLabel = rootContainer.Q<Label>(labelName);
 
-                // Add tab-button click functionality depending on the current task
+                // Add the current button-label pair
+                buttonLabelPairs.Add(currentTabTask, new() { Button = button, Label = tabLabel });
+
                 button.clicked += () =>
                 {
-                    resetButtons();
+                    // Toggle the UI (new tab ON and the current OFF)
+                    ToggleTabUI(currentTabTask);
+
+                    // Add tab-button click functionality depending on the current task
                     taskHandler.OnMountingTaskClick(Convert.ToInt32(currentTabTask));
                     HandleButtonClick("BtnSubBoxes");
-
-                    // Modify the style of the button and label to show its the selected menu
-                    button.style.borderBottomColor = LightOrange;
-                    button.style.borderBottomWidth = new StyleFloat(9);
-                    tabLabel.style.color = LightOrange; 
                 };
             });
         }
 
-        private void resetButtons()
+        private void ToggleTabUI(Task newTask)
         {
-
-            rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
+            // Only trigger the toggle if there has been a task assigned previously
+            if (currentTask != Task.None)
             {
-                // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
-                string buttonType = button.name[3..];
+                // Toggle the current tab off in the UI
+                buttonLabelPairs[currentTask].Button.style.borderBottomColor = Transparent;
+                buttonLabelPairs[currentTask].Label.style.color = TextGrey;
 
-                // Construct the label name to query based on button type
-                string labelName = buttonType + "TabLabel";
-
-                Debug.Log($"labelName: {labelName}");
-
-                Label tabLabel = rootContainer.Q<Label>(labelName);
-                button.style.borderBottomColor = transparent;
-                tabLabel.style.color = TextGrey;
-            });
+                // Modify the style of the button and label to show its the selected tab
+                buttonLabelPairs[newTask].Button.style.borderBottomColor = LightOrange;
+                buttonLabelPairs[newTask].Button.style.borderBottomWidth = new StyleFloat(9);
+                buttonLabelPairs[newTask].Label.style.color = LightOrange;
+            }
         }
+
         private void HandleButtonClick(string buttonName)
         {
             // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
@@ -257,9 +254,6 @@ namespace VARLab.TradesElectrical
             bodyMain.style.display = DisplayStyle.Flex;
         }
 
-        /// <summary>
-        /// Helper method to populate the tab option dictionaries based on the known Task(s)
-        /// </summary>
         private void PopulateTabOptionDictionary()
         {
             // Iterate through all the available tasks
