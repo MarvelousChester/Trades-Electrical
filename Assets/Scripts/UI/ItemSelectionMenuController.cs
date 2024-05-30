@@ -45,7 +45,8 @@ namespace VARLab.TradesElectrical
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
-
+        private readonly Color transparent = new(0, 0, 0, 0);
+        private readonly Color TextGrey = new(0.70196f, 0.70196f, 0.70196f);
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
 
@@ -180,6 +181,7 @@ namespace VARLab.TradesElectrical
                 // Add tab-button click functionality depending on the current task
                 button.clicked += () =>
                 {
+                    resetButtons();
                     taskHandler.OnMountingTaskClick(Convert.ToInt32(currentTabTask));
                     HandleButtonClick("BtnSubBoxes");
 
@@ -191,6 +193,24 @@ namespace VARLab.TradesElectrical
             });
         }
 
+        private void resetButtons()
+        {
+
+            rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
+            {
+                // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
+                string buttonType = button.name[3..];
+
+                // Construct the label name to query based on button type
+                string labelName = buttonType + "TabLabel";
+
+                Debug.Log($"labelName: {labelName}");
+
+                Label tabLabel = rootContainer.Q<Label>(labelName);
+                button.style.borderBottomColor = transparent;
+                tabLabel.style.color = TextGrey;
+            });
+        }
         private void HandleButtonClick(string buttonName)
         {
             // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
