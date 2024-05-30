@@ -167,8 +167,8 @@ namespace VARLab.TradesElectrical
             else
             {
                 // Item/equipment type button clicked
-                // Construct the submenu name by clicked button type and current task. This
-                // enables the submenu to only display appropriate options for the current task.
+                // Construct the sub menu name by clicked button type and current task. This
+                // enables the sub menu to only display appropriate options for the current task.
                 string subMenuName = "Body" + buttonType + currentTask;
                 OpenSubMenu(bodySubMenus[subMenuName]);
             }
