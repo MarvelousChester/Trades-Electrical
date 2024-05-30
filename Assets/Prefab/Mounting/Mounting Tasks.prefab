@@ -495,171 +495,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &340553905084386193
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1468651120357677347}
-  - component: {fileID: 7821494732600342471}
-  - component: {fileID: 3119796882401490281}
-  - component: {fileID: 8381307706176717403}
-  - component: {fileID: 5986195996472831328}
-  - component: {fileID: 1301624807389605470}
-  m_Layer: 0
-  m_Name: Above Window
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1468651120357677347
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340553905084386193}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
-  m_LocalPosition: {x: 0.3915, y: 2.9521, z: -0.978}
-  m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1559860919299727229}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &7821494732600342471
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340553905084386193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <DefaultMountingSide>k__BackingField: 3
-  mountingSideOverrides:
-  - mountable: 6
-    side: 0
---- !u!114 &3119796882401490281
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340553905084386193}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89ca07bd14aa5e7478287d8a69f23271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
-  upMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  rightMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  leftMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  frontMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  backMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
---- !u!33 &8381307706176717403
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340553905084386193}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &5986195996472831328
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340553905084386193}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: e959c7c8b4d3d8a4d93b4beb38a17e23, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1301624807389605470
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 340553905084386193}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1066099315136951874
 GameObject:
   m_ObjectHideFlags: 0
@@ -928,7 +763,7 @@ GameObject:
   - component: {fileID: 3093478526988519053}
   - component: {fileID: 4577473465080795356}
   m_Layer: 0
-  m_Name: Corner of Vanity
+  m_Name: Inside Entry Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -943,7 +778,7 @@ Transform:
   m_GameObject: {fileID: 2027337043946076548}
   serializedVersion: 2
   m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
-  m_LocalPosition: {x: -3.1082, y: 2.9518, z: 0.828}
+  m_LocalPosition: {x: -3.6086, y: 2.9518, z: 0.763}
   m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -978,10 +813,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
   upMarker:
     length: 0
     displayValueMetric: 
@@ -993,20 +828,20 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   leftMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 1.06
+    displayValueMetric: 1066mm
+    displayValueImperial: 42"
+    displayText: to doorway
   frontMarker:
     length: 0
     displayValueMetric: 
     displayValueImperial: 
     displayText: 
   backMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 2.13
+    displayValueMetric: 2133mm
+    displayValueImperial: 83"
+    displayText: to ext wall
 --- !u!33 &7438024924607060264
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1110,20 +945,19 @@ Transform:
   - {fileID: 1953121022208762129}
   - {fileID: 8057622137653858073}
   - {fileID: 7366282195900862727}
+  - {fileID: 6987733535350898283}
   - {fileID: 477675806918709562}
   - {fileID: 8084682249948234931}
   - {fileID: 9082964539869231158}
   - {fileID: 7254017987028629817}
   - {fileID: 2850178291752780042}
+  - {fileID: 589397814694146410}
   - {fileID: 8904632810895908458}
   - {fileID: 4806072599792873569}
   - {fileID: 7769359172801128294}
   - {fileID: 1151811880309630368}
+  - {fileID: 6066575089683818098}
   - {fileID: 8769826236145398940}
-  - {fileID: 1468651120357677347}
-  - {fileID: 806498794297537671}
-  - {fileID: 589397814694146410}
-  - {fileID: 6987733535350898283}
   m_Father: {fileID: 4389336295918852387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2398661590217443377
@@ -1688,7 +1522,7 @@ GameObject:
   - component: {fileID: 5237839860042271458}
   - component: {fileID: 5250737036862444709}
   m_Layer: 0
-  m_Name: Above and Between Bathtub/Toilet
+  m_Name: Between Tub and Toilet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1703,7 +1537,7 @@ Transform:
   m_GameObject: {fileID: 5864677713979221460}
   serializedVersion: 2
   m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
-  m_LocalPosition: {x: 1.3918, y: 2.9521, z: -0.978}
+  m_LocalPosition: {x: 1.3918, y: 2.9521, z: 0.528}
   m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1738,20 +1572,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
   upMarker:
     length: 0
     displayValueMetric: 
     displayValueImperial: 
     displayText: 
   rightMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 1.88
+    displayValueMetric: 1880mm
+    displayValueImperial: 74"
+    displayText: from rear wall
   leftMarker:
     length: 0
     displayValueMetric: 
@@ -1763,10 +1597,10 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   backMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 1.88
+    displayValueMetric: 1880mm
+    displayValueImperial: 74"
+    displayText: to ext wall
 --- !u!33 &2337937696384805236
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -2183,7 +2017,7 @@ GameObject:
   - component: {fileID: 2318022008286129577}
   - component: {fileID: 1748535768371309198}
   m_Layer: 0
-  m_Name: Center of Room Beside Shower
+  m_Name: Above Shower Stall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2198,7 +2032,7 @@ Transform:
   m_GameObject: {fileID: 6961166983195928746}
   serializedVersion: 2
   m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
-  m_LocalPosition: {x: -0.6083, y: 2.9518, z: 0.828}
+  m_LocalPosition: {x: -1.1085, y: 2.9518, z: 1.726}
   m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2233,10 +2067,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
   upMarker:
     length: 0
     displayValueMetric: 
@@ -2248,15 +2082,15 @@ MonoBehaviour:
     displayValueImperial: 
     displayText: 
   leftMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 0.457
+    displayValueMetric: 457mm
+    displayValueImperial: 18"
+    displayText: shower wall
   frontMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
+    length: 0.508
+    displayValueMetric: 508mm
+    displayValueImperial: 20"
+    displayText: shower wall
   backMarker:
     length: 0
     displayValueMetric: 
@@ -2597,12 +2431,176 @@ MonoBehaviour:
   <UserTask>k__BackingField: 3
   <LocationOptions>k__BackingField:
   - {fileID: 458313060993043286}
-  - {fileID: 7821494732600342471}
-  - {fileID: 7874045052751575048}
   - {fileID: 2944329344872210745}
   - {fileID: 4567780589821686543}
+  - {fileID: 8711624572164915890}
   correctMountableType: 7
   correctLocation: {fileID: 458313060993043286}
+--- !u!1 &7952844923888354430
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6066575089683818098}
+  - component: {fileID: 8711624572164915890}
+  - component: {fileID: 4249689028913850748}
+  - component: {fileID: 4123496370085703262}
+  - component: {fileID: 464839835892935653}
+  - component: {fileID: 6540868597966172301}
+  m_Layer: 0
+  m_Name: Above Bathtub Fan
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6066575089683818098
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952844923888354430}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
+  m_LocalPosition: {x: 2.8915, y: 2.9528, z: -1.008}
+  m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1559860919299727229}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &8711624572164915890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952844923888354430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 6
+    side: 0
+--- !u!114 &4249689028913850748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952844923888354430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89ca07bd14aa5e7478287d8a69f23271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  downMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  upMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  rightMarker:
+    length: 0.355
+    displayValueMetric: 355mm
+    displayValueImperial: 14"
+    displayText: from rear wall
+  leftMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  frontMarker:
+    length: 0
+    displayValueMetric: 
+    displayValueImperial: 
+    displayText: 
+  backMarker:
+    length: 0.355
+    displayValueMetric: 355mm
+    displayValueImperial: 14"
+    displayText: to ext wall
+--- !u!33 &4123496370085703262
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952844923888354430}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &464839835892935653
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952844923888354430}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e959c7c8b4d3d8a4d93b4beb38a17e23, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &6540868597966172301
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7952844923888354430}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8743396204708854757
 GameObject:
   m_ObjectHideFlags: 0
@@ -2754,171 +2752,6 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8743396204708854757}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &8790651333470819170
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 806498794297537671}
-  - component: {fileID: 7874045052751575048}
-  - component: {fileID: 3167449429741198399}
-  - component: {fileID: 5444440142653446668}
-  - component: {fileID: 7166611877588116054}
-  - component: {fileID: 8774937106997288896}
-  m_Layer: 0
-  m_Name: Opposite Window
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &806498794297537671
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8790651333470819170}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
-  m_LocalPosition: {x: 0.8917, y: 2.9528, z: 0.824}
-  m_LocalScale: {x: 0.047, y: 0.11, z: 0.164}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1559860919299727229}
-  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!114 &7874045052751575048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8790651333470819170}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <DefaultMountingSide>k__BackingField: 3
-  mountingSideOverrides:
-  - mountable: 6
-    side: 0
---- !u!114 &3167449429741198399
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8790651333470819170}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89ca07bd14aa5e7478287d8a69f23271, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  downMarker:
-    length: 2.9
-    displayValueMetric: 2500mm
-    displayValueImperial: 98.4"
-    displayText: AFF
-  upMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  rightMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  leftMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  frontMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
-  backMarker:
-    length: 0
-    displayValueMetric: 
-    displayValueImperial: 
-    displayText: 
---- !u!33 &5444440142653446668
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8790651333470819170}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &7166611877588116054
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8790651333470819170}
-  m_Enabled: 0
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: e959c7c8b4d3d8a4d93b4beb38a17e23, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8774937106997288896
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8790651333470819170}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

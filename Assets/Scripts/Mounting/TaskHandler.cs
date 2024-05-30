@@ -38,9 +38,9 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by Task Handler -> Canvas -> Button Container Left button's OnClick events/>
         /// </summary>
-        public void OnMountingTaskClick(Task task)
+        public void OnMountingTaskClick(int taskValue)
         {
-            CurrentTask = task;
+            CurrentTask = (Task)taskValue;
             if (completedMountingTasks.Contains(CurrentTask))
             {
                 Debug.LogWarning($"Task: {CurrentTask} already completed!");
