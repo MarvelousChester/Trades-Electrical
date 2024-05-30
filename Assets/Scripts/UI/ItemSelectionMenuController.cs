@@ -167,11 +167,26 @@ namespace VARLab.TradesElectrical
                 // Fetch the current task based on the button clicked
                 Task currentTabTask = tabOptionsDict[button.name];
 
+                // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
+                string buttonType = button.name[3..];
+
+                // Construct the label name to query based on button type
+                string labelName = buttonType + "TabLabel";
+
+                Debug.Log($"labelName: {labelName}");
+
+                Label tabLabel = rootContainer.Q<Label>(labelName);
+
                 // Add tab-button click functionality depending on the current task
                 button.clicked += () =>
                 {
                     taskHandler.OnMountingTaskClick(Convert.ToInt32(currentTabTask));
                     HandleButtonClick("BtnSubBoxes");
+
+                    // Modify the style of the button and label to show its the selected menu
+                    button.style.borderBottomColor = LightOrange;
+                    button.style.borderBottomWidth = new StyleFloat(9);
+                    tabLabel.style.color = LightOrange; 
                 };
             });
         }
