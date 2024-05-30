@@ -9,6 +9,9 @@ namespace VARLab.TradesElectrical
     public class ItemSelectionMenuController : MonoBehaviour
     {
         [SerializeField]
+        private TaskHandler taskHandler;
+
+        [SerializeField]
         private Sprite backButtonBlack;
         [SerializeField]
         private Sprite backButtonWhite;
@@ -35,7 +38,6 @@ namespace VARLab.TradesElectrical
 
         private VisualElement rootContainer;
         private VisualElement bodyMain;
-        private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private TemplateContainer currentSubMenu = null;
 
         private VisualElement backButtonContainer;
@@ -46,6 +48,9 @@ namespace VARLab.TradesElectrical
 
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
+
+        private Dictionary<string, Task> tabOptionsDict;
+        private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
 
         private Task currentTask = Task.None;
         
@@ -152,6 +157,23 @@ namespace VARLab.TradesElectrical
                     HandleButtonClick(button.name);
                 };
             });
+
+            // Populate tabButton dictionary to be used to assign functionality
+            PopulateTabOptionDictionary();
+
+            // Categorized tab-button events
+            rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
+            {
+                // Fetch the current task based on the button clicked
+                Task currentTabTask = tabOptionsDict[button.name];
+
+                // Add tab-button click functionality depending on the current task
+                button.clicked += () =>
+                {
+                    taskHandler.OnMountingTaskClick(Convert.ToInt32(currentTabTask));
+                    HandleButtonClick("BtnSubBoxes");
+                };
+            });
         }
 
         private void HandleButtonClick(string buttonName)
@@ -176,7 +198,7 @@ namespace VARLab.TradesElectrical
 
         private void OpenSubMenu(TemplateContainer subMenu)
         {
-            bodyMain.style.display = DisplayStyle.None;
+            //bodyMain.style.display = DisplayStyle.None;
             subMenu.style.display = DisplayStyle.Flex;
             backButtonContainer.style.display = DisplayStyle.Flex;
             currentSubMenu = subMenu;
@@ -198,6 +220,20 @@ namespace VARLab.TradesElectrical
             currentSubMenu = null;
             backButtonContainer.style.display = DisplayStyle.None;
             bodyMain.style.display = DisplayStyle.Flex;
+        }
+
+        /// <summary>
+        /// Helper method to populate the tab option dictionaries based on the known Task(s)
+        /// </summary>
+        private void PopulateTabOptionDictionary()
+        {
+            // Iterate through all the available tasks
+            foreach (Task task in Enum.GetValues(typeof(Task)))
+            {
+                // Translate a mount task to a button name and add it to the dictionary for future use
+                string btnName = task.ToString().Replace("Mount", "Btn"); 
+                tabOptionsDict.Add(btnName, task);
+            }
         }
     }
 }
