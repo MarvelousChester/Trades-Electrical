@@ -9,9 +9,6 @@ namespace VARLab.TradesElectrical
     public class ItemSelectionMenuController : MonoBehaviour
     {
         [SerializeField]
-        private TaskHandler taskHandler;
-
-        [SerializeField]
         private Sprite backButtonBlack;
         [SerializeField]
         private Sprite backButtonWhite;
@@ -36,6 +33,8 @@ namespace VARLab.TradesElectrical
         private UnityEvent closeButtonPressed = new();
         public UnityEvent CloseButtonPressed { get => closeButtonPressed; }
 
+        [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
+
         private VisualElement rootContainer;
         private VisualElement bodyMain;
         private TemplateContainer currentSubMenu = null;
@@ -51,7 +50,7 @@ namespace VARLab.TradesElectrical
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
 
-        private readonly Dictionary<Task, ButtonLabelPair> buttonLabelPairs = new();
+        private readonly Dictionary<Task, VisualElement> buttonTabPairs = new();
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
 
@@ -72,6 +71,7 @@ namespace VARLab.TradesElectrical
             else
             {
                 menuClosed?.Invoke();
+                HighlightTab(false, currentTask);
                 currentTask = Task.None;
             }
 
@@ -84,6 +84,13 @@ namespace VARLab.TradesElectrical
         {
             DisplayMenu(true);
             currentTask = task;
+            
+            // Toggle the UI (new tab ON and the current OFF)
+            ToggleTabUI(task);
+
+            // Add tab-button click functionality depending on the current task
+            // TaskSelected?.Invoke(task);
+            HandleButtonClick("BtnSubBoxes");
         }
 
         private void InitUI()
@@ -174,11 +181,11 @@ namespace VARLab.TradesElectrical
                 string buttonType = button.name[3..];
 
                 // Construct the label object to query based on button type
-                string labelName = buttonType + "TabLabel";
-                Label tabLabel = rootContainer.Q<Label>(labelName);
+                string tabName = buttonType + "Tab";
+                VisualElement tab = rootContainer.Q<VisualElement>(tabName);
 
                 // Add the current button-label pair
-                buttonLabelPairs.Add(currentTabTask, new() { Button = button, Label = tabLabel });
+                buttonTabPairs.Add(currentTabTask, tab);
 
                 button.clicked += () =>
                 {
@@ -186,7 +193,7 @@ namespace VARLab.TradesElectrical
                     ToggleTabUI(currentTabTask);
 
                     // Add tab-button click functionality depending on the current task
-                    taskHandler.OnMountingTaskClick(Convert.ToInt32(currentTabTask));
+                    TaskSelected?.Invoke(currentTabTask);
                     HandleButtonClick("BtnSubBoxes");
                 };
             });
@@ -197,14 +204,27 @@ namespace VARLab.TradesElectrical
             // Only trigger the toggle if there has been a task assigned previously
             if (currentTask != Task.None)
             {
-                // Toggle the current tab off in the UI
-                buttonLabelPairs[currentTask].Button.style.borderBottomColor = Transparent;
-                buttonLabelPairs[currentTask].Label.style.color = TextGrey;
+                HighlightTab(false, currentTask);
+                HighlightTab(true, newTask);
+                buttonTabPairs[newTask].Q<Label>().style.color = LightOrange;
+            }
+        }
 
+        private void HighlightTab(bool shouldHighlight, Task task)
+        {
+            if (task == Task.None) { return; }
+            
+            if (shouldHighlight)
+            {
                 // Modify the style of the button and label to show its the selected tab
-                buttonLabelPairs[newTask].Button.style.borderBottomColor = LightOrange;
-                buttonLabelPairs[newTask].Button.style.borderBottomWidth = new StyleFloat(9);
-                buttonLabelPairs[newTask].Label.style.color = LightOrange;
+                buttonTabPairs[task].Q<Button>().style.borderBottomColor = LightOrange;
+                buttonTabPairs[task].Q<Button>().style.borderBottomWidth = new StyleFloat(9);
+            }
+            else
+            {
+                // Toggle the current tab off in the UI
+                buttonTabPairs[task].Q<Button>().style.borderBottomColor = Transparent;
+                buttonTabPairs[task].Q<Label>().style.color = TextGrey;
             }
         }
 
@@ -216,6 +236,7 @@ namespace VARLab.TradesElectrical
             {
                 // Item/equipment option button clicked
                 ItemSelected?.Invoke(item);
+                buttonTabPairs[currentTask].Q<VisualElement>("CheckMark").style.display = DisplayStyle.Flex;
                 DisplayMenu(false);
             }
             else
