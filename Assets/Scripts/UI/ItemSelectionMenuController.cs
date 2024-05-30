@@ -49,7 +49,7 @@ namespace VARLab.TradesElectrical
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
 
-        private Dictionary<string, Task> tabOptionsDict;
+        private Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
 
         private Task currentTask = Task.None;
