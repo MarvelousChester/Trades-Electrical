@@ -189,7 +189,7 @@ namespace VARLab.TradesElectrical
                 subMenuBody.style.display = DisplayStyle.None;
             }
             currentSubMenu = null;
-            backButtonContainer.style.display = DisplayStyle.None;
+           
         }
 
         private void GoBack()
