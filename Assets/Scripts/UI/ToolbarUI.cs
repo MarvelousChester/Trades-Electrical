@@ -87,6 +87,8 @@ namespace VARLab.TradesElectrical
                             ProjectSpecsBtnPressed?.Invoke();
                             highlightBar.style.display = DisplayStyle.Flex;
                         };
+                        // TODO: Enable when integrating project specs UI
+                        btnContainer.Q<Button>().SetEnabled(false);
                         break;
                     case "TaskListBtnContainer":
                         btnContainer.Q<Button>().clicked += () =>
@@ -101,6 +103,8 @@ namespace VARLab.TradesElectrical
                             InspectionResultsBtnPressed?.Invoke();
                             highlightBar.style.display = DisplayStyle.Flex;
                         };
+                        // TODO: Enable when integrating inspection results UI
+                        btnContainer.Q<Button>().SetEnabled(false);
                         break;
                 }
 

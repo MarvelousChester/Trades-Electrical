@@ -24,7 +24,6 @@ namespace VARLab.TradesElectrical
             // check if the target of the event is the background element (because UI events "bubble" through the UI tree, so it could be an event for a different element).
             if (evt.target == elem)
             {
-                UnityEngine.Debug.Log("Enter Element");
                 UiHandler.EnableSceneInteraction(false);
                 withinUI = true;
             }
