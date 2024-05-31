@@ -108,9 +108,12 @@ namespace VARLab.TradesElectrical
             selectAndMountBoxesButton.clicked += () =>
             {
                 SelectAndMountBoxesButtonPressed.Invoke();
+                DisplayMenu(false);
             };
 
             Button runSupplyCableButton = rootContainer.Q<Button>(RunSupplyCableButtonName);
+            // TODO: Enable when integrating this task
+            runSupplyCableButton.Q<Button>().SetEnabled(false);
             runSupplyCableButton.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(runSupplyCableButton, amber);
@@ -124,9 +127,12 @@ namespace VARLab.TradesElectrical
             runSupplyCableButton.clicked += () =>
             {
                 RunSupplyCableButtonPressed.Invoke();
+                DisplayMenu(false);
             };
 
             Button installDevicesButton = rootContainer.Q<Button>(InstallDevicesButtonName);
+            // TODO: Enable when integrating this task
+            installDevicesButton.Q<Button>().SetEnabled(false);
             installDevicesButton.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(installDevicesButton, amber);
@@ -140,6 +146,7 @@ namespace VARLab.TradesElectrical
             installDevicesButton.clicked += () =>
             {
                 InstallDevicesButtonPressed.Invoke();
+                DisplayMenu(false);
             };
         }
     }

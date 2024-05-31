@@ -63,7 +63,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked from <see cref="ItemSelectionMenuController.CloseButtonPressed"/>
+        /// Invoked from <see cref="ItemSelectionMenuController.MenuDiscarded"/>
         /// Invoked from <see cref="ItemSelectionMenuController.MenuOpened"/>
         /// Invoked from <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
         /// </summary>

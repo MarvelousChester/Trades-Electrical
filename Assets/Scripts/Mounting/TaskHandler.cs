@@ -46,7 +46,6 @@ namespace VARLab.TradesElectrical
                 Debug.LogWarning($"Task: {CurrentTask} already completed!");
                 return;
             }
-            showEquipmentSelectionMenu?.Invoke(CurrentTask);
             taskStarted?.Invoke(CurrentTask);
         }
 

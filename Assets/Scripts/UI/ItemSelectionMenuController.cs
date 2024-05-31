@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
@@ -29,9 +30,12 @@ namespace VARLab.TradesElectrical
         private UnityEvent menuClosed = new();
         public UnityEvent MenuClosed { get => menuClosed; }
 
-        [SerializeField]
-        private UnityEvent closeButtonPressed = new();
-        public UnityEvent CloseButtonPressed { get => closeButtonPressed; }
+        [FormerlySerializedAs("closeButtonPressed")] [SerializeField]
+        private UnityEvent menuDiscarded = new();
+        public UnityEvent MenuDiscarded { get => menuDiscarded; }
+
+        [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
 
         [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
 
@@ -53,6 +57,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, VisualElement> buttonTabPairs = new();
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
+        private readonly HashSet<Task> completedTasks = new();
 
         private Task currentTask = Task.None;
         
@@ -67,30 +72,57 @@ namespace VARLab.TradesElectrical
             if (display)
             {
                 menuOpened?.Invoke();
+                rootContainer.style.display = DisplayStyle.Flex;
+                bodyMain.style.display = DisplayStyle.Flex;
+                backButtonContainer.style.display = DisplayStyle.Flex;
+                EnablePendingTaskTabs();
             }
             else
             {
                 menuClosed?.Invoke();
                 HighlightTab(false, currentTask);
                 currentTask = Task.None;
+                rootContainer.style.display = DisplayStyle.None;
             }
 
-            rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
-            bodyMain.style.display = DisplayStyle.Flex ;
             HideSubMenus();
         }
 
         public void DisplayMenu(Task task)
         {
             DisplayMenu(true);
+            backButtonContainer.style.display = DisplayStyle.None;
             currentTask = task;
-            
+
             // Toggle the UI (new tab ON and the current OFF)
             ToggleTabUI(task);
 
             // Add tab-button click functionality depending on the current task
             // TaskSelected?.Invoke(task);
             HandleButtonClick("BtnSubBoxes");
+            OnlyEnableSelectedTab(task);
+        }
+
+        private void OnlyEnableSelectedTab(Task taskToEnable)
+        {
+            foreach (var kvp in buttonTabPairs)
+            {
+                if (kvp.Key != taskToEnable)
+                {
+                    kvp.Value.SetEnabled(false);
+                }
+            }
+        }
+
+        private void EnablePendingTaskTabs()
+        {
+            foreach (var kvp in buttonTabPairs)
+            {
+                Task task = kvp.Key;
+                if (completedTasks.Contains(task)) { continue; }
+                VisualElement tab = kvp.Value;
+                tab.SetEnabled(true);
+            }
         }
 
         private void InitUI()
@@ -119,8 +151,8 @@ namespace VARLab.TradesElectrical
 
             closeButton.clicked += () =>
             {
-                closeButtonPressed?.Invoke();
-                DisplayMenu(false);
+                CloseButtonPressed?.Invoke();
+                DiscardMenu();
             };
 
             // Back button events
@@ -135,7 +167,11 @@ namespace VARLab.TradesElectrical
                 backButton.style.backgroundImage = new StyleBackground(backButtonBlack);
             });
 
-            backButton.clicked += () => GoBack();
+            backButton.clicked += () =>
+            {
+                BackButtonPressed?.Invoke();
+                DiscardMenu();
+            };
 
             backButtonContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
             backButtonContainer.style.display = DisplayStyle.Flex;
@@ -175,7 +211,7 @@ namespace VARLab.TradesElectrical
             rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
             {
                 // Fetch the current task based on the button clicked
-                Task currentTabTask = tabOptionsDict[button.name];
+                Task tabTask = tabOptionsDict[button.name];
 
                 // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
                 string buttonType = button.name[3..];
@@ -185,18 +221,28 @@ namespace VARLab.TradesElectrical
                 VisualElement tab = rootContainer.Q<VisualElement>(tabName);
 
                 // Add the current button-label pair
-                buttonTabPairs.Add(currentTabTask, tab);
+                buttonTabPairs.Add(tabTask, tab);
 
                 button.clicked += () =>
                 {
+                    Task newTask = tabOptionsDict[button.name];
+
                     // Toggle the UI (new tab ON and the current OFF)
-                    ToggleTabUI(currentTabTask);
+                    ToggleTabUI(newTask);
 
                     // Add tab-button click functionality depending on the current task
-                    TaskSelected?.Invoke(currentTabTask);
-                    HandleButtonClick("BtnSubBoxes");
+                    TaskSelected?.Invoke(newTask);
+
+                    string subMenuName = "BodySubBoxes" + newTask;
+                    OpenSubMenu(bodySubMenus[subMenuName]);
                 };
             });
+        }
+
+        private void DiscardMenu()
+        {
+            menuDiscarded?.Invoke();
+            DisplayMenu(false);
         }
 
         private void ToggleTabUI(Task newTask)
@@ -205,26 +251,29 @@ namespace VARLab.TradesElectrical
             if (currentTask != Task.None)
             {
                 HighlightTab(false, currentTask);
-                HighlightTab(true, newTask);
-                buttonTabPairs[newTask].Q<Label>().style.color = LightOrange;
             }
+
+            HighlightTab(true, newTask);
+            currentTask = newTask;
         }
 
         private void HighlightTab(bool shouldHighlight, Task task)
         {
             if (task == Task.None) { return; }
-            
+
+            Button button = buttonTabPairs[task].Q<Button>();
+            VisualElement highlightLine = buttonTabPairs[task].Q<VisualElement>("HighlightLine");
             if (shouldHighlight)
             {
-                // Modify the style of the button and label to show its the selected tab
-                buttonTabPairs[task].Q<Button>().style.borderBottomColor = LightOrange;
-                buttonTabPairs[task].Q<Button>().style.borderBottomWidth = new StyleFloat(9);
+                // Modify the style of the button and highlight line to show its the selected tab
+                button.style.color = LightOrange;
+                highlightLine.style.display = DisplayStyle.Flex;
             }
             else
             {
                 // Toggle the current tab off in the UI
-                buttonTabPairs[task].Q<Button>().style.borderBottomColor = Transparent;
-                buttonTabPairs[task].Q<Label>().style.color = TextGrey;
+                button.style.color = TextGrey;
+                highlightLine.style.display = DisplayStyle.None;
             }
         }
 
@@ -237,6 +286,8 @@ namespace VARLab.TradesElectrical
                 // Item/equipment option button clicked
                 ItemSelected?.Invoke(item);
                 buttonTabPairs[currentTask].Q<VisualElement>("CheckMark").style.display = DisplayStyle.Flex;
+                buttonTabPairs[currentTask].SetEnabled(false);
+                completedTasks.Add(currentTask);
                 DisplayMenu(false);
             }
             else
@@ -251,9 +302,11 @@ namespace VARLab.TradesElectrical
 
         private void OpenSubMenu(TemplateContainer subMenu)
         {
-            //bodyMain.style.display = DisplayStyle.None;
             subMenu.style.display = DisplayStyle.Flex;
-            backButtonContainer.style.display = DisplayStyle.Flex;
+            if (currentSubMenu != null)
+            {
+                currentSubMenu.style.display = DisplayStyle.None;
+            }
             currentSubMenu = subMenu;
         }
 
@@ -265,14 +318,6 @@ namespace VARLab.TradesElectrical
             }
             currentSubMenu = null;
            
-        }
-
-        private void GoBack()
-        {
-            currentSubMenu.style.display = DisplayStyle.None;
-            currentSubMenu = null;
-            backButtonContainer.style.display = DisplayStyle.None;
-            bodyMain.style.display = DisplayStyle.Flex;
         }
 
         private void PopulateTabOptionDictionary()

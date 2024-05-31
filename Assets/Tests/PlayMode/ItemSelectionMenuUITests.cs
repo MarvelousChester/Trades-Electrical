@@ -58,7 +58,7 @@ public class ItemSelectionMenuUITests
         uiController.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
         
         isCloseButtonPressedEventInvoked = false;
-        uiController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
+        uiController.MenuDiscarded.AddListener(() => isCloseButtonPressedEventInvoked = true);
 
         selectedItem = MountableType.None;
         uiController.ItemSelected.AddListener((item) => { selectedItem = item; });
