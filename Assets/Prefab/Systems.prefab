@@ -1415,6 +1415,7 @@ Transform:
   - {fileID: 2172485447136603253}
   - {fileID: 5741285352038775250}
   - {fileID: 8996900935107247766}
+  - {fileID: 1127577906354322345}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4064380466818369359
@@ -1564,6 +1565,86 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &7956447672204452479
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1127577906354322345}
+  - component: {fileID: 961699703329719814}
+  - component: {fileID: 5595143557808674245}
+  m_Layer: 0
+  m_Name: General Contractor Feedback Dialog
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1127577906354322345
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7956447672204452479}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &961699703329719814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7956447672204452479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: f4ba85b296e3e3f469a8cb34d691b65d,
+    type: 3}
+  m_SortingOrder: 0
+--- !u!114 &5595143557808674245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7956447672204452479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961e1e3e8df338044b280386fe8d1047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <MenuInitialized>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  feedbackIconCorrect: {fileID: 2800000, guid: 8c88603dfb3bdd740af3d76b050ac6cb, type: 3}
+  feedbackIconIncorrect: {fileID: 2800000, guid: 7a2dac0bc1bbedc4cab0566034c7ccc2,
+    type: 3}
+  askFeedbackAgainButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  windowCloserButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  menuOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  menuClosed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8287314694768675238
 GameObject:
   m_ObjectHideFlags: 0
