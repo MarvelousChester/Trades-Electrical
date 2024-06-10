@@ -15,6 +15,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<MountableType> mountableUpdated = new();
         [SerializeField] private UnityEvent<MountingTask, MountableType> swapMountable = new();
         [SerializeField] private UnityEvent<MountingTask> previewingMountLocations = new();
+        [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allMountingTasksCompleted = new();
 
@@ -168,6 +169,16 @@ namespace VARLab.TradesElectrical
         private bool HasAllMountingTasksCompleted()
         {
             return completedMountingTasks.Count == mountingTaskMap.Count;
+        }
+
+        public void CompleteAndDisplayFeedback(){
+            foreach (var kvp in mountingTaskMap)
+            {
+                MountingTask mountingTask = kvp.Value;
+                bool isCorrectLocation = mountingTask.SelectedLocation == mountingTask.CorrectLocation;
+                bool isCorrectMountable = mountingTask.SelectedMountable.Type == mountingTask.CorrectMountableType;
+                displaySelectionFeedback?.Invoke(kvp.Key, isCorrectMountable, isCorrectLocation);
+            }
         }
     }
 }

@@ -589,7 +589,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84c8427c41b09974899de59e19d0d198, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  taskHandler: {fileID: 8710167803637243707}
   <StartEditing>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -617,6 +616,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  taskHandler: {fileID: 8710167803637243707}
   <UpdateMoveButtonText>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -1787,7 +1787,20 @@ MonoBehaviour:
       m_Calls: []
   <WindowCloserButtonPressed>k__BackingField:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5595143557808674245}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.GeneralContractorFeedbackController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <MenuOpened>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -1942,6 +1955,22 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: Select one location to preview
+          m_BoolArgument: 1
+        m_CallState: 2
+  displaySelectionFeedback:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5595143557808674245}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.GeneralContractorFeedbackController,
+          VARLab.TradesElectrical
+        m_MethodName: SetFeedback
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
   currentTaskUpdated:
