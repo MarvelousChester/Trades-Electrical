@@ -6,10 +6,16 @@ namespace VARLab.TradesElectrical
 {
     public class EditMountedObject : MonoBehaviour
     {
-        [SerializeField] private TaskHandler taskHandler;
-
         [field: SerializeField, Header("Events")]
         public UnityEvent<MountingTask> StartEditing { get; private set; } = new();
+
+        public bool IsGCFeedbackInvoked { private get; set; } = false;
+
+        [SerializeField] private TaskHandler taskHandler;
+        [field: SerializeField] public UnityEvent<string> UpdateMoveButtonText { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<string> UpdateReplaceButtonText { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<bool> SetEnabledMoveButton { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<bool> SetEnabledReplaceButton { get; private set; } = new();
 
         [SerializeField] private UnityEvent hideEditDialog = new();
         [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
@@ -23,6 +29,7 @@ namespace VARLab.TradesElectrical
         private void Update()
         {
             bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject != null;
+
             const int LeftMouseButton = 0;
             if (Input.GetMouseButtonDown(LeftMouseButton))
             {
@@ -53,8 +60,9 @@ namespace VARLab.TradesElectrical
                     showMeasurements?.Invoke(
                         mountingTask.SelectedLocation.Measurements,
                         mountingTask.SelectedMountable.GetComponent<Collider>());
-                    StartEditing?.Invoke(mountingTask);
                     currentlyEditingTask = mountingTask;
+                    UpdateUI(currentlyEditingTask);
+                    StartEditing?.Invoke(currentlyEditingTask);
                 }
 
                 currentMountable = null;
@@ -67,6 +75,7 @@ namespace VARLab.TradesElectrical
         public void OnEditDialogOpen()
         {
             isDialogUIOpen = true;
+
         }
 
         /// <summary>
@@ -97,6 +106,26 @@ namespace VARLab.TradesElectrical
 
             taskHandler.OnMountableReplace(currentlyEditingTask);
             currentlyEditingTask = null;
+        }
+
+        private void UpdateUI(MountingTask task)
+        {
+            string taskName = UIHelper.ToDescription(task.UserTask);
+            UpdateMoveButtonText?.Invoke($"Move {taskName}");
+            UpdateReplaceButtonText?.Invoke($"Replace {taskName}");
+
+            if (IsGCFeedbackInvoked)
+            {
+                bool isCorrectLocation = task.SelectedLocation == task.CorrectLocation;
+                SetEnabledMoveButton?.Invoke(!isCorrectLocation);
+                bool isCorrectMountable = task.SelectedMountable.Type == task.CorrectMountableType;
+                SetEnabledReplaceButton?.Invoke(!isCorrectMountable);
+            }
+            else
+            {
+                SetEnabledMoveButton?.Invoke(true);
+                SetEnabledReplaceButton?.Invoke(true);
+            }
         }
     }
 }

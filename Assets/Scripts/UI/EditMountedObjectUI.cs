@@ -26,7 +26,8 @@ namespace VARLab.TradesElectrical
         private const string ReplaceButtonName = "BtnReplace";
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f, 1.0f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
-
+        private bool shouldMoveButtonEnabled = true;
+        private bool shouldReplaceButtonEnabled = true;
         private VisualElement rootElement;
         private Button btnMove;
         private Button btnReplace;
@@ -57,16 +58,41 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="EditMountedObject.StartEditing"/>
+        /// Invoked by <see cref="EditMountedObject.UpdateMoveButtonText"/>
         /// </summary>
-        /// <param name="mountingTask">The MountingTask that created the object being edited</param>
-        public void SetTaskText(MountingTask mountingTask)
+        public void SetMoveButtonText(string text)
         {
             Label moveText = btnMove.Q<Label>("Text");
-            Label replaceText = btnReplace.Q<Label>("Text");
+            moveText.text = text;
+        }
 
-            moveText.text = $"Move {UIHelper.ToDescription(mountingTask.UserTask)}";
-            replaceText.text = $"Replace {UIHelper.ToDescription(mountingTask.UserTask)}";
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObject.UpdateReplaceButtonText"/>
+        /// </summary>
+        public void SetReplaceButtonText(string text)
+        {
+            Label replaceText = btnReplace.Q<Label>("Text");
+            replaceText.text = text;
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObject.SetEnabledMoveButton"/>
+        /// </summary>
+        public void SetEnabledMoveButton(bool shouldEnable)
+        {
+            shouldMoveButtonEnabled = shouldEnable;
+            btnMove.SetEnabled(shouldEnable);
+            UpdateButtonColor();
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObject.SetEnabledReplaceButton"/>
+        /// </summary>
+        public void SetEnabledReplaceButton(bool shouldEnable)
+        {
+            shouldReplaceButtonEnabled = shouldEnable;
+            btnReplace.SetEnabled(shouldEnable);
+            UpdateButtonColor();
         }
 
         private void InitUI()
@@ -99,10 +125,7 @@ namespace VARLab.TradesElectrical
 
             button.RegisterCallback<MouseOutEvent>((evt) =>
             {
-                button.style.backgroundColor = Color.black;
-                UIHelper.UpdateBorderColor(button, Color.clear);
-                icon.style.unityBackgroundImageTintColor = Color.white;
-                text.style.color = Color.white;
+                UpdateButtonColor();
             });
 
             button.RegisterCallback<MouseDownEvent>((evt) =>
@@ -121,6 +144,45 @@ namespace VARLab.TradesElectrical
                 text.style.color = LightOrange;
                 clickEvent?.Invoke();
             };
+        }
+
+        private void UpdateButtonColor()
+        {
+            if (!shouldReplaceButtonEnabled)
+            {
+                VisualElement icon = btnReplace.Q<VisualElement>("Icon");
+                Label text = btnReplace.Q<Label>("Text");
+                icon.style.unityBackgroundImageTintColor = Color.grey;
+                text.style.color = Color.grey;
+                UIHelper.UpdateBorderColor(btnReplace, Color.clear);
+            }
+            else
+            {
+                VisualElement icon = btnReplace.Q<VisualElement>("Icon");
+                Label text = btnReplace.Q<Label>("Text");
+                icon.style.unityBackgroundImageTintColor = Color.white;
+                text.style.color = Color.white;
+                UIHelper.UpdateBorderColor(btnReplace, Color.clear);
+                btnReplace.style.backgroundColor = Color.black;
+            }
+
+            if (!shouldMoveButtonEnabled)
+            {
+                VisualElement icon = btnMove.Q<VisualElement>("Icon");
+                Label text = btnMove.Q<Label>("Text");
+                icon.style.unityBackgroundImageTintColor = Color.grey;
+                text.style.color = Color.grey;
+                UIHelper.UpdateBorderColor(btnMove, Color.clear);
+            }
+            else
+            {
+                VisualElement icon = btnMove.Q<VisualElement>("Icon");
+                Label text = btnMove.Q<Label>("Text");
+                icon.style.unityBackgroundImageTintColor = Color.white;
+                text.style.color = Color.white;
+                UIHelper.UpdateBorderColor(btnMove, Color.clear);
+                btnMove.style.backgroundColor = Color.black;
+            }
         }
     }
 }

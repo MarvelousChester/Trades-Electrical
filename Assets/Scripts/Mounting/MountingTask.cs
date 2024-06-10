@@ -14,9 +14,9 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public CinemachineVirtualCamera LocationPreviewCamera { get; private set; }
 
-        [Header("Expected Selections")]
-        [SerializeField] private MountableType correctMountableType;
-        [SerializeField] private MountLocation correctLocation;
+        [field: SerializeField, Header("Expected Selections")]
+        public MountableType CorrectMountableType { get; private set; }
+        [field: SerializeField] public MountLocation CorrectLocation { get; private set; }
 
         public Mountable SelectedMountable { get; set; } = null;
         public MountLocation SelectedLocation { get; set; } = null;
