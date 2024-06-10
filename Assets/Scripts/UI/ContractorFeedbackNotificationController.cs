@@ -20,9 +20,13 @@ namespace VARLab.TradesElectrical
         private void Start()
         {
             InitUI();
-            DisplayMenu(true);
+            DisplayMenu(false);
         }
 
+        /// <summary>
+        /// Invoked by <see cref="TaskHandler.allMountingTasksCompleted"/>
+        /// </summary>
+        /// <param name="display">flag to determine whether the menu should be displayed</param>
         public void DisplayMenu(bool display)
         {
             if (display)

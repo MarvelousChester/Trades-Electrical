@@ -21,6 +21,7 @@ public class ContractorFeedbackNotificationTests
     private const string ConfirmButtonName = "BtnConfirm";
 
     [UnitySetUp]
+    [Category("BuildServer")]
     public IEnumerator Setup()
     {
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
@@ -60,6 +61,7 @@ public class ContractorFeedbackNotificationTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ShowAndHideMenuTest()
     {
         // Pre-act check
@@ -79,6 +81,7 @@ public class ContractorFeedbackNotificationTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ConfirmButtonClicked_ExternalEventTriggered()
     {
         // Pre-arrange check

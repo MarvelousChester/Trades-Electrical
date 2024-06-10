@@ -16,6 +16,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<MountingTask, MountableType> swapMountable = new();
         [SerializeField] private UnityEvent<MountingTask> previewingMountLocations = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
+        [SerializeField] private UnityEvent allMountingTasksCompleted = new();
 
         public Task CurrentTask
         {
@@ -108,6 +109,12 @@ namespace VARLab.TradesElectrical
             taskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
             isEditingInProgress = false;
+
+            // Verify if all mounting tasks have been completed
+            if (HasAllMountingTasksCompleted())
+            {
+                allMountingTasksCompleted?.Invoke();
+            }
         }
 
         /// <summary>
@@ -152,6 +159,15 @@ namespace VARLab.TradesElectrical
                 }
             }
             previewingMountLocations?.Invoke(mountingTask);
+        }
+
+        /// <summary>
+        /// Checks if all mounting tasks have been completed
+        /// </summary>
+        /// <returns>True if the count of completed tasks equals the total number of tasks, false otherwise.</returns>
+        private bool HasAllMountingTasksCompleted()
+        {
+            return completedMountingTasks.Count == mountingTaskMap.Count;
         }
     }
 }

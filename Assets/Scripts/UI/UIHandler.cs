@@ -23,6 +23,10 @@ namespace VARLab.TradesElectrical
 
         }
 
+        /// <summary>
+        /// Invoked by <see cref="ContractorFeedbackNotificationController.MenuInitialized"/>
+        /// </summary>
+        /// <param name="element">the root visual element of the menu initialized</param>
         public void OnMenuInitialize(VisualElement element)
         {
             Blocker.RegisterMouseEnterCallback(element);
