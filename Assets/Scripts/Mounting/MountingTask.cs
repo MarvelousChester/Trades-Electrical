@@ -1,3 +1,4 @@
+using Cinemachine;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -9,6 +10,9 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField]
         public MountLocation[] LocationOptions { get; private set; }
+
+        [field: SerializeField]
+        public CinemachineVirtualCamera LocationPreviewCamera { get; private set; }
 
         [Header("Expected Selections")]
         [SerializeField] private MountableType correctMountableType;

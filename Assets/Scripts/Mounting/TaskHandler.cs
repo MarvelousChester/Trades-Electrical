@@ -14,9 +14,20 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> taskCompleted = new();
         [SerializeField] private UnityEvent<MountableType> mountableUpdated = new();
         [SerializeField] private UnityEvent<MountingTask, MountableType> swapMountable = new();
-        [SerializeField] private UnityEvent previewingMountLocations = new();
+        [SerializeField] private UnityEvent<MountingTask> previewingMountLocations = new();
+        [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
 
-        public Task CurrentTask { get; private set; } = Task.None;
+        public Task CurrentTask
+        {
+            get => currentTask;
+            private set
+            {
+                currentTask = value;
+                currentTaskUpdated?.Invoke(currentTask);
+            }
+        }
+        private Task currentTask = Task.None;
+
         // Even though MountingTask also has a reference to the mounted Mountable, this
         // dictionary is defined for faster access to mounting tasks via Mountable references
         public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
@@ -140,7 +151,7 @@ namespace VARLab.TradesElectrical
                     mountLoc.SpawnOptionMarker(locationMarker, mountableType);
                 }
             }
-            previewingMountLocations?.Invoke();
+            previewingMountLocations?.Invoke(mountingTask);
         }
     }
 }

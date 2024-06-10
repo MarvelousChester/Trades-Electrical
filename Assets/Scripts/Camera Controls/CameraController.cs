@@ -2,6 +2,8 @@ using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
+using VARLab.CORECinema;
 using VARLab.Navigation.PointClick;
 
 namespace VARLab.TradesElectrical
@@ -9,38 +11,40 @@ namespace VARLab.TradesElectrical
     [RequireComponent(typeof(PointClickNavigation))]
     public class CameraController : MonoBehaviour
     {
-        [SerializeField] private TaskHandler taskHandler;
-        [SerializeField] private Waypoint startingWaypoint;
-        [SerializeField] private Transform defaultLookAtTarget;
-
-        /// <summary>
-        /// Set by:
-        /// <see cref="ConfirmSelectionMenuController.confirmButtonPressed"/>
-        /// <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
-        /// </summary>
-        public bool IsPreviewing
+        private enum State
         {
-            get => isPreviewing;
-            set
-            {
-                isPreviewing = value;
-                foreach (var waypoint in waypoints)
-                {
-                    // Disable waypoints when previewing a mountable
-                    waypoint.Marker.gameObject.SetActive(!isPreviewing);
-                }
-            }
+            None,
+            PreviewMountLocation,
+            PreviewMountableFresh,
+            PreviewMountableEdit,
         }
 
-        private PointClickNavigation navHandler;
+        [SerializeField] private Waypoint startingWaypoint;
+        [SerializeField] private Transform defaultLookAtTarget;
+        [field: SerializeField, Header("Events")] public UnityEvent PreviewingMountable { get; private set; } = new();
+
+        /// <summary>
+        /// Set by <see cref="TaskHandler.currentTaskUpdated"/>
+        /// </summary>
+        public Task CurrentTask { private get; set; } = Task.None;
+
         private const float DefaultZoomScale = 1f;
-        private Waypoint currentWaypoint = null;
+
+        private PointClickNavigation navHandler;
+        private Waypoint currentWaypoint;
         private CinemachineVirtualCamera povCamera;
         private CinemachineRecomposer recomposer;
-        private readonly Dictionary<MountLocation, Waypoint> closestWaypointMap = new();
-        private bool isPreviewing = false;
+        private readonly Dictionary<Transform, Waypoint> closestWaypointMap = new();
         private Waypoint[] waypoints;
         private MountLocation[] locations;
+        private MountingTask[] mountingTasks;
+        private CinemachineCameraPriorityManager camPriorityManager;
+        private CinemachineBrain cmBrain;
+        private State currentState = State.None;
+        private MountingTask currentMountingTask;
+        private MountLocation currentMountLocation;
+        private bool isMountableEditing;
+        private bool isZoomAdjusting;
 
         private void Start()
         {
@@ -48,6 +52,7 @@ namespace VARLab.TradesElectrical
 
             waypoints = FindObjectsByType<Waypoint>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             locations = FindObjectsByType<MountLocation>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            mountingTasks = FindObjectsByType<MountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             SortClosestWaypoints();
 
             currentWaypoint = startingWaypoint;
@@ -59,20 +64,38 @@ namespace VARLab.TradesElectrical
             WebGLCameraSensitivityHack();
             povCamera = navHandler.PovCam;
             recomposer = povCamera.GetComponent<CinemachineRecomposer>();
+
+            camPriorityManager = Camera.main.GetComponent<CinemachineCameraPriorityManager>();
+            cmBrain = Camera.main.GetComponent<CinemachineBrain>();
         }
 
         /// <summary>
         /// Invoked by <see cref="TaskHandler.previewingMountLocations"/>
         /// </summary>
-        public void OnPreviewMountLocations()
+        public void OnPreviewMountLocations(MountingTask mountingTask)
         {
-            if (taskHandler.CurrentTask == Task.None) { return; }
+            if (CurrentTask == Task.None) { return; }
+            SetWaypointVisibility(false);
 
-            if (currentWaypoint.TryGetComponent(out CameraConfigurations configs))
+            currentState = State.PreviewMountLocation;
+            currentMountingTask = mountingTask;
+
+            currentWaypoint.TryGetComponent(out CameraConfigurations configs);
+            CameraSettings settings = configs.CameraSettingsMap[CurrentTask];
+            navHandler.LookAtAfterWalking = settings.lookAtTarget;
+
+            CinemachineVirtualCamera locationPreviewCam = mountingTask.LocationPreviewCamera;
+            Waypoint closestWp = closestWaypointMap[locationPreviewCam.transform];
+            if (currentWaypoint != closestWp)
             {
-                CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
+                currentWaypoint = closestWp;
+                camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
+                StartCoroutine(WaitForBlendComplete());
+            }
+            else
+            {
                 navHandler.LookAt(settings.lookAtTarget);
-                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
+                camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
             }
         }
 
@@ -82,16 +105,67 @@ namespace VARLab.TradesElectrical
         /// <param name="mountLocation">Mounted location</param>
         public void OnPreviewMountable(MountLocation mountLocation)
         {
-            IsPreviewing = true;
-            Waypoint closestWp = closestWaypointMap[mountLocation];
+            currentState = State.PreviewMountableFresh;
+            currentMountLocation = mountLocation;
+
+            camPriorityManager.ActivateCamera(povCamera);
+
+            Waypoint closestWp = closestWaypointMap[mountLocation.transform];
             if (currentWaypoint != closestWp)
             {
-                navHandler.Walk(closestWp);
                 navHandler.LookAtAfterWalking = mountLocation.transform;
+                navHandler.Walk(closestWp);
             }
             else
             {
-                navHandler.LookAt(mountLocation.transform);
+                closestWp.TryGetComponent(out CameraConfigurations configs);
+                CameraSettings settings = configs.CameraSettingsMap[currentMountingTask.UserTask];
+                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
+                PreviewingMountable?.Invoke();
+            }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObject.StartEditing"/>
+        /// </summary>
+        public void OnPreviewMountable(MountingTask mountingTask)
+        {
+            if (currentState == State.PreviewMountableEdit) { return; }
+            currentState = State.PreviewMountableEdit;
+            currentMountingTask = mountingTask;
+
+            Waypoint closestWp = closestWaypointMap[mountingTask.SelectedLocation.transform];
+            if (currentWaypoint != closestWp)
+            {
+                navHandler.LookAtAfterWalking = mountingTask.SelectedLocation.transform;
+                navHandler.Walk(closestWp);
+            }
+            else
+            {
+                if (!currentWaypoint.TryGetComponent(out CameraConfigurations configs)) { return; }
+                CameraSettings settings = configs.CameraSettingsMap[mountingTask.UserTask];
+                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
+
+                navHandler.LookAt(mountingTask.SelectedMountable.transform);
+            }
+        }
+
+        /// <summary>
+        /// Invoked by:
+        /// <see cref="ConfirmSelectionMenuController.confirmButtonPressed"/>
+        /// </summary>
+        public void OnPreviewComplete()
+        {
+            SetWaypointVisibility(true);
+            Reset();
+        }
+
+        private void SetWaypointVisibility(bool shouldVisible)
+        {
+            foreach (var waypoint in waypoints)
+            {
+                // Disable waypoints when previewing a mountable
+                waypoint.Marker.gameObject.SetActive(shouldVisible);
             }
         }
 
@@ -102,33 +176,94 @@ namespace VARLab.TradesElectrical
         public void OnWalkStart(Waypoint destination)
         {
             currentWaypoint = destination;
-            if (taskHandler.CurrentTask != Task.None &&
-                currentWaypoint.TryGetComponent(out CameraConfigurations configs))
+
+            CameraSettings settings;
+            settings.zoomScale = 1;
+            currentWaypoint.TryGetComponent(out CameraConfigurations configs);
+            
+            if (currentState == State.PreviewMountLocation)
             {
-                CameraSettings settings = configs.CameraSettingsMap[taskHandler.CurrentTask];
-                if (!IsPreviewing)
-                {
-                    navHandler.LookAtAfterWalking = settings.lookAtTarget;
-                }
-                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
+                camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
             }
+            else if (currentState == State.PreviewMountableFresh)
+            {
+                settings = configs.CameraSettingsMap[CurrentTask];
+            }
+            else if (currentState == State.PreviewMountableEdit)
+            {
+                settings = configs.CameraSettingsMap[currentMountingTask.UserTask];
+            }
+
+            StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
         }
 
         /// <summary>
         /// Invoked by <see cref="PointClickNavigation.WalkCompleted"/>
         /// </summary>
-        public void OnWalkCompleted()
+        /// <param name="destination">Destination waypoint</param>
+        public void OnWalkComplete(Waypoint destination)
         {
-            navHandler.LookAtAfterWalking = null;
+            if (currentState == State.PreviewMountableFresh)
+            {
+                PreviewingMountable?.Invoke();
+            }
+        }
+
+        public void OnCameraActivated(ICinemachineCamera incoming, ICinemachineCamera outgoing)
+        {
+            if (!currentMountingTask || !currentMountLocation) { return; }
+
+            if (povCamera == (CinemachineVirtualCamera)incoming)
+            {
+                navHandler.LookAt(currentMountLocation.transform);
+            }
         }
 
         /// <summary>
         /// Invoked by <see cref="TaskHandler.taskCompleted"/>
-        /// Invoked by <see cref="ItemSelectionMenuController.closeButtonPressed"/>
+        /// Invoked by <see cref="ItemSelectionMenuController.MenuDiscarded"/>
         /// </summary>
-        public void ResetCamera()
+        public void Reset()
         {
             StartCoroutine(UpdateZoomSmoothly(DefaultZoomScale));
+            navHandler.LookAtAfterWalking = null;
+            currentState = State.None;
+            currentMountingTask = null;
+            currentMountLocation = null;
+            isMountableEditing = false;
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObject.hideEditDialog"/>
+        /// </summary>
+        public void OnEditDialogClose()
+        {
+            if (!isMountableEditing)
+            {
+                Reset();
+            }
+        }
+
+        public void OnMountableEdit()
+        {
+            isMountableEditing = true;
+        }
+
+        private void OnBlendComplete()
+        {
+            if (currentState == State.PreviewMountLocation)
+            {
+                Vector3 wpPos = currentWaypoint.transform.position;
+                Vector3 playerPos = new(wpPos.x, navHandler.Player.transform.position.y, wpPos.z);
+                navHandler.Player.Warp(playerPos);
+            }
+        }
+
+        private IEnumerator WaitForBlendComplete()
+        {
+            yield return null;
+            yield return new WaitUntil(() => !cmBrain.IsBlending);
+            OnBlendComplete();
         }
 
         private void SortClosestWaypoints()
@@ -142,7 +277,19 @@ namespace VARLab.TradesElectrical
                     float distance = Vector3.Distance(waypoint.transform.position, loc.transform.position);
                     sortedWaypoints.Add(distance, waypoint);
                 }
-                closestWaypointMap.Add(loc, sortedWaypoints.Values[0]);
+                closestWaypointMap.Add(loc.transform, sortedWaypoints.Values[0]);
+                sortedWaypoints.Clear();
+            }
+            
+            foreach (MountingTask task in mountingTasks)
+            {
+                foreach (Waypoint waypoint in waypoints)
+                {
+                    Vector3 previewCamPosition = task.LocationPreviewCamera.transform.position;
+                    float distance = Vector3.Distance(waypoint.transform.position, previewCamPosition);
+                    sortedWaypoints.Add(distance, waypoint);
+                }
+                closestWaypointMap.Add(task.LocationPreviewCamera.transform, sortedWaypoints.Values[0]);
                 sortedWaypoints.Clear();
             }
         }
@@ -155,18 +302,21 @@ namespace VARLab.TradesElectrical
         /// <returns></returns>
         private IEnumerator UpdateZoomSmoothly(float newZoomScale, float duration = 0.5f)
         {
+            if (isZoomAdjusting) { yield break; }
+
+            isZoomAdjusting = true;
             float elapsedTime = 0f;
             float startZoom = recomposer.m_ZoomScale;
             float endZoom = newZoomScale;
 
-            while (recomposer.m_ZoomScale != endZoom)
+            while (!Mathf.Approximately(recomposer.m_ZoomScale, endZoom))
             {
                 elapsedTime += Time.deltaTime;
                 float percentageCompleted = elapsedTime / duration;
                 recomposer.m_ZoomScale = Mathf.Lerp(startZoom, endZoom, percentageCompleted);
-
                 yield return null;
             }
+            isZoomAdjusting = false;
         }
 
         /// <summary>
