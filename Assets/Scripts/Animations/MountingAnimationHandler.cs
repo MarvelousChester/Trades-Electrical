@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEditor.Animations;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -20,7 +19,7 @@ namespace VARLab.TradesElectrical
         [System.Serializable]
         public class BoxAnimations
         {
-            public AnimatorController MountAnimationController;
+            public RuntimeAnimatorController MountAnimationController;
             public string AnimationTrigger;
             [Tooltip("Mountable types that will use controller")]
             public MountableType[] MountableTypes;
