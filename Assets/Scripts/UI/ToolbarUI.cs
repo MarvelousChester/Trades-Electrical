@@ -68,6 +68,18 @@ namespace VARLab.TradesElectrical
             ToolbarInitialized?.Invoke(rootElement);
         }
 
+        /// <summary>
+        /// Invoked by <see cref="EquipmentMounter.OnMountConfirm"/>
+        ///            <see cref="ItemSelectionMenuController.CloseButtonPressed"/>
+        ///            <see cref="TaskSelectionMenuController.MenuOpened"/>
+        ///            <see cref="TaskSelectionMenuController.CloseButtonPressed"/>
+        /// </summary>
+        public void ToggleTaskListBtn(bool enable)
+        {
+            Button taskListBtn = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+            taskListBtn.SetEnabled(enable);
+        }
+        
         private void SetupOptionButtons(VisualElement root)
         {
             optionButtonArray = root.Query(className: "btn-container").ToList();
