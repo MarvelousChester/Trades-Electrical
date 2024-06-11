@@ -5,6 +5,8 @@ using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
+using Cursor = UnityEngine.UIElements.Cursor;
+
 namespace VARLab.TradesElectrical
 {
     public class ItemSelectionMenuController : MonoBehaviour
@@ -18,6 +20,9 @@ namespace VARLab.TradesElectrical
         private Sprite closeButtonBlack;
         [SerializeField]
         private Sprite closeButtonWhite;
+
+        [SerializeField]
+        private Texture2D blockedCursorTexture;
 
         [field: SerializeField]
         public UnityEvent<MountableType> ItemSelected { get; private set; } = new();
@@ -39,6 +44,8 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
 
+        private Cursor blockedCursor;
+
         private VisualElement rootContainer;
         private VisualElement bodyMain;
         private TemplateContainer currentSubMenu = null;
@@ -55,6 +62,7 @@ namespace VARLab.TradesElectrical
         private const string CloseButtonName = "BtnClose";
 
         private readonly Dictionary<Task, VisualElement> buttonTabPairs = new();
+        private readonly Dictionary<Task, Button> itemsSelectedDict = new();
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private readonly HashSet<Task> completedTasks = new();
@@ -97,8 +105,6 @@ namespace VARLab.TradesElectrical
             // Toggle the UI (new tab ON and the current OFF)
             ToggleTabUI(task);
 
-            // Add tab-button click functionality depending on the current task
-            // TaskSelected?.Invoke(task);
             HandleButtonClick("BtnSubBoxes");
             OnlyEnableSelectedTab(task);
         }
@@ -200,9 +206,16 @@ namespace VARLab.TradesElectrical
                 {
                     button.style.backgroundColor = DarkGrey;
                     UIHelper.UpdateBorderColor(button, LightOrange);
-                    HandleButtonClick(button.name);
+                    HandleButtonClick(button);
                 };
             });
+
+            // One-time setup: Blocked Cursor
+            blockedCursor = new Cursor()
+            {
+                hotspot = new Vector2(16, 16),
+                texture = blockedCursorTexture
+            };
 
             // Populate tabButton dictionary to be used to assign functionality
             PopulateTabOptionDictionary();
@@ -277,10 +290,14 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void HandleButtonClick(string buttonName)
+        /// <summary>
+        /// Button click Handler with a concrete button as param 
+        /// </summary>
+        /// <param name="buttonClicked">the button clicked</param>
+        private void HandleButtonClick(Button buttonClicked)
         {
             // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
-            string buttonType = buttonName[3..];
+            string buttonType = buttonClicked.name[3..];
             if (Enum.TryParse(buttonType, out MountableType item))
             {
                 // Item/equipment option button clicked
@@ -288,16 +305,28 @@ namespace VARLab.TradesElectrical
                 buttonTabPairs[currentTask].Q<VisualElement>("CheckMark").style.display = DisplayStyle.Flex;
                 buttonTabPairs[currentTask].SetEnabled(false);
                 completedTasks.Add(currentTask);
+
+                // Handle the ItemSelection state
+                HandleItemSelectedUI(buttonClicked);
+                
                 DisplayMenu(false);
             }
-            else
-            {
-                // Item/equipment type button clicked
-                // Construct the sub menu name by clicked button type and current task. This
-                // enables the sub menu to only display appropriate options for the current task.
-                string subMenuName = "Body" + buttonType + currentTask;
-                OpenSubMenu(bodySubMenus[subMenuName]);
-            }
+        }
+
+        /// <summary>
+        /// Button click Handler with a string name (concrete button is not necessary)
+        /// </summary>
+        /// <param name="buttonName">the name of the button clicked</param>
+        private void HandleButtonClick(string buttonName)
+        {
+            // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
+            string buttonType = buttonName[3..];
+
+            // Item/equipment type button clicked
+            // Construct the sub menu name by clicked button type and current task. This
+            // enables the sub menu to only display appropriate options for the current task.
+            string subMenuName = "Body" + buttonType + currentTask;
+            OpenSubMenu(bodySubMenus[subMenuName]);
         }
 
         private void OpenSubMenu(TemplateContainer subMenu)
@@ -329,6 +358,32 @@ namespace VARLab.TradesElectrical
                 string btnName = task.ToString().Replace("Mount", "Btn"); 
                 tabOptionsDict.Add(btnName, task);
             }
+        }
+
+        private void HandleItemSelectedUI(Button itemBtn)
+        {
+            // Disable the item selected
+            itemBtn.SetEnabled(false);
+
+            // Set the cursor to blocked
+            SetItemButtonCursor(itemBtn, blockedCursor);
+
+            // Enable the previous item for this task and reset its cursor
+            if (itemsSelectedDict.ContainsKey(currentTask))
+            {
+                itemsSelectedDict[currentTask].SetEnabled(true);
+                SetItemButtonCursor(itemsSelectedDict[currentTask], new Cursor());
+            }
+
+            // Set the current item selected
+            itemsSelectedDict[currentTask] = itemBtn;
+        }
+
+        private void SetItemButtonCursor(Button itemBtn, Cursor cursor)
+        {
+            StyleCursor newStyleCursor = new(cursor);
+            itemBtn.style.cursor = newStyleCursor;
+            itemBtn.Q<VisualElement>("ButtonImage").style.cursor = newStyleCursor;
         }
     }
 }
