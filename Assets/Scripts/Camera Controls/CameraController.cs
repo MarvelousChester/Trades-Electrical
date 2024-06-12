@@ -80,10 +80,7 @@ namespace VARLab.TradesElectrical
             currentState = State.PreviewMountLocation;
             currentMountingTask = mountingTask;
 
-            currentWaypoint.TryGetComponent(out CameraConfigurations configs);
-            CameraSettings settings = configs.CameraSettingsMap[CurrentTask];
-            navHandler.LookAtAfterWalking = settings.lookAtTarget;
-
+            navHandler.LookAtAfterWalking = defaultLookAtTarget;
             CinemachineVirtualCamera locationPreviewCam = mountingTask.LocationPreviewCamera;
             Waypoint closestWp = closestWaypointMap[locationPreviewCam.transform];
             if (currentWaypoint != closestWp)
@@ -94,7 +91,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                navHandler.LookAt(settings.lookAtTarget);
+                navHandler.LookAt(defaultLookAtTarget);
                 camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
             }
         }
@@ -144,7 +141,7 @@ namespace VARLab.TradesElectrical
             {
                 if (!currentWaypoint.TryGetComponent(out CameraConfigurations configs)) { return; }
                 CameraSettings settings = configs.CameraSettingsMap[mountingTask.UserTask];
-                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
+                StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
 
                 navHandler.LookAt(mountingTask.SelectedMountable.transform);
             }
@@ -194,7 +191,7 @@ namespace VARLab.TradesElectrical
                 settings = configs.CameraSettingsMap[currentMountingTask.UserTask];
             }
 
-            StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
+            StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
         }
 
         /// <summary>

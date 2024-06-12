@@ -286,7 +286,7 @@ GameObject:
   - component: {fileID: 4375935115991104160}
   - component: {fileID: 5814026934874449270}
   - component: {fileID: 1757958930424607811}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -648,6 +648,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3469814730946488778}
+  - {fileID: 3504008841023313210}
   - {fileID: 3781046311349150375}
   m_Father: {fileID: 5726171876153490128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -922,7 +923,7 @@ PrefabInstance:
     - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.468
+      value: -17.733
       objectReference: {fileID: 0}
     - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
         type: 3}
@@ -1012,19 +1013,132 @@ MonoBehaviour:
   cameraConfigList:
   - task: 0
     cameraSettings:
-      lookAtTarget: {fileID: 7326815606010772408}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.7
   - task: 1
     cameraSettings:
-      lookAtTarget: {fileID: 7326815606010772408}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.7
   - task: 2
     cameraSettings:
-      lookAtTarget: {fileID: 8258794289650066778}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.6
   - task: 3
     cameraSettings:
-      lookAtTarget: {fileID: 3795340678003476989}
+      lookAtTarget: {fileID: 0}
+      zoomScale: 0.7
+--- !u!1001 &8107133941503394118
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7153248762694986074}
+    m_Modifications:
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.935
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.069
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -17.993
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5292154958870716016, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      propertyPath: m_Name
+      value: Waypoint Center
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5292154958870716016, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6709320741762311434}
+  m_SourcePrefab: {fileID: 100100000, guid: f19fdfd60572edf418ca9d84f5eca1e8, type: 3}
+--- !u!4 &3504008841023313210 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+    type: 3}
+  m_PrefabInstance: {fileID: 8107133941503394118}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4175911870560804662 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5292154958870716016, guid: f19fdfd60572edf418ca9d84f5eca1e8,
+    type: 3}
+  m_PrefabInstance: {fileID: 8107133941503394118}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6709320741762311434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4175911870560804662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c8414a12df816b4da432a0bd7368d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cameraConfigList:
+  - task: 0
+    cameraSettings:
+      lookAtTarget: {fileID: 0}
+      zoomScale: 0.7
+  - task: 1
+    cameraSettings:
+      lookAtTarget: {fileID: 0}
+      zoomScale: 0.7
+  - task: 2
+    cameraSettings:
+      lookAtTarget: {fileID: 0}
+      zoomScale: 0.6
+  - task: 3
+    cameraSettings:
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.7
 --- !u!1001 &8384039710675384027
 PrefabInstance:
@@ -1047,7 +1161,7 @@ PrefabInstance:
     - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -17.692
+      value: -18.149
       objectReference: {fileID: 0}
     - target: {fileID: 4621518006472103036, guid: f19fdfd60572edf418ca9d84f5eca1e8,
         type: 3}
@@ -1125,17 +1239,17 @@ MonoBehaviour:
   cameraConfigList:
   - task: 0
     cameraSettings:
-      lookAtTarget: {fileID: 5421555088226208708}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.7
   - task: 1
     cameraSettings:
-      lookAtTarget: {fileID: 5421555088226208708}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.7
   - task: 2
     cameraSettings:
-      lookAtTarget: {fileID: 1444872053522343828}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.6
   - task: 3
     cameraSettings:
-      lookAtTarget: {fileID: 6150066714974217568}
+      lookAtTarget: {fileID: 0}
       zoomScale: 0.6
