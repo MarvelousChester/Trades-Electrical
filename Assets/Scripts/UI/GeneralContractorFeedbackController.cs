@@ -34,7 +34,7 @@ namespace VARLab.TradesElectrical
 
         private const string AskFeedbackAgainButtonName = "AskAgainBtn";
         private const string AskFeedbackAgainLabelName = "AskAgainLabel";
-        private const string WindowCloserButtonName = "WindowCloserBtn";
+        private const string WindowCloserButtonName = "BtnWindowCloser";
 
         private void Start()
         {

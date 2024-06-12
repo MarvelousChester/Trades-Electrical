@@ -10,12 +10,15 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent ConfirmButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent IconButtonPressed { get; private set; } = new();
 
         // UI Toolkit Elements to be queried
         private VisualElement rootContainer;
         private VisualElement textBody;
 
         private const string ConfirmButtonName = "BtnConfirm";
+        private const string IconButtonName = "BtnCircle";
+        private const string GreenBoxName = "NotificationContainer";
 
         private void Start()
         {
@@ -57,6 +60,20 @@ namespace VARLab.TradesElectrical
                 ConfirmButtonPressed?.Invoke();
                 DisplayMenu(false);
             };
+
+            Button btnCircle = rootContainer.Q<Button>(IconButtonName);
+
+            btnCircle.clicked += () =>
+            {
+                // Invoke the IconButtonPressed event
+                IconButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+        }
+
+        public void HideGreenBox(){
+            VisualElement greenBox = rootContainer.Q<VisualElement>(GreenBoxName);
+            greenBox.style.visibility = Visibility.Hidden;
         }
     }
 }
