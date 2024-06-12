@@ -126,6 +126,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1392282224737731553}
+  - component: {fileID: 1978011986978379537}
   m_Layer: 0
   m_Name: bone_Outside_BotLeft
   m_TagString: Untagged
@@ -148,6 +149,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &1978011986978379537
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690768489912314119}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.5, y: -0.031749934, z: -0.031750016}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 6993658299079446506}
+    weight: 1
 --- !u!1 &2055321283393676696
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,6 +209,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6445084752549098681}
+  - component: {fileID: 537148390654720108}
   m_Layer: 0
   m_Name: bone_Inside_TopRight
   m_TagString: Untagged
@@ -210,6 +232,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &537148390654720108
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2237102354934346235}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.5, y: 0.96825004, z: 0.031750016}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 176259720593723897}
+    weight: 1
 --- !u!1 &2519024942848598862
 GameObject:
   m_ObjectHideFlags: 0
@@ -250,6 +292,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4799574593527568976}
+  - component: {fileID: 3473102798649907242}
   m_Layer: 0
   m_Name: bone_Outside_BotRight
   m_TagString: Untagged
@@ -272,6 +315,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &3473102798649907242
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2973971146548167358}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.49999997, y: -0.031749994, z: -0.031749986}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 2457399674161175757}
+    weight: 1
 --- !u!1 &3470375945979691645
 GameObject:
   m_ObjectHideFlags: 0
@@ -281,6 +344,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8765520768935084335}
+  - component: {fileID: 2236332209948413653}
   m_Layer: 0
   m_Name: bone_Inside_BotLeft
   m_TagString: Untagged
@@ -297,12 +361,32 @@ Transform:
   m_GameObject: {fileID: 3470375945979691645}
   serializedVersion: 2
   m_LocalRotation: {x: 0.23486319, y: -0.66696274, z: 0.66696274, w: -0.23486319}
-  m_LocalPosition: {x: 0.5, y: -0.031749934, z: 0.031749986}
+  m_LocalPosition: {x: 0.5, y: -0.031749923, z: 0.031749975}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &2236332209948413653
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3470375945979691645}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.5, y: -0.031749934, z: 0.031749986}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 1545427326348706275}
+    weight: 1
 --- !u!1 &3837503289666027799
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,6 +396,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8454697763909389730}
+  - component: {fileID: 8765099165125427527}
   m_Layer: 0
   m_Name: bone_Inside_MiddleLeft
   m_TagString: Untagged
@@ -334,6 +419,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &8765099165125427527
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3837503289666027799}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.49999997, y: 0.46825, z: 0.031749986}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 4179383774725974287}
+    weight: 1
 --- !u!1 &4113373370720755502
 GameObject:
   m_ObjectHideFlags: 0
@@ -665,6 +770,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2754182698198363615}
+  - component: {fileID: 1511096039458117446}
   m_Layer: 0
   m_Name: bone_Outside_MiddleLeft
   m_TagString: Untagged
@@ -687,6 +793,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &1511096039458117446
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7253875120201046244}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.49999997, y: 0.46825004, z: -0.03175002}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 2480988250308915935}
+    weight: 1
 --- !u!1 &7603644609262200506
 GameObject:
   m_ObjectHideFlags: 0
@@ -758,6 +884,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4689374437543633482}
+  - component: {fileID: 8582905651594340714}
   m_Layer: 0
   m_Name: bone_Inside_TopLeft
   m_TagString: Untagged
@@ -780,6 +907,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &8582905651594340714
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7915726681921170412}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.49999997, y: 0.96825004, z: 0.031749986}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 5174486767094983421}
+    weight: 1
 --- !u!1 &7924213680333175923
 GameObject:
   m_ObjectHideFlags: 0
@@ -789,6 +936,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8534016325874707321}
+  - component: {fileID: 9033739078215915916}
   m_Layer: 0
   m_Name: bone_Inside_BotRight
   m_TagString: Untagged
@@ -811,6 +959,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &9033739078215915916
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7924213680333175923}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.49999997, y: -0.031749994, z: 0.031750016}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 4217791182022572368}
+    weight: 1
 --- !u!1 &8051824454493667589
 GameObject:
   m_ObjectHideFlags: 0
@@ -820,6 +988,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3723040560016272150}
+  - component: {fileID: 6554741054788611390}
   m_Layer: 0
   m_Name: bone_Outside_MiddleRight
   m_TagString: Untagged
@@ -842,6 +1011,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &6554741054788611390
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8051824454493667589}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.5000001, y: 0.46825004, z: -0.031749986}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 6025523259042084764}
+    weight: 1
 --- !u!1 &8180144542751162115
 GameObject:
   m_ObjectHideFlags: 0
@@ -851,6 +1040,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8533009877810195974}
+  - component: {fileID: 1340355833141960501}
   m_Layer: 0
   m_Name: bone_Outside_TopLeft
   m_TagString: Untagged
@@ -873,6 +1063,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &1340355833141960501
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8180144542751162115}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0.49999997, y: 0.96825004, z: -0.031750016}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 8523037331412812360}
+    weight: 1
 --- !u!1 &8203338596414153778
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,6 +1289,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 464991020436144776}
+  - component: {fileID: 4173604408302396614}
   m_Layer: 0
   m_Name: bone_Outside_TopRight
   m_TagString: Untagged
@@ -1101,6 +1312,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &4173604408302396614
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8912572737844562366}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.5, y: 0.96825004, z: -0.031749986}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 7363123344808741988}
+    weight: 1
 --- !u!1 &8936319400704327371
 GameObject:
   m_ObjectHideFlags: 0
@@ -1110,6 +1341,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3105105888751002439}
+  - component: {fileID: 4701812649699300268}
   m_Layer: 0
   m_Name: bone_Inside_MiddleRight
   m_TagString: Untagged
@@ -1132,6 +1364,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 876403430466764897}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1818360608 &4701812649699300268
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8936319400704327371}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.49999997, y: 0.46825, z: 0.031750016}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 1793755022026320498}
+    weight: 1
 --- !u!1 &9022391172441777294
 GameObject:
   m_ObjectHideFlags: 0
