@@ -56,7 +56,7 @@ namespace VARLab.TradesElectrical
             CurrentTask = task;
             if (completedMountingTasks.Contains(CurrentTask))
             {
-                Debug.LogWarning($"Task: {CurrentTask} already completed!");
+                Debug.Log($"Task: {CurrentTask} already completed. Only editing is allowed.");
                 return;
             }
             taskStarted?.Invoke(CurrentTask);

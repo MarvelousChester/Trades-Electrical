@@ -16,17 +16,21 @@ public class ItemSelectionMenuUITests
 
     private bool isMenuOpenedEventInvoked = false;
     private bool isMenuClosedEventInvoked = false;
+    private bool isMenuDiscardedEventInvoked = false;
     private bool isCloseButtonPressedEventInvoked = false;
+    private bool isBackButtonPressedEventInvoked = false;
+    private Task selectedTask = Task.None;
     private MountableType selectedItem = MountableType.None;
 
     private const string BackButtonName = "BtnBack";
     private const string CloseButtonName = "BtnClose";
     private const string MainBodyName = "BodyMain";
-    private const string BoxesBodyName = "BodyTypeBoxes";
-    private const string BoxesButtonName = "BtnTypeBoxes";
+    private const string GangBoxesSubBodyName = "BodySubBoxesMountGangBox";
+    private const string GangBoxesTabButtonName = "BtnGangBox";
     private const string TwoGangBoxButtonName = "BtnTwoGangBox";
 
     [UnitySetUp]
+    [Category("BuildServer")]
     public IEnumerator Setup()
     {
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
@@ -58,7 +62,16 @@ public class ItemSelectionMenuUITests
         uiController.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
         
         isCloseButtonPressedEventInvoked = false;
-        uiController.MenuDiscarded.AddListener(() => isCloseButtonPressedEventInvoked = true);
+        uiController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
+
+        isBackButtonPressedEventInvoked = false;
+        uiController.BackButtonPressed.AddListener(() => isBackButtonPressedEventInvoked = true);
+
+        isMenuDiscardedEventInvoked = false;
+        uiController.MenuDiscarded.AddListener(() => isMenuDiscardedEventInvoked = true);
+
+        selectedTask = Task.None;
+        uiController.TaskSelected.AddListener((newTask) => selectedTask = newTask);
 
         selectedItem = MountableType.None;
         uiController.ItemSelected.AddListener((item) => { selectedItem = item; });
@@ -69,8 +82,11 @@ public class ItemSelectionMenuUITests
     {
         isMenuOpenedEventInvoked = false;
         isMenuClosedEventInvoked = false;
+        isMenuDiscardedEventInvoked = false;
         isCloseButtonPressedEventInvoked = false;
+        isBackButtonPressedEventInvoked = false;
         selectedItem = MountableType.None;
+        selectedTask = Task.None;
 
         Object.Destroy(objMenu);
         objMenu = null;
@@ -80,6 +96,7 @@ public class ItemSelectionMenuUITests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ShowAndHideMenuTest()
     {
         Assert.IsFalse(isMenuOpenedEventInvoked);
@@ -108,44 +125,72 @@ public class ItemSelectionMenuUITests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator OpenPreviousTabTest()
+    {
+        var bodyMain = rootContainer.Q<VisualElement>(MainBodyName);
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
+
+        // Pre-check
+        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual(Task.None, selectedTask);
+
+        // Simulate GangBox as previous tab
+        uiController.DisplayMenu(Task.MountGangBox);
+        yield return null;
+        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual(Task.MountGangBox, selectedTask);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator OpenSubMenuTest()
     {
-        var bodyMain = rootContainer.Q<TemplateContainer>(MainBodyName);
-        var bodySubMenu = rootContainer.Q<TemplateContainer>(BoxesBodyName);
+        var bodyMain = rootContainer.Q<VisualElement>(MainBodyName);
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
 
         uiController.DisplayMenu(true);
         yield return null;
         Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual(Task.None, selectedTask);
 
-        Button btnBoxes = rootContainer.Q<Button>(BoxesButtonName);
+        Button btnBoxes = rootContainer.Q<Button>(GangBoxesTabButtonName);
         var btnBoxesClick = new NavigationSubmitEvent() { target = btnBoxes };
-        // Click on Select Type - Boxes button on main menu
+        // Click on Select Gang Box on main menu
         btnBoxes.SendEvent(btnBoxesClick);
         yield return null;
 
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual(Task.MountGangBox, selectedTask);
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator GoBackFromSubMenuTest()
     {
-        var bodyMain = rootContainer.Q<TemplateContainer>(MainBodyName);
-        var bodySubMenu = rootContainer.Q<TemplateContainer>(BoxesBodyName);
+        var bodyMain = rootContainer.Q<VisualElement>(MainBodyName);
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
 
         yield return OpenSubMenu();
 
         var backBtnContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
         Assert.AreEqual(backBtnContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsFalse(isMenuDiscardedEventInvoked);
+        Assert.IsFalse(isBackButtonPressedEventInvoked);
 
         Button backBtn = rootContainer.Q<Button>(BackButtonName);
         var backBtnClick = new NavigationSubmitEvent() { target = backBtn };
-        // Click on back button on sub menu
+        // Click on back button
         backBtn.SendEvent(backBtnClick);
         yield return null;
 
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsTrue(isMenuDiscardedEventInvoked);
+        Assert.IsTrue(isBackButtonPressedEventInvoked);
+        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
         Assert.AreEqual(backBtnContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
         Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
         foreach (var subMenu in subMenus)
@@ -155,23 +200,27 @@ public class ItemSelectionMenuUITests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator CloseMenuUsingCloseButtonTest()
     {
         uiController.DisplayMenu(true);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
+        Assert.IsFalse(isMenuDiscardedEventInvoked);
         
         Button btnClose = rootContainer.Q<Button>(CloseButtonName);
         var btnCloseClick = new NavigationSubmitEvent() { target = btnClose };
-        // Click on close button on main menu
+        // Click on close button
         btnClose.SendEvent(btnCloseClick);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
         Assert.IsTrue(isCloseButtonPressedEventInvoked);
+        Assert.IsTrue(isMenuDiscardedEventInvoked);
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator SelectItemFromOptionsTest()
     {
         yield return OpenSubMenu();
@@ -191,9 +240,9 @@ public class ItemSelectionMenuUITests
     {
         uiController.DisplayMenu(true);
 
-        Button btnBoxes = rootContainer.Q<Button>(BoxesButtonName);
+        Button btnBoxes = rootContainer.Q<Button>(GangBoxesTabButtonName);
         var btnBoxesClick = new NavigationSubmitEvent() { target = btnBoxes };
-        // Click on Select Type - Boxes button on main menu
+        // Click on Select Gang Box button on main menu
         btnBoxes.SendEvent(btnBoxesClick);
         yield return null;
     }

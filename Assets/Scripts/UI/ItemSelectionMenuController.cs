@@ -91,6 +91,8 @@ namespace VARLab.TradesElectrical
                 HighlightTab(false, currentTask);
                 currentTask = Task.None;
                 rootContainer.style.display = DisplayStyle.None;
+                bodyMain.style.display = DisplayStyle.None;
+                backButtonContainer.style.display = DisplayStyle.None;
             }
 
             HideSubMenus();
@@ -104,6 +106,9 @@ namespace VARLab.TradesElectrical
 
             // Toggle the UI (new tab ON and the current OFF)
             ToggleTabUI(task);
+
+            // Add tab-button click functionality depending on the current task
+            TaskSelected?.Invoke(task);
 
             HandleButtonClick("BtnSubBoxes");
             OnlyEnableSelectedTab(task);
