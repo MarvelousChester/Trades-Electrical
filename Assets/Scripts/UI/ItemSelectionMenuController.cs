@@ -337,7 +337,9 @@ namespace VARLab.TradesElectrical
         private void OpenSubMenu(TemplateContainer subMenu)
         {
             subMenu.style.display = DisplayStyle.Flex;
-            if (currentSubMenu != null)
+
+            // Only turn the current sub menu invisible when a different sub-menu is requested to be opened
+            if (currentSubMenu != null && !currentSubMenu.Equals(subMenu))
             {
                 currentSubMenu.style.display = DisplayStyle.None;
             }
