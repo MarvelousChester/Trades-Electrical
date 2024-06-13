@@ -1,13 +1,28 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using Random = System.Random;
 
 namespace VARLab.TradesElectrical
 {
     public class TaskHandler : MonoBehaviour
     {
-        [SerializeField] private GameObject locationMarker;
+        public Task CurrentTask
+        {
+            get => currentTask;
+            private set
+            {
+                currentTask = value;
+                currentTaskUpdated?.Invoke(currentTask);
+            }
+        }
 
+        // Even though MountingTask also has a reference to the mounted Mountable, this
+        // dictionary is defined for faster access to mounting tasks via Mountable references
+        public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
+        public bool IsGCFeedbackInvoked { private get; set; }
+
+        [SerializeField] private GameObject locationMarker;
         [Header("Events")]
         [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> taskStarted = new();
@@ -18,26 +33,13 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allMountingTasksCompleted = new();
-        [SerializeField] private UnityEvent<Task> UpdateUI = new();
-        
-        public Task CurrentTask
-        {
-            get => currentTask;
-            private set
-            {
-                currentTask = value;
-                currentTaskUpdated?.Invoke(currentTask);
-            }
-        }
+        [SerializeField] private UnityEvent<Task> updateUI = new();
+
         private Task currentTask = Task.None;
-
-        // Even though MountingTask also has a reference to the mounted Mountable, this
-        // dictionary is defined for faster access to mounting tasks via Mountable references
-        public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
-
         private readonly Dictionary<Task, MountingTask> mountingTaskMap = new();
         private readonly HashSet<Task> completedMountingTasks = new();
         private bool isEditingInProgress = false;
+        private readonly HashSet<MountLocation> hiddenLocationSet = new();
 
         private void Awake()
         {
@@ -75,6 +77,7 @@ namespace VARLab.TradesElectrical
                 swapMountable?.Invoke(mountingTask, selectedMountableType);
                 return;
             }
+
             mountableUpdated?.Invoke(selectedMountableType);
             PreviewMountLocations(selectedMountableType);
         }
@@ -87,7 +90,7 @@ namespace VARLab.TradesElectrical
             CurrentTask = Task.None;
             isEditingInProgress = false;
         }
-        
+
         /// <summary>
         /// Invoked by <see cref="EquipmentMounter.mountingFinalized"/>
         /// </summary>
@@ -111,9 +114,9 @@ namespace VARLab.TradesElectrical
             CurrentTask = Task.None;
             isEditingInProgress = false;
 
+            // Verify if all mounting tasks have been completed
             if (HasAllMountingTasksCompleted())
             {
-                // Verify if all mounting tasks have been completed
                 allMountingTasksCompleted?.Invoke();
             }
         }
@@ -133,6 +136,11 @@ namespace VARLab.TradesElectrical
 
             CurrentTask = task.UserTask;
 
+            if (IsGCFeedbackInvoked)
+            {
+                HideRandomLocationOption(task);
+            }
+
             task.SelectedLocation = null;
             Destroy(task.SelectedMountable.transform.parent.gameObject);
 
@@ -146,12 +154,45 @@ namespace VARLab.TradesElectrical
             showEquipmentSelectionMenu?.Invoke(CurrentTask);
         }
 
+        /// <summary>
+        /// Add a random location to the hide set EXCEPT the one already selected
+        /// and the correct location.
+        /// </summary>
+        /// <param name="mountingTask">Current mounting task</param>
+        private void HideRandomLocationOption(MountingTask mountingTask)
+        {
+            List<MountLocation> hideableLocations = new();
+
+            foreach (MountLocation location in mountingTask.LocationOptions)
+            {
+                if (mountingTask.CorrectLocation == location) { continue; }
+                if (hiddenLocationSet.Contains(location)) { continue; }
+                if (mountingTask.SelectedLocation == location)
+                {
+                    hiddenLocationSet.Add(location);
+                    continue;
+                }
+                hideableLocations.Add(location);
+            }
+
+            // Generate a random number from the range of 0 to hideableLocations.Count
+            int randomIndex = new Random().Next(hideableLocations.Count);
+            if (hideableLocations.Count > 0)
+            {
+                hiddenLocationSet.Add(hideableLocations[randomIndex]);
+            }
+        }
+
         private void PreviewMountLocations(MountableType mountableType = MountableType.None)
         {
             MountingTask mountingTask = mountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
+                // Do not show the currently mounted location (before GC feedback)
                 if (mountLoc.MountedItem) { continue; }
+
+                // Do not show locations marked to hide (after GC feedback)
+                if (hiddenLocationSet.Contains(mountLoc)) { continue; }
 
                 mountLoc.Enable(true);
                 if (mountableType != MountableType.None && !mountLoc.MarkerObj)
@@ -170,7 +211,7 @@ namespace VARLab.TradesElectrical
         {
             return completedMountingTasks.Count == mountingTaskMap.Count;
         }
-        
+
         public void LimitBoxOptions()
         {
             foreach (var kvp in mountingTaskMap)
@@ -179,11 +220,11 @@ namespace VARLab.TradesElectrical
                 bool isCorrectMountable = mountingTask.SelectedMountable.Type == mountingTask.CorrectMountableType;
                 if (!isCorrectMountable)
                 {
-                    UpdateUI?.Invoke(mountingTask.UserTask);
+                    updateUI?.Invoke(mountingTask.UserTask);
                 }
             }
         }
-        
+
         public void CompleteAndDisplayFeedback(){
             foreach (var kvp in mountingTaskMap)
             {
