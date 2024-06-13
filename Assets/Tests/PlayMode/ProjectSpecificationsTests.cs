@@ -1,0 +1,103 @@
+using System.Collections;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+using UnityEngine.UIElements;
+using VARLab.TradesElectrical;
+
+public class ProjectSpecificationsTests
+{
+    private GameObject objMenu;
+    private ProjectSpecificationsUIController uiController;
+    private VisualElement rootContainer;
+
+    private bool isMenuOpenedEventInvoked = false;
+    private bool isMenuClosedEventInvoked = false;
+    private bool isCloseButtonPressedEventInvoked = false;
+
+    private const string CloseButtonName = "BtnClose";
+
+    [UnitySetUp]
+    public IEnumerator Setup()
+    {
+        PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
+            "Assets/UI Toolkit/Panel Settings.asset");
+        VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
+            "Assets/UI Toolkit/PrrojectSpeceficatiionWindow.uxml");
+
+        objMenu = new("Project Specifications Menu Test");
+        UIDocument uiDoc = objMenu.AddComponent<UIDocument>();
+        SerializedObject soUiDoc = new(uiDoc);
+        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = pannelSettings;
+        soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
+        soUiDoc.ApplyModifiedProperties();
+
+        uiController = objMenu.AddComponent<ProjectSpecificationsUIController>();
+        rootContainer = uiDoc.rootVisualElement;
+        uiController.gameObject.SetActive(true);
+        yield return null;
+
+        isMenuOpenedEventInvoked = false;
+        uiController.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+
+        isMenuClosedEventInvoked = false;
+        uiController.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
+
+        isCloseButtonPressedEventInvoked = false;
+        uiController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        isMenuOpenedEventInvoked = false;
+        isMenuClosedEventInvoked = false;
+        isCloseButtonPressedEventInvoked = false;
+        Object.Destroy(objMenu);
+        objMenu = null;
+        uiController = null;
+        rootContainer = null;
+       
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ShowMenuTest()
+    {
+        Assert.IsFalse(isMenuOpenedEventInvoked);
+        uiController.DisplayMenu(true);
+        yield return null;
+        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsTrue(isMenuOpenedEventInvoked);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator CloseMenuTest()
+    {
+        Assert.IsFalse(isMenuClosedEventInvoked);
+        uiController.DisplayMenu(false);
+        yield return null;
+        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.IsTrue(isMenuClosedEventInvoked);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator CloseMenuUsingCloseButtonTest()
+    {
+        uiController.DisplayMenu(true);
+        yield return null;
+        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsFalse(isCloseButtonPressedEventInvoked);
+
+        Button btnClose = rootContainer.Q<Button>(CloseButtonName);
+        var btnCloseClick = new NavigationSubmitEvent() { target = btnClose };
+        // Click on close button on main menu
+        btnClose.SendEvent(btnCloseClick);
+        yield return null;
+        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.IsTrue(isCloseButtonPressedEventInvoked);
+    }
+}
