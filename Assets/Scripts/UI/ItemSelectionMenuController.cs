@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
 
 using Cursor = UnityEngine.UIElements.Cursor;
 
@@ -26,7 +28,7 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField]
         public UnityEvent<MountableType> ItemSelected { get; private set; } = new();
-
+        [SerializeField] private TaskHandler taskHandler;
         [SerializeField]
         private UnityEvent menuOpened = new();
         public UnityEvent MenuOpened { get => menuOpened; }
@@ -63,16 +65,19 @@ namespace VARLab.TradesElectrical
 
         private readonly Dictionary<Task, VisualElement> buttonTabPairs = new();
         private readonly Dictionary<Task, Button> itemsSelectedDict = new();
+        
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private readonly HashSet<Task> completedTasks = new();
+        private readonly Dictionary<Task, List<Button>> disableableItemOptionsDict = new();
 
         private Task currentTask = Task.None;
-        
+       
         private void Start()
         {
             InitUI();
             DisplayMenu(false);
+            PopulateDictionaryWithDisableableItems();
         }
 
         public void DisplayMenu(bool display)
@@ -252,11 +257,62 @@ namespace VARLab.TradesElectrical
                     TaskSelected?.Invoke(newTask);
 
                     string subMenuName = "BodySubBoxes" + newTask;
-                    OpenSubMenu(bodySubMenus[subMenuName]);
+                    OpenSubMenu(bodySubMenus[subMenuName]); 
                 };
             });
         }
 
+        /// <summary>
+        /// Purpose: To get item menu options that are not correct so those can be disabled to limit options
+        /// </summary>
+        private void PopulateDictionaryWithDisableableItems()
+        {
+            MountingTask[] tasks =
+                FindObjectsByType<MountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID); 
+            int taskNumber = 0;
+      
+            foreach (var task in tasks)
+            {
+                string subMenuName = "BodySubBoxes" + task.UserTask;
+                List<Button> canDisableButtons = new List<Button>();
+                bodySubMenus[subMenuName].Query<Button>(className: "item-option").ForEach(button =>
+                {
+                    Enum.TryParse(button.name[3..], out MountableType type);
+                    if (type != task.CorrectMountableType)
+                    {
+                        canDisableButtons.Add(button);
+                    }
+                });
+                disableableItemOptionsDict.Add(task.UserTask, canDisableButtons);
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// Invoked by <see cref="TaskHandler.LimitBoxOptions"/>
+        /// <param name="taskToDisableItemBtnFor"></param>
+        public void DisableRandomItemOptionAndCurrentSelected(Task taskToDisableItemBtnFor)
+        {
+            bool newItemOptionSelected = itemsSelectedDict.ContainsKey(taskToDisableItemBtnFor);
+            if (newItemOptionSelected)
+            {
+                Button currentSelectedBox = itemsSelectedDict[taskToDisableItemBtnFor];
+                int index = disableableItemOptionsDict[taskToDisableItemBtnFor].IndexOf(currentSelectedBox);
+                disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(index);
+                itemsSelectedDict.Remove(taskToDisableItemBtnFor);
+                
+                bool noOptionsToDisable = !disableableItemOptionsDict[taskToDisableItemBtnFor].Any();
+                if (noOptionsToDisable) { return;}
+                
+                int inclusiveNum = 1;
+                int randomNumber = Random.Range(0, disableableItemOptionsDict[taskToDisableItemBtnFor].Count - inclusiveNum);
+                disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber].SetEnabled(false);
+                SetItemButtonCursor(disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber], blockedCursor);
+                disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(randomNumber);
+            }
+        }
+        
         private void DiscardMenu()
         {
             menuDiscarded?.Invoke();
@@ -270,7 +326,6 @@ namespace VARLab.TradesElectrical
             {
                 HighlightTab(false, currentTask);
             }
-
             HighlightTab(true, newTask);
             currentTask = newTask;
         }

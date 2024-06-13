@@ -18,7 +18,8 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allMountingTasksCompleted = new();
-
+        [SerializeField] private UnityEvent<Task> UpdateUI = new();
+        
         public Task CurrentTask
         {
             get => currentTask;
@@ -74,7 +75,6 @@ namespace VARLab.TradesElectrical
                 swapMountable?.Invoke(mountingTask, selectedMountableType);
                 return;
             }
-
             mountableUpdated?.Invoke(selectedMountableType);
             PreviewMountLocations(selectedMountableType);
         }
@@ -87,7 +87,7 @@ namespace VARLab.TradesElectrical
             CurrentTask = Task.None;
             isEditingInProgress = false;
         }
-
+        
         /// <summary>
         /// Invoked by <see cref="EquipmentMounter.mountingFinalized"/>
         /// </summary>
@@ -111,9 +111,9 @@ namespace VARLab.TradesElectrical
             CurrentTask = Task.None;
             isEditingInProgress = false;
 
-            // Verify if all mounting tasks have been completed
             if (HasAllMountingTasksCompleted())
             {
+                // Verify if all mounting tasks have been completed
                 allMountingTasksCompleted?.Invoke();
             }
         }
@@ -170,7 +170,20 @@ namespace VARLab.TradesElectrical
         {
             return completedMountingTasks.Count == mountingTaskMap.Count;
         }
-
+        
+        public void LimitBoxOptions()
+        {
+            foreach (var kvp in mountingTaskMap)
+            {
+                MountingTask mountingTask = kvp.Value;
+                bool isCorrectMountable = mountingTask.SelectedMountable.Type == mountingTask.CorrectMountableType;
+                if (!isCorrectMountable)
+                {
+                    UpdateUI?.Invoke(mountingTask.UserTask);
+                }
+            }
+        }
+        
         public void CompleteAndDisplayFeedback(){
             foreach (var kvp in mountingTaskMap)
             {
