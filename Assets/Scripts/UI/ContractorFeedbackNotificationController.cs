@@ -73,7 +73,9 @@ namespace VARLab.TradesElectrical
 
         public void HideGreenBox(){
             VisualElement greenBox = rootContainer.Q<VisualElement>(GreenBoxName);
-            greenBox.style.visibility = Visibility.Hidden;
+            Button btnCircle = rootContainer.Q<Button>(IconButtonName);
+            greenBox.style.display = DisplayStyle.None;
+            btnCircle.style.top = greenBox.resolvedStyle.top - 100;
         }
     }
 }
