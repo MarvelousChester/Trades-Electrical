@@ -1,0 +1,159 @@
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UIElements;
+
+namespace VARLab.TradesElectrical
+{
+    public class RunSupplyCableController : MonoBehaviour
+    {
+        //events:
+        [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
+        [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
+        [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent ConnectCablesButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent TerminateCablesButtonPressed { get; private set; } = new();
+
+
+        //private serialized field variables:
+        [SerializeField]
+        private Sprite closeButtonBlack;
+        [SerializeField]
+        private Sprite closeButtonWhite;
+        [SerializeField]
+        private Sprite backButtonBlack;
+        [SerializeField]
+        private Sprite backButtonWhite;
+
+        //private variables:
+        private VisualElement rootContainer;
+        private VisualElement bodyMain;
+        private const string CloseButtonName = "BtnClose";
+        private const string BackButtonName = "BtnBack";
+        private const string ConnectCablesToBoxName = "BtnConnectCablesToBoxes";
+        private const string TerminateCablesInBoxName = "BtnTerminateCables";
+        private const string NotAvailableName = "LabelStatusNotAvailable";
+        private const string InProgressName = "LabelStatusInProgress";
+        private const string NextTaskName = "LabelStatusNextTask";
+        private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
+        
+        void Start()
+        {
+            InitUI();
+            DisplayMenu(false);
+        }
+
+        public void DisplayMenu(bool display) 
+        {
+            if (display)
+            {
+                MenuOpened.Invoke();
+                rootContainer.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                MenuClosed.Invoke();
+                rootContainer.style.display = DisplayStyle.None;
+            }
+
+            bodyMain.style.display = DisplayStyle.Flex;
+        }
+        private void InitUI()
+        {
+            rootContainer = GetComponent<UIDocument>().rootVisualElement;
+            MenuInitialized?.Invoke(rootContainer);
+            bodyMain = rootContainer.Q<VisualElement>("WindowContainer");
+
+            // Close button events
+            Button closeButton = rootContainer.Q<Button>(CloseButtonName);
+            closeButton.RegisterCallback<MouseOverEvent>((evt) =>
+            {
+                closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
+            });
+
+            closeButton.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                closeButton.style.backgroundImage = new StyleBackground(closeButtonBlack);
+            });
+
+            closeButton.clicked += () =>
+            {
+                CloseButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+
+            // Back button events
+            Button backButton = rootContainer.Q<Button>(BackButtonName);
+            backButton.RegisterCallback<MouseOverEvent>((evt) =>
+            {
+                backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
+            });
+
+            backButton.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                backButton.style.backgroundImage = new StyleBackground(backButtonBlack);
+            });
+
+            backButton.clicked += () =>
+            {
+                BackButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+
+            //connect cables to box button
+            Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
+            connectCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
+            {
+                UIHelper.UpdateBorderColor(connectCablesBtn, amber);
+            });
+
+            connectCablesBtn.RegisterCallback<MouseOutEvent>(evt =>
+            {
+                UIHelper.UpdateBorderColor(connectCablesBtn, Color.black);
+            });
+
+            connectCablesBtn.clicked += () =>
+            {
+                ConnectCablesButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+
+            //terminate cables in box button
+            Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
+            terminateCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
+            {
+                UIHelper.UpdateBorderColor(terminateCablesBtn, amber);
+            });
+
+            terminateCablesBtn.RegisterCallback<MouseOutEvent>(evt =>
+            {
+                UIHelper.UpdateBorderColor(terminateCablesBtn, Color.black);
+            });
+
+            terminateCablesBtn.clicked += () =>
+            {
+                TerminateCablesButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+        }
+
+        public void SetConnectCablesToInProgress()
+        {
+            Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
+            connectCablesBtn.Q<VisualElement>(NextTaskName).style.display = DisplayStyle.None;
+            connectCablesBtn.Q<VisualElement>(NotAvailableName).style.display = DisplayStyle.None;
+            connectCablesBtn.Q<VisualElement>(InProgressName).style.display = DisplayStyle.Flex;
+            connectCablesBtn.SetEnabled(true);
+        }
+
+        public void SetTerminateCablesToInProgress()
+        {
+            Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
+            terminateCablesBtn.Q<VisualElement>(NextTaskName).style.display = DisplayStyle.None;
+            terminateCablesBtn.Q<VisualElement>(NotAvailableName).style.display = DisplayStyle.None;
+            terminateCablesBtn.Q<VisualElement>(InProgressName).style.display = DisplayStyle.Flex;
+            terminateCablesBtn.SetEnabled(true);
+        }
+    }
+}
