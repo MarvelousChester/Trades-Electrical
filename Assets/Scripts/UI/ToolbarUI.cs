@@ -73,6 +73,7 @@ namespace VARLab.TradesElectrical
         ///            <see cref="ItemSelectionMenuController.CloseButtonPressed"/>
         ///            <see cref="TaskSelectionMenuController.MenuOpened"/>
         ///            <see cref="TaskSelectionMenuController.CloseButtonPressed"/>
+        ///            <see cref="TaskHandler.previewingMountLocations"/>
         /// </summary>
         public void ToggleTaskListBtn(bool enable)
         {

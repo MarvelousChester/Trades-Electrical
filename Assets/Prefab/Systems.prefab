@@ -2262,6 +2262,18 @@ MonoBehaviour:
           m_StringArgument: Select one location to preview
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ToggleTaskListBtn
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Select one location to preview
+          m_BoolArgument: 0
+        m_CallState: 2
   displaySelectionFeedback:
     m_PersistentCalls:
       m_Calls:
