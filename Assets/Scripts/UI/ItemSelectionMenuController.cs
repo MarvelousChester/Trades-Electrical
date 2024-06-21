@@ -29,6 +29,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public UnityEvent<MountableType> ItemSelected { get; private set; } = new();
         [SerializeField] private TaskHandler taskHandler;
+        [field: SerializeField]
+        public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [SerializeField]
         private UnityEvent menuOpened = new();
         public UnityEvent MenuOpened { get => menuOpened; }
@@ -41,6 +43,7 @@ namespace VARLab.TradesElectrical
         private UnityEvent menuDiscarded = new();
         public UnityEvent MenuDiscarded { get => menuDiscarded; }
 
+       
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
 
@@ -145,6 +148,7 @@ namespace VARLab.TradesElectrical
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             bodyMain = rootContainer.Q<VisualElement>("BodyMain");
+            MenuInitialized?.Invoke(rootContainer);
             // Setup each sub menu
             rootContainer.Query<TemplateContainer>(className: "sub").ForEach(subMenu =>
             {
