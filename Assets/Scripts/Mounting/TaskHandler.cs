@@ -28,16 +28,18 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> taskStarted = new();
         [SerializeField] private UnityEvent<Task> taskCompleted = new();
-        [SerializeField] private UnityEvent<MountableType> mountableUpdated = new();
-        [SerializeField] private UnityEvent<MountingTask, MountableType> swapMountable = new();
-        [SerializeField] private UnityEvent<MountingTask> previewingMountLocations = new();
+        [SerializeField] private UnityEvent<MountableName> mountableUpdated = new();
+        [SerializeField] private UnityEvent<BoxMountingTask, MountableName> swapMountable = new();
+        [SerializeField] private UnityEvent<BoxMountingTask> previewingMountLocations = new();
+        [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
         [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
-        [SerializeField] private UnityEvent allMountingTasksCompleted = new();
+        [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
         [SerializeField] private UnityEvent<Task> updateUI = new();
 
         private Task currentTask = Task.None;
-        private readonly Dictionary<Task, MountingTask> mountingTaskMap = new();
+        private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
+        private readonly Dictionary<Task, CableMountingTask> cableMountingTaskMap = new();
         private readonly HashSet<Task> completedMountingTasks = new();
         private bool isEditingInProgress = false;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
@@ -45,11 +47,39 @@ namespace VARLab.TradesElectrical
         
         private void Awake()
         {
-            MountingTask[] tasks =
-                FindObjectsByType<MountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            foreach (MountingTask task in tasks)
+            BoxMountingTask[] boxMountingTasks =
+                FindObjectsByType<BoxMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (BoxMountingTask task in boxMountingTasks)
             {
-                mountingTaskMap.Add(task.UserTask, task);
+                boxMountingTaskMap.Add(task.TaskName, task);
+            }
+            
+            CableMountingTask[] cableMountingTasks =
+                FindObjectsByType<CableMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (CableMountingTask task in cableMountingTasks)
+            {
+                cableMountingTaskMap.Add(task.TaskName, task);
+            }
+        }
+
+        // TODO: This added for debugging purposes only. Delete this when connecting cable
+        // connection UIs to the system
+        private void Update()
+        {
+            if (Input.GetKeyUp(KeyCode.Q))
+            {
+                OnMountingTaskClick(Task.ConnectFanBoxToGangBox);
+                OnMountableSelected(MountableName.FanToGangA);
+            }
+            else if (Input.GetKeyUp(KeyCode.W))
+            {
+                OnMountingTaskClick(Task.ConnectFanBoxToGangBox);
+                OnMountableSelected(MountableName.FanToGangB);
+            }
+            else if (Input.GetKeyUp(KeyCode.E))
+            {
+                OnMountingTaskClick(Task.ConnectFanBoxToGangBox);
+                OnMountableSelected(MountableName.FanToGangC);
             }
         }
 
@@ -70,18 +100,33 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
         /// </summary>
-        public void OnMountableSelected(MountableType selectedMountableType)
+        public void OnMountableSelected(MountableName selectedMountable)
         {
-            MountingTask mountingTask = mountingTaskMap[CurrentTask];
-
-            if (isEditingInProgress)
+            if (boxMountingTaskMap.TryGetValue(CurrentTask, out BoxMountingTask boxMountingTask))
             {
-                swapMountable?.Invoke(mountingTask, selectedMountableType);
-                return;
-            }
+                if (isEditingInProgress)
+                {
+                    swapMountable?.Invoke(boxMountingTask, selectedMountable);
+                    return;
+                }
 
-            mountableUpdated?.Invoke(selectedMountableType);
-            PreviewMountLocations(selectedMountableType);
+                mountableUpdated?.Invoke(selectedMountable);
+                PreviewMountLocations(selectedMountable);
+            }
+            else if (cableMountingTaskMap.TryGetValue(CurrentTask, out CableMountingTask cableMountingTask))
+            {
+                // Sticking to the iterative method to find the mountable instead of using a data container like
+                // a HashSet because the max number of cable selection options is going to be 3.
+                foreach (Mountable mountable in cableMountingTask.MountableOptions)
+                {
+                    if (mountable.Name == selectedMountable)
+                    {
+                        mountable.gameObject.SetActive(true);
+                        previewingCableSelection?.Invoke(cableMountingTask);
+                        return;
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -94,7 +139,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="EquipmentMounter.mountingFinalized"/>
+        /// Invoked by <see cref="BoxMounter.mountingFinalized"/>
         /// </summary>
         /// <param name="location">Mounted location</param>
         public void OnEquipmentMounted(MountLocation location)
@@ -105,7 +150,7 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            MountingTask mountingTask = mountingTaskMap[CurrentTask];
+            BoxMountingTask mountingTask = boxMountingTaskMap[CurrentTask];
             mountingTask.SelectedLocation = location;
             mountingTask.SelectedMountable = location.MountedItem;
 
@@ -119,9 +164,9 @@ namespace VARLab.TradesElectrical
             isEditingInProgress = false;
 
             // Verify if all mounting tasks have been completed
-            if (HasAllMountingTasksCompleted())
+            if (HasAllBoxMountingTasksCompleted())
             {
-                allMountingTasksCompleted?.Invoke();
+                allBoxMountingTasksCompleted?.Invoke();
             }
         }
 
@@ -133,12 +178,12 @@ namespace VARLab.TradesElectrical
             PreviewMountLocations();
         }
 
-        public void OnMountableMove(MountingTask task)
+        public void OnMountableMove(BoxMountingTask task)
         {
             isEditingInProgress = true;
-            mountableUpdated?.Invoke(task.SelectedMountable.Type);
+            mountableUpdated?.Invoke(task.SelectedMountable.Name);
 
-            CurrentTask = task.UserTask;
+            CurrentTask = task.TaskName;
 
             if (IsGCFeedbackInvoked)
             {
@@ -148,13 +193,13 @@ namespace VARLab.TradesElectrical
             task.SelectedLocation = null;
             Destroy(task.SelectedMountable.transform.parent.gameObject);
 
-            PreviewMountLocations(task.SelectedMountable.Type);
+            PreviewMountLocations(task.SelectedMountable.Name);
         }
 
-        public void OnMountableReplace(MountingTask task)
+        public void OnMountableReplace(BoxMountingTask task)
         {
             isEditingInProgress = true;
-            CurrentTask = task.UserTask;
+            CurrentTask = task.TaskName;
             showEquipmentSelectionMenu?.Invoke(CurrentTask);
         }
 
@@ -163,7 +208,7 @@ namespace VARLab.TradesElectrical
         /// and the correct location.
         /// </summary>
         /// <param name="mountingTask">Current mounting task</param>
-        private void HideRandomLocationOption(MountingTask mountingTask)
+        private void HideRandomLocationOption(BoxMountingTask mountingTask)
         {
             List<MountLocation> hideableLocations = new();
 
@@ -187,9 +232,9 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void PreviewMountLocations(MountableType mountableType = MountableType.None)
+        private void PreviewMountLocations(MountableName mountableName = MountableName.None)
         {
-            MountingTask mountingTask = mountingTaskMap[CurrentTask];
+            BoxMountingTask mountingTask = boxMountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
                 // Do not show the currently mounted location (before GC feedback)
@@ -199,44 +244,44 @@ namespace VARLab.TradesElectrical
                 if (hiddenLocationSet.Contains(mountLoc)) { continue; }
 
                 mountLoc.Enable(true);
-                if (mountableType != MountableType.None && !mountLoc.MarkerObj)
+                if (mountableName != MountableName.None && !mountLoc.MarkerObj)
                 {
-                    mountLoc.SpawnOptionMarker(locationMarker, mountableType);
+                    mountLoc.SpawnOptionMarker(locationMarker, mountableName);
                 }
             }
             previewingMountLocations?.Invoke(mountingTask);
         }
 
         /// <summary>
-        /// Checks if all mounting tasks have been completed
+        /// Checks if all box mounting tasks have been completed
         /// </summary>
         /// <returns>True if the count of completed tasks equals the total number of tasks, false otherwise.</returns>
-        private bool HasAllMountingTasksCompleted()
+        private bool HasAllBoxMountingTasksCompleted()
         {
-            return completedMountingTasks.Count == mountingTaskMap.Count;
+            return completedMountingTasks.Count == boxMountingTaskMap.Count;
         }
 
         public void LimitBoxOptions()
         {
-            foreach (var kvp in mountingTaskMap)
+            foreach (var kvp in boxMountingTaskMap)
             {
-                MountingTask mountingTask = kvp.Value;
-                bool isCorrectMountable = mountingTask.SelectedMountable.Type == mountingTask.CorrectMountableType;
+                BoxMountingTask mountingTask = kvp.Value;
+                bool isCorrectMountable = mountingTask.SelectedMountable.Name == mountingTask.CorrectMountable;
                 if (!isCorrectMountable)
                 {
-                    updateUI?.Invoke(mountingTask.UserTask);
+                    updateUI?.Invoke(mountingTask.TaskName);
                 }
             }
         }
-        
+
         public void CompleteAndDisplayFeedback()
         {
             int tasksCorrect = 0;
-            foreach (var kvp in mountingTaskMap)
+            foreach (var kvp in boxMountingTaskMap)
             {
-                MountingTask mountingTask = kvp.Value;
+                BoxMountingTask mountingTask = kvp.Value;
                 bool isCorrectLocation = mountingTask.SelectedLocation == mountingTask.CorrectLocation;
-                bool isCorrectMountable = mountingTask.SelectedMountable.Type == mountingTask.CorrectMountableType;
+                bool isCorrectMountable = mountingTask.SelectedMountable.Name == mountingTask.CorrectMountable;
                 displaySelectionFeedback?.Invoke(kvp.Key, isCorrectMountable, isCorrectLocation);
                 if (isCorrectLocation && isCorrectMountable)
                 {

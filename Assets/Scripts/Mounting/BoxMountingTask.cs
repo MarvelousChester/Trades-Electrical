@@ -1,0 +1,16 @@
+﻿using UnityEngine;
+
+namespace VARLab.TradesElectrical
+{
+    public class BoxMountingTask : MountingTask
+    {
+        [field: SerializeField] public MountableName[] MountableOptions { get; private set; }
+        [field: SerializeField] public MountLocation[] LocationOptions { get; private set; }
+
+        [field: SerializeField, Header("Expected Selections")]
+        public MountableName CorrectMountable { get; private set; }
+        [field: SerializeField] public MountLocation CorrectLocation { get; private set; }
+
+        public MountLocation SelectedLocation { get; set; } = null;
+    }
+}

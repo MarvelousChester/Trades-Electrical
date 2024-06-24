@@ -4,7 +4,6 @@ namespace VARLab.TradesElectrical
 {
     public class Mountable : MonoBehaviour
     {
-        [field: SerializeField]
-        public MountableType Type { get; private set; }
+        [field: SerializeField] public MountableName Name { get; private set; } = MountableName.None;
     }
 }

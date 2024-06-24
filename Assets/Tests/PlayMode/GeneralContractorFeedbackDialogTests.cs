@@ -19,7 +19,7 @@ public class GeneralContractorFeedbackDialogTests
         private bool isWindowCloserButtonPressedEventInvoked = false;
 
         private const string AskFeedbackAgainButtonName = "AskAgainBtn";
-        private const string WindowCloserButtonName = "WindowCloserBtn";
+        private const string WindowCloserButtonName = "BtnWindowCloser";
 
         [UnitySetUp]
         public IEnumerator Setup()

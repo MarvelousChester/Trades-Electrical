@@ -221,8 +221,13 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 843986155876303146, guid: 2b2bb837378143a419f888d070521e07,
         type: 3}
-      propertyPath: <Type>k__BackingField
+      propertyPath: <Name>k__BackingField
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 843986155876303146, guid: 2b2bb837378143a419f888d070521e07,
+        type: 3}
+      propertyPath: <Type>k__BackingField
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3473014792244659266, guid: 2b2bb837378143a419f888d070521e07,
         type: 3}

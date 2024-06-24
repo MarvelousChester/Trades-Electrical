@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 namespace VARLab.TradesElectrical
 {
-    public class EquipmentMounter : MonoBehaviour
+    public class BoxMounter : MonoBehaviour
     {
         [SerializeField] private EquipmentFactory factory;
 
@@ -16,7 +16,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Set by <see cref="TaskHandler.mountableUpdated"/>
         /// </summary>
-        public MountableType Mountable { get; set; } = MountableType.None;
+        public MountableName CurrentMountable { get; set; } = MountableName.None;
 
         private MountLocation[] mountLocations;
         private GameObject mountedObj = null;
@@ -33,7 +33,7 @@ namespace VARLab.TradesElectrical
 
         private void Update()
         {
-            bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject != null;
+            bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject;
             const int LeftMouseButton = 0;
             if (Input.GetMouseButtonDown(LeftMouseButton))
             {
@@ -55,7 +55,7 @@ namespace VARLab.TradesElectrical
 
                 {
                     mountLoc = mountLocation;
-                    PreviewMountedObject(Mountable, mountLoc);
+                    PreviewMountedObject(CurrentMountable, mountLoc);
                 }
 
                 currentLocationMarker = null;
@@ -103,14 +103,14 @@ namespace VARLab.TradesElectrical
         /// Invoked by <see cref="TaskHandler.swapMountable"/>
         /// </summary>
         /// <param name="task">Currently editing task</param>
-        /// <param name="newMountableType">Mountable type that will replace the old mountable</param>
-        public void SwapMountedObject(MountingTask task, MountableType newMountableType)
+        /// <param name="newMountable">Mountable type that will replace the old mountable</param>
+        public void SwapMountedObject(BoxMountingTask task, MountableName newMountable)
         {
             Transform oldMountable = task.SelectedMountable.transform.parent;
 
-            GameObject newObj = factory.Spawn(newMountableType);
+            GameObject newObj = factory.Spawn(newMountable);
             newObj.transform.SetPositionAndRotation(oldMountable.position, oldMountable.rotation);
-            newObj.name = $"{newMountableType} - {task.SelectedLocation.name}";
+            newObj.name = $"{newMountable} - {task.SelectedLocation.name}";
             newObj.SetActive(true);
             Destroy(oldMountable.gameObject);
 
@@ -118,7 +118,7 @@ namespace VARLab.TradesElectrical
             mountingFinalized?.Invoke(task.SelectedLocation);
         }
 
-        private void PreviewMountedObject(MountableType objType, MountLocation location)
+        private void PreviewMountedObject(MountableName objName, MountLocation location)
         {
             if (location.MountedItem) { return; }
 
@@ -127,8 +127,8 @@ namespace VARLab.TradesElectrical
             Vector3 offsetSide = Vector3.Scale(colliderHalfSize, locatorTransform.right);
             Vector3 offsetFront = Vector3.Scale(colliderHalfSize, locatorTransform.forward);
 
-            MountingSide mountingSide = location.OverriddenSides.ContainsKey(objType) ?
-                location.OverriddenSides[objType] : location.DefaultMountingSide;
+            MountingSide mountingSide = location.OverriddenSides.ContainsKey(objName) ?
+                location.OverriddenSides[objName] : location.DefaultMountingSide;
             if (mountingSide == MountingSide.Left)
             {
                 offsetSide = -offsetSide;
@@ -138,8 +138,8 @@ namespace VARLab.TradesElectrical
                 offsetSide = Vector3.zero;
             }
 
-            mountedObj = factory.Spawn(objType);
-            mountedObj.name = $"{objType} - {locatorTransform.name}";
+            mountedObj = factory.Spawn(objName);
+            mountedObj.name = $"{objName} - {locatorTransform.name}";
             mountedObj.SetActive(true);
             mountedObj.transform.position = locatorTransform.position + offsetSide + offsetFront;
             mountedObj.transform.forward = locatorTransform.forward;

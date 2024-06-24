@@ -17,7 +17,7 @@ public class AnimationTrigger
     private GameObject mountingAnimator;
     private MountLocation location;
     private MountingAnimationHandler mountingAnimatorHandler;
-    private EquipmentMounter equipmentMounter;
+    private BoxMounter boxMounter;
     private GameObject fanBox;
     private GameObject mountLocation;
     private string testScenePath;

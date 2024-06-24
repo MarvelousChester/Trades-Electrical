@@ -60,13 +60,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4962107638361778710, guid: df736fe422e87a94c8e8bce81608a959,
         type: 3}
-      propertyPath: <Type>k__BackingField
+      propertyPath: <Name>k__BackingField
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4962107638361778710, guid: df736fe422e87a94c8e8bce81608a959,
+        type: 3}
+      propertyPath: <Type>k__BackingField
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7098076023966509197, guid: df736fe422e87a94c8e8bce81608a959,
         type: 3}
       propertyPath: m_Name
-      value: Device Box Low Depth Variant
+      value: Device Box Low Depth
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

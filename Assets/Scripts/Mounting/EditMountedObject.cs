@@ -7,7 +7,7 @@ namespace VARLab.TradesElectrical
     public class EditMountedObject : MonoBehaviour
     {
         [field: SerializeField, Header("Events")]
-        public UnityEvent<MountingTask> StartEditing { get; private set; } = new();
+        public UnityEvent<BoxMountingTask> StartEditing { get; private set; } = new();
 
         public bool IsGCFeedbackInvoked { private get; set; } = false;
 
@@ -22,7 +22,7 @@ namespace VARLab.TradesElectrical
 
         // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
         private Mountable currentMountable;
-        private MountingTask currentlyEditingTask = null;
+        private BoxMountingTask currentlyEditingTask = null;
 
         private bool isDialogUIOpen = false;
 
@@ -56,7 +56,13 @@ namespace VARLab.TradesElectrical
                     taskHandler.CurrentTask == Task.None &&
                     !clickTakenOnUI)
                 {
-                    MountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable];
+                    BoxMountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable] as BoxMountingTask;
+                    if (!mountingTask)
+                    {
+                        Debug.LogError("Invalid mounting type!");
+                        return;
+                    }
+
                     showMeasurements?.Invoke(
                         mountingTask.SelectedLocation.Measurements,
                         mountingTask.SelectedMountable.GetComponent<Collider>());
@@ -108,9 +114,9 @@ namespace VARLab.TradesElectrical
             currentlyEditingTask = null;
         }
 
-        private void UpdateUI(MountingTask task)
+        private void UpdateUI(BoxMountingTask task)
         {
-            string taskName = UIHelper.ToDescription(task.UserTask);
+            string taskName = UIHelper.ToDescription(task.TaskName);
             UpdateMoveButtonText?.Invoke($"Move {taskName}");
             UpdateReplaceButtonText?.Invoke($"Replace {taskName}");
 
@@ -118,7 +124,7 @@ namespace VARLab.TradesElectrical
             {
                 bool isCorrectLocation = task.SelectedLocation == task.CorrectLocation;
                 SetEnabledMoveButton?.Invoke(!isCorrectLocation);
-                bool isCorrectMountable = task.SelectedMountable.Type == task.CorrectMountableType;
+                bool isCorrectMountable = task.SelectedMountable.Name == task.CorrectMountable;
                 SetEnabledReplaceButton?.Invoke(!isCorrectMountable);
             }
             else

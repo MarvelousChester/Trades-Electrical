@@ -44,13 +44,13 @@ public class CameraControllerTests
         Assert.AreEqual(povCam, cmBrain.ActiveVirtualCamera);
 
         GameObject gangBoxTaskObj = GameObject.Find("Mount Gang Box Task");
-        MountingTask mountingTask = gangBoxTaskObj.GetComponent<MountingTask>();
+        BoxMountingTask mountingTask = gangBoxTaskObj.GetComponent<BoxMountingTask>();
 
         camController.CurrentTask = Task.MountGangBox;
         camController.OnPreviewMountLocations(mountingTask);
         yield return new WaitForSeconds(0.5f);
 
-        Assert.AreEqual(mountingTask.LocationPreviewCamera, cmBrain.ActiveVirtualCamera);
+        Assert.AreEqual(mountingTask.TaskPreviewCamera, cmBrain.ActiveVirtualCamera);
         Assert.AreEqual(DefaultZoomScale, recomposer.m_ZoomScale);
 
         MountLocation mountLocation = GameObject.Find("Location 1").GetComponent<MountLocation>();
@@ -60,8 +60,8 @@ public class CameraControllerTests
         Assert.AreEqual(povCam, cmBrain.ActiveVirtualCamera);
 
         CameraConfigurations configs = GameObject.Find("Waypoint 1").GetComponent<CameraConfigurations>();
-        Assert.AreNotEqual(1, configs.CameraSettingsMap[mountingTask.UserTask].zoomScale);
-        Assert.AreEqual(configs.CameraSettingsMap[mountingTask.UserTask].zoomScale, recomposer.m_ZoomScale);
+        Assert.AreNotEqual(1, configs.CameraSettingsMap[mountingTask.TaskName].zoomScale);
+        Assert.AreEqual(configs.CameraSettingsMap[mountingTask.TaskName].zoomScale, recomposer.m_ZoomScale);
         
         camController.OnPreviewComplete();
         yield return new WaitForSeconds(1);
@@ -76,7 +76,7 @@ public class CameraControllerTests
         Assert.AreEqual(DefaultZoomScale, recomposer.m_ZoomScale);
 
         GameObject fanBoxTaskObj = GameObject.Find("Mount Fan Box Task");
-        MountingTask mountingTask = fanBoxTaskObj.GetComponent<MountingTask>();
+        BoxMountingTask mountingTask = fanBoxTaskObj.GetComponent<BoxMountingTask>();
         mountingTask.SelectedLocation = GameObject.Find("Location 2").GetComponent<MountLocation>();
         Mountable dummyMountable = new GameObject("Dummy Mountable").AddComponent<Mountable>();
         dummyMountable.transform.position = mountingTask.SelectedLocation.transform.position;
@@ -86,8 +86,8 @@ public class CameraControllerTests
         yield return new WaitForSeconds(1);
 
         CameraConfigurations configs = GameObject.Find("Waypoint 2").GetComponent<CameraConfigurations>();
-        Assert.AreNotEqual(DefaultZoomScale, configs.CameraSettingsMap[mountingTask.UserTask].zoomScale);
-        Assert.AreEqual(configs.CameraSettingsMap[mountingTask.UserTask].zoomScale, recomposer.m_ZoomScale);
+        Assert.AreNotEqual(DefaultZoomScale, configs.CameraSettingsMap[mountingTask.TaskName].zoomScale);
+        Assert.AreEqual(configs.CameraSettingsMap[mountingTask.TaskName].zoomScale, recomposer.m_ZoomScale);
         Assert.AreEqual(povCam, cmBrain.ActiveVirtualCamera);
 
         camController.Reset();

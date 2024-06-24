@@ -27,7 +27,7 @@ namespace VARLab.TradesElectrical
         private Texture2D blockedCursorTexture;
 
         [field: SerializeField]
-        public UnityEvent<MountableType> ItemSelected { get; private set; } = new();
+        public UnityEvent<MountableName> ItemSelected { get; private set; } = new();
         [SerializeField] private TaskHandler taskHandler;
         [field: SerializeField]
         public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
@@ -271,23 +271,28 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private void PopulateDictionaryWithDisableableItems()
         {
-            MountingTask[] tasks =
-                FindObjectsByType<MountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID); 
-            int taskNumber = 0;
-      
+            BoxMountingTask[] tasks =
+                FindObjectsByType<BoxMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
             foreach (var task in tasks)
             {
-                string subMenuName = "BodySubBoxes" + task.UserTask;
+                string subMenuName = "BodySubBoxes" + task.TaskName;
                 List<Button> canDisableButtons = new List<Button>();
-                bodySubMenus[subMenuName].Query<Button>(className: "item-option").ForEach(button =>
+
+                if (!bodySubMenus.TryGetValue((subMenuName), out TemplateContainer subMenu))
                 {
-                    Enum.TryParse(button.name[3..], out MountableType type);
-                    if (type != task.CorrectMountableType)
+                    Debug.Log($"Unable to find sub menu named: {subMenuName}");
+                    continue;
+                }
+
+                subMenu.Query<Button>(className: "item-option").ForEach(button =>
+                {
+                    Enum.TryParse(button.name[3..], out MountableName mountable);
+                    if (mountable != task.CorrectMountable)
                     {
                         canDisableButtons.Add(button);
                     }
                 });
-                disableableItemOptionsDict.Add(task.UserTask, canDisableButtons);
+                disableableItemOptionsDict.Add(task.TaskName, canDisableButtons);
             }
         }
 
@@ -362,7 +367,7 @@ namespace VARLab.TradesElectrical
         {
             // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
             string buttonType = buttonClicked.name[3..];
-            if (Enum.TryParse(buttonType, out MountableType item))
+            if (Enum.TryParse(buttonType, out MountableName item))
             {
                 // Item/equipment option button clicked
                 ItemSelected?.Invoke(item);

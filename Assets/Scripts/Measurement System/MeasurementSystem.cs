@@ -49,7 +49,7 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// Invoked by:
-        /// <see cref="EquipmentMounter.showMeasurements"/>
+        /// <see cref="BoxMounter.showMeasurements"/>
         /// <see cref="EditMountedObject.showMeasurements"/>
         /// </summary>
         /// <param name="markers">Measurement markers to display</param>

@@ -7,7 +7,7 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private GameObject[] mountablePrefabs;
 
-        private readonly Dictionary<MountableType, GameObject> prefabMap = new();
+        private readonly Dictionary<MountableName, GameObject> prefabMap = new();
 
         private void Start()
         {
@@ -19,13 +19,13 @@ namespace VARLab.TradesElectrical
                     Debug.LogError($"{prefabInstance.name} is an invalid mountable prefab!");
                     continue;
                 }
-                prefabMap.Add(mountable.Type, prefabInstance);
+                prefabMap.Add(mountable.Name, prefabInstance);
             }
         }
 
-        public GameObject Spawn(MountableType mountable)
+        public GameObject Spawn(MountableName mountableName)
         {
-            return Instantiate(prefabMap[mountable]);
+            return Instantiate(prefabMap[mountableName]);
         }
     }
 }

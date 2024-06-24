@@ -886,7 +886,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  taskHandler: {fileID: 0}
+  taskHandler: {fileID: 8710167803637243707}
   <MenuInitialized>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -2237,8 +2237,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5146219402385849464}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
-        m_MethodName: set_Mountable
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.BoxMounter, VARLab.TradesElectrical
+        m_MethodName: set_CurrentMountable
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2314,6 +2314,21 @@ MonoBehaviour:
           m_StringArgument: Select one location to preview
           m_BoolArgument: 0
         m_CallState: 2
+  previewingCableSelection:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4492838507239124483}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: OnPreviewCable
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   displaySelectionFeedback:
     m_PersistentCalls:
       m_Calls:
@@ -2345,7 +2360,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  allMountingTasksCompleted:
+  allBoxMountingTasksCompleted:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
@@ -2363,7 +2378,20 @@ MonoBehaviour:
         m_CallState: 2
   updateUI:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6568166179299571392}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ItemSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisableRandomItemOptionAndCurrentSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8699837854293063637
 GameObject:
   m_ObjectHideFlags: 0

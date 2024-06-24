@@ -13,5 +13,6 @@ namespace VARLab.TradesElectrical
         MountLightBox,
         [Description("Fan Box")]
         MountFanBox,
+        ConnectFanBoxToGangBox,
     }
 }

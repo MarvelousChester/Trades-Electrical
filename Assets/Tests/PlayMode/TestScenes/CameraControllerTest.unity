@@ -359,7 +359,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 264955810}
-  - component: {fileID: 264955809}
+  - component: {fileID: 264955811}
   m_Layer: 0
   m_Name: Mount Fan Box Task
   m_TagString: Untagged
@@ -367,25 +367,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &264955809
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 264955808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4443eb5048f56104c9c86bec863c12e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <UserTask>k__BackingField: 3
-  <LocationOptions>k__BackingField:
-  - {fileID: 645259970}
-  - {fileID: 1341336565}
-  <LocationPreviewCamera>k__BackingField: {fileID: 2050827087}
-  correctMountableType: 0
-  correctLocation: {fileID: 0}
 --- !u!4 &264955810
 Transform:
   m_ObjectHideFlags: 0
@@ -401,6 +382,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &264955811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 264955808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8a1e664dab4fa592faadb490cafe5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 3
+  <TaskPreviewCamera>k__BackingField: {fileID: 2050827087}
+  <MountableOptions>k__BackingField: 
+  <LocationOptions>k__BackingField:
+  - {fileID: 645259970}
+  - {fileID: 1341336565}
+  <CorrectMountable>k__BackingField: 0
+  <CorrectLocation>k__BackingField: {fileID: 0}
 --- !u!1 &368511715
 GameObject:
   m_ObjectHideFlags: 3
@@ -1244,7 +1245,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1118187670}
-  - component: {fileID: 1118187669}
+  - component: {fileID: 1118187671}
   m_Layer: 0
   m_Name: Mount Gang Box Task
   m_TagString: Untagged
@@ -1252,25 +1253,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1118187669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1118187668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4443eb5048f56104c9c86bec863c12e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <UserTask>k__BackingField: 1
-  <LocationOptions>k__BackingField:
-  - {fileID: 645259970}
-  - {fileID: 1341336565}
-  <LocationPreviewCamera>k__BackingField: {fileID: 1792564252}
-  correctMountableType: 0
-  correctLocation: {fileID: 0}
 --- !u!4 &1118187670
 Transform:
   m_ObjectHideFlags: 0
@@ -1286,6 +1268,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1118187671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1118187668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8a1e664dab4fa592faadb490cafe5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 1
+  <TaskPreviewCamera>k__BackingField: {fileID: 1792564252}
+  <MountableOptions>k__BackingField: 
+  <LocationOptions>k__BackingField:
+  - {fileID: 645259970}
+  - {fileID: 1341336565}
+  <CorrectMountable>k__BackingField: 0
+  <CorrectLocation>k__BackingField: {fileID: 0}
 --- !u!1 &1198923185
 GameObject:
   m_ObjectHideFlags: 0

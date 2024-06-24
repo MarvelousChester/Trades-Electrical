@@ -69,7 +69,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="EquipmentMounter.OnMountConfirm"/>
+        /// Invoked by <see cref="BoxMounter.OnMountConfirm"/>
         ///            <see cref="ItemSelectionMenuController.CloseButtonPressed"/>
         ///            <see cref="TaskSelectionMenuController.MenuOpened"/>
         ///            <see cref="TaskSelectionMenuController.CloseButtonPressed"/>

@@ -7,10 +7,10 @@ namespace VARLab.TradesElectrical
     public class MountLocation : MonoBehaviour
     {
         [field: SerializeField] public MountingSide DefaultMountingSide { get; private set; }
-        [SerializeField] private MountProperties[] mountingSideOverrides;
+        [SerializeField] private MountingSetting[] mountingSideOverrides;
 
         public Mountable MountedItem { get; set; } = null;
-        public Dictionary<MountableType, MountingSide> OverriddenSides { get; private set; } = new();
+        public Dictionary<MountableName, MountingSide> OverriddenSides { get; private set; } = new();
         public Collider LocationCollider { get; private set; } = null;
         public MeasurementMarkers Measurements { get; private set; } = null;
         public GameObject MarkerObj { get; private set; } = null;
@@ -20,9 +20,9 @@ namespace VARLab.TradesElectrical
             LocationCollider = GetComponent<BoxCollider>();
             Measurements = GetComponent<MeasurementMarkers>();
 
-            foreach (MountProperties properties in mountingSideOverrides)
+            foreach (MountingSetting setting in mountingSideOverrides)
             {
-                OverriddenSides.Add(properties.mountable, properties.side);
+                OverriddenSides.Add(setting.mountable, setting.side);
             }
         }
 
@@ -39,7 +39,7 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        public void SpawnOptionMarker(GameObject markerRef, MountableType selectedMountableType)
+        public void SpawnOptionMarker(GameObject markerRef, MountableName mountableName)
         {
             const float OffsetBoost = 0.08f;
 
@@ -48,8 +48,8 @@ namespace VARLab.TradesElectrical
 
             Vector3 offsetSide = Vector3.zero;
             Vector3 offsetFront = Vector3.Scale(colliderHalfSize, transform.forward);
-            MountingSide mountingSide = OverriddenSides.ContainsKey(selectedMountableType) ?
-                OverriddenSides[selectedMountableType] : DefaultMountingSide;
+            MountingSide mountingSide = OverriddenSides.ContainsKey(mountableName) ?
+                OverriddenSides[mountableName] : DefaultMountingSide;
 
             switch (mountingSide)
             {

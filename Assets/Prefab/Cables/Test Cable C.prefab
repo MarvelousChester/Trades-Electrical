@@ -1,0 +1,406 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6934844389096087677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3079926367574297559}
+  - component: {fileID: 3020885210533058792}
+  - component: {fileID: 2103270694869202782}
+  - component: {fileID: 8109629455345152624}
+  - component: {fileID: 9135529821737743225}
+  - component: {fileID: 3062580857986738626}
+  m_Layer: 0
+  m_Name: Test Cable C
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3079926367574297559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934844389096087677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.3102915, y: 0.38591176, z: -17.861}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3020885210533058792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934844389096087677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34561501519ce74cbb1ae8ca603d73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Type>k__BackingField: 1
+  <Name>k__BackingField: 13
+--- !u!114 &2103270694869202782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934844389096087677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 2.2127082
+        y: 0.004088223
+        z: -1.2853451
+      TangentIn:
+        x: 0
+        y: 0
+        z: -1
+      TangentOut:
+        x: 0
+        y: 0
+        z: 1
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    - Position:
+        x: 2.2127082
+        y: 0.48308825
+        z: 0.045000076
+      TangentIn:
+        x: 0
+        y: 0
+        z: -1
+      TangentOut:
+        x: 0
+        y: 0
+        z: 1
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    - Position:
+        x: 2.7097085
+        y: 0.17208827
+        z: 0.8959999
+      TangentIn:
+        x: 0
+        y: 0
+        z: -1
+      TangentOut:
+        x: 0
+        y: 0
+        z: 1
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    m_MetaData:
+    - Mode: 2
+      Tension: 0.5
+      m_DistanceToInterpolation:
+      - Distance: 0
+        T: 0
+      - Distance: 0.09764346
+        T: 0.03448276
+      - Distance: 0.18431823
+        T: 0.06896552
+      - Distance: 0.2609856
+        T: 0.10344828
+      - Distance: 0.3286292
+        T: 0.13793103
+      - Distance: 0.38825625
+        T: 0.1724138
+      - Distance: 0.44089717
+        T: 0.20689656
+      - Distance: 0.4875989
+        T: 0.2413793
+      - Distance: 0.5294093
+        T: 0.27586207
+      - Distance: 0.56734824
+        T: 0.31034482
+      - Distance: 0.60236716
+        T: 0.3448276
+      - Distance: 0.6353048
+        T: 0.37931034
+      - Distance: 0.6668537
+        T: 0.41379312
+      - Distance: 0.69755095
+        T: 0.44827586
+      - Distance: 0.7277982
+        T: 0.4827586
+      - Distance: 0.75790614
+        T: 0.51724136
+      - Distance: 0.7881534
+        T: 0.55172414
+      - Distance: 0.8188507
+        T: 0.5862069
+      - Distance: 0.8503996
+        T: 0.62068963
+      - Distance: 0.88333714
+        T: 0.6551724
+      - Distance: 0.9183561
+        T: 0.6896552
+      - Distance: 0.9562951
+        T: 0.7241379
+      - Distance: 0.99810547
+        T: 0.7586207
+      - Distance: 1.0448072
+        T: 0.79310346
+      - Distance: 1.0974481
+        T: 0.82758623
+      - Distance: 1.1570753
+        T: 0.86206895
+      - Distance: 1.2247188
+        T: 0.8965517
+      - Distance: 1.3013864
+        T: 0.9310345
+      - Distance: 1.3880608
+        T: 0.9655172
+      - Distance: 1.4857044
+        T: 1
+    - Mode: 2
+      Tension: 0.5
+      m_DistanceToInterpolation:
+      - Distance: 0
+        T: 0
+      - Distance: 0.09598037
+        T: 0.03448276
+      - Distance: 0.17788015
+        T: 0.06896552
+      - Distance: 0.24700928
+        T: 0.10344828
+      - Distance: 0.30476686
+        T: 0.13793103
+      - Distance: 0.3526834
+        T: 0.1724138
+      - Distance: 0.3924746
+        T: 0.20689656
+      - Distance: 0.42608216
+        T: 0.2413793
+      - Distance: 0.45563108
+        T: 0.27586207
+      - Distance: 0.48320514
+        T: 0.31034482
+      - Distance: 0.5104838
+        T: 0.3448276
+      - Distance: 0.5385005
+        T: 0.37931034
+      - Distance: 0.56766045
+        T: 0.41379312
+      - Distance: 0.5979096
+        T: 0.44827586
+      - Distance: 0.6289103
+        T: 0.4827586
+      - Distance: 0.6601772
+        T: 0.51724136
+      - Distance: 0.691178
+        T: 0.55172414
+      - Distance: 0.72142744
+        T: 0.5862069
+      - Distance: 0.75058734
+        T: 0.62068963
+      - Distance: 0.77860385
+        T: 0.6551724
+      - Distance: 0.8058827
+        T: 0.6896552
+      - Distance: 0.8334564
+        T: 0.7241379
+      - Distance: 0.86300546
+        T: 0.7586207
+      - Distance: 0.8966132
+        T: 0.79310346
+      - Distance: 0.9364042
+        T: 0.82758623
+      - Distance: 0.98432094
+        T: 0.86206895
+      - Distance: 1.0420785
+        T: 0.8965517
+      - Distance: 1.1112077
+        T: 0.9310345
+      - Distance: 1.1931071
+        T: 0.9655172
+      - Distance: 1.2890877
+        T: 1
+    - Mode: 2
+      Tension: 0.5
+      m_DistanceToInterpolation:
+      - Distance: -1
+        T: -1
+      - Distance: 0.09299266
+        T: 0.03448276
+      - Distance: 0.16605842
+        T: 0.06896552
+      - Distance: 0.22067332
+        T: 0.10344828
+      - Distance: 0.25831318
+        T: 0.13793103
+      - Distance: 0.28045416
+        T: 0.1724138
+      - Distance: 0.2885728
+        T: 0.20689656
+      - Distance: 0.29300106
+        T: 0.2413793
+      - Distance: 0.3084998
+        T: 0.27586207
+      - Distance: 0.333593
+        T: 0.31034482
+      - Distance: 0.36680472
+        T: 0.3448276
+      - Distance: 0.4066589
+        T: 0.37931034
+      - Distance: 0.45167923
+        T: 0.41379312
+      - Distance: 0.5003897
+        T: 0.44827586
+      - Distance: 0.5513143
+        T: 0.4827586
+      - Distance: 0.602977
+        T: 0.51724136
+      - Distance: 0.65390146
+        T: 0.55172414
+      - Distance: 0.702612
+        T: 0.5862069
+      - Distance: 0.74763215
+        T: 0.62068963
+      - Distance: 0.78748643
+        T: 0.6551724
+      - Distance: 0.820698
+        T: 0.6896552
+      - Distance: 0.84579116
+        T: 0.7241379
+      - Distance: 0.86129004
+        T: 0.7586207
+      - Distance: 0.86571836
+        T: 0.79310346
+      - Distance: 0.8738367
+        T: 0.82758623
+      - Distance: 0.89597815
+        T: 0.86206895
+      - Distance: 0.93361795
+        T: 0.8965517
+      - Distance: 0.9882329
+        T: 0.9310345
+      - Distance: 1.0612983
+        T: 0.9655172
+      - Distance: 1.1542912
+        T: 1
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
+--- !u!33 &8109629455345152624
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934844389096087677}
+  m_Mesh: {fileID: 4300000, guid: aec69360618a67f44a6266f83afa706b, type: 2}
+--- !u!23 &9135529821737743225
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934844389096087677}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3062580857986738626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6934844389096087677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 222dc08d484f16869bdd89edd9d368fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Container: {fileID: 2103270694869202782}
+  m_RebuildOnSplineChange: 0
+  m_RebuildFrequency: 30
+  m_UpdateColliders: 1
+  m_Sides: 8
+  m_SegmentsPerUnit: 4
+  m_Capped: 1
+  m_Radius: 0.07
+  m_Range: {x: 0, y: 1}

@@ -1,6 +1,6 @@
-namespace VARLab.TradesElectrical
+﻿namespace VARLab.TradesElectrical
 {
-    public enum MountableType
+    public enum MountableName
     {
         None = -1,
         DeviceBox,
@@ -14,5 +14,8 @@ namespace VARLab.TradesElectrical
         DeviceBoxLowDepth,
         UtilityBox,
         OctagonalBracketBox,
+        FanToGangA,
+        FanToGangB,
+        FanToGangC,
     }
 }

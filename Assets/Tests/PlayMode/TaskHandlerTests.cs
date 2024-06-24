@@ -13,15 +13,15 @@ public class TaskHandlerTests
     private GeneralContractorFeedbackController uiController;
     private VisualElement rootContainer;
 
-    MountingTask mountingTask;
+    BoxMountingTask mountingTask;
     GameObject systemsPrefab;
     GameObject mountingTasksPrefab;
     GameObject mountBox;
 
     MountLocation locationOptionsCorrect;
     MountLocation locationOptionsIncorrect;
-    MountableType boxOptionsCorrect;
-    MountableType boxOptionsIncorrect;
+    MountableName boxOptionsCorrect;
+    MountableName boxOptionsIncorrect;
 
     [UnitySetUp]
     public IEnumerator Setup()
@@ -58,16 +58,16 @@ public class TaskHandlerTests
             .transform.Find("Behind Vanity")
             .gameObject.GetComponent<MountLocation>(); //Incorrect Location
 
-            mountingTask = mountBox.GetComponent<MountingTask>();
+            mountingTask = mountBox.GetComponent<BoxMountingTask>();
 
-            boxOptionsCorrect = MountableType.OctagonalBracketBox; //Correct Box Type
-            boxOptionsIncorrect = MountableType.SquareBox; //Incorrect Box Type
+            boxOptionsCorrect = MountableName.OctagonalBracketBox; //Correct Box Type
+            boxOptionsIncorrect = MountableName.SquareBox; //Incorrect Box Type
 
             Assert.AreEqual(mountingTask.CorrectLocation, locationOptionsCorrect);
             Assert.AreNotEqual(mountingTask.CorrectLocation, locationOptionsIncorrect);
 
-            Assert.AreEqual(mountingTask.CorrectMountableType, boxOptionsCorrect); 
-            Assert.AreNotEqual(mountingTask.CorrectMountableType, boxOptionsIncorrect);
+            Assert.AreEqual(mountingTask.CorrectMountable, boxOptionsCorrect); 
+            Assert.AreNotEqual(mountingTask.CorrectMountable, boxOptionsIncorrect);
 
         }
 

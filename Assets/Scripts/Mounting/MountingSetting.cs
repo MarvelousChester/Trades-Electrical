@@ -14,15 +14,9 @@ namespace VARLab.TradesElectrical
     }
 
     [Serializable]
-    public struct MountProperties
+    public struct MountingSetting
     {
-        public MountableType mountable;
+        public MountableName mountable;
         public MountingSide side;
-
-        public MountProperties(MountableType mountable, MountingSide side)
-        {
-            this.mountable = mountable;
-            this.side = side;
-        }
     }
 }

@@ -81,23 +81,23 @@ namespace VARLab.TradesElectrical
             currentMountingTask = mountingTask;
 
             navHandler.LookAtAfterWalking = defaultLookAtTarget;
-            CinemachineVirtualCamera locationPreviewCam = mountingTask.LocationPreviewCamera;
+            CinemachineVirtualCamera locationPreviewCam = mountingTask.TaskPreviewCamera;
             Waypoint closestWp = closestWaypointMap[locationPreviewCam.transform];
             if (currentWaypoint != closestWp)
             {
                 currentWaypoint = closestWp;
-                camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
+                camPriorityManager.ActivateCamera(currentMountingTask.TaskPreviewCamera);
                 StartCoroutine(WaitForBlendComplete());
             }
             else
             {
                 navHandler.LookAt(defaultLookAtTarget);
-                camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
+                camPriorityManager.ActivateCamera(currentMountingTask.TaskPreviewCamera);
             }
         }
 
         /// <summary>
-        /// Invoked by <see cref="EquipmentMounter.previewMounting"/>
+        /// Invoked by <see cref="BoxMounter.previewMounting"/>
         /// </summary>
         /// <param name="mountLocation">Mounted location</param>
         public void OnPreviewMountable(MountLocation mountLocation)
@@ -116,7 +116,7 @@ namespace VARLab.TradesElectrical
             else
             {
                 closestWp.TryGetComponent(out CameraConfigurations configs);
-                CameraSettings settings = configs.CameraSettingsMap[currentMountingTask.UserTask];
+                CameraSettings settings = configs.CameraSettingsMap[currentMountingTask.TaskName];
                 StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
                 PreviewingMountable?.Invoke();
             }
@@ -125,7 +125,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by <see cref="EditMountedObject.StartEditing"/>
         /// </summary>
-        public void OnPreviewMountable(MountingTask mountingTask)
+        public void OnPreviewMountable(BoxMountingTask mountingTask)
         {
             if (currentState == State.PreviewMountableEdit) { return; }
             currentState = State.PreviewMountableEdit;
@@ -140,11 +140,20 @@ namespace VARLab.TradesElectrical
             else
             {
                 if (!currentWaypoint.TryGetComponent(out CameraConfigurations configs)) { return; }
-                CameraSettings settings = configs.CameraSettingsMap[mountingTask.UserTask];
+                CameraSettings settings = configs.CameraSettingsMap[mountingTask.TaskName];
                 StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
 
                 navHandler.LookAt(mountingTask.SelectedMountable.transform);
             }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="TaskHandler.previewingCableSelection"/>
+        /// </summary>
+        public void OnPreviewCable(CableMountingTask mountingTask)
+        {
+            // TODO: Calling this for demo purposes only. Implement OnPreviewCable() as necessary.
+            OnPreviewMountLocations(mountingTask);
         }
 
         /// <summary>
@@ -180,7 +189,7 @@ namespace VARLab.TradesElectrical
             
             if (currentState == State.PreviewMountLocation)
             {
-                camPriorityManager.ActivateCamera(currentMountingTask.LocationPreviewCamera);
+                camPriorityManager.ActivateCamera(currentMountingTask.TaskPreviewCamera);
             }
             else if (currentState == State.PreviewMountableFresh)
             {
@@ -188,7 +197,7 @@ namespace VARLab.TradesElectrical
             }
             else if (currentState == State.PreviewMountableEdit)
             {
-                settings = configs.CameraSettingsMap[currentMountingTask.UserTask];
+                settings = configs.CameraSettingsMap[currentMountingTask.TaskName];
             }
 
             StartCoroutine(UpdateZoomSmoothly(settings.zoomScale));
@@ -277,16 +286,17 @@ namespace VARLab.TradesElectrical
                 closestWaypointMap.Add(loc.transform, sortedWaypoints.Values[0]);
                 sortedWaypoints.Clear();
             }
-            
+
             foreach (MountingTask task in mountingTasks)
             {
+                if (!task.TaskPreviewCamera) { continue; }
                 foreach (Waypoint waypoint in waypoints)
                 {
-                    Vector3 previewCamPosition = task.LocationPreviewCamera.transform.position;
+                    Vector3 previewCamPosition = task.TaskPreviewCamera.transform.position;
                     float distance = Vector3.Distance(waypoint.transform.position, previewCamPosition);
                     sortedWaypoints.Add(distance, waypoint);
                 }
-                closestWaypointMap.Add(task.LocationPreviewCamera.transform, sortedWaypoints.Values[0]);
+                closestWaypointMap.Add(task.TaskPreviewCamera.transform, sortedWaypoints.Values[0]);
                 sortedWaypoints.Clear();
             }
         }
