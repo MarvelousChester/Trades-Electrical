@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 using UnityEditor;
 using VARLab.TradesElectrical;
 using System.Collections.Generic;
+using System.Linq;
 
 public class ItemSelectionMenuUITests
 {
@@ -20,12 +21,14 @@ public class ItemSelectionMenuUITests
     private bool isCloseButtonPressedEventInvoked = false;
     private bool isBackButtonPressedEventInvoked = false;
     private Task selectedTask = Task.None;
+    private Task defaultTabOpenedOn;
     private MountableName selectedItem = MountableName.None;
 
     private const string BackButtonName = "BtnBack";
     private const string CloseButtonName = "BtnClose";
     private const string MainBodyName = "BodyMain";
     private const string GangBoxesSubBodyName = "BodySubBoxesMountGangBox";
+    private const string FanBoxesSubBodyName = "BodySubBoxesMountFanBox";
     private const string GangBoxesTabButtonName = "BtnGangBox";
     private const string TwoGangBoxButtonName = "BtnTwoGangBox";
 
@@ -49,7 +52,7 @@ public class ItemSelectionMenuUITests
         rootContainer = uiDoc.rootVisualElement;
         uiController.gameObject.SetActive(true);
         yield return null;
-
+        defaultTabOpenedOn = uiController.MountableUITabOrderLeftToRightList.First();
         rootContainer.Query<TemplateContainer>(className: "sub").ForEach(subMenu =>
         {
             subMenus.Add(subMenu);
@@ -105,22 +108,16 @@ public class ItemSelectionMenuUITests
         // Show
         uiController.DisplayMenu(true);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-        foreach (var subMenu in subMenus)
-        {
-            Assert.AreEqual(subMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        }
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
+        Assert.AreEqual(defaultTabOpenedOn, selectedTask);
+
         Assert.IsTrue(isMenuOpenedEventInvoked);
         Assert.IsFalse(isMenuClosedEventInvoked);
 
         // Hide
         uiController.DisplayMenu(false);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        foreach (var subMenu in subMenus)
-        {
-            Assert.AreEqual(subMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        }
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
         Assert.IsTrue(isMenuClosedEventInvoked);
     }
 
@@ -132,15 +129,15 @@ public class ItemSelectionMenuUITests
         var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
 
         // Pre-check
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, bodyMain.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, bodySubMenu.style.display);
         Assert.AreEqual(Task.None, selectedTask);
 
         // Simulate GangBox as previous tab
         uiController.DisplayMenu(Task.MountGangBox);
         yield return null;
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, bodyMain.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, bodySubMenu.style.display);
         Assert.AreEqual(Task.MountGangBox, selectedTask);
     }
 
@@ -149,13 +146,14 @@ public class ItemSelectionMenuUITests
     public IEnumerator OpenSubMenuTest()
     {
         var bodyMain = rootContainer.Q<VisualElement>(MainBodyName);
-        var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
-
+        var defaultBodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        var selectedBodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
+        
         uiController.DisplayMenu(true);
         yield return null;
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.AreEqual(Task.None, selectedTask);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, bodyMain.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, defaultBodySubMenu.style.display);
+        Assert.AreEqual(uiController.MountableUITabOrderLeftToRightList.First(), selectedTask);
 
         Button btnBoxes = rootContainer.Q<Button>(GangBoxesTabButtonName);
         var btnBoxesClick = new NavigationSubmitEvent() { target = btnBoxes };
@@ -163,8 +161,8 @@ public class ItemSelectionMenuUITests
         btnBoxes.SendEvent(btnBoxesClick);
         yield return null;
 
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, bodyMain.style.display );
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, selectedBodySubMenu.style.display);
         Assert.AreEqual(Task.MountGangBox, selectedTask);
     }
 
@@ -178,7 +176,7 @@ public class ItemSelectionMenuUITests
         yield return OpenSubMenu();
 
         var backBtnContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
-        Assert.AreEqual(backBtnContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, backBtnContainer.style.display);
         Assert.IsFalse(isMenuDiscardedEventInvoked);
         Assert.IsFalse(isBackButtonPressedEventInvoked);
 
@@ -190,13 +188,8 @@ public class ItemSelectionMenuUITests
 
         Assert.IsTrue(isMenuDiscardedEventInvoked);
         Assert.IsTrue(isBackButtonPressedEventInvoked);
-        Assert.AreEqual(bodyMain.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.AreEqual(backBtnContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.AreEqual(bodySubMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        foreach (var subMenu in subMenus)
-        {
-            Assert.AreEqual(subMenu.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        }
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, bodyMain.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, backBtnContainer.style.display);
     }
 
     [UnityTest]
@@ -205,7 +198,7 @@ public class ItemSelectionMenuUITests
     {
         uiController.DisplayMenu(true);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
         Assert.IsFalse(isMenuDiscardedEventInvoked);
         
@@ -214,7 +207,7 @@ public class ItemSelectionMenuUITests
         // Click on close button
         btnClose.SendEvent(btnCloseClick);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
         Assert.IsTrue(isCloseButtonPressedEventInvoked);
         Assert.IsTrue(isMenuDiscardedEventInvoked);
     }
@@ -232,7 +225,7 @@ public class ItemSelectionMenuUITests
         btn2GangBox.SendEvent(btn2GangBoxClick);
         yield return null;
 
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
         Assert.AreEqual(selectedItem, MountableName.TwoGangBox);
     }
 

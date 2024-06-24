@@ -73,25 +73,32 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private readonly HashSet<Task> completedTasks = new();
         private readonly Dictionary<Task, List<Button>> disableableItemOptionsDict = new();
-
+        public readonly List<Task> MountableUITabOrderLeftToRightList = new();
         private Task currentTask = Task.None;
-       
+        private Task defaultTaskScreen = Task.MountFanBox;
+        private bool defaultTaskTabViewSet = true;
+         
         private void Start()
         {
             InitUI();
             DisplayMenu(false);
             PopulateDictionaryWithDisableableItems();
+            PopulateListWithTabOrderLeftToRight();
         }
-
+        
         public void DisplayMenu(bool display)
         {
             if (display)
             {
-                menuOpened?.Invoke();
+                menuOpened?.Invoke(); // Create event in task handler that will determine the task to be on
                 rootContainer.style.display = DisplayStyle.Flex;
                 bodyMain.style.display = DisplayStyle.Flex;
                 backButtonContainer.style.display = DisplayStyle.Flex;
                 EnablePendingTaskTabs();
+                if (defaultTaskTabViewSet)
+                {
+                    DisplayMenuWithDefaultTaskTab(defaultTaskScreen);
+                }
             }
             else
             {
@@ -102,24 +109,46 @@ namespace VARLab.TradesElectrical
                 bodyMain.style.display = DisplayStyle.None;
                 backButtonContainer.style.display = DisplayStyle.None;
             }
-
-            HideSubMenus();
         }
 
         public void DisplayMenu(Task task)
         {
+            if (task == Task.None)
+            {
+                HideSubMenus();
+                return;
+            }
+            defaultTaskTabViewSet = false;
+            
             DisplayMenu(true);
             backButtonContainer.style.display = DisplayStyle.None;
-            currentTask = task;
-
             // Toggle the UI (new tab ON and the current OFF)
             ToggleTabUI(task);
-
             // Add tab-button click functionality depending on the current task
             TaskSelected?.Invoke(task);
 
             HandleButtonClick("BtnSubBoxes");
             OnlyEnableSelectedTab(task);
+            defaultTaskTabViewSet = true;
+        }
+
+        private void DisplayMenuWithDefaultTaskTab(Task task)
+        {
+            if (task == Task.None)
+            {
+                HideSubMenus();
+                return;
+            }
+            ToggleTabUI(task);
+            HandleButtonClick("BtnSubBoxes");
+            TaskSelected?.Invoke(task);
+        }
+       
+        /// Invoked by <see cref="TaskHandler.OnEquipmentMounted"/>
+        /// <param name="task"></param>
+        public void SetNewDefaultTaskTab(Task task)
+        {
+            defaultTaskScreen = task;
         }
 
         private void OnlyEnableSelectedTab(Task taskToEnable)
@@ -319,6 +348,17 @@ namespace VARLab.TradesElectrical
                 disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber].SetEnabled(false);
                 SetItemButtonCursor(disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber], blockedCursor);
                 disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(randomNumber);
+            }
+        }
+        
+        private void PopulateListWithTabOrderLeftToRight()
+        {
+            int UNDERLINE_ELEMENT = 1;
+            foreach (var element in bodyMain.Q<VisualElement>("Tabs").Children().Skip(UNDERLINE_ELEMENT))
+            {
+                string elementName = "Mount" + element.name.Substring(0, element.name.Length - 3); 
+                Enum.TryParse(elementName, out Task type);
+                MountableUITabOrderLeftToRightList.Add(type);
             }
         }
         

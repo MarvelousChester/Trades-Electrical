@@ -24,6 +24,7 @@ namespace VARLab.TradesElectrical
 
         [SerializeField] private GameObject locationMarker;
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
+        [SerializeField] private ItemSelectionMenuController itemSelectionUI;
         [Header("Events")]
         [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> taskStarted = new();
@@ -36,7 +37,8 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
         [SerializeField] private UnityEvent<Task> updateUI = new();
-
+        [SerializeField] private UnityEvent<Task> updateNewDefaultTab = new();
+        
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
         private readonly Dictionary<Task, CableMountingTask> cableMountingTaskMap = new();
@@ -156,7 +158,9 @@ namespace VARLab.TradesElectrical
 
             completedMountingTasks.Add(CurrentTask);
             MountedObjectMap[location.MountedItem] = mountingTask;
-
+            
+            Task newDefaultUITaskTab = DetermineWhichTask(currentTask);
+            updateNewDefaultTab?.Invoke(newDefaultUITaskTab);
             taskSelectionUI.UpdateMountingCompleteTasksNum(completedMountingTasks.Count);
 
             taskCompleted?.Invoke(CurrentTask);
@@ -169,7 +173,7 @@ namespace VARLab.TradesElectrical
                 allBoxMountingTasksCompleted?.Invoke();
             }
         }
-
+        
         /// <summary>
         /// Invoked by <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
         /// </summary>
@@ -306,6 +310,24 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.UpdateMountingTaskBtnStatus(TaskListStatus.Complete);
             taskSelectionUI.UpdateSupplyTaskBtnStatus(TaskListStatus.InProgress);
             taskSelectionUI.SetSupplyCableBtnEnabled(true);
+        }
+        
+        private Task DetermineWhichTask(Task TaskToDefault)
+        {
+            Task defaultScreen = Task.None;
+            if (completedMountingTasks.Contains(TaskToDefault))
+            {
+                defaultScreen = Task.None;
+                foreach (Task task in itemSelectionUI.MountableUITabOrderLeftToRightList)
+                {
+                    if (!completedMountingTasks.Contains(task) && task != Task.None && task != TaskToDefault)
+                    {
+                        defaultScreen = task;
+                        break;
+                    }
+                }
+            }
+            return defaultScreen;
         }
     }
 }

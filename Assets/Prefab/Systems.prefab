@@ -2199,6 +2199,7 @@ MonoBehaviour:
   locationMarker: {fileID: 8423108430384807272, guid: 344475c179ebdd64e8f4b1121d407e1f,
     type: 3}
   taskSelectionUI: {fileID: 4248921790035688669}
+  itemSelectionUI: {fileID: 6568166179299571392}
   showEquipmentSelectionMenu:
     m_PersistentCalls:
       m_Calls:
@@ -2383,6 +2384,22 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ItemSelectionMenuController,
           VARLab.TradesElectrical
         m_MethodName: DisableRandomItemOptionAndCurrentSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  updateNewDefaultTab:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6568166179299571392}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ItemSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: SetNewDefaultTaskTab
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
