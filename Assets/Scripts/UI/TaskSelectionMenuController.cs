@@ -4,9 +4,15 @@ using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
+    public enum TaskListStatus
+    {
+        Complete,
+        InProgress,
+        Unavailable
+    }
+    
     public class TaskSelectionMenuController : MonoBehaviour
     {
-
         [field: SerializeField]
         public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
 
@@ -33,7 +39,7 @@ namespace VARLab.TradesElectrical
 
         [SerializeField]
         private UnityEvent menuOpened = new();
-        public UnityEvent MenuOpened { get => menuOpened; }
+        public UnityEvent MenuOpened { get => menuOpened;  }
 
         [SerializeField]
         private UnityEvent menuClosed = new();
@@ -41,20 +47,26 @@ namespace VARLab.TradesElectrical
 
         private VisualElement rootContainer;
         private VisualElement bodyMain;
-
+        private Button selectAndMountBoxesButton;
+        private Button runSupplyCableButton;
+        private Button installDevicesButton;
+        
         private const string CloseButtonName = "BtnClose";
         private const string SelectAndMountBoxesButtonName = "BtnSelectAndMountBoxes";
         private const string RunSupplyCableButtonName = "BtnRunSupplyCable";
         private const string InstallDevicesButtonName = "BtnInstallDevices";
+        private const string statusLabel = "StatusLabel";
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
-
+        private readonly Color green = new(0.29f, 0.75f, 0.49f, 1.0f);
+        private readonly Color gray = new(0.85f, 0.85f, 0.85f, 1.0f);
+        
         // Start is called before the first frame update
         void Start()
         {
             InitUI();
             DisplayMenu(false);
         }
-
+        
         public void DisplayMenu(bool display)
         {
             if(display)
@@ -69,7 +81,7 @@ namespace VARLab.TradesElectrical
             rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
             bodyMain.style.display = DisplayStyle.Flex;
         }
-
+        
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
@@ -94,12 +106,12 @@ namespace VARLab.TradesElectrical
                 DisplayMenu(false);
             };
 
-            Button selectAndMountBoxesButton = rootContainer.Q<Button>(SelectAndMountBoxesButtonName);
+            selectAndMountBoxesButton = rootContainer.Q<Button>(SelectAndMountBoxesButtonName);
             selectAndMountBoxesButton.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(selectAndMountBoxesButton, amber);
             });
-
+            
             selectAndMountBoxesButton.RegisterCallback<MouseOutEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(selectAndMountBoxesButton, Color.black);
@@ -111,14 +123,14 @@ namespace VARLab.TradesElectrical
                 DisplayMenu(false);
             };
 
-            Button runSupplyCableButton = rootContainer.Q<Button>(RunSupplyCableButtonName);
+            runSupplyCableButton = rootContainer.Q<Button>(RunSupplyCableButtonName);
             // TODO: Enable when integrating this task
             runSupplyCableButton.Q<Button>().SetEnabled(false);
             runSupplyCableButton.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(runSupplyCableButton, amber);
             });
-
+            
             runSupplyCableButton.RegisterCallback<MouseOutEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(runSupplyCableButton, Color.black);
@@ -130,7 +142,7 @@ namespace VARLab.TradesElectrical
                 DisplayMenu(false);
             };
 
-            Button installDevicesButton = rootContainer.Q<Button>(InstallDevicesButtonName);
+            installDevicesButton = rootContainer.Q<Button>(InstallDevicesButtonName);
             // TODO: Enable when integrating this task
             installDevicesButton.Q<Button>().SetEnabled(false);
             installDevicesButton.RegisterCallback<MouseOverEvent>(evt =>
@@ -148,6 +160,92 @@ namespace VARLab.TradesElectrical
                 InstallDevicesButtonPressed.Invoke();
                 DisplayMenu(false);
             };
+            
+        }
+        
+         // Toggle Button Methods
+         public void SetSelectAndMountBtnEnabled(bool status)
+         {
+             selectAndMountBoxesButton.SetEnabled(false);
+         }
+        public void SetSupplyCableBtnEnabled(bool status)
+        {
+            runSupplyCableButton.Q<Button>().SetEnabled(true);
+        }
+        public void SetDeviceBoxBtnEnabled(bool status)
+        {
+            installDevicesButton.Q<Button>().SetEnabled(false);
+        }
+        
+        // Update Task Completion Numbers
+        public void UpdateMountingCompleteTasksNum(int tasksCompleted)
+        {
+            Label label = selectAndMountBoxesButton.Q<Label>("LabelTaskCount");
+            label.text = $"Tasks Done: {tasksCompleted}/4";
+        }
+        public void UpdateSupplyCableCompletedTasksNum(int tasksCompleted)
+        {
+            Label label = runSupplyCableButton.Q<Label>("LabelTaskCount");
+            label.text = $"Tasks Done: {tasksCompleted}/16";
+        }
+        public void UpdateDevicesCompletedTasksNum(int tasksCompleted)
+        {
+            Label label = installDevicesButton.Q<Label>("LabelTaskCount");
+            label.text = $"Tasks Done: {tasksCompleted}/3";
+        }
+        
+        // Update Status Buttons
+        public void UpdateMountingTaskBtnStatus(TaskListStatus status)
+        { 
+            Label label = selectAndMountBoxesButton.Q<Label>(statusLabel);
+            UpdateLabelStatus(label, status);
+        }
+        public void UpdateSupplyTaskBtnStatus(TaskListStatus status)
+        {            
+            Label label = runSupplyCableButton.Q<Label>(statusLabel);
+            UpdateLabelStatus(label, status);
+        }
+        public void UpdateDeviceInstallBtnStatus(TaskListStatus status)
+        {
+            Label label = installDevicesButton.Q<Label>(statusLabel);
+            UpdateLabelStatus(label, status);
+        }
+        
+        private void UpdateLabelStatus(Label label, TaskListStatus status)
+        {
+            if (status == TaskListStatus.Complete)
+            {
+                LabelStatusComplete(label);
+            }
+            else if (status == TaskListStatus.InProgress)
+            {
+                LabelStatusInProgress(label);
+            }
+            else
+            {
+                LabelStatusNotAvailable(label);
+            }
+        }
+        
+        private void LabelStatusNotAvailable(Label label)
+        {
+            label.style.backgroundColor = gray;
+            label.style.unityFontStyleAndWeight = FontStyle.Bold;
+            label.text = "NOT AVAILABLE";
+        }
+        private void LabelStatusInProgress(Label label)
+        {
+            label.style.backgroundColor = amber;
+            label.style.unityFontStyleAndWeight = FontStyle.Normal;
+            label.text = "IN PROGRESS";
+        }
+        private void LabelStatusComplete(Label label)
+        {
+            label.style.backgroundColor = green;
+            label.style.unityFontStyleAndWeight = FontStyle.Normal;
+            label.text = "COMPLETE";
         }
     }
+    
 }
+

@@ -23,6 +23,7 @@ namespace VARLab.TradesElectrical
         public bool IsGCFeedbackInvoked { private get; set; }
 
         [SerializeField] private GameObject locationMarker;
+        [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [Header("Events")]
         [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> taskStarted = new();
@@ -40,7 +41,8 @@ namespace VARLab.TradesElectrical
         private readonly HashSet<Task> completedMountingTasks = new();
         private bool isEditingInProgress = false;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
-
+        private const int TotalMountingTasks = 4;
+        
         private void Awake()
         {
             MountingTask[] tasks =
@@ -109,6 +111,8 @@ namespace VARLab.TradesElectrical
 
             completedMountingTasks.Add(CurrentTask);
             MountedObjectMap[location.MountedItem] = mountingTask;
+
+            taskSelectionUI.UpdateMountingCompleteTasksNum(completedMountingTasks.Count);
 
             taskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
@@ -224,15 +228,39 @@ namespace VARLab.TradesElectrical
                 }
             }
         }
-
-        public void CompleteAndDisplayFeedback(){
+        
+        public void CompleteAndDisplayFeedback()
+        {
+            int tasksCorrect = 0;
             foreach (var kvp in mountingTaskMap)
             {
                 MountingTask mountingTask = kvp.Value;
                 bool isCorrectLocation = mountingTask.SelectedLocation == mountingTask.CorrectLocation;
                 bool isCorrectMountable = mountingTask.SelectedMountable.Type == mountingTask.CorrectMountableType;
                 displaySelectionFeedback?.Invoke(kvp.Key, isCorrectMountable, isCorrectLocation);
+                if (isCorrectLocation && isCorrectMountable)
+                {
+                    tasksCorrect += 1;
+                }
             }
+            
+            if (tasksCorrect == TotalMountingTasks)
+            {
+                SetupCableTask();
+            }
+            else
+            {
+                taskSelectionUI.UpdateMountingCompleteTasksNum(completedMountingTasks.Count);
+            }
+        }
+        
+        private void SetupCableTask()
+        {
+            taskSelectionUI.SetSelectAndMountBtnEnabled(false);
+            taskSelectionUI.UpdateMountingCompleteTasksNum(TotalMountingTasks);
+            taskSelectionUI.UpdateMountingTaskBtnStatus(TaskListStatus.Complete);
+            taskSelectionUI.UpdateSupplyTaskBtnStatus(TaskListStatus.InProgress);
+            taskSelectionUI.SetSupplyCableBtnEnabled(true);
         }
     }
 }

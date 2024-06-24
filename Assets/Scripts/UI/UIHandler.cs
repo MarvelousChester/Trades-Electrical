@@ -8,6 +8,7 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private PointClickNavigation navHandler;
         [SerializeField] private TaskHandler taskHandler;
+        
         public UIBlocker Blocker { get; private set; }
 
         private void Awake()
