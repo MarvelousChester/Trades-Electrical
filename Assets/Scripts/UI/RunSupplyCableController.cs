@@ -36,6 +36,7 @@ namespace VARLab.TradesElectrical
         private const string NotAvailableName = "LabelStatusNotAvailable";
         private const string InProgressName = "LabelStatusInProgress";
         private const string NextTaskName = "LabelStatusNextTask";
+        private const string CompleteStatusName = "LabelStatusComplete";
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
         
         void Start()
@@ -141,19 +142,43 @@ namespace VARLab.TradesElectrical
         public void SetConnectCablesToInProgress()
         {
             Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
-            connectCablesBtn.Q<VisualElement>(NextTaskName).style.display = DisplayStyle.None;
-            connectCablesBtn.Q<VisualElement>(NotAvailableName).style.display = DisplayStyle.None;
-            connectCablesBtn.Q<VisualElement>(InProgressName).style.display = DisplayStyle.Flex;
-            connectCablesBtn.SetEnabled(true);
+            SetButtonToInProgress(connectCablesBtn);
         }
 
         public void SetTerminateCablesToInProgress()
         {
             Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
-            terminateCablesBtn.Q<VisualElement>(NextTaskName).style.display = DisplayStyle.None;
-            terminateCablesBtn.Q<VisualElement>(NotAvailableName).style.display = DisplayStyle.None;
-            terminateCablesBtn.Q<VisualElement>(InProgressName).style.display = DisplayStyle.Flex;
-            terminateCablesBtn.SetEnabled(true);
+            SetButtonToInProgress(terminateCablesBtn);
+        }
+
+        public void SetConnectCablesToComplete()
+        {
+            Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
+            SetButtonToComplete(connectCablesBtn);
+        }
+
+        public void SetTerminateCablesToComplete()
+        {
+            Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
+            SetButtonToComplete(terminateCablesBtn);
+        }
+
+        private void SetButtonToComplete(Button button)
+        {
+            button.Q<VisualElement>(NextTaskName).style.display = DisplayStyle.None;
+            button.Q<VisualElement>(NotAvailableName).style.display = DisplayStyle.None;
+            button.Q<VisualElement>(CompleteStatusName).style.display = DisplayStyle.Flex;
+            button.Q<VisualElement>(InProgressName).style.display = DisplayStyle.None;
+            button.SetEnabled(true);
+        }
+
+        private void SetButtonToInProgress(Button button)
+        {
+            button.Q<VisualElement>(NextTaskName).style.display = DisplayStyle.None;
+            button.Q<VisualElement>(NotAvailableName).style.display = DisplayStyle.None;
+            button.Q<VisualElement>(CompleteStatusName).style.display = DisplayStyle.None;
+            button.Q<VisualElement>(InProgressName).style.display = DisplayStyle.Flex;
+            button.SetEnabled(true);
         }
     }
 }
