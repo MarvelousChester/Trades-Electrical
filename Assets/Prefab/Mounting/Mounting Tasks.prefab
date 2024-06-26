@@ -802,6 +802,7 @@ Transform:
   - {fileID: 1559860919299727229}
   - {fileID: 2281650040411350458}
   - {fileID: 8230728112523762706}
+  - {fileID: 8823288584954350059}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2027337043946076548
@@ -3983,4 +3984,78 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3079926367574297559, guid: 010f60a92443a4d45982d953b5906fe3,
     type: 3}
   m_PrefabInstance: {fileID: 8681881086127267102}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &9190284501536221073
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4389336295918852387}
+    m_Modifications:
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7791159285606053946, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+        type: 3}
+      propertyPath: m_Name
+      value: Wiring Options
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fbc7cb3e4540ea848b10b29cdc0cced0, type: 3}
+--- !u!4 &8823288584954350059 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 430354588016488058, guid: fbc7cb3e4540ea848b10b29cdc0cced0,
+    type: 3}
+  m_PrefabInstance: {fileID: 9190284501536221073}
   m_PrefabAsset: {fileID: 0}
