@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: ChipBoard New
-  m_Shader: {fileID: -6465566751694194690, guid: 192a0ed3945dabc4783db5abd8766c7f,
+  m_Shader: {fileID: -6465566751694194690, guid: 50aaef87662202245aed4ba0924e9933,
     type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -17,8 +17,9 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
@@ -134,7 +135,7 @@ Material:
     - _CastShadows: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _ColorMapBlend: 1.03
+    - _ColorMapBlend: 1
     - _ColorMapTiling: 1
     - _Cull: 2
     - _Cutoff: 0.5
@@ -154,7 +155,7 @@ Material:
     - _Green_Channel_Mask_Range: 1
     - _Has_Blue_Channel_Tint: 0
     - _Has_Green_Channel_Tint: 0
-    - _Has_Red_Channel_Tint: 0
+    - _Has_Red_Channel_Tint: 1
     - _Has_Rim_Lighting: 0
     - _Invert_Blue_Channel_Mask: 0
     - _Invert_Green_Channel_Mask: 0
