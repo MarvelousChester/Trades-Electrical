@@ -10,6 +10,7 @@ namespace VARLab.TradesElectrical
     public class SupplyCableSelectionMenuController : MonoBehaviour
     {
         // Unity Events
+        [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
@@ -33,6 +34,8 @@ namespace VARLab.TradesElectrical
         private VisualElement wiresContainer;
         private VisualElement cableRoutesContainer;
         private VisualElement backButtonContainer;
+        private VisualElement toastMessage;
+        private Button correctCable;
 
         private Task currentTask = Task.None;
 
@@ -45,6 +48,9 @@ namespace VARLab.TradesElectrical
         private const string RunSupplyCableName = "Run Supply Cable";
         private const string SelectSupplyCableName = "Select Supply Cable";
         private const string CableRoutesMainName = "BodyCableRoutes";
+
+        private const string ToastMessageName = "ToastInvalidSelection";
+        private const string CorrectCableName = "Btn142Romex";
 
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<Task, VisualElement> tabContainers = new();
@@ -69,6 +75,7 @@ namespace VARLab.TradesElectrical
         public void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
+            MenuInitialized?.Invoke(rootContainer);
             window = rootContainer.Q<VisualElement>("Window");
 
             wiresContainer = rootContainer.Q<VisualElement>(WiresContainerName);
@@ -124,11 +131,20 @@ namespace VARLab.TradesElectrical
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
             {
                 RegisterCommonItemButtonCallbacks(button);
+                correctCable = rootContainer.Query<Button>(CorrectCableName);
 
                 button.clicked += () =>
                 {
-                    ToggleBackContainerLabel(backLabel);
-                    ToggleCurrentMenu();
+                    if (button == correctCable)
+                    {
+                        toastMessage.style.visibility = Visibility.Hidden;
+                        ToggleBackContainerLabel(backLabel);
+                        ToggleCurrentMenu();
+                    }
+                    else
+                    {
+                        toastMessage.style.visibility = Visibility.Visible;
+                    }
                 };
             });
 
@@ -174,18 +190,24 @@ namespace VARLab.TradesElectrical
                 }
             });
 
+            toastMessage = rootContainer.Query<VisualElement>(ToastMessageName);
+            toastMessage.style.visibility = Visibility.Hidden;
+
             // Placeholder: Only enable Fan Box to Gang Box tab
             OnlyEnableSelectedTab(Task.ConnectFanBoxToGangBox);
         }
 
         public void DisplayMenu(bool display)
         {
+            HideSubMenus();
             if (display)
             {
                 MenuOpened?.Invoke();
                 rootContainer.style.display = DisplayStyle.Flex;
                 window.style.display = DisplayStyle.Flex;
                 backButtonContainer.style.display = DisplayStyle.Flex;
+
+                HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
             }
             else
             {
@@ -196,8 +218,6 @@ namespace VARLab.TradesElectrical
                 wiresContainer.style.display = DisplayStyle.None;
                 cableRoutesContainer.style.display = DisplayStyle.None;
             }
-
-            HideSubMenus();
         }
 
         private void OnlyEnableSelectedTab(Task taskToEnable)
