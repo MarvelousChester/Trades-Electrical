@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Cinemachine;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -8,13 +9,15 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField] public MountingSide DefaultMountingSide { get; private set; }
         [SerializeField] private MountingSetting[] mountingSideOverrides;
+        [field:SerializeField] public CinemachineVirtualCamera CameraPosition { get; private set; }    
 
         public Mountable MountedItem { get; set; } = null;
         public Dictionary<MountableName, MountingSide> OverriddenSides { get; private set; } = new();
         public Collider LocationCollider { get; private set; } = null;
         public MeasurementMarkers Measurements { get; private set; } = null;
         public GameObject MarkerObj { get; private set; } = null;
-
+        
+         
         private void Awake()
         {
             LocationCollider = GetComponent<BoxCollider>();

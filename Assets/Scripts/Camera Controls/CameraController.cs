@@ -105,8 +105,10 @@ namespace VARLab.TradesElectrical
             currentState = State.PreviewMountableFresh;
             currentMountLocation = mountLocation;
 
-            camPriorityManager.ActivateCamera(povCamera);
-
+            camPriorityManager.ActivateCamera(mountLocation.CameraPosition != null 
+                ? mountLocation.CameraPosition
+                : povCamera);
+            
             Waypoint closestWp = closestWaypointMap[mountLocation.transform];
             if (currentWaypoint != closestWp)
             {
@@ -120,6 +122,7 @@ namespace VARLab.TradesElectrical
                 StartCoroutine(UpdateZoomSmoothly(settings.zoomScale, 0.1f));
                 PreviewingMountable?.Invoke();
             }
+            navHandler.LookAt(mountLocation.transform);
         }
 
         /// <summary>
@@ -131,6 +134,10 @@ namespace VARLab.TradesElectrical
             currentState = State.PreviewMountableEdit;
             currentMountingTask = mountingTask;
 
+            camPriorityManager.ActivateCamera(mountingTask.SelectedLocation.CameraPosition != null 
+                ? mountingTask.SelectedLocation.CameraPosition
+                : povCamera);
+            
             Waypoint closestWp = closestWaypointMap[mountingTask.SelectedLocation.transform];
             if (currentWaypoint != closestWp)
             {
@@ -163,6 +170,7 @@ namespace VARLab.TradesElectrical
         public void OnPreviewComplete()
         {
             SetWaypointVisibility(true);
+            camPriorityManager.ActivateCamera(povCamera);
             Reset();
         }
 
@@ -246,6 +254,7 @@ namespace VARLab.TradesElectrical
         {
             if (!isMountableEditing)
             {
+                camPriorityManager.ActivateCamera(povCamera);
                 Reset();
             }
         }
