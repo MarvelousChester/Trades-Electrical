@@ -51,6 +51,10 @@ namespace VARLab.TradesElectrical
             {
                 MenuOpened.Invoke();
                 rootContainer.style.display = DisplayStyle.Flex;
+
+                // TODO: Remove this when we have this functionality
+                Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
+                terminateCablesBtn.SetEnabled(false);
             }
             else
             {

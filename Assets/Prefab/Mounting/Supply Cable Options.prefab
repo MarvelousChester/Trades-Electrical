@@ -9,12 +9,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7685930681468962666}
+  - component: {fileID: 2248354885624158735}
   - component: {fileID: 1395094180125867110}
   - component: {fileID: 1133367064538480721}
   - component: {fileID: 3124167827009791239}
   - component: {fileID: 5820017533882350173}
   m_Layer: 0
-  m_Name: Gang Box to Fan Box Cabling Correct
+  m_Name: Fan Box to Gang Box Correct
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35,6 +36,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 430354588016488058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2248354885624158735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2932912435586803798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34561501519ce74cbb1ae8ca603d73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: 11
 --- !u!114 &1395094180125867110
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1613,12 +1627,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5005825925485690413}
+  - component: {fileID: 4682511832058178032}
   - component: {fileID: 5680419957396982495}
   - component: {fileID: 900904707798025156}
   - component: {fileID: 733378085340700849}
   - component: {fileID: 3386967222334211065}
   m_Layer: 0
-  m_Name: Gang Box to Fan Box Cabling Incorrect 2
+  m_Name: Fan Box to Gang Box Incorrect 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1639,6 +1654,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 430354588016488058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4682511832058178032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5717372777110158889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34561501519ce74cbb1ae8ca603d73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: 12
 --- !u!114 &5680419957396982495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3055,12 +3083,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6259785389238642835}
+  - component: {fileID: 3559448472627343846}
   - component: {fileID: 2556483116401417598}
   - component: {fileID: 614771048326217418}
   - component: {fileID: 5287467158684784899}
   - component: {fileID: 1363211161284951597}
   m_Layer: 0
-  m_Name: Gang Box to Fan Box Cabling Incorrect 1
+  m_Name: Fan Box to Gang Box Incorrect 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3081,6 +3110,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 430354588016488058}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3559448472627343846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6949488558966891443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34561501519ce74cbb1ae8ca603d73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: 13
 --- !u!114 &2556483116401417598
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6037,7 +6079,7 @@ GameObject:
   m_Component:
   - component: {fileID: 430354588016488058}
   m_Layer: 0
-  m_Name: Wiring Options
+  m_Name: Supply Cable Options
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

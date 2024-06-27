@@ -27,18 +27,18 @@ namespace VARLab.TradesElectrical
         [SerializeField] private ItemSelectionMenuController itemSelectionUI;
         [Header("Events")]
         [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
-        [SerializeField] private UnityEvent<Task> taskStarted = new();
+        [SerializeField] private UnityEvent<CableMountingTask> cableMountingTaskSelected = new();
+        [SerializeField] private UnityEvent<MountableName> previewCable = new();
         [SerializeField] private UnityEvent<Task> taskCompleted = new();
         [SerializeField] private UnityEvent<MountableName> mountableUpdated = new();
         [SerializeField] private UnityEvent<BoxMountingTask, MountableName> swapMountable = new();
         [SerializeField] private UnityEvent<BoxMountingTask> previewingMountLocations = new();
-        [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
         [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
         [SerializeField] private UnityEvent<Task> updateUI = new();
         [SerializeField] private UnityEvent<Task> updateNewDefaultTab = new();
-        
+
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
         private readonly Dictionary<Task, CableMountingTask> cableMountingTaskMap = new();
@@ -46,7 +46,7 @@ namespace VARLab.TradesElectrical
         private bool isEditingInProgress = false;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
         private const int TotalMountingTasks = 4;
-        
+
         private void Awake()
         {
             BoxMountingTask[] boxMountingTasks =
@@ -64,27 +64,6 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        // TODO: This added for debugging purposes only. Delete this when connecting cable
-        // connection UIs to the system
-        private void Update()
-        {
-            if (Input.GetKeyUp(KeyCode.Q))
-            {
-                OnMountingTaskClick(Task.ConnectFanBoxToGangBox);
-                OnMountableSelected(MountableName.FanToGangA);
-            }
-            else if (Input.GetKeyUp(KeyCode.W))
-            {
-                OnMountingTaskClick(Task.ConnectFanBoxToGangBox);
-                OnMountableSelected(MountableName.FanToGangB);
-            }
-            else if (Input.GetKeyUp(KeyCode.E))
-            {
-                OnMountingTaskClick(Task.ConnectFanBoxToGangBox);
-                OnMountableSelected(MountableName.FanToGangC);
-            }
-        }
-
         /// <summary>
         /// Invoked by Task Handler -> Canvas -> Button Container Left button's OnClick events/>
         /// </summary>
@@ -96,7 +75,6 @@ namespace VARLab.TradesElectrical
                 Debug.Log($"Task: {CurrentTask} already completed. Only editing is allowed.");
                 return;
             }
-            taskStarted?.Invoke(CurrentTask);
         }
 
         /// <summary>
@@ -104,6 +82,8 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountableSelected(MountableName selectedMountable)
         {
+            mountableUpdated?.Invoke(selectedMountable);
+
             if (boxMountingTaskMap.TryGetValue(CurrentTask, out BoxMountingTask boxMountingTask))
             {
                 if (isEditingInProgress)
@@ -111,23 +91,12 @@ namespace VARLab.TradesElectrical
                     swapMountable?.Invoke(boxMountingTask, selectedMountable);
                     return;
                 }
-
-                mountableUpdated?.Invoke(selectedMountable);
                 PreviewMountLocations(selectedMountable);
             }
             else if (cableMountingTaskMap.TryGetValue(CurrentTask, out CableMountingTask cableMountingTask))
             {
-                // Sticking to the iterative method to find the mountable instead of using a data container like
-                // a HashSet because the max number of cable selection options is going to be 3.
-                foreach (Mountable mountable in cableMountingTask.MountableOptions)
-                {
-                    if (mountable.Name == selectedMountable)
-                    {
-                        mountable.gameObject.SetActive(true);
-                        previewingCableSelection?.Invoke(cableMountingTask);
-                        return;
-                    }
-                }
+                cableMountingTaskSelected?.Invoke(cableMountingTask);
+                previewCable?.Invoke(selectedMountable);
             }
         }
 

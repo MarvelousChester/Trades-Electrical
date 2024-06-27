@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 
 namespace VARLab.TradesElectrical
 {
-    public class BoxMounter : MonoBehaviour
+    public class BoxMounter : MonoBehaviour, IMounter
     {
         [SerializeField] private EquipmentFactory factory;
 
@@ -16,7 +16,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Set by <see cref="TaskHandler.mountableUpdated"/>
         /// </summary>
-        public MountableName CurrentMountable { get; set; } = MountableName.None;
+        public MountableName CurrentMountable { private get; set; } = MountableName.None;
 
         private MountLocation[] mountLocations;
         private GameObject mountedObj = null;
@@ -55,7 +55,7 @@ namespace VARLab.TradesElectrical
 
                 {
                     mountLoc = mountLocation;
-                    PreviewMountedObject(CurrentMountable, mountLoc);
+                    OnMountPreview(CurrentMountable);
                 }
 
                 currentLocationMarker = null;
@@ -78,6 +78,11 @@ namespace VARLab.TradesElectrical
                     location.DestroyMarker();
                 }
             }
+        }
+
+        public void OnMountPreview(MountableName selectedMountable)
+        {
+            PreviewMountedObject(CurrentMountable, mountLoc);
         }
 
         /// <summary>

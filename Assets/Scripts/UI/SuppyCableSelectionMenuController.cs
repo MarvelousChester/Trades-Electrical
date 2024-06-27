@@ -48,7 +48,6 @@ namespace VARLab.TradesElectrical
         private const string RunSupplyCableName = "Run Supply Cable";
         private const string SelectSupplyCableName = "Select Supply Cable";
         private const string CableRoutesMainName = "BodyCableRoutes";
-
         private const string ToastMessageName = "ToastInvalidSelection";
         private const string CorrectCableName = "Btn142Romex";
 

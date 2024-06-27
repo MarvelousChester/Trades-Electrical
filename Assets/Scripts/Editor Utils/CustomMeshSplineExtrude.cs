@@ -2,11 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Splines;
 using UnityEditor;
-//using UnityEditor.Splines;
 using Unity.Mathematics;
-using System;
-using UnityEditor.Splines;
-
 
 /*
 This script allows us to create a tube or wire with a custom defined cross section.
@@ -69,10 +65,12 @@ public class CustomMeshSplineExtrude : MonoBehaviour
     //automatically disables this script when the spline that owns it is no longer selected. Failing to do so may result in a LOT of lag as more splines with this component are added. 
     private void Update()
     {
+#if UNITY_EDITOR
         if (!Selection.Contains(this.gameObject))
         {
             this.enabled = false;
         }
+#endif
     }
 
     private void OnSplineChanged(Spline arg1)
