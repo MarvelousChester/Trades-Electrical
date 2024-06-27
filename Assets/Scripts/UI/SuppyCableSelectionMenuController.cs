@@ -1,0 +1,390 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UIElements;
+
+namespace VARLab.TradesElectrical
+{
+    public class SupplyCableSelectionMenuController : MonoBehaviour
+    {
+        // Unity Events
+        [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
+        [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<MountableName> RouteSelected { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<Task> TaskSelected {  get; private set; } = new();
+
+
+        // Sprites for specific Buttons
+        [SerializeField]
+        private Sprite closeButtonBlack;
+        [SerializeField]
+        private Sprite closeButtonWhite;
+        [SerializeField]
+        private Sprite backButtonBlack;
+        [SerializeField]
+        private Sprite backButtonWhite;
+
+        private VisualElement rootContainer;
+        private VisualElement window;
+        private VisualElement wiresContainer;
+        private VisualElement cableRoutesContainer;
+        private VisualElement backButtonContainer;
+
+        private Task currentTask = Task.None;
+
+        private const string CloseButtonName = "BtnClose";
+        private const string BackButtonContainerName = "BackBtnContainer";
+
+        private const string WiresContainerName = "WireToSelect";
+        private const string CableRoutesContainerName = "CableRoutesToSelect";
+
+        private const string RunSupplyCableName = "Run Supply Cable";
+        private const string SelectSupplyCableName = "Select Supply Cable";
+        private const string CableRoutesMainName = "BodyCableRoutes";
+
+        private readonly Dictionary<string, Task> tabOptionsDict = new();
+        private readonly Dictionary<Task, VisualElement> tabContainers = new();
+        private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
+
+        private TemplateContainer currentSubMenu = null;
+
+        private bool isRunSupplyCableMenuEnabled = true;
+
+        private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
+        private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
+        private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
+        private readonly Color TextGrey = new(0.70196f, 0.70196f, 0.70196f);
+
+        private void Start()
+        {
+            // Initialize the UI elements and hide the menu during start
+            InitUI();
+            DisplayMenu(false);
+        }
+
+        public void InitUI()
+        {
+            rootContainer = GetComponent<UIDocument>().rootVisualElement;
+            window = rootContainer.Q<VisualElement>("Window");
+
+            wiresContainer = rootContainer.Q<VisualElement>(WiresContainerName);
+            cableRoutesContainer = rootContainer.Q<VisualElement>(CableRoutesContainerName);
+
+            // Setup each sub menu
+            rootContainer.Query<TemplateContainer>(className: "sub").ForEach(subMenu =>
+            {
+                bodySubMenus.Add(subMenu.name, subMenu);
+
+                // Hide each sub menu initially
+                subMenu.style.display = DisplayStyle.None;
+            });
+
+            // Close button events
+            Button closeButton = rootContainer.Q<Button>(CloseButtonName);
+            closeButton.RegisterCallback<MouseOverEvent>((evt) =>
+            {
+                closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
+            });
+
+            closeButton.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                closeButton.style.backgroundImage = new StyleBackground(closeButtonBlack);
+            });
+
+            closeButton.clicked += () =>
+            {
+                CloseButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+
+            // Back button events
+            backButtonContainer = rootContainer.Q<VisualElement>(BackButtonContainerName);
+            Button backButton = backButtonContainer.Q<Button>();
+            Label backLabel = backButtonContainer.Q<Label>();
+            backButton.RegisterCallback<MouseOverEvent>((evt) =>
+            {
+                backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
+            });
+
+            backButton.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                backButton.style.backgroundImage = new StyleBackground(backButtonBlack);
+            });
+
+            backButton.clicked += () =>
+            {
+                HandleBackButtonClick(backLabel);
+            };
+
+            // Item option buttons
+            rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
+            {
+                RegisterCommonItemButtonCallbacks(button);
+
+                button.clicked += () =>
+                {
+                    ToggleBackContainerLabel(backLabel);
+                    ToggleCurrentMenu();
+                };
+            });
+
+            // Supply cable route buttons
+            rootContainer.Query<Button>(className: "cable-route-button").ForEach((button) =>
+            {
+                RegisterCommonItemButtonCallbacks(button);
+
+                button.clicked += () =>
+                {
+                    button.style.backgroundColor = DarkGrey;
+                    UIHelper.UpdateBorderColor(button, LightOrange);
+                    HandleRouteClick(button);
+                };
+            });
+
+            // One-time: Populate Tab Option dictionary
+            PopulateTabOptionDictionary();
+
+            // Tab option buttons
+            rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
+            {
+                // Placeholder: Only assign functionality to Fan Box to Gang Box task
+                if (button.name == "BtnFanBoxToGangBox")
+                {
+                    // Fetch the current task based on button name
+                    Task newTask = tabOptionsDict[button.name];
+
+                    // Split button name in the "Btn" + buttonType
+                    string buttonType = button.name[3..];
+
+                    // Set the tab name based on button type
+                    string tabName = buttonType + "Tab";
+
+                    // Fetch the current tab container and add it to the dictionary
+                    VisualElement currentTabContainer = rootContainer.Q<VisualElement>(tabName);
+                    tabContainers.Add(newTask, currentTabContainer);
+
+                    button.clicked += () =>
+                    {
+                        HandleTabClick(newTask, buttonType);
+                    };
+                }
+            });
+
+            // Placeholder: Only enable Fan Box to Gang Box tab
+            OnlyEnableSelectedTab(Task.ConnectFanBoxToGangBox);
+        }
+
+        public void DisplayMenu(bool display)
+        {
+            if (display)
+            {
+                MenuOpened?.Invoke();
+                rootContainer.style.display = DisplayStyle.Flex;
+                window.style.display = DisplayStyle.Flex;
+                backButtonContainer.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                MenuClosed?.Invoke();
+                rootContainer.style.display = DisplayStyle.None;
+                window.style.display = DisplayStyle.None;
+                backButtonContainer.style.display  = DisplayStyle.None;
+                wiresContainer.style.display = DisplayStyle.None;
+                cableRoutesContainer.style.display = DisplayStyle.None;
+            }
+
+            HideSubMenus();
+        }
+
+        private void OnlyEnableSelectedTab(Task taskToEnable)
+        {
+            foreach (var kvp in tabContainers)
+            {
+                if (kvp.Key != taskToEnable)
+                {
+                    kvp.Value.SetEnabled(false);
+                }
+            }
+        }
+
+        private void RegisterCommonItemButtonCallbacks(Button button)
+        {
+            button.RegisterCallback<MouseDownEvent>((evt) =>
+            {
+                button.style.backgroundColor = LightGrey;
+                UIHelper.UpdateBorderColor(button, Color.white);
+            }, TrickleDown.TrickleDown);
+
+            button.RegisterCallback<MouseOverEvent>((evt) =>
+            {
+                UIHelper.UpdateBorderColor(button, LightOrange);
+            });
+
+            button.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                button.style.backgroundColor = DarkGrey;
+                UIHelper.UpdateBorderColor(button, Color.black);
+            });
+        }
+
+        private void HandleRouteClick(Button buttonClicked)
+        {
+            // Split button name as "Btn" + buttonType
+            string buttonType = buttonClicked.name[3..];
+
+            if (Enum.TryParse(buttonType, out MountableName route))
+            {
+                // Invoke the Route Selected Event and hide the menu
+                RouteSelected?.Invoke(route);
+                DisplayMenu(false);
+            }
+        }
+
+        private void HandleTabClick(Task newTask, string buttonType)
+        {
+            // Toggle the Tab UI (current Tab OFF and new one ON)
+            ToggleTabUI(newTask);
+
+            // Set the Wires Container to visible
+            wiresContainer.style.display = DisplayStyle.Flex;
+
+            // Add tab-button click functionality depending on the current task
+            TaskSelected?.Invoke(newTask);
+
+            string subMenuName = CableRoutesMainName + buttonType;
+            OpenSubMenu(bodySubMenus[subMenuName]);
+        }
+
+        private void HandleBackButtonClick(Label label)
+        {
+            // If the "Run Supply Cable" menu is currently enabled
+            if (isRunSupplyCableMenuEnabled)
+            {
+                // Invoke the BackButtonPressed event
+                BackButtonPressed?.Invoke();
+                // Hide the menu
+                DisplayMenu(false);
+            }
+            else
+            {
+                // Change the label text on the back container
+                ToggleBackContainerLabel(label);
+                // Toggle the currently displayed menu
+                ToggleCurrentMenu();
+            }
+        }
+
+        private void ToggleBackContainerLabel(Label label)
+        {
+            if (label.text.Equals(RunSupplyCableName))
+            {
+                // Set the label text to the "Select Supply Cable" name
+                label.text = SelectSupplyCableName;
+            }
+            else
+            {
+                // Set the label text to the "Run Supply Cable" name
+                label.text = RunSupplyCableName;
+            }
+        }
+
+        private void ToggleCurrentMenu()
+        {
+            // If the "Select Supply Cable" menu is currently enabled
+            if (isRunSupplyCableMenuEnabled)
+            {
+                // Hide the "Wires" container and show the "Cable Routes" container
+                wiresContainer.style.display = DisplayStyle.None;
+                cableRoutesContainer.style.display = DisplayStyle.Flex;
+                // Open the current submenu
+                OpenSubMenu(currentSubMenu);
+            }
+            else
+            {
+                // Show the "Wires" container and hide the "Cable Routes" container
+                wiresContainer.style.display = DisplayStyle.Flex;
+                cableRoutesContainer.style.display = DisplayStyle.None;
+                // Hide any open submenus
+                HideSubMenus();
+            }
+
+            // Flip the flag to toggle the current menu state
+            isRunSupplyCableMenuEnabled = !isRunSupplyCableMenuEnabled;
+        }
+
+        private void OpenSubMenu(TemplateContainer subMenu)
+        {
+            subMenu.style.display = DisplayStyle.Flex;
+
+            // Only turn the current sub menu invisible when a different sub-menu is requested to be opened
+            if (currentSubMenu != null && !currentSubMenu.Equals(subMenu))
+            {
+                currentSubMenu.style.display = DisplayStyle.None;
+            }
+
+            currentSubMenu = subMenu;
+        }
+
+        private void HideSubMenus()
+        {
+            foreach (TemplateContainer subMenuBody in bodySubMenus.Values)
+            {
+                subMenuBody.style.display = DisplayStyle.None;
+            }
+
+            currentSubMenu = null;
+        }
+
+        private void PopulateTabOptionDictionary()
+        {
+            // Iterate through all the available tasks
+            foreach (Task task in Enum.GetValues(typeof(Task)))
+            {
+                string taskName = task.ToString();
+
+                // Ignore any tasks that are not cable-related
+                if (taskName.StartsWith("Connect"))
+                {
+                    // Translate a cable task to a button name and add it to the dictionary for future use
+                    string btnName = taskName.Replace("Connect", "Btn");
+                    tabOptionsDict.Add(btnName, task);
+                }
+            }
+        }
+
+        private void ToggleTabUI(Task newTask)
+        {
+            // Only trigger the toggle if there has been a task assigned previously
+            if (currentTask != Task.None)
+            {
+                HighlightTab(false, currentTask);
+            }
+            HighlightTab(true, newTask);
+            currentTask = newTask;
+        }
+
+        private void HighlightTab(bool shouldHighlight, Task task)
+        {
+            if (task == Task.None) { return; }
+
+            Button button = tabContainers[task].Q<Button>();
+            VisualElement highlightLine = tabContainers[task].Q<VisualElement>("HighlightLine");
+            if (shouldHighlight)
+            {
+                // Modify the style of the button and highlight line to show its the selected tab
+                button.style.color = LightOrange;
+                highlightLine.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                // Toggle the current tab off in the UI
+                button.style.color = TextGrey;
+                highlightLine.style.display = DisplayStyle.None;
+            }
+        }
+    }
+}
