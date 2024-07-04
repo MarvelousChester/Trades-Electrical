@@ -24,7 +24,7 @@ public class ProjectSpecificationsTests
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/PrrojectSpeceficatiionWindow.uxml");
+            "Assets/UI Toolkit/ProjectSpecificationWindow.uxml");
 
         objMenu = new("Project Specifications Menu Test");
         UIDocument uiDoc = objMenu.AddComponent<UIDocument>();
