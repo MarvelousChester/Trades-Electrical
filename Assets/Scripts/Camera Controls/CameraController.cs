@@ -80,7 +80,7 @@ namespace VARLab.TradesElectrical
             currentState = State.PreviewMountLocation;
             currentMountingTask = mountingTask;
 
-            navHandler.LookAtAfterWalking = defaultLookAtTarget;
+            navHandler.LookAtTarget = defaultLookAtTarget;
             CinemachineVirtualCamera locationPreviewCam = mountingTask.TaskPreviewCamera;
             Waypoint closestWp = closestWaypointMap[locationPreviewCam.transform];
             if (currentWaypoint != closestWp)
@@ -112,7 +112,7 @@ namespace VARLab.TradesElectrical
             Waypoint closestWp = closestWaypointMap[mountLocation.transform];
             if (currentWaypoint != closestWp)
             {
-                navHandler.LookAtAfterWalking = mountLocation.transform;
+                navHandler.LookAtTarget = mountLocation.transform;
                 navHandler.Walk(closestWp);
             }
             else
@@ -141,7 +141,7 @@ namespace VARLab.TradesElectrical
             Waypoint closestWp = closestWaypointMap[mountingTask.SelectedLocation.transform];
             if (currentWaypoint != closestWp)
             {
-                navHandler.LookAtAfterWalking = mountingTask.SelectedLocation.transform;
+                navHandler.LookAtTarget = mountingTask.SelectedLocation.transform;
                 navHandler.Walk(closestWp);
             }
             else
@@ -240,7 +240,7 @@ namespace VARLab.TradesElectrical
         public void Reset()
         {
             StartCoroutine(UpdateZoomSmoothly(DefaultZoomScale));
-            navHandler.LookAtAfterWalking = null;
+            navHandler.LookAtTarget = null;
             currentState = State.None;
             currentMountingTask = null;
             currentMountLocation = null;
@@ -340,13 +340,10 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private void WebGLCameraSensitivityHack()
         {
-            CinemachinePOV cmPov = navHandler.PovCam.GetCinemachineComponent<CinemachinePOV>();
 #if UNITY_EDITOR
-            cmPov.m_VerticalAxis.m_MaxSpeed = 450f;
-            cmPov.m_HorizontalAxis.m_MaxSpeed = 450f;
+            navHandler.CameraPanSensitivity = 2.5f;
 #else
-            cmPov.m_VerticalAxis.m_MaxSpeed = 150f;
-            cmPov.m_HorizontalAxis.m_MaxSpeed = 150f;
+            navHandler.CameraPanSensitivity = 1f;
 #endif
         }
     }
