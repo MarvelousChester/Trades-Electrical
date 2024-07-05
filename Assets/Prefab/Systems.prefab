@@ -1324,7 +1324,20 @@ MonoBehaviour:
         m_CallState: 2
   <BackButtonPressed>k__BackingField:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   <RouteSelected>k__BackingField:
     m_PersistentCalls:
       m_Calls:
