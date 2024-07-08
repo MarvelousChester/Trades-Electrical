@@ -65,7 +65,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked from <see cref="ItemSelectionMenuController.MenuDiscarded"/>
         /// Invoked from <see cref="ItemSelectionMenuController.MenuOpened"/>
-        /// Invoked from <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
+        /// Invoked from <see cref="ConfirmSelectionMenuController.InstallConfirmButtonPressed"/>
         /// </summary>
         public void HideAllMountLocations(bool shouldDestroy)
         {
@@ -86,7 +86,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.confirmButtonPressed"/>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.InstallConfirmButtonPressed"/>
         /// </summary>
         public void OnMountConfirm()
         {
@@ -96,7 +96,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
         /// </summary>
         public void OnMountRedo()
         {

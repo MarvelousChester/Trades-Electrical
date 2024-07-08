@@ -262,11 +262,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  confirmButtonPressed:
+  installConfirmButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5146219402385849464}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.BoxMounter, VARLab.TradesElectrical
         m_MethodName: OnMountConfirm
         m_Mode: 1
         m_Arguments:
@@ -314,11 +314,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  redoButtonPressed:
+  installRedoButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5146219402385849464}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.BoxMounter, VARLab.TradesElectrical
         m_MethodName: HideAllMountLocations
         m_Mode: 6
         m_Arguments:
@@ -329,8 +329,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+      - m_Target: {fileID: 5146219402385849464}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.BoxMounter, VARLab.TradesElectrical
         m_MethodName: OnMountRedo
         m_Mode: 1
         m_Arguments:
@@ -341,8 +341,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 5146219402385849464}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
         m_MethodName: OnMountRedo
         m_Mode: 1
         m_Arguments:
@@ -385,6 +385,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   menuClosed:
+    m_PersistentCalls:
+      m_Calls: []
+  <EyeButtonPressed>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <PreviewRedoButtonPressed>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <PreviewConfirmButtonPressed>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &2125240158499413403

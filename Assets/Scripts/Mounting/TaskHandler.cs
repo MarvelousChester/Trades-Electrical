@@ -144,7 +144,7 @@ namespace VARLab.TradesElectrical
         }
         
         /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.redoButtonPressed"/>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
         /// </summary>
         public void OnMountRedo()
         {

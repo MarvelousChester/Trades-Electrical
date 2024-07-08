@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -10,14 +13,14 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField]
         public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
-        
-        [SerializeField]
-        private UnityEvent confirmButtonPressed = new();
-        public UnityEvent ConfirmButtonPressed { get => confirmButtonPressed; }
 
         [SerializeField]
-        private UnityEvent redoButtonPressed = new();
-        public UnityEvent RedoButtonPressed { get => redoButtonPressed; }
+        private UnityEvent installConfirmButtonPressed = new();
+        public UnityEvent InstallConfirmButtonPressed { get => installConfirmButtonPressed; }
+
+        [SerializeField]
+        private UnityEvent installRedoButtonPressed = new();
+        public UnityEvent InstallRedoButtonPressed { get => installRedoButtonPressed; }
 
         [SerializeField]
         private UnityEvent qMarkButtonPressed = new();
@@ -31,12 +34,32 @@ namespace VARLab.TradesElectrical
         private UnityEvent menuClosed = new();
         public UnityEvent MenuClosed { get => menuClosed; }
 
+        [field: SerializeField]
+        public UnityEvent EyeButtonPressed { get; private set; } = new();
+
+        [field: SerializeField]
+        public UnityEvent PreviewRedoButtonPressed { get; private set; } = new();
+
+        [field: SerializeField]
+        public UnityEvent PreviewConfirmButtonPressed { get; private set; } = new();
+
+        private readonly Color yellow = new(1, 0.8f, 0.2f, 1);
+        private readonly Color darkYellow = new(0.408f, 0.325f, 0.071f, 1);
+
         private VisualElement rootContainer;
         private VisualElement bodyMain;
 
         private const string ConfirmButtonName = "BtnConfirm";
         private const string RedoButtonName = "BtnRedo";
-        private const string QMarkButtonName = "BtnQMark";
+        private const string QMarkName = "QMark";
+        private const string EyeName = "Eye";
+        private const string MainLabelName = "MainLabel";
+        private const string SecondaryLabelName = "SecondaryLabel";
+
+        private const string ConfirmPreviewLabel = "Confirm";
+        private const string RedoPreviewLabel = "No, thanks";
+        private const string ConfirmInstallLabel = "Confirm Location";
+        private const string RedoInstallLabel = "Reselect Box";
 
         private void Start()
         {
@@ -65,8 +88,6 @@ namespace VARLab.TradesElectrical
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(rootContainer);
             bodyMain = rootContainer.Q<VisualElement>("BodyMain");
-            Color yellow = new(1, 0.8f, 0.2f, 1);
-            Color darkYellow = new(0.408f, 0.325f, 0.071f, 1);
 
             Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);
             confirmButton.RegisterCallback<MouseOverEvent>((evt) =>
@@ -79,11 +100,6 @@ namespace VARLab.TradesElectrical
                 UIHelper.UpdateBorderColor(confirmButton, yellow);
             });
 
-            confirmButton.clicked += () =>
-            {
-                confirmButtonPressed.Invoke();
-            };
-
             Button redoButton = rootContainer.Q<Button>(RedoButtonName);
             redoButton.RegisterCallback<MouseOverEvent>(evt =>
             {
@@ -94,18 +110,116 @@ namespace VARLab.TradesElectrical
             {
                 redoButton.style.backgroundColor = Color.black;
             });
+        }
 
-            redoButton.clicked += () =>
-            {
-                redoButtonPressed.Invoke();
-            };
+        /// <summary>
+        /// A method to change the information of the menu and its state (installing/previewing)
+        /// </summary>
+        /// <param name="info">a struct containing all the necessary information to change the state of the menu</param>
+        public void HandleConfirmSelectionInfoChange(ConfirmSelectionInfo info)
+        {
+            ChangeMainLabel(info.MainLabelText);
+            ChangeSecondaryLabel(info.SecondaryLabelText);
+            ChangeMenuIcon(info.IsPreviewing);
+            ChangeButtonsContainer(info.IsPreviewing);
+        }
 
-            Button qMarkButton = rootContainer.Q<Button>(QMarkButtonName);
-            qMarkButton.clicked += () =>
+        /// <summary>
+        /// A method to change the menu icon based on the state of the application,
+        /// previewing or installing
+        /// </summary>
+        /// <param name="isPreviewing">a flag that indicates if there is a mountable being previewed</param>
+        private void ChangeMenuIcon(bool isPreviewing)
+        {
+            VisualElement qMark = rootContainer.Q<VisualElement>(QMarkName);
+            VisualElement eye = rootContainer.Q<VisualElement>(EyeName);
+
+            if (isPreviewing)
             {
-                QMarkButtonPressed.Invoke();
-            };
+                qMark.style.display = DisplayStyle.None;
+                eye.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                qMark.style.display = DisplayStyle.Flex;
+                eye.style.display = DisplayStyle.None;
+            }
+        }
+        
+        /// <summary>
+        /// A method to change the labels of the buttons in the Buttons Container,
+        /// as well as modify their respective functionality based on the state of
+        /// the application (previewing/installing).
+        /// </summary>
+        /// <param name="isPreviewing">a flag that indicates if there is a mountable being previewed</param>
+        private void ChangeButtonsContainer(bool isPreviewing)
+        {
+            Button redoButton = rootContainer.Q<Button>(RedoButtonName);
+            Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);
+
+            if (isPreviewing)
+            {
+                HandleFunctionalityOnButtonClick(redoButton, HandleInstallRedoClicked, HandlePreviewRedoClicked);
+                HandleFunctionalityOnButtonClick(confirmButton, HandleInstallConfirmClicked, HandlePreviewConfirmClicked);
+
+                ChangeButtonLabel(confirmButton, ConfirmPreviewLabel);
+                ChangeButtonLabel(redoButton, RedoPreviewLabel);
+            }
+            else
+            {
+                HandleFunctionalityOnButtonClick(redoButton, HandlePreviewRedoClicked, HandleInstallRedoClicked);
+                HandleFunctionalityOnButtonClick(confirmButton, HandlePreviewConfirmClicked, HandleInstallConfirmClicked);
+
+                ChangeButtonLabel(confirmButton, ConfirmInstallLabel);
+                ChangeButtonLabel(redoButton, RedoInstallLabel);
+            }
+        }
+        private void HandleFunctionalityOnButtonClick(Button button, Action oldFunctionality, Action newFunctionality)
+        {
+            // Given that the `clicked` Action works with delegates (add/remove) we need to remove the old functionality,
+            // then add the new one
+            button.clicked -= oldFunctionality;
+            button.clicked += newFunctionality;
+        }
+
+        private void ChangeMainLabel(string text)
+        {
+            Label mainLabel = rootContainer.Q<Label>(MainLabelName);
+
+            mainLabel.text = text;
+        }
+
+        private void ChangeSecondaryLabel(string text)
+        {
+            Label secondaryLabel = rootContainer.Q<Label>(SecondaryLabelName);
+
+            secondaryLabel.text = text;
+        }
+
+        private void HandleInstallConfirmClicked()
+        {
+            InstallConfirmButtonPressed?.Invoke();
+        }
+
+        private void HandleInstallRedoClicked()
+        {
+            InstallRedoButtonPressed?.Invoke();
+        }
+
+        private void HandlePreviewConfirmClicked()
+        {
+            PreviewConfirmButtonPressed?.Invoke();
+        }
+
+        private void HandlePreviewRedoClicked()
+        {
+            PreviewRedoButtonPressed?.Invoke();
+        }
+
+        private void ChangeButtonLabel(Button button, string newLabelText)
+        {
+            Label btnLabel = button.Q<VisualElement>().Q<Label>();
+            btnLabel.text = newLabelText;
         }
     }
-
 }

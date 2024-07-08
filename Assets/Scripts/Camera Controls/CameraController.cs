@@ -165,7 +165,7 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// Invoked by:
-        /// <see cref="ConfirmSelectionMenuController.confirmButtonPressed"/>
+        /// <see cref="ConfirmSelectionMenuController.InstallConfirmButtonPressed"/>
         /// </summary>
         public void OnPreviewComplete()
         {

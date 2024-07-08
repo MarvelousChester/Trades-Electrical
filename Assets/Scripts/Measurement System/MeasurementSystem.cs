@@ -92,8 +92,8 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// Invoked:
-        /// <see cref="ConfirmSelectionMenuController.ConfirmButtonPressed"/>
-        /// <see cref="ConfirmSelectionMenuController.RedoButtonPressed"/>
+        /// <see cref="ConfirmSelectionMenuController.InstallConfirmButtonPressed"/>
+        /// <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
         /// <see cref="EditMountedObject.hideEditDialog"/>
         /// </summary>
         public void OnHideMarkers()
