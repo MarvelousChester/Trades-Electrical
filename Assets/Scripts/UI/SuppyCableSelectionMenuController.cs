@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -166,10 +165,12 @@ namespace VARLab.TradesElectrical
             // Tab option buttons
             rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
             {
-                // Placeholder: Only assign functionality to Fan Box to Gang Box task
-                if (button.name == "BtnFanBoxToGangBox")
+                // TODO remove the conditionals if doing all tabs implement.
+                // This is here so to prevent buttons not done yet to not be clicked
+                // Placeholder: Only assign functionality to Fan Box to Gang Box task and HomeRun To GangBox
+                if (button.name == "BtnFanBoxToGangBox" || button.name == "BtnHomeRunToGangBox")
                 {
-                    // Fetch the current task based on button name
+                    // Placeholder: DO nothing
                     Task newTask = tabOptionsDict[button.name];
 
                     // Split button name in the "Btn" + buttonType
@@ -187,13 +188,16 @@ namespace VARLab.TradesElectrical
                         HandleTabClick(newTask, buttonType);
                     };
                 }
+                
             });
 
             toastMessage = rootContainer.Query<VisualElement>(ToastMessageName);
             toastMessage.style.visibility = Visibility.Hidden;
 
+            // TODO 
             // Placeholder: Only enable Fan Box to Gang Box tab
-            OnlyEnableSelectedTab(Task.ConnectFanBoxToGangBox);
+            //OnlyEnableSelectedTab(Task.ConnectFanBoxToGangBox);
+            //OnlyEnableSelectedTab(Task.ConnectHomeRunToGangBox);
         }
 
         public void DisplayMenu(bool display)
@@ -207,6 +211,8 @@ namespace VARLab.TradesElectrical
                 backButtonContainer.style.display = DisplayStyle.Flex;
 
                 HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
+                //HandleTabClick(Task.ConnectHomeRunToGangBox, "HomeRunToGangBox");
+
             }
             else
             {

@@ -17,5 +17,8 @@
         FanToGangA,
         FanToGangB,
         FanToGangC,
+        HomeRunToGangA,
+        HomeRunToGangB,
+        HomeRunToGangC,
     }
 }
