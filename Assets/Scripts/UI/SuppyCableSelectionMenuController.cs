@@ -62,6 +62,7 @@ namespace VARLab.TradesElectrical
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
         private readonly Color TextGrey = new(0.70196f, 0.70196f, 0.70196f);
+        private readonly Color red = new(0.69f, 0.0f, 0.125f,0.45f);
 
         private void Start()
         {
@@ -130,7 +131,7 @@ namespace VARLab.TradesElectrical
             {
                 RegisterCommonItemButtonCallbacks(button);
                 correctCable = rootContainer.Query<Button>(CorrectCableName);
-
+                
                 button.clicked += () =>
                 {
                     if (button == correctCable)
@@ -142,6 +143,8 @@ namespace VARLab.TradesElectrical
                     else
                     {
                         toastMessage.style.visibility = Visibility.Visible;
+                        button.style.backgroundColor = red;
+                        StartCoroutine("CloseMessageAfterSeconds");
                     }
                 };
             });
@@ -251,7 +254,6 @@ namespace VARLab.TradesElectrical
 
             button.RegisterCallback<MouseOutEvent>((evt) =>
             {
-                button.style.backgroundColor = DarkGrey;
                 UIHelper.UpdateBorderColor(button, Color.black);
             });
         }
@@ -410,6 +412,12 @@ namespace VARLab.TradesElectrical
                 button.style.color = TextGrey;
                 highlightLine.style.display = DisplayStyle.None;
             }
+        }
+
+        IEnumerator CloseMessageAfterSeconds()
+        {
+            yield return new WaitForSeconds(3);
+            toastMessage.style.visibility = Visibility.Hidden;
         }
     }
 }
