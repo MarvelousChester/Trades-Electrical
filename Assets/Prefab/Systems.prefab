@@ -1723,6 +1723,99 @@ MonoBehaviour:
   - {fileID: 7840697949097544201, guid: 1f29ece5a16375540a3964c27f9923f0, type: 3}
   - {fileID: 6471045092152742654, guid: d6da3a27623ba964b877a4ca7596ed34, type: 3}
   - {fileID: 8558920044381356951, guid: 3979ccdb34024374d828d56cc59c616c, type: 3}
+--- !u!1 &3860707785384439310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7476256691724389530}
+  - component: {fileID: 940457284110512027}
+  - component: {fileID: 2957738297128000680}
+  - component: {fileID: 2228161836122085395}
+  m_Layer: 0
+  m_Name: Cloud Save Handler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7476256691724389530
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3860707785384439310}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4459144410179286737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &940457284110512027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3860707785384439310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004ed7826cc0a054db776a8f76dffd5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blobStorageURI: https://varlabcloudsave.azurewebsites.net/core/
+--- !u!114 &2957738297128000680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3860707785384439310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c24e5776369604984599f249adc184, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trackedObjects: []
+--- !u!114 &2228161836122085395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3860707785384439310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a64a6554505b04f850debc926c8379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AzureSaveSystem: {fileID: 940457284110512027}
+  Container: azureplayground
+  Blob: sample.txt
+  OnLoadStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnLoadComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSaveStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSaveComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeleteStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeleteComplete:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4024026670258384032
 GameObject:
   m_ObjectHideFlags: 0
@@ -1832,6 +1925,7 @@ Transform:
   - {fileID: 2251746509566919953}
   - {fileID: 1251578211315745284}
   - {fileID: 90462882094811957}
+  - {fileID: 7476256691724389530}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4935809922247064505

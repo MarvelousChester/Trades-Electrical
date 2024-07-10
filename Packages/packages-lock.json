@@ -177,6 +177,15 @@
       },
       "url": "https://packages.unity.com"
     },
+    "com.varlab.cloudsave": {
+      "version": "1.0.1",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.0.2"
+      },
+      "url": "http://upm.core.varlab.org:4873"
+    },
     "com.varlab.core.interfaces": {
       "version": "ssh://git@bitbucket.org/VARLab/core-interfaces.git#upm",
       "depth": 0,
