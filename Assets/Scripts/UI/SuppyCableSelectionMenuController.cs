@@ -17,7 +17,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent<MountableName> RouteSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Task> TaskSelected {  get; private set; } = new();
-
+        [field: SerializeField] public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
 
         // Sprites for specific Buttons
         [SerializeField]
@@ -51,6 +51,7 @@ namespace VARLab.TradesElectrical
         private const string ToastMessageName = "ToastInvalidSelection";
         private const string CorrectCableName = "Btn142Romex";
 
+        private readonly HashSet<Task> completedTasks = new();
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<Task, VisualElement> tabContainers = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
@@ -213,6 +214,7 @@ namespace VARLab.TradesElectrical
                 rootContainer.style.display = DisplayStyle.Flex;
                 window.style.display = DisplayStyle.Flex;
                 backButtonContainer.style.display = DisplayStyle.Flex;
+                EnablePendingTaskTabs();
 
                 HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
                 //HandleTabClick(Task.ConnectHomeRunToGangBox, "HomeRunToGangBox");
@@ -227,6 +229,78 @@ namespace VARLab.TradesElectrical
                 wiresContainer.style.display = DisplayStyle.None;
                 cableRoutesContainer.style.display = DisplayStyle.None;
             }
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="CableMounter.openCableRouteSelection"/>
+        /// </summary>
+        public void DisplayMenu(Task task)
+        {
+            if (task == Task.None)
+            {
+                HideSubMenus();
+                return;
+            }
+
+            // Simulate clicking the tab again
+            string buttonType = TaskToButtonType(task);
+            DisplayMenu(true);
+            HandleTabClick(Task.ConnectFanBoxToGangBox, buttonType);
+
+            // Ensure that specific elements are invisible/disabled to only allow
+            // the learner to reselect the route for the current task
+            backButtonContainer.style.display = DisplayStyle.None;
+            OnlyEnableSelectedTab(task);
+
+            // Given that the initial state of the SupplyCableSelectionMenu is the
+            // 'Run Supply Cable' Menu, we need to change the state manually.
+            Label backLabel = backButtonContainer.Q<Label>();
+            ToggleBackContainerLabel(backLabel);
+            ToggleCurrentMenu();
+        }
+
+        public ConfirmSelectionInfo GetConfirmSelectionInfo(MountableName mountable, Task task)
+        {
+            string currentTaskString = ItemSelectionMenuController.GetEnumDescription(task);
+            string mountableNameString = ItemSelectionMenuController.GetEnumDescription(mountable);
+
+            // Only take the route option from the mountable name (example: 'A' from FanToGangA
+            int lastIndex = mountableNameString.Length - 1;
+            char currentRoute = mountableNameString[lastIndex];
+
+            string mainLabelText = $"OPTION {currentRoute}";
+            string secondaryLabelText = $"Preview Supply Cable ~ {currentTaskString}";
+
+            return new ConfirmSelectionInfo()
+            {
+                MainLabelText = mainLabelText,
+                SecondaryLabelText = secondaryLabelText,
+                IsPreviewing = true
+            };
+        }
+
+        private void EnablePendingTaskTabs()
+        {
+            foreach (var kvp in tabContainers)
+            {
+                Task task = kvp.Key;
+
+                if (!completedTasks.Contains(task))
+                {
+                    VisualElement tab = kvp.Value;
+                    tab.SetEnabled(true);
+                }
+            }
+        }
+
+        private string TaskToButtonType(Task task)
+        {
+            string description = ItemSelectionMenuController.GetEnumDescription(task);
+            
+            // The `DescriptionAttribute` of a Task is expected as 'First Box & Second Box'
+            // The expected button type is 'FirstBoxToSecondBox'. 
+            return description.Replace(" ", string.Empty)
+                              .Replace("&", "To");
         }
 
         private void OnlyEnableSelectedTab(Task taskToEnable)
@@ -266,14 +340,23 @@ namespace VARLab.TradesElectrical
 
             if (Enum.TryParse(buttonType, out MountableName route))
             {
-                // Invoke the Route Selected Event and hide the menu
+                // Change the Confirm Selection Menu information beforehand
+                ConfirmSelectionInfo cfi = GetConfirmSelectionInfo(route, currentTask);
+                ConfirmInfoChanged?.Invoke(cfi);
+
                 RouteSelected?.Invoke(route);
+                completedTasks.Add(currentTask);
                 DisplayMenu(false);
             }
         }
 
         private void HandleTabClick(Task newTask, string buttonType)
         {
+            // Ensure that the flag is set to the correct state:
+            // Reopening the menu after selecting a cable route will cause
+            // incorrect values
+            isRunSupplyCableMenuEnabled = true;
+
             // Toggle the Tab UI (current Tab OFF and new one ON)
             ToggleTabUI(newTask);
 

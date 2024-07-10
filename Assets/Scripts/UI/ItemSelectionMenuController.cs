@@ -8,6 +8,8 @@ using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 using Cursor = UnityEngine.UIElements.Cursor;
+using System.ComponentModel;
+using System.Reflection;
 
 namespace VARLab.TradesElectrical
 {
@@ -48,6 +50,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
 
         [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<Dictionary<MountableName, string>> SetMountableButtonTextMap { get; private set; } = new();
 
         private Cursor blockedCursor;
 
@@ -225,6 +229,9 @@ namespace VARLab.TradesElectrical
             backButtonContainer = rootContainer.Q<VisualElement>("BackBtnContainer");
             backButtonContainer.style.display = DisplayStyle.Flex;
 
+            // One-time setup: Button Text Map
+            Dictionary<MountableName, string> buttonTextMap = new();
+
             // Categorized option buttons events
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
             {
@@ -251,7 +258,22 @@ namespace VARLab.TradesElectrical
                     UIHelper.UpdateBorderColor(button, LightOrange);
                     HandleButtonClick(button);
                 };
+
+                // Add each friendly mapping to the buttonTextMap
+
+                // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
+                string buttonType = button.name[3..];
+                if (Enum.TryParse(buttonType, out MountableName item))
+                { 
+                    if (!buttonTextMap.ContainsKey(item))
+                    {
+                        buttonTextMap.Add(item, button.text);
+                    }
+                }
             });
+
+            // One-time setup: Transmit the buttonTextMap
+            SetMountableButtonTextMap?.Invoke(buttonTextMap);
 
             // One-time setup: Blocked Cursor
             blockedCursor = new Cursor()
@@ -409,6 +431,12 @@ namespace VARLab.TradesElectrical
             string buttonType = buttonClicked.name[3..];
             if (Enum.TryParse(buttonType, out MountableName item))
             {
+                string buttonText = buttonClicked.text;
+
+                // Change the Confirm Selection Menu information beforehand
+                ConfirmSelectionInfo cfi = GetConfirmSelectionInfo(buttonText, currentTask);
+                ConfirmInfoChanged?.Invoke(cfi);
+
                 // Item/equipment option button clicked
                 ItemSelected?.Invoke(item);
                 buttonTabPairs[currentTask].Q<VisualElement>("CheckMark").style.display = DisplayStyle.Flex;
@@ -495,6 +523,30 @@ namespace VARLab.TradesElectrical
             StyleCursor newStyleCursor = new(cursor);
             itemBtn.style.cursor = newStyleCursor;
             itemBtn.Q<VisualElement>("ButtonImage").style.cursor = newStyleCursor;
+        }
+
+        public static ConfirmSelectionInfo GetConfirmSelectionInfo(string mountableText, Task task)
+        {
+            string currentTaskString = GetEnumDescription(task);
+
+            string mainLabelText = $"Is this location confirmed for {mountableText}?";
+            string secondaryLabelText = $"Install {currentTaskString}";
+
+            return new ConfirmSelectionInfo()
+            {
+                MainLabelText = mainLabelText,
+                SecondaryLabelText = secondaryLabelText,
+                IsPreviewing = false
+            };
+        }
+
+        public static string GetEnumDescription(Enum enumValue)
+        {
+            DescriptionAttribute descriptionAttribute = enumValue.GetType()
+                .GetField(enumValue.ToString())
+                ?.GetCustomAttribute<DescriptionAttribute>();
+
+            return descriptionAttribute?.Description ?? enumValue.ToString();
         }
     }
 }

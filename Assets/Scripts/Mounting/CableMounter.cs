@@ -8,6 +8,7 @@ namespace VARLab.TradesElectrical
         public CableMountingTask CurrentMountingTask { private get; set; }
 
         [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
+        [SerializeField] private UnityEvent<Task> openCableRouteSelection = new();
         private Mountable previewingMountable;
 
         /// <summary>
@@ -31,14 +32,22 @@ namespace VARLab.TradesElectrical
             // TODO: Display the dialog to confirm mounting
         }
 
+        /// <summary>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.PreviewConfirmButtonPressed"/>
+        /// </summary>
         public void OnMountConfirm()
         {
             CurrentMountingTask.SelectedMountable = previewingMountable;
         }
 
+        /// <summary>
+        /// Invoked by <see cref="ConfirmSelectionMenuController.PreviewRedoButtonPressed"/>
+        /// </summary>
         public void OnMountRedo()
         {
             CurrentMountingTask.SelectedMountable = null;
+            previewingMountable.gameObject.SetActive(false);
+            openCableRouteSelection?.Invoke(CurrentMountingTask.TaskName);
         }
     }
 }

@@ -1,8 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Data;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -58,8 +54,8 @@ namespace VARLab.TradesElectrical
 
         private const string ConfirmPreviewLabel = "Confirm";
         private const string RedoPreviewLabel = "No, thanks";
-        private const string ConfirmInstallLabel = "Confirm Location";
-        private const string RedoInstallLabel = "Reselect Box";
+        private const string ConfirmInstallLabel = "Confirm";
+        private const string RedoInstallLabel = "Redo";
 
         private void Start()
         {
@@ -114,6 +110,11 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// A method to change the information of the menu and its state (installing/previewing)
+        /// 
+        /// Invoked by:
+        /// <see cref="TaskHandler.confirmInfoChanged"/>
+        /// <see cref="SupplyCableSelectionMenuController.ConfirmInfoChanged"/>
+        /// <see cref="ItemSelectionMenuController.ConfirmInfoChanged"/>
         /// </summary>
         /// <param name="info">a struct containing all the necessary information to change the state of the menu</param>
         public void HandleConfirmSelectionInfoChange(ConfirmSelectionInfo info)
@@ -178,6 +179,7 @@ namespace VARLab.TradesElectrical
         {
             // Given that the `clicked` Action works with delegates (add/remove) we need to remove the old functionality,
             // then add the new one
+            button.clicked -= newFunctionality; // Ensure that there is no duplicate functionality
             button.clicked -= oldFunctionality;
             button.clicked += newFunctionality;
         }

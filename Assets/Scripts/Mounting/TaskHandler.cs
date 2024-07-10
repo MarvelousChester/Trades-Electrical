@@ -38,10 +38,12 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
         [SerializeField] private UnityEvent<Task> updateUI = new();
         [SerializeField] private UnityEvent<Task> updateNewDefaultTab = new();
+        [SerializeField] private UnityEvent<ConfirmSelectionInfo> confirmInfoChanged = new();
 
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
         private readonly Dictionary<Task, CableMountingTask> cableMountingTaskMap = new();
+        private Dictionary<MountableName, string> mountableButtonTextMap;
         private readonly HashSet<Task> completedMountingTasks = new();
         private bool isEditingInProgress = false;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
@@ -155,6 +157,12 @@ namespace VARLab.TradesElectrical
         {
             isEditingInProgress = true;
             mountableUpdated?.Invoke(task.SelectedMountable.Name);
+
+            // Given that the learner is able to move a Mounted Box through the Scene,
+            // we need to keep the information in the ConfirmSelectionMenu synced
+            string friendlyMountableName = mountableButtonTextMap[task.SelectedMountable.Name];
+            ConfirmSelectionInfo cfi = ItemSelectionMenuController.GetConfirmSelectionInfo(friendlyMountableName, task.TaskName);
+            confirmInfoChanged?.Invoke(cfi);
 
             CurrentTask = task.TaskName;
 
@@ -270,6 +278,11 @@ namespace VARLab.TradesElectrical
             {
                 taskSelectionUI.UpdateMountingCompleteTasksNum(completedMountingTasks.Count);
             }
+        }
+
+        public void SetMountableButtonTextMap(Dictionary<MountableName, string> incomingButtonTextMap)
+        {
+            mountableButtonTextMap = incomingButtonTextMap;
         }
         
         private void SetupCableTask()

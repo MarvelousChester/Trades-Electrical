@@ -392,10 +392,72 @@ MonoBehaviour:
       m_Calls: []
   <PreviewRedoButtonPressed>k__BackingField:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7852304801406507619}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CableMounter, VARLab.TradesElectrical
+        m_MethodName: OnMountRedo
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <PreviewConfirmButtonPressed>k__BackingField:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7852304801406507619}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CableMounter, VARLab.TradesElectrical
+        m_MethodName: OnMountConfirm
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4492838507239124483}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: OnPreviewComplete
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2125240158499413403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1401,6 +1463,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  <ConfirmInfoChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: HandleConfirmSelectionInfoChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
   closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
   backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
@@ -1658,6 +1736,37 @@ MonoBehaviour:
       - m_Target: {fileID: 8710167803637243707}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
         m_MethodName: OnMountingTaskClick
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <ConfirmInfoChanged>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: HandleConfirmSelectionInfoChange
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <SetMountableButtonTextMap>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: SetMountableButtonTextMap
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2431,6 +2540,35 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 0
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  openCableRouteSelection:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7789893344408109388}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SupplyCableSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7336053904197484882
 GameObject:
   m_ObjectHideFlags: 0
@@ -3229,6 +3367,22 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ItemSelectionMenuController,
           VARLab.TradesElectrical
         m_MethodName: SetNewDefaultTaskTab
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  confirmInfoChanged:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: HandleConfirmSelectionInfoChange
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
