@@ -230,6 +230,7 @@ namespace VARLab.TradesElectrical
                 backButtonContainer.style.display  = DisplayStyle.None;
                 wiresContainer.style.display = DisplayStyle.None;
                 cableRoutesContainer.style.display = DisplayStyle.None;
+                currentTask = Task.None;
             }
         }
 
@@ -247,7 +248,7 @@ namespace VARLab.TradesElectrical
             // Simulate clicking the tab again
             string buttonType = TaskToButtonType(task);
             DisplayMenu(true);
-            HandleTabClick(Task.ConnectFanBoxToGangBox, buttonType);
+            HandleTabClick(task, buttonType);
 
             // Ensure that specific elements are invisible/disabled to only allow
             // the learner to reselect the route for the current task
@@ -354,22 +355,26 @@ namespace VARLab.TradesElectrical
 
         private void HandleTabClick(Task newTask, string buttonType)
         {
-            // Ensure that the flag is set to the correct state:
-            // Reopening the menu after selecting a cable route will cause
-            // incorrect values
-            isRunSupplyCableMenuEnabled = true;
+            // Only handle a Tab Click Event when a different tab is clicked
+            if (newTask != currentTask)
+            {
+                // Ensure that the flag is set to the correct state:
+                // Reopening the menu after selecting a cable route will cause
+                // incorrect values
+                isRunSupplyCableMenuEnabled = true;
 
-            // Toggle the Tab UI (current Tab OFF and new one ON)
-            ToggleTabUI(newTask);
+                // Toggle the Tab UI (current Tab OFF and new one ON)
+                ToggleTabUI(newTask);
 
-            // Set the Wires Container to visible
-            wiresContainer.style.display = DisplayStyle.Flex;
+                // Set the Wires Container to visible
+                wiresContainer.style.display = DisplayStyle.Flex;
 
-            // Add tab-button click functionality depending on the current task
-            TaskSelected?.Invoke(newTask);
+                // Add tab-button click functionality depending on the current task
+                TaskSelected?.Invoke(newTask);
 
-            string subMenuName = CableRoutesMainName + buttonType;
-            OpenSubMenu(bodySubMenus[subMenuName]);
+                string subMenuName = CableRoutesMainName + buttonType;
+                OpenSubMenu(bodySubMenus[subMenuName]);
+            }
         }
 
         private void HandleBackButtonClick(Label label)
@@ -448,8 +453,6 @@ namespace VARLab.TradesElectrical
             {
                 subMenuBody.style.display = DisplayStyle.None;
             }
-
-            currentSubMenu = null;
         }
 
         private void PopulateTabOptionDictionary()
