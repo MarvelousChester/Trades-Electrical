@@ -17,5 +17,7 @@ namespace VARLab.TradesElectrical
         ConnectFanBoxToGangBox,
         [Description("Home Run & Gang Box")]
         ConnectHomeRunToGangBox,
+        [Description("Outlet Box & Gang Box")]
+        ConnectOutletBoxToGangBox
     }
 }

@@ -36,5 +36,8 @@ namespace VARLab.TradesElectrical
         HomeRunToGangA,
         HomeRunToGangB,
         HomeRunToGangC,
+        OutletToGangA,
+        OutletToGangB,
+        OutletToGangC
     }
 }

@@ -173,7 +173,7 @@ namespace VARLab.TradesElectrical
                 // TODO remove the conditionals if doing all tabs implement.
                 // This is here so to prevent buttons not done yet to not be clicked
                 // Placeholder: Only assign functionality to Fan Box to Gang Box task and HomeRun To GangBox
-                if (button.name == "BtnFanBoxToGangBox" || button.name == "BtnHomeRunToGangBox")
+                if (button.name == "BtnFanBoxToGangBox" || button.name == "BtnHomeRunToGangBox" || button.name == "BtnOutletBoxToGangBox")
                 {
                     // Placeholder: DO nothing
                     Task newTask = tabOptionsDict[button.name];
@@ -203,6 +203,7 @@ namespace VARLab.TradesElectrical
             // Placeholder: Only enable Fan Box to Gang Box tab
             //OnlyEnableSelectedTab(Task.ConnectFanBoxToGangBox);
             //OnlyEnableSelectedTab(Task.ConnectHomeRunToGangBox);
+            //OnlyEnableSelectedTab(Task.ConnectOutletBoxToGangBox);
         }
 
         public void DisplayMenu(bool display)
@@ -218,6 +219,7 @@ namespace VARLab.TradesElectrical
 
                 HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
                 //HandleTabClick(Task.ConnectHomeRunToGangBox, "HomeRunToGangBox");
+                //HandleTabClick(Task.ConnectOutletBoxToGangBox, "OutletBoxToGangBox");
 
             }
             else
