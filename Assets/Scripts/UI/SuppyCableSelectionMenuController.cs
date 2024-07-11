@@ -173,7 +173,7 @@ namespace VARLab.TradesElectrical
                 // TODO remove the conditionals if doing all tabs implement.
                 // This is here so to prevent buttons not done yet to not be clicked
                 // Placeholder: Only assign functionality to Fan Box to Gang Box task and HomeRun To GangBox
-                if (button.name == "BtnFanBoxToGangBox" || button.name == "BtnHomeRunToGangBox" || button.name == "BtnOutletBoxToGangBox")
+                if (button.name == "BtnFanBoxToGangBox" || button.name == "BtnHomeRunToGangBox" || button.name == "BtnOutletBoxToGangBox" || button.name == "BtnLightBoxToGangBox")
                 {
                     // Placeholder: DO nothing
                     Task newTask = tabOptionsDict[button.name];

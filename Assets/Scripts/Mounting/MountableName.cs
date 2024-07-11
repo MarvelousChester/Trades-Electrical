@@ -33,11 +33,23 @@ namespace VARLab.TradesElectrical
         FanToGangB,
         [Description("FanToGangC")]
         FanToGangC,
+        [Description("HomeRunToGangA")]
         HomeRunToGangA,
+        [Description("HomeRunToGangB")]
         HomeRunToGangB,
+        [Description("HomeRunToGangC")]
         HomeRunToGangC,
+        [Description("OutletToGangA")]
         OutletToGangA,
+        [Description("OutletToGangB")]
         OutletToGangB,
-        OutletToGangC
+        [Description("OutletToGangC")]
+        OutletToGangC,
+        [Description("LightToGangA")]
+        LightToGangA,
+        [Description("LightToGangB")]
+        LightToGangB,
+        [Description("LightToGangC")]
+        LightToGangC
     }
 }

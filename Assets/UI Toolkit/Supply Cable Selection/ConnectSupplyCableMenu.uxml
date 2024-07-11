@@ -2,6 +2,7 @@
     <ui:Template name="BodyCableRoutesFanGangBox" src="project://database/Assets/UI%20Toolkit/Supply%20Cable%20Selection/BodyCableRoutesFanBoxToGangBox.uxml?fileID=9197481963319205126&amp;guid=e34b88e19e662cb438b35b47b1e496b0&amp;type=3#BodyCableRoutesFanBoxToGangBox" />
     <ui:Template name="BodyCableRoutesHomerunToGangBox" src="project://database/Assets/UI%20Toolkit/Supply%20Cable%20Selection/BodyCableRoutesHomeRunToGangBox.uxml?fileID=9197481963319205126&amp;guid=d9e49eec567716b418dbd99d4ae46957&amp;type=3#BodyCableRoutesHomeRunToGangBox" />
     <ui:Template name="BodyCableRoutesOutletBoxToGangBox" src="project://database/Assets/UI%20Toolkit/Supply%20Cable%20Selection/BodyCableRoutesOutletBoxToGangBox.uxml?fileID=9197481963319205126&amp;guid=41ca1c0660ae84d4a829644f0398dd7c&amp;type=3#BodyCableRoutesOutletBoxToGangBox" />
+    <ui:Template name="BodyCableRoutesLightBoxToGangBox" src="project://database/Assets/UI%20Toolkit/Supply%20Cable%20Selection/BodyCableRoutesLightBoxToGangBox.uxml?fileID=9197481963319205126&amp;guid=2ed9700f1df23854b902f94e66792d11&amp;type=3#BodyCableRoutesLightBoxToGangBox" />
     <ui:VisualElement name="WindowContainer" style="flex-grow: 1; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.7);">
         <ui:VisualElement name="Window" style="flex-grow: initial; background-color: rgb(0, 0, 0); width: 1500px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; border-top-left-radius: 10px; border-bottom-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; height: auto; flex-shrink: initial; position: absolute; left: auto; right: auto; top: auto;">
             <ui:VisualElement name="TopBar" style="flex-grow: 1; background-color: rgba(99, 111, 110, 0); overflow: hidden; opacity: 1; position: relative; right: auto; bottom: auto; top: 0; width: 100%; height: 48px;">
@@ -60,6 +61,7 @@
                     <ui:Instance template="BodyCableRoutesFanGangBox" name="BodyCableRoutesFanBoxToGangBox" class="sub" style="width: 100%; height: auto; left: auto; display: flex; align-self: center;" />
                     <ui:Instance template="BodyCableRoutesHomerunToGangBox" name="BodyCableRoutesHomeRunToGangBox" class="sub" style="display: flex; align-items: stretch; align-self: center; width: 100%;" />
                     <ui:Instance template="BodyCableRoutesOutletBoxToGangBox" name="BodyCableRoutesOutletBoxToGangBox" class="sub" style="width: 100%; align-self: center;" />
+                    <ui:Instance template="BodyCableRoutesLightBoxToGangBox" name="BodyCableRoutesLightBoxToGangBox" class="sub" style="align-self: center; width: 100%;" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
