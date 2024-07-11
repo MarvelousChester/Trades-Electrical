@@ -51,7 +51,6 @@ namespace VARLab.TradesElectrical
         private const string ToastMessageName = "ToastInvalidSelection";
         private const string CorrectCableName = "Btn142Romex";
 
-        private readonly HashSet<Task> completedTasks = new();
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<Task, VisualElement> tabContainers = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
@@ -141,6 +140,7 @@ namespace VARLab.TradesElectrical
                         toastMessage.style.visibility = Visibility.Hidden;
                         ToggleBackContainerLabel(backLabel);
                         ToggleCurrentMenu();
+                        OnlyEnableSelectedTab(currentTask);
                     }
                     else
                     {
@@ -215,7 +215,7 @@ namespace VARLab.TradesElectrical
                 rootContainer.style.display = DisplayStyle.Flex;
                 window.style.display = DisplayStyle.Flex;
                 backButtonContainer.style.display = DisplayStyle.Flex;
-                EnablePendingTaskTabs();
+                EnableTabs();
 
                 HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
                 //HandleTabClick(Task.ConnectHomeRunToGangBox, "HomeRunToGangBox");
@@ -282,17 +282,12 @@ namespace VARLab.TradesElectrical
             };
         }
 
-        private void EnablePendingTaskTabs()
+        private void EnableTabs()
         {
             foreach (var kvp in tabContainers)
             {
-                Task task = kvp.Key;
-
-                if (!completedTasks.Contains(task))
-                {
-                    VisualElement tab = kvp.Value;
-                    tab.SetEnabled(true);
-                }
+                VisualElement tab = kvp.Value;
+                tab.SetEnabled(true);
             }
         }
 
@@ -348,7 +343,6 @@ namespace VARLab.TradesElectrical
                 ConfirmInfoChanged?.Invoke(cfi);
 
                 RouteSelected?.Invoke(route);
-                completedTasks.Add(currentTask);
                 DisplayMenu(false);
             }
         }
@@ -379,20 +373,16 @@ namespace VARLab.TradesElectrical
 
         private void HandleBackButtonClick(Label label)
         {
-            // If the "Run Supply Cable" menu is currently enabled
             if (isRunSupplyCableMenuEnabled)
             {
-                // Invoke the BackButtonPressed event
                 BackButtonPressed?.Invoke();
-                // Hide the menu
                 DisplayMenu(false);
             }
             else
             {
-                // Change the label text on the back container
                 ToggleBackContainerLabel(label);
-                // Toggle the currently displayed menu
                 ToggleCurrentMenu();
+                EnableTabs();
             }
         }
 
