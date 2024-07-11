@@ -230,7 +230,7 @@ namespace VARLab.TradesElectrical
                 backButtonContainer.style.display  = DisplayStyle.None;
                 wiresContainer.style.display = DisplayStyle.None;
                 cableRoutesContainer.style.display = DisplayStyle.None;
-                currentTask = Task.None;
+                ToggleTabUI(Task.None);
             }
         }
 

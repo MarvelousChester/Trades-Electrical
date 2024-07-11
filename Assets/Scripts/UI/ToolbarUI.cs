@@ -21,7 +21,10 @@ namespace VARLab.TradesElectrical
         private VisualElement toolbar;
         private TemplateContainer closeTab;
         private List<VisualElement> optionButtonArray;
-
+        private Button taskListBtn;
+        private Button projectSpecsBtn;
+        private Button inspectionResultsBtn;
+        
         private void Start()
         {
             InitUI();
@@ -64,63 +67,39 @@ namespace VARLab.TradesElectrical
 
             Button showBtn = closeTab.Q<Button>("BtnOpenToolbar");
             showBtn.clicked += Show;
-
+            
+            taskListBtn = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+            projectSpecsBtn = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+            inspectionResultsBtn = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+            
             ToolbarInitialized?.Invoke(rootElement);
         }
 
-        /// <summary>
-        /// Invoked by <see cref="BoxMounter.OnMountConfirm"/>
-        ///            <see cref="ItemSelectionMenuController.CloseButtonPressed"/>
-        ///            <see cref="TaskSelectionMenuController.MenuOpened"/>
-        ///            <see cref="TaskSelectionMenuController.CloseButtonPressed"/>
-        ///            <see cref="TaskHandler.previewingMountLocations"/>
+        // <summary>
+        /// Invoked by <see cref="TaskSelectionMenuController.MenuOpened"/>
         /// </summary>
-        public void FocusOnSelectedBtn(string btnName)
+        public void FocusOnTaskListBtn()
         {
-            Button taskListBtn = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-            Button projectSpecsBtn = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
-            Button inspectionResultsBtn = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
-            switch(btnName)
-            {
-                case "TaskList":
-                    taskListBtn.SetEnabled(true);
-                    projectSpecsBtn.SetEnabled(false);
-                    inspectionResultsBtn.SetEnabled(false);
-                    break;
-                case "ProjectSpecs":
-                    taskListBtn.SetEnabled(false);
-                    projectSpecsBtn.SetEnabled(true);
-                    inspectionResultsBtn.SetEnabled(false);
-                    break;
-                case "InspectionResults":
-                    taskListBtn.SetEnabled(false);
-                    projectSpecsBtn.SetEnabled(false);
-                    inspectionResultsBtn.SetEnabled(true);
-                    break;
-            }
+            taskListBtn.SetEnabled(true);
+            projectSpecsBtn.SetEnabled(false);
+            inspectionResultsBtn.SetEnabled(false);
         }
-
-        /// <summary>
-        /// Invoked by <see cref="TaskHandler.PrewievMountingLocations"/>
+        public void FocusOnProjectSpecs()
+        {
+            taskListBtn.SetEnabled(false);
+            projectSpecsBtn.SetEnabled(true);
+            inspectionResultsBtn.SetEnabled(false);
+        }
+        // <summary>
+        /// Invoked by <see cref="ProjectSpecificationsUIController.MenuOpened"/>
         /// </summary>
-        public void DisableSelectedBtn(string btnName)
+        public void FocusInspectionResults()
         {
-            Button taskListBtn = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-            Button projectSpecsBtn = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
-            Button inspectionResultsBtn = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
-            switch(btnName)
-            {
-                case "TaskList":
-                    taskListBtn.SetEnabled(false);
-                    break;
-                case "ProjectSpecs":
-                    projectSpecsBtn.SetEnabled(false);
-                    break;
-                case "InspectionResults":
-                    inspectionResultsBtn.SetEnabled(false);
-                    break;
-            }
+            taskListBtn.SetEnabled(false);
+            projectSpecsBtn.SetEnabled(false);
+            inspectionResultsBtn.SetEnabled(true);
         }
+        
 
         /// <summary>
         /// Invoked by <see cref="BoxMounter.OnMountConfirm"/>
@@ -130,14 +109,36 @@ namespace VARLab.TradesElectrical
         ///            <see cref="SupplyCableSelectionMenuController.CloseButtonPressed"/>
         /// </summary>
         public void ResetFocus(){
-            Button taskListBtn = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-            Button projectSpecsBtn = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
-            Button inspectionResultsBtn = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
             taskListBtn.SetEnabled(true);
             projectSpecsBtn.SetEnabled(true);
             // TODO: Enable when integrating inspection results UI
             inspectionResultsBtn.SetEnabled(false);
-        } 
+        }
+
+        /// <summary>
+        /// Invoked by<see cref="ConfirmSelectionMenuController.MenuOpened"/>
+        ///           <see cref="ConfirmSelectionMenuController.MenuClosed"/>
+        ///           <see cref="ConfirmSelectionMenuController.MenuClosed"/>
+        ///           <see cref="ConfirmSelectionMenuController.PreviewRedoButtonPressed"/>
+        ///           <see cref="SupplyCableSelectionMenuController.MenuOpened"/>
+        ///           <see cref="TaskHandler.previewingMountLocations"/>
+        /// </summary>
+        public void SetTaskListBtnOn(bool status)
+        {
+            taskListBtn.SetEnabled(status);
+        }        
+        /// <see cref="SupplyCableSelectionMenuController.MenuOpened"/>
+        public void SetProjectSpecsBtnOn(bool status)
+        {
+            projectSpecsBtn.SetEnabled(status);
+        }
+        /// <see cref="SupplyCableSelectionMenuController.MenuOpened"/>
+        public void SetInspectionResultsBtnOn(bool status)
+        {
+            inspectionResultsBtn.SetEnabled(status);
+        }
+        
+        
         
         private void SetupOptionButtons(VisualElement root)
         {
