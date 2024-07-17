@@ -16,7 +16,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent<MountableName> RouteSelected { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<Task> TaskSelected {  get; private set; } = new();
+        [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
 
         // Sprites for specific Buttons
@@ -35,15 +35,21 @@ namespace VARLab.TradesElectrical
         private VisualElement cableRoutesContainer;
         private VisualElement backButtonContainer;
         private VisualElement toastMessage;
-        private Button correctCable;
+        private Button correctCableButton;
+
+        private bool isRunSupplyCableMenuEnabled = true;
+        private bool isCloseMessageCoroutineComplete = false;
 
         private Task currentTask = Task.None;
+        private TemplateContainer currentSubMenu = null;
 
         private const string CloseButtonName = "BtnClose";
         private const string BackButtonContainerName = "BackBtnContainer";
 
         private const string WiresContainerName = "WireToSelect";
+        private const string SelectionArrayName = "SelectionArray";
         private const string CableRoutesContainerName = "CableRoutesToSelect";
+        private const string MainWindowName = "Window";
 
         private const string RunSupplyCableName = "Run Supply Cable";
         private const string SelectSupplyCableName = "Select Supply Cable";
@@ -55,19 +61,16 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, VisualElement> tabContainers = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
 
-        private TemplateContainer currentSubMenu = null;
-
-        private bool isRunSupplyCableMenuEnabled = true;
-
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
         private readonly Color TextGrey = new(0.70196f, 0.70196f, 0.70196f);
-        private readonly Color red = new(0.69f, 0.0f, 0.125f,0.45f);
+        private readonly Color Red = new(0.69f, 0.0f, 0.125f, 0.45f);
+
+        private const int HideToastMessageAfterSeconds = 3;
 
         private void Start()
         {
-            // Initialize the UI elements and hide the menu during start
             InitUI();
             DisplayMenu(false);
         }
@@ -76,17 +79,15 @@ namespace VARLab.TradesElectrical
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(rootContainer);
-            window = rootContainer.Q<VisualElement>("Window");
+            window = rootContainer.Q<VisualElement>(MainWindowName);
 
             wiresContainer = rootContainer.Q<VisualElement>(WiresContainerName);
             cableRoutesContainer = rootContainer.Q<VisualElement>(CableRoutesContainerName);
 
-            // Setup each sub menu
+            // Setup each sub menu and ensure they are initially hidden
             rootContainer.Query<TemplateContainer>(className: "sub").ForEach(subMenu =>
             {
                 bodySubMenus.Add(subMenu.name, subMenu);
-
-                // Hide each sub menu initially
                 subMenu.style.display = DisplayStyle.None;
             });
 
@@ -112,6 +113,7 @@ namespace VARLab.TradesElectrical
             backButtonContainer = rootContainer.Q<VisualElement>(BackButtonContainerName);
             Button backButton = backButtonContainer.Q<Button>();
             Label backLabel = backButtonContainer.Q<Label>();
+
             backButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
                 backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
@@ -127,15 +129,15 @@ namespace VARLab.TradesElectrical
                 HandleBackButtonClick(backLabel);
             };
 
-            // Item option buttons
+            // Item option button events
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
             {
                 RegisterCommonItemButtonCallbacks(button);
-                correctCable = rootContainer.Query<Button>(CorrectCableName);
-                
+                correctCableButton = rootContainer.Query<Button>(CorrectCableName);
+
                 button.clicked += () =>
                 {
-                    if (button == correctCable)
+                    if (button == correctCableButton)
                     {
                         toastMessage.style.visibility = Visibility.Hidden;
                         ToggleBackContainerLabel(backLabel);
@@ -144,14 +146,15 @@ namespace VARLab.TradesElectrical
                     }
                     else
                     {
+                        ResetWiresContainerState();
                         toastMessage.style.visibility = Visibility.Visible;
-                        button.style.backgroundColor = red;
-                        StartCoroutine("CloseMessageAfterSeconds");
+                        button.style.backgroundColor = Red;
+                        StartCoroutine(nameof(CloseMessageAfterSeconds));
                     }
                 };
             });
 
-            // Supply cable route buttons
+            // Supply cable route button events
             rootContainer.Query<Button>(className: "cable-route-button").ForEach((button) =>
             {
                 RegisterCommonItemButtonCallbacks(button);
@@ -167,48 +170,38 @@ namespace VARLab.TradesElectrical
             // One-time: Populate Tab Option dictionary
             PopulateTabOptionDictionary();
 
-            // Tab option buttons
+            // Tab option button events
             rootContainer.Query<Button>(className: "tab-button").ForEach((button) =>
             {
-                // TODO remove the conditionals if doing all tabs implement.
-                // This is here so to prevent buttons not done yet to not be clicked
-                // Placeholder: Only assign functionality to Fan Box to Gang Box task and HomeRun To GangBox
-                if (button.name == "BtnFanBoxToGangBox" || button.name == "BtnHomeRunToGangBox" || button.name == "BtnOutletBoxToGangBox" || button.name == "BtnLightBoxToGangBox")
+                Task newTask = tabOptionsDict[button.name];
+
+                // Split button name in the "Btn" + buttonType
+                string buttonType = button.name[3..];
+
+                // Set the tab name based on button type
+                string tabName = buttonType + "Tab";
+
+                // Fetch the current tab container and add it to the dictionary
+                VisualElement currentTabContainer = rootContainer.Q<VisualElement>(tabName);
+                tabContainers.Add(newTask, currentTabContainer);
+
+                button.clicked += () =>
                 {
-                    // Placeholder: DO nothing
-                    Task newTask = tabOptionsDict[button.name];
-
-                    // Split button name in the "Btn" + buttonType
-                    string buttonType = button.name[3..];
-
-                    // Set the tab name based on button type
-                    string tabName = buttonType + "Tab";
-
-                    // Fetch the current tab container and add it to the dictionary
-                    VisualElement currentTabContainer = rootContainer.Q<VisualElement>(tabName);
-                    tabContainers.Add(newTask, currentTabContainer);
-
-                    button.clicked += () =>
-                    {
-                        HandleTabClick(newTask, buttonType);
-                    };
-                }
-                
+                    HandleTabClick(newTask, buttonType);
+                };
             });
 
             toastMessage = rootContainer.Query<VisualElement>(ToastMessageName);
             toastMessage.style.visibility = Visibility.Hidden;
-
-            // TODO 
-            // Placeholder: Only enable Fan Box to Gang Box tab
-            //OnlyEnableSelectedTab(Task.ConnectFanBoxToGangBox);
-            //OnlyEnableSelectedTab(Task.ConnectHomeRunToGangBox);
-            //OnlyEnableSelectedTab(Task.ConnectOutletBoxToGangBox);
         }
 
+        /// <summary>
+        /// Invoked by <see cref="RunSupplyCableController.ConnectCablesButtonPressed"/>
+        /// </summary>
         public void DisplayMenu(bool display)
         {
             HideSubMenus();
+
             if (display)
             {
                 MenuOpened?.Invoke();
@@ -218,16 +211,13 @@ namespace VARLab.TradesElectrical
                 EnableTabs();
 
                 HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
-                //HandleTabClick(Task.ConnectHomeRunToGangBox, "HomeRunToGangBox");
-                //HandleTabClick(Task.ConnectOutletBoxToGangBox, "OutletBoxToGangBox");
-
             }
             else
             {
                 MenuClosed?.Invoke();
                 rootContainer.style.display = DisplayStyle.None;
                 window.style.display = DisplayStyle.None;
-                backButtonContainer.style.display  = DisplayStyle.None;
+                backButtonContainer.style.display = DisplayStyle.None;
                 wiresContainer.style.display = DisplayStyle.None;
                 cableRoutesContainer.style.display = DisplayStyle.None;
                 ToggleTabUI(Task.None);
@@ -246,8 +236,8 @@ namespace VARLab.TradesElectrical
             }
 
             // Simulate clicking the tab again
-            string buttonType = TaskToButtonType(task);
             DisplayMenu(true);
+            string buttonType = TaskToButtonType(task);
             HandleTabClick(task, buttonType);
 
             // Ensure that specific elements are invisible/disabled to only allow
@@ -256,7 +246,7 @@ namespace VARLab.TradesElectrical
             OnlyEnableSelectedTab(task);
 
             // Given that the initial state of the SupplyCableSelectionMenu is the
-            // 'Run Supply Cable' Menu, we need to change the state manually.
+            // 'Run Supply Cable' Menu, we need to change the state manually
             Label backLabel = backButtonContainer.Q<Label>();
             ToggleBackContainerLabel(backLabel);
             ToggleCurrentMenu();
@@ -264,10 +254,10 @@ namespace VARLab.TradesElectrical
 
         public ConfirmSelectionInfo GetConfirmSelectionInfo(MountableName mountable, Task task)
         {
-            string currentTaskString = ItemSelectionMenuController.GetEnumDescription(task);
-            string mountableNameString = ItemSelectionMenuController.GetEnumDescription(mountable);
+            string currentTaskString = UIHelper.ToDescription(task);
+            string mountableNameString = UIHelper.ToDescription(mountable);
 
-            // Only take the route option from the mountable name (example: 'A' from FanToGangA
+            // Only take the route option from the mountable name (example: 'A' from FanToGangA)
             int lastIndex = mountableNameString.Length - 1;
             char currentRoute = mountableNameString[lastIndex];
 
@@ -293,10 +283,10 @@ namespace VARLab.TradesElectrical
 
         private string TaskToButtonType(Task task)
         {
-            string description = ItemSelectionMenuController.GetEnumDescription(task);
-            
-            // The `DescriptionAttribute` of a Task is expected as 'First Box & Second Box'
-            // The expected button type is 'FirstBoxToSecondBox'. 
+            string description = UIHelper.ToDescription(task);
+
+            // The 'DescriptionAttribute' of a Task is expected as 'First Box & Second Box',
+            // whereas the expected button type is 'FirstBoxToSecondBox'
             return description.Replace(" ", string.Empty)
                               .Replace("&", "To");
         }
@@ -357,18 +347,40 @@ namespace VARLab.TradesElectrical
                 // incorrect values
                 isRunSupplyCableMenuEnabled = true;
 
-                // Toggle the Tab UI (current Tab OFF and new one ON)
                 ToggleTabUI(newTask);
-
-                // Set the Wires Container to visible
-                wiresContainer.style.display = DisplayStyle.Flex;
-
-                // Add tab-button click functionality depending on the current task
+                ShowWiresContainer();
                 TaskSelected?.Invoke(newTask);
 
                 string subMenuName = CableRoutesMainName + buttonType;
                 OpenSubMenu(bodySubMenus[subMenuName]);
             }
+        }
+
+        private void ResetWiresContainerState()
+        {
+            VisualElement selectionArray = wiresContainer.Q<VisualElement>(SelectionArrayName);
+            List<Button> selectionButtons = selectionArray.Query<Button>().ToList();
+
+            foreach (var button in selectionButtons)
+            {
+                button.style.backgroundColor = DarkGrey;
+                UIHelper.UpdateBorderColor(button, Color.black);
+            }
+
+            StopCloseMessageCoroutine();
+        }
+
+        private void ShowWiresContainer()
+        {
+            wiresContainer.style.display = DisplayStyle.Flex;
+            cableRoutesContainer.style.display = DisplayStyle.None;
+            ResetWiresContainerState();
+        }
+
+        private void ShowCableRoutesContainer()
+        {
+            wiresContainer.style.display = DisplayStyle.None;
+            cableRoutesContainer.style.display = DisplayStyle.Flex;
         }
 
         private void HandleBackButtonClick(Label label)
@@ -390,33 +402,24 @@ namespace VARLab.TradesElectrical
         {
             if (label.text.Equals(RunSupplyCableName))
             {
-                // Set the label text to the "Select Supply Cable" name
                 label.text = SelectSupplyCableName;
             }
             else
             {
-                // Set the label text to the "Run Supply Cable" name
                 label.text = RunSupplyCableName;
             }
         }
 
         private void ToggleCurrentMenu()
         {
-            // If the "Select Supply Cable" menu is currently enabled
             if (isRunSupplyCableMenuEnabled)
             {
-                // Hide the "Wires" container and show the "Cable Routes" container
-                wiresContainer.style.display = DisplayStyle.None;
-                cableRoutesContainer.style.display = DisplayStyle.Flex;
-                // Open the current submenu
+                ShowCableRoutesContainer();
                 OpenSubMenu(currentSubMenu);
             }
             else
             {
-                // Show the "Wires" container and hide the "Cable Routes" container
-                wiresContainer.style.display = DisplayStyle.Flex;
-                cableRoutesContainer.style.display = DisplayStyle.None;
-                // Hide any open submenus
+                ShowWiresContainer();
                 HideSubMenus();
             }
 
@@ -447,7 +450,6 @@ namespace VARLab.TradesElectrical
 
         private void PopulateTabOptionDictionary()
         {
-            // Iterate through all the available tasks
             foreach (Task task in Enum.GetValues(typeof(Task)))
             {
                 string taskName = task.ToString();
@@ -469,6 +471,7 @@ namespace VARLab.TradesElectrical
             {
                 HighlightTab(false, currentTask);
             }
+
             HighlightTab(true, newTask);
             currentTask = newTask;
         }
@@ -495,8 +498,21 @@ namespace VARLab.TradesElectrical
 
         IEnumerator CloseMessageAfterSeconds()
         {
-            yield return new WaitForSeconds(3);
+            yield return new WaitForSeconds(HideToastMessageAfterSeconds);
             toastMessage.style.visibility = Visibility.Hidden;
+            isCloseMessageCoroutineComplete = true;
+        }
+
+        private void StopCloseMessageCoroutine()
+        {
+            StopCoroutine(nameof(CloseMessageAfterSeconds));
+
+            if (!isCloseMessageCoroutineComplete)
+            {
+                toastMessage.style.visibility = Visibility.Hidden;
+            }
+
+            isCloseMessageCoroutineComplete = false;
         }
     }
 }

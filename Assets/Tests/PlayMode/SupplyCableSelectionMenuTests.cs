@@ -1,11 +1,10 @@
 using NUnit.Framework;
-using System.Collections.Generic;
+using System.Collections;
 using UnityEditor;
+using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
-using UnityEngine;
 using VARLab.TradesElectrical;
-using System.Collections;
 
 public class SupplyCableSelectionMenuTests
 {
@@ -24,6 +23,7 @@ public class SupplyCableSelectionMenuTests
     private bool isBackButtonPressedEventInvoked = false;
     private Task selectedTask = Task.None;
     private MountableName selectedRoute = MountableName.None;
+    private ConfirmSelectionInfo? currentConfirmSelectionInfo = null;
 
     // Button names
     private const string BackButtonName = "BtnBack";
@@ -50,7 +50,7 @@ public class SupplyCableSelectionMenuTests
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/ConnectSupplyCableMenu.uxml");
+            "Assets/UI Toolkit/Supply Cable Selection/ConnectSupplyCableMenu.uxml");
 
         // Setup UI Doc
         objMenu = new("Supply Cable Selection Menu Tests");
@@ -89,8 +89,11 @@ public class SupplyCableSelectionMenuTests
         selectedTask = Task.None;
         controller.TaskSelected.AddListener((newTask) => selectedTask = newTask);
 
-        selectedRoute= MountableName.None;
+        selectedRoute = MountableName.None;
         controller.RouteSelected.AddListener((route) => selectedRoute = route);
+
+        currentConfirmSelectionInfo = null;
+        controller.ConfirmInfoChanged.AddListener((cfi) => currentConfirmSelectionInfo = cfi);
     }
 
     [TearDown]
@@ -103,6 +106,7 @@ public class SupplyCableSelectionMenuTests
         isBackButtonPressedEventInvoked = false;
         selectedRoute = MountableName.None;
         selectedTask = Task.None;
+        currentConfirmSelectionInfo = null;
 
         // Destroy all setup objects
         Object.Destroy(objMenu);
@@ -131,6 +135,27 @@ public class SupplyCableSelectionMenuTests
 
     [UnityTest]
     [Category("BuildServer")]
+    public IEnumerator ShowMenuFromPreviousTaskTest()
+    {
+        // Pre-arrange check
+        VerifyInitialValues();
+
+        // Arrange
+        Task previousTask = Task.ConnectFanBoxToGangBox;
+        TemplateContainer body = rootContainer.Q<TemplateContainer>(BodyCableRoutesFanBoxToGangBox);
+
+        // Act
+        controller.DisplayMenu(previousTask);
+        yield return null;
+
+        // Assert
+        Assert.AreEqual(previousTask, selectedTask);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, cableRoutesContainer.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, body.style.display);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator HideMenuTest()
     {
         // Pre-arrange check
@@ -139,7 +164,7 @@ public class SupplyCableSelectionMenuTests
         // Act
         controller.DisplayMenu(false);
         yield return null;
-        
+
         // Assert
         Assert.IsTrue(isMenuClosedEventInvoked);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
@@ -209,6 +234,13 @@ public class SupplyCableSelectionMenuTests
 
         // Arrange
 
+        ConfirmSelectionInfo expectedConfirmSelectionInfo = new()
+        {
+            MainLabelText = "OPTION A",
+            SecondaryLabelText = "Preview Supply Cable ~ Fan Box & Gang Box",
+            IsPreviewing = true
+        };
+
         // Open main menu
         controller.DisplayMenu(true);
         yield return null;
@@ -227,6 +259,9 @@ public class SupplyCableSelectionMenuTests
         // Assert
         Assert.AreEqual(MountableName.FanToGangA, selectedRoute);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
+        Assert.AreEqual(expectedConfirmSelectionInfo.MainLabelText, currentConfirmSelectionInfo.Value.MainLabelText);
+        Assert.AreEqual(expectedConfirmSelectionInfo.SecondaryLabelText, currentConfirmSelectionInfo.Value.SecondaryLabelText);
+        Assert.AreEqual(expectedConfirmSelectionInfo.IsPreviewing, currentConfirmSelectionInfo.Value.IsPreviewing);
     }
 
     [UnityTest]
@@ -340,6 +375,7 @@ public class SupplyCableSelectionMenuTests
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
         Assert.AreEqual(Task.None, selectedTask);
         Assert.AreEqual(MountableName.None, selectedRoute);
+        Assert.AreEqual(null, currentConfirmSelectionInfo);
 
         // Verify initial container display states
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);

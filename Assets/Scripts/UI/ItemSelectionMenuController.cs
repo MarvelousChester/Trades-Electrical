@@ -5,11 +5,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
-using Random = UnityEngine.Random;
-
 using Cursor = UnityEngine.UIElements.Cursor;
-using System.ComponentModel;
-using System.Reflection;
+using Random = UnityEngine.Random;
 
 namespace VARLab.TradesElectrical
 {
@@ -41,11 +38,12 @@ namespace VARLab.TradesElectrical
         private UnityEvent menuClosed = new();
         public UnityEvent MenuClosed { get => menuClosed; }
 
-        [FormerlySerializedAs("closeButtonPressed")] [SerializeField]
+        [FormerlySerializedAs("closeButtonPressed")]
+        [SerializeField]
         private UnityEvent menuDiscarded = new();
         public UnityEvent MenuDiscarded { get => menuDiscarded; }
 
-       
+
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
 
@@ -72,7 +70,7 @@ namespace VARLab.TradesElectrical
 
         private readonly Dictionary<Task, VisualElement> buttonTabPairs = new();
         private readonly Dictionary<Task, Button> itemsSelectedDict = new();
-        
+
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private readonly HashSet<Task> completedTasks = new();
@@ -81,7 +79,7 @@ namespace VARLab.TradesElectrical
         private Task currentTask = Task.None;
         private Task defaultTaskScreen = Task.MountFanBox;
         private bool defaultTaskTabViewSet = true;
-         
+
         private void Start()
         {
             InitUI();
@@ -89,7 +87,7 @@ namespace VARLab.TradesElectrical
             PopulateDictionaryWithDisableableItems();
             PopulateListWithTabOrderLeftToRight();
         }
-        
+
         public void DisplayMenu(bool display)
         {
             if (display)
@@ -123,7 +121,7 @@ namespace VARLab.TradesElectrical
                 return;
             }
             defaultTaskTabViewSet = false;
-            
+
             DisplayMenu(true);
             backButtonContainer.style.display = DisplayStyle.None;
             // Toggle the UI (new tab ON and the current OFF)
@@ -147,7 +145,7 @@ namespace VARLab.TradesElectrical
             HandleButtonClick("BtnSubBoxes");
             TaskSelected?.Invoke(task);
         }
-       
+
         /// Invoked by <see cref="TaskHandler.OnEquipmentMounted"/>
         /// <param name="task"></param>
         public void SetNewDefaultTaskTab(Task task)
@@ -264,7 +262,7 @@ namespace VARLab.TradesElectrical
                 // Split button name in the Item Selection Menu.uxml as "Btn" + buttonType
                 string buttonType = button.name[3..];
                 if (Enum.TryParse(buttonType, out MountableName item))
-                { 
+                {
                     if (!buttonTextMap.ContainsKey(item))
                     {
                         buttonTextMap.Add(item, button.text);
@@ -312,7 +310,7 @@ namespace VARLab.TradesElectrical
                     TaskSelected?.Invoke(newTask);
 
                     string subMenuName = "BodySubBoxes" + newTask;
-                    OpenSubMenu(bodySubMenus[subMenuName]); 
+                    OpenSubMenu(bodySubMenus[subMenuName]);
                 };
             });
         }
@@ -361,10 +359,10 @@ namespace VARLab.TradesElectrical
                 int index = disableableItemOptionsDict[taskToDisableItemBtnFor].IndexOf(currentSelectedBox);
                 disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(index);
                 itemsSelectedDict.Remove(taskToDisableItemBtnFor);
-                
+
                 bool noOptionsToDisable = !disableableItemOptionsDict[taskToDisableItemBtnFor].Any();
-                if (noOptionsToDisable) { return;}
-                
+                if (noOptionsToDisable) { return; }
+
                 int inclusiveNum = 1;
                 int randomNumber = Random.Range(0, disableableItemOptionsDict[taskToDisableItemBtnFor].Count - inclusiveNum);
                 disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber].SetEnabled(false);
@@ -372,18 +370,18 @@ namespace VARLab.TradesElectrical
                 disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(randomNumber);
             }
         }
-        
+
         private void PopulateListWithTabOrderLeftToRight()
         {
             int UNDERLINE_ELEMENT = 1;
             foreach (var element in bodyMain.Q<VisualElement>("Tabs").Children().Skip(UNDERLINE_ELEMENT))
             {
-                string elementName = "Mount" + element.name.Substring(0, element.name.Length - 3); 
+                string elementName = "Mount" + element.name.Substring(0, element.name.Length - 3);
                 Enum.TryParse(elementName, out Task type);
                 MountableUITabOrderLeftToRightList.Add(type);
             }
         }
-        
+
         private void DiscardMenu()
         {
             menuDiscarded?.Invoke();
@@ -445,7 +443,7 @@ namespace VARLab.TradesElectrical
 
                 // Handle the ItemSelection state
                 HandleItemSelectedUI(buttonClicked);
-                
+
                 DisplayMenu(false);
             }
         }
@@ -485,7 +483,7 @@ namespace VARLab.TradesElectrical
                 subMenuBody.style.display = DisplayStyle.None;
             }
             currentSubMenu = null;
-           
+
         }
 
         private void PopulateTabOptionDictionary()
@@ -494,7 +492,7 @@ namespace VARLab.TradesElectrical
             foreach (Task task in Enum.GetValues(typeof(Task)))
             {
                 // Translate a mount task to a button name and add it to the dictionary for future use
-                string btnName = task.ToString().Replace("Mount", "Btn"); 
+                string btnName = task.ToString().Replace("Mount", "Btn");
                 tabOptionsDict.Add(btnName, task);
             }
         }
@@ -527,7 +525,7 @@ namespace VARLab.TradesElectrical
 
         public static ConfirmSelectionInfo GetConfirmSelectionInfo(string mountableText, Task task)
         {
-            string currentTaskString = GetEnumDescription(task);
+            string currentTaskString = UIHelper.ToDescription(task);
 
             string mainLabelText = $"Is this location confirmed for {mountableText}?";
             string secondaryLabelText = $"Install {currentTaskString}";
@@ -538,15 +536,6 @@ namespace VARLab.TradesElectrical
                 SecondaryLabelText = secondaryLabelText,
                 IsPreviewing = false
             };
-        }
-
-        public static string GetEnumDescription(Enum enumValue)
-        {
-            DescriptionAttribute descriptionAttribute = enumValue.GetType()
-                .GetField(enumValue.ToString())
-                ?.GetCustomAttribute<DescriptionAttribute>();
-
-            return descriptionAttribute?.Description ?? enumValue.ToString();
         }
     }
 }
