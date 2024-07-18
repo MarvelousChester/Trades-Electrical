@@ -506,18 +506,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &2125240158499413403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1480,6 +1468,30 @@ MonoBehaviour:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
         m_MethodName: ResetFocus
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnIncompleteEquipmentSelection
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 4492838507239124483}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: OnPreviewComplete
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2587,6 +2599,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5128095944692762078}
   - component: {fileID: 7852304801406507619}
+  - component: {fileID: 8579801571678227890}
   m_Layer: 0
   m_Name: Cable Mounting
   m_TagString: Untagged
@@ -2665,6 +2678,61 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  mountingFinalized:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ResetFocus
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnCableMounted
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8579801571678227890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6923646004838138384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfba3e21c429623449ae3c3de200b382, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <StartEditing>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnCableReplace
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  taskHandler: {fileID: 8710167803637243707}
 --- !u!1 &7336053904197484882
 GameObject:
   m_ObjectHideFlags: 0
@@ -3317,6 +3385,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  showSupplyCableSelectionMenu:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7789893344408109388}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SupplyCableSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   cableMountingTaskSelected:
     m_PersistentCalls:
       m_Calls:
@@ -3418,6 +3502,21 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5146219402385849464}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
+        m_MethodName: SwapMountedObject
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  swapCable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7852304801406507619}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CableMounter, VARLab.TradesElectrical
         m_MethodName: SwapMountedObject
         m_Mode: 0
         m_Arguments:
@@ -3590,6 +3689,33 @@ MonoBehaviour:
           VARLab.TradesElectrical
         m_MethodName: HandleConfirmSelectionInfoChange
         m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  boxMountingWorkflowCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6923646004838138384}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 3439346169982379536}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
