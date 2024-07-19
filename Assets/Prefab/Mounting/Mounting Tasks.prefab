@@ -765,6 +765,57 @@ MonoBehaviour:
   - {fileID: 8267178554063879270}
   - {fileID: 226524833751639152}
   <CorrectMountable>k__BackingField: {fileID: 3274880536055910297}
+--- !u!1 &658557792224765262
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3228500079497721279}
+  - component: {fileID: 2245443735636854928}
+  m_Layer: 0
+  m_Name: Connect Light Box to Gang Task
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3228500079497721279
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658557792224765262}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4389336295918852387}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2245443735636854928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658557792224765262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 7
+  <TaskPreviewCamera>k__BackingField: {fileID: 1757340965846660754}
+  <MountableOptions>k__BackingField:
+  - {fileID: 2526326592719705354}
+  - {fileID: 1395951502752743082}
+  - {fileID: 7016879607674401779}
+  <CorrectMountable>k__BackingField: {fileID: 7016879607674401779}
 --- !u!1 &1066099315136951874
 GameObject:
   m_ObjectHideFlags: 0
@@ -1304,11 +1355,11 @@ Transform:
   - {fileID: 7737644628366624481}
   - {fileID: 5789043496092383676}
   - {fileID: 5154071681291641819}
+  - {fileID: 3228500079497721279}
   - {fileID: 1559860919299727229}
   - {fileID: 2281650040411350458}
   - {fileID: 8207119191722724856}
   - {fileID: 4015409401799048172}
-  - {fileID: 980548488700834455}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2027337043946076548
@@ -5220,57 +5271,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &7636539032001250636
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 980548488700834455}
-  - component: {fileID: 8660863141601543692}
-  m_Layer: 0
-  m_Name: Connect Light Box Task
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &980548488700834455
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7636539032001250636}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4389336295918852387}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8660863141601543692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7636539032001250636}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <TaskName>k__BackingField: 7
-  <TaskPreviewCamera>k__BackingField: {fileID: 1757340965846660754}
-  <MountableOptions>k__BackingField:
-  - {fileID: 2526326592719705354}
-  - {fileID: 1395951502752743082}
-  - {fileID: 7016879607674401779}
-  <CorrectMountable>k__BackingField: {fileID: 7016879607674401779}
 --- !u!1 &7850418047688723532
 GameObject:
   m_ObjectHideFlags: 0
