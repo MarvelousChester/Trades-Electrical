@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,6 +13,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent mountingFinalized = new();
 
         private Mountable previewingMountable;
+        private readonly Dictionary<CableMountingTask, Mountable> mountedCablesMap = new();
 
         /// <summary>
         /// Invoked by: <see cref="TaskHandler.previewCable"/>
@@ -23,6 +25,7 @@ namespace VARLab.TradesElectrical
             if (mountable != null)
             {
                 SwapPreviewingMountable(mountable);
+                SetMountedCablesState(isMounted: false);
                 previewingCableSelection?.Invoke(CurrentMountingTask);
                 return;
             }
@@ -43,6 +46,7 @@ namespace VARLab.TradesElectrical
         {
             CurrentMountingTask.SelectedMountable = null;
             previewingMountable.gameObject.SetActive(false);
+            SetMountedCablesState(isMounted: true);
             openCableRouteSelection?.Invoke(CurrentMountingTask.TaskName);
         }
 
@@ -71,19 +75,31 @@ namespace VARLab.TradesElectrical
 
         private void SwapPreviewingMountable(Mountable newMountable)
         {
-            if (previewingMountable)
+            // Hide the existing cable of the same mounting task if present
+            if (mountedCablesMap.TryGetValue(CurrentMountingTask, out Mountable oldMountable))
             {
-                previewingMountable.gameObject.SetActive(false);
+                oldMountable.gameObject.SetActive(false);
             }
 
             previewingMountable = newMountable;
             newMountable.gameObject.SetActive(true);
         }
 
+        private void SetMountedCablesState(bool isMounted)
+        {
+            foreach (var kvp in mountedCablesMap)
+            {
+                Mountable mountedCable = kvp.Value;
+                mountedCable.gameObject.SetActive(isMounted);
+            }
+        }
+
         private void FinalizeMountingCable()
         {
+            mountedCablesMap[CurrentMountingTask] = previewingMountable;
             CurrentMountingTask.SelectedMountable = previewingMountable;
             mountingFinalized?.Invoke();
+            SetMountedCablesState(isMounted: true);
         }
     }
 }

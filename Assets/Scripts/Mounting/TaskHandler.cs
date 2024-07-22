@@ -225,6 +225,7 @@ namespace VARLab.TradesElectrical
         {
             isEditingInProgress = true;
             CurrentTask = task.TaskName;
+            cableMountingTaskSelected?.Invoke(task);
             showSupplyCableSelectionMenu?.Invoke(CurrentTask);
         }
 
