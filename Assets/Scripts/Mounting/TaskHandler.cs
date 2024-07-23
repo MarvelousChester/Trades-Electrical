@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ArchUnitNET.Domain.Extensions;
 using UnityEngine;
 using UnityEngine.Events;
 using Random = System.Random;
@@ -47,14 +48,18 @@ namespace VARLab.TradesElectrical
 
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
+        private readonly Dictionary<Task, List<MountableName>> disableableItemOptionsDict = new();
         private readonly Dictionary<Task, CableMountingTask> cableMountingTaskMap = new();
         private Dictionary<MountableName, string> mountableButtonTextMap;
         private readonly HashSet<Task> completedBoxMountingTasks = new();
         private readonly HashSet<Task> completedCableMountingTasks = new();
         private bool isEditingInProgress = false;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
+        private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
+
         private const int TotalMountingTasks = 4;
 
+        
         private void Awake()
         {
             BoxMountingTask[] boxMountingTasks =
@@ -70,8 +75,72 @@ namespace VARLab.TradesElectrical
             {
                 cableMountingTaskMap.Add(task.TaskName, task);
             }
+
+            foreach (var task in boxMountingTaskMap.Keys)
+            {
+                disabledTaskOption.Add(task, new HashSet<MountableName>());
+            }
+            FillListWithDisabableMountTaskOptions();
         }
 
+        private void FillListWithDisabableMountTaskOptions()
+        {
+            foreach (BoxMountingTask mountTask in boxMountingTaskMap.Values)
+            {
+                List<MountableName> taskDisablableOptions = new();
+                foreach (var mountOption in mountTask.MountableOptions)
+                {
+                    taskDisablableOptions.Add(mountOption);
+                }
+                taskDisablableOptions.Remove(mountTask.CorrectMountable);
+                disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
+            }
+        }
+        
+        /// <summary>
+        /// Method That handles GC Invokes and updates the status of the mounting task.
+        /// Invoked by <see cref="ReminderDialog.ConfirmButtonPressed"/>
+        /// </summary>
+        public void SupervisorFeedbackHandler()
+        {
+            foreach (BoxMountingTask mountTask in boxMountingTaskMap.Values)
+            {
+                bool mountAndLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation &&
+                                               mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
+                bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
+                                                 mountTask.CorrectLocation != mountTask.SelectedLocation;
+                                               
+                bool mountCorrectAndLocationIncorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
+                                                        mountTask.CorrectLocation != mountTask.SelectedLocation;
+                bool mountIncorrectAndLocationCorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
+                                                        mountTask.CorrectLocation == mountTask.SelectedLocation;
+                
+                if (mountAndLocationCorrect)
+                {
+                    itemSelectionUI.DisableAllTaskOptions(mountTask.TaskName);
+                    mountTask.statusOfTask = MountableTaskStatus.Done;
+                }
+                else if (mountCorrectAndLocationIncorrect)
+                {
+                    itemSelectionUI.EnableOnlySelectedOption(mountTask.TaskName);
+                    mountTask.statusOfTask = MountableTaskStatus.ChangeLocation;
+                    HideRandomLocationOption(mountTask);
+                }
+                else if (mountIncorrectAndLocationCorrect)
+                {
+                    LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
+                    mountTask.statusOfTask = MountableTaskStatus.ReplaceBoxOnly;
+                }
+                else if (mountAndLocationIncorrect)
+                {
+                    mountTask.statusOfTask = MountableTaskStatus.SetBoxAndLocation;
+                    LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
+                    HideRandomLocationOption(mountTask);
+                }
+                
+            }
+        }
+        
         /// <summary>
         /// Invoked by Task Handler -> Canvas -> Button Container Left button's OnClick events/>
         /// </summary>
@@ -92,13 +161,21 @@ namespace VARLab.TradesElectrical
         public void OnMountableSelected(MountableName selectedMountable)
         {
             mountableUpdated?.Invoke(selectedMountable);
-
+            bool notFirstTime = completedBoxMountingTasks.Contains(currentTask);
             if (boxMountingTaskMap.TryGetValue(CurrentTask, out BoxMountingTask boxMountingTask))
-            {
-                if (isEditingInProgress)
+            {   
+                if (isEditingInProgress || boxMountingTask.statusOfTask == MountableTaskStatus.ReplaceBoxOnly)
                 {
                     swapMountable?.Invoke(boxMountingTask, selectedMountable);
                     return;
+                }
+                if (notFirstTime && boxMountingTask.statusOfTask == MountableTaskStatus.SetBoxAndLocation)
+                {
+                    swapMountable?.Invoke(boxMountingTask, MountableName.None);
+                }
+                else if (boxMountingTask.statusOfTask == MountableTaskStatus.ChangeLocation)
+                {
+                    swapMountable?.Invoke(boxMountingTask, MountableName.None);
                 }
                 PreviewMountLocations(selectedMountable);
             }
@@ -194,7 +271,7 @@ namespace VARLab.TradesElectrical
         {
             PreviewMountLocations();
         }
-
+        
         public void OnMountableMove(BoxMountingTask task)
         {
             isEditingInProgress = true;
@@ -207,12 +284,6 @@ namespace VARLab.TradesElectrical
             confirmInfoChanged?.Invoke(cfi);
 
             CurrentTask = task.TaskName;
-
-            if (IsGCFeedbackInvoked)
-            {
-                HideRandomLocationOption(task);
-            }
-
             task.SelectedLocation = null;
             Destroy(task.SelectedMountable.transform.parent.gameObject);
 
@@ -272,9 +343,7 @@ namespace VARLab.TradesElectrical
             BoxMountingTask mountingTask = boxMountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                // Do not show the currently mounted location (before GC feedback)
-                if (mountLoc.MountedItem) { continue; }
-
+                
                 // Do not show locations marked to hide (after GC feedback)
                 if (hiddenLocationSet.Contains(mountLoc)) { continue; }
 
@@ -296,17 +365,33 @@ namespace VARLab.TradesElectrical
             return completedBoxMountingTasks.Count == boxMountingTaskMap.Count;
         }
 
-        public void LimitBoxOptions()
+        public void LimitBoxOptions(Task task, MountableName currentSelected)
         {
-            foreach (var kvp in boxMountingTaskMap)
+            bool mountableChanged = !disabledTaskOption[task].Contains(currentSelected);
+            
+            if (mountableChanged || disabledTaskOption[task].IsNullOrEmpty())
             {
-                BoxMountingTask mountingTask = kvp.Value;
-                bool isCorrectMountable = mountingTask.SelectedMountable.Name == mountingTask.CorrectMountable;
-                if (!isCorrectMountable)
-                {
-                    updateUI?.Invoke(mountingTask.TaskName);
-                }
+                DisableCurrentSelectedTaskOption(task, currentSelected);
+                int maxDisabableNum = disableableItemOptionsDict[task].Count;
+                if (maxDisabableNum == 0) { return;}
+                
+                int randomNumber = new Random().Next(0, maxDisabableNum);
+                MountableName randomMountToDisable = disableableItemOptionsDict[task][randomNumber];
+                DisableTaskOption(task, randomMountToDisable);
             }
+        }
+
+        private void DisableCurrentSelectedTaskOption(Task task, MountableName currentSelected)
+        {
+            disableableItemOptionsDict[task].Remove(currentSelected);
+            itemSelectionUI.DisableSelectedOption(task);
+            disabledTaskOption[task].Add(currentSelected);
+        }
+        private void DisableTaskOption(Task task, MountableName mountableName)
+        {
+            disableableItemOptionsDict[task].Remove(mountableName);
+            itemSelectionUI.DisableTaskOption(task, mountableName);
+            disabledTaskOption[task].Add(mountableName);
         }
 
         public void CompleteAndDisplayFeedback()

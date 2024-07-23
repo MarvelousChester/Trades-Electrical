@@ -6,10 +6,9 @@ using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 using Cursor = UnityEngine.UIElements.Cursor;
-using Random = UnityEngine.Random;
 
 namespace VARLab.TradesElectrical
-{
+{ 
     public class ItemSelectionMenuController : MonoBehaviour
     {
         [SerializeField]
@@ -66,7 +65,7 @@ namespace VARLab.TradesElectrical
 
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
-
+        private const string mountedItemText = "Box installed";
         private readonly Dictionary<Task, VisualElement> buttonTabPairs = new();
         private readonly Dictionary<Task, Button> itemsSelectedDict = new();
 
@@ -74,6 +73,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private readonly HashSet<Task> completedTasks = new();
         private readonly Dictionary<Task, List<Button>> disableableItemOptionsDict = new();
+        private readonly Dictionary<Task, HashSet<Button>> taskItemOptions = new();
         public List<Task> MountableUITabOrderLeftToRightList;
         private Task currentTask = Task.None;
         private Task defaultTaskScreen = Task.MountFanBox;
@@ -84,6 +84,7 @@ namespace VARLab.TradesElectrical
             InitUI();
             DisplayMenu(false);
             PopulateDictionaryWithDisableableItems();
+            PopulateDictionaryWithTaskItemsOptions();
             MountableUITabOrderLeftToRightList = SelectionUIHelper.GetTabOrderLeftToRight(bodyMain, "Mount");
         }
 
@@ -169,7 +170,6 @@ namespace VARLab.TradesElectrical
             foreach (var kvp in buttonTabPairs)
             {
                 Task task = kvp.Key;
-                if (completedTasks.Contains(task)) { continue; }
                 VisualElement tab = kvp.Value;
                 tab.SetEnabled(true);
             }
@@ -243,7 +243,7 @@ namespace VARLab.TradesElectrical
                 {
                     UIHelper.UpdateBorderColor(button, LightOrange);
                 });
-
+                
                 button.RegisterCallback<MouseOutEvent>((evt) =>
                 {
                     button.style.backgroundColor = DarkGrey;
@@ -344,34 +344,87 @@ namespace VARLab.TradesElectrical
                 disableableItemOptionsDict.Add(task.TaskName, canDisableButtons);
             }
         }
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// Invoked by <see cref="TaskHandler.LimitBoxOptions"/>
-        /// <param name="taskToDisableItemBtnFor"></param>
-        public void DisableRandomItemOptionAndCurrentSelected(Task taskToDisableItemBtnFor)
+        
+        private void PopulateDictionaryWithTaskItemsOptions()
         {
-            bool newItemOptionSelected = itemsSelectedDict.ContainsKey(taskToDisableItemBtnFor);
-            if (newItemOptionSelected)
+            BoxMountingTask[] tasks =
+                FindObjectsByType<BoxMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.InstanceID);
+            foreach (var task in tasks)
             {
-                Button currentSelectedBox = itemsSelectedDict[taskToDisableItemBtnFor];
-                int index = disableableItemOptionsDict[taskToDisableItemBtnFor].IndexOf(currentSelectedBox);
-                disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(index);
-                itemsSelectedDict.Remove(taskToDisableItemBtnFor);
+                string subMenuName = "BodySubBoxes" + task.TaskName;
+                HashSet<Button> itemOptions  = new HashSet<Button>();
 
-                bool noOptionsToDisable = !disableableItemOptionsDict[taskToDisableItemBtnFor].Any();
-                if (noOptionsToDisable) { return; }
-
-                int inclusiveNum = 1;
-                int randomNumber = Random.Range(0, disableableItemOptionsDict[taskToDisableItemBtnFor].Count - inclusiveNum);
-                disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber].SetEnabled(false);
-                SetItemButtonCursor(disableableItemOptionsDict[taskToDisableItemBtnFor][randomNumber], blockedCursor);
-                disableableItemOptionsDict[taskToDisableItemBtnFor].RemoveAt(randomNumber);
+                if (!bodySubMenus.TryGetValue((subMenuName), out TemplateContainer subMenu))
+                {
+                    Debug.Log($"Unable to find sub menu named: {subMenuName}");
+                    continue;
+                }
+                subMenu.Query<Button>(className: "item-option").ForEach(button =>
+                {
+                    Enum.TryParse(button.name[3..], out MountableName mountable);
+                    itemOptions.Add(button);
+                });
+                taskItemOptions.Add(task.TaskName, itemOptions);
             }
         }
+        
+        public void DisableAllTaskOptions(Task task)
+        {
+            // For Each Btn Option In Task, Disable Buttons for tab
+            foreach (Button btn in taskItemOptions[task])
+            {
+                SetItemButtonCursor(btn, blockedCursor);
+                btn.SetEnabled(false);
+            }
+            disableableItemOptionsDict.Clear();
+        }
+        
+        public void DisableSelectedOption(Task task)
+        {
+            itemsSelectedDict[task].SetEnabled(false);
+            SetItemButtonCursor(itemsSelectedDict[task], blockedCursor);
+        }
+        
+        public void DisableTaskOption(Task task, MountableName name)
+        {
+            string btnName = "Btn" + name;
+            string subMenuName = "BodySubBoxes" + task;
+            Button buttonToSearch = bodySubMenus[subMenuName].Q<Button>(btnName);
+            Button buttonToDisable;
+            taskItemOptions[task].TryGetValue(buttonToSearch, out buttonToDisable);
+            buttonToDisable.SetEnabled(false);
+            SetItemButtonCursor(buttonToDisable, blockedCursor);
+        }
 
-
+        public void EnableOnlySelectedOption(Task task)
+        {
+            // For Each Btn Option In Task, Disable Buttons for tab
+            foreach (Button btn in taskItemOptions[task])
+            {
+                if (btn == itemsSelectedDict[task])
+                { continue; }
+                SetItemButtonCursor(btn, blockedCursor);
+                btn.SetEnabled(false);
+            }
+            disableableItemOptionsDict.Clear();
+        }
+        
+        public void EnableSelectedOption(Task task)
+        {
+            itemsSelectedDict[task].SetEnabled(true);
+            SetItemButtonCursor(itemsSelectedDict[task], new Cursor());
+        }
+        
+        private void PopulateListWithTabOrderLeftToRight()
+        {
+            int UNDERLINE_ELEMENT = 1;
+            foreach (var element in bodyMain.Q<VisualElement>("Tabs").Children().Skip(UNDERLINE_ELEMENT))
+            {
+                string elementName = "Mount" + element.name.Substring(0, element.name.Length - 3);
+                Enum.TryParse(elementName, out Task type);
+                MountableUITabOrderLeftToRightList.Add(type);
+            }
+        }
 
         private void DiscardMenu()
         {
@@ -425,20 +478,53 @@ namespace VARLab.TradesElectrical
                 // Change the Confirm Selection Menu information beforehand
                 ConfirmSelectionInfo cfi = GetConfirmSelectionInfo(buttonText, currentTask);
                 ConfirmInfoChanged?.Invoke(cfi);
-
+            
                 // Item/equipment option button clicked
                 ItemSelected?.Invoke(item);
                 buttonTabPairs[currentTask].Q<VisualElement>("CheckMark").style.display = DisplayStyle.Flex;
-                buttonTabPairs[currentTask].SetEnabled(false);
+                
+                if (itemsSelectedDict.ContainsKey(currentTask))
+                {
+                    Debug.Log("New Task Selected, UI To Default");
+                    Button previousButtonClickForTask = itemsSelectedDict[currentTask];
+                    UpdateBtnToDefault(previousButtonClickForTask);
+                }
+                UpdateBtnToMountedStatus(buttonClicked);
                 completedTasks.Add(currentTask);
-
-                // Handle the ItemSelection state
-                HandleItemSelectedUI(buttonClicked);
-
+                itemsSelectedDict[currentTask] = buttonClicked;
                 DisplayMenu(false);
             }
         }
+        
+        private void UpdateBtnToMountedStatus(Button button)
+        {
+            UIHelper.UpdateBorderColor(button, Color.white);
+            VisualElement parent = button.parent;
+            Label btnLabel = parent.Q<Label>("BtnLabel");
+            btnLabel.style.display = DisplayStyle.Flex;
+            btnLabel.text = mountedItemText;
+            button.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                button.style.backgroundColor = DarkGrey;
+                UIHelper.UpdateBorderColor(button,  Color.white);
+            });
+        }
 
+        private void UpdateBtnToDefault(Button button)
+        {
+            UIHelper.UpdateBorderColor(button, Color.black);
+            VisualElement parent = button.parent;
+            Label btnLabel = parent.Q<Label>("BtnLabel");
+            btnLabel.text = string.Empty;
+            btnLabel.style.display = DisplayStyle.None;
+            button.RegisterCallback<MouseOutEvent>((evt) =>
+            {
+                button.style.backgroundColor = DarkGrey;
+                UIHelper.UpdateBorderColor(button,  Color.black);
+            });
+        }
+        
+        
         /// <summary>
         /// Button click Handler with a string name (concrete button is not necessary)
         /// </summary>
@@ -487,8 +573,8 @@ namespace VARLab.TradesElectrical
                 tabOptionsDict.Add(btnName, task);
             }
         }
-
-        private void HandleItemSelectedUI(Button itemBtn)
+        
+        private void HandleItemSelectedUIForBlock(Button itemBtn)
         {
             // Disable the item selected
             itemBtn.SetEnabled(false);
@@ -502,8 +588,6 @@ namespace VARLab.TradesElectrical
                 itemsSelectedDict[currentTask].SetEnabled(true);
                 SetItemButtonCursor(itemsSelectedDict[currentTask], new Cursor());
             }
-
-            // Set the current item selected
             itemsSelectedDict[currentTask] = itemBtn;
         }
 

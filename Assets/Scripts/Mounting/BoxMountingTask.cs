@@ -9,8 +9,11 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField, Header("Expected Selections")]
         public MountableName CorrectMountable { get; private set; }
+
         [field: SerializeField] public MountLocation CorrectLocation { get; private set; }
 
         public MountLocation SelectedLocation { get; set; } = null;
+
+        public MountableTaskStatus statusOfTask { get; set; } = MountableTaskStatus.SetBoxAndLocation;
     }
 }

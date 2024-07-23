@@ -112,15 +112,18 @@ namespace VARLab.TradesElectrical
         public void SwapMountedObject(BoxMountingTask task, MountableName newMountable)
         {
             Transform oldMountable = task.SelectedMountable.transform.parent;
-
-            GameObject newObj = factory.Spawn(newMountable);
-            newObj.transform.SetPositionAndRotation(oldMountable.position, oldMountable.rotation);
-            newObj.name = $"{newMountable} - {task.SelectedLocation.name}";
-            newObj.SetActive(true);
             Destroy(oldMountable.gameObject);
+            if (newMountable != MountableName.None)
+            {
+                GameObject newObj = factory.Spawn(newMountable);
+                newObj.transform.SetPositionAndRotation(oldMountable.position, oldMountable.rotation);
+                newObj.name = $"{newMountable} - {task.SelectedLocation.name}";
+                newObj.SetActive(true);
+                
+                task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
+                mountingFinalized?.Invoke(task.SelectedLocation);
+            }
 
-            task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
-            mountingFinalized?.Invoke(task.SelectedLocation);
         }
 
         private void PreviewMountedObject(MountableName objName, MountLocation location)
