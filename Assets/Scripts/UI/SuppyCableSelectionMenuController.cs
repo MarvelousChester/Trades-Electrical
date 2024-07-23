@@ -15,6 +15,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent openToast { get; private set; } = new();
+        [field: SerializeField] public UnityEvent closeToast { get; private set; } = new();
         [field: SerializeField] public UnityEvent<MountableName> RouteSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
@@ -163,7 +165,7 @@ namespace VARLab.TradesElectrical
                 {
                     if (button == correctCableButton)
                     {
-                        toastMessage.style.visibility = Visibility.Hidden;
+                        closeToast?.Invoke();
                         ToggleBackContainerLabel(backLabel);
                         ToggleCurrentMenu();
                         OnlyEnableSelectedTab(currentTask);
@@ -171,7 +173,7 @@ namespace VARLab.TradesElectrical
                     else
                     {
                         ResetWiresContainerState();
-                        toastMessage.style.visibility = Visibility.Visible;
+                        openToast?.Invoke();
                         button.style.backgroundColor = Red;
                         StartCoroutine(nameof(CloseMessageAfterSeconds));
                     }
