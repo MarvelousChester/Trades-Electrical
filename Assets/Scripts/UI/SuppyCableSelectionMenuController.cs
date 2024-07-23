@@ -19,6 +19,20 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
 
+        public Task DefaultTaskScreen
+        {
+            get => defaultTaskScreen;
+            private set
+            {
+                if (value == Task.None)
+                {
+                    value = DefaultTabWhenAllTasksCompleted;
+                }
+
+                defaultTaskScreen = value;
+            }
+        }
+
         // Sprites for specific Buttons
         [SerializeField]
         private Sprite closeButtonBlack;
@@ -31,6 +45,7 @@ namespace VARLab.TradesElectrical
 
         private VisualElement rootContainer;
         private VisualElement window;
+        private VisualElement bodyMain;
         private VisualElement wiresContainer;
         private VisualElement cableRoutesContainer;
         private VisualElement backButtonContainer;
@@ -39,7 +54,10 @@ namespace VARLab.TradesElectrical
 
         private bool isRunSupplyCableMenuEnabled = true;
         private bool isCloseMessageCoroutineComplete = false;
+        private bool hasDefaultTaskView = true;
 
+        private const Task DefaultTabWhenAllTasksCompleted = Task.ConnectFanBoxToGangBox;
+        private Task defaultTaskScreen = Task.ConnectFanBoxToGangBox;
         private Task currentTask = Task.None;
         private TemplateContainer currentSubMenu = null;
 
@@ -50,6 +68,7 @@ namespace VARLab.TradesElectrical
         private const string SelectionArrayName = "SelectionArray";
         private const string CableRoutesContainerName = "CableRoutesToSelect";
         private const string MainWindowName = "Window";
+        private const string BodyMainName = "BodyMain";
 
         private const string RunSupplyCableName = "Run Supply Cable";
         private const string SelectSupplyCableName = "Select Supply Cable";
@@ -57,6 +76,7 @@ namespace VARLab.TradesElectrical
         private const string ToastMessageName = "ToastInvalidSelection";
         private const string CorrectCableName = "Btn142Romex";
 
+        public List<Task> MountableUITabOrderLeftToRightList;
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<Task, VisualElement> tabContainers = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
@@ -75,6 +95,7 @@ namespace VARLab.TradesElectrical
         {
             InitUI();
             DisplayMenu(false);
+            MountableUITabOrderLeftToRightList = SelectionUIHelper.GetTabOrderLeftToRight(bodyMain, "Connect");
         }
 
         public void InitUI()
@@ -82,6 +103,7 @@ namespace VARLab.TradesElectrical
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(rootContainer);
             window = rootContainer.Q<VisualElement>(MainWindowName);
+            bodyMain = window.Q<VisualElement>(BodyMainName);
 
             wiresContainer = rootContainer.Q<VisualElement>(WiresContainerName);
             cableRoutesContainer = rootContainer.Q<VisualElement>(CableRoutesContainerName);
@@ -212,7 +234,10 @@ namespace VARLab.TradesElectrical
                 backButtonContainer.style.display = DisplayStyle.Flex;
                 EnableTabs();
 
-                HandleTabClick(Task.ConnectFanBoxToGangBox, "FanBoxToGangBox");
+                if (hasDefaultTaskView)
+                {
+                    DisplayNextDefaultTab();
+                }
             }
             else
             {
@@ -237,6 +262,8 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
+            hasDefaultTaskView = false;
+
             // Simulate clicking the tab again
             DisplayMenu(true);
             string buttonType = TaskToButtonType(task);
@@ -252,9 +279,24 @@ namespace VARLab.TradesElectrical
             Label backLabel = backButtonContainer.Q<Label>();
             ToggleBackContainerLabel(backLabel);
             ToggleCurrentMenu();
+
+            hasDefaultTaskView = true;
         }
 
-        public ConfirmSelectionInfo GetConfirmSelectionInfo(MountableName mountable, Task task)
+        public void DisplayNextDefaultTab()
+        {
+            string buttonType = TaskToButtonType(DefaultTaskScreen);
+            HandleTabClick(DefaultTaskScreen, buttonType);
+        }
+
+        /// Invoked by <see cref="TaskHandler.OnCableMounted"/>
+        /// <param name="task">the new default task tab</param>
+        public void SetNewDefaultTaskTab(Task task)
+        {
+            DefaultTaskScreen = task;
+        }
+
+        private ConfirmSelectionInfo GetConfirmSelectionInfo(MountableName mountable, Task task)
         {
             string currentTaskString = UIHelper.ToDescription(task);
             string mountableNameString = UIHelper.ToDescription(mountable);

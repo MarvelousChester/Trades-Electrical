@@ -25,6 +25,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private GameObject locationMarker;
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private ItemSelectionMenuController itemSelectionUI;
+        [SerializeField] private SupplyCableSelectionMenuController supplyCableSelectionUI;
         [Header("Events")]
         [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> showSupplyCableSelectionMenu = new();
@@ -39,7 +40,8 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
         [SerializeField] private UnityEvent<Task> updateUI = new();
-        [SerializeField] private UnityEvent<Task> updateNewDefaultTab = new();
+        [SerializeField] private UnityEvent<Task> updateNewDefaultItemSelectionTab = new();
+        [SerializeField] private UnityEvent<Task> updateNewDefaultCableSelectionTab = new();
         [SerializeField] private UnityEvent<ConfirmSelectionInfo> confirmInfoChanged = new();
         [SerializeField] private UnityEvent boxMountingWorkflowCompleted = new();
 
@@ -142,8 +144,10 @@ namespace VARLab.TradesElectrical
             completedBoxMountingTasks.Add(CurrentTask);
             MountedObjectMap[location.MountedItem] = mountingTask;
 
-            Task newDefaultUITaskTab = DetermineWhichTask(currentTask);
-            updateNewDefaultTab?.Invoke(newDefaultUITaskTab);
+            Task newDefaultUITaskTab = DetermineWhichTask(CurrentTask,
+                                                          completedBoxMountingTasks,
+                                                          itemSelectionUI.MountableUITabOrderLeftToRightList);
+            updateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
             taskSelectionUI.UpdateMountingCompleteTasksNum(completedBoxMountingTasks.Count);
 
             taskCompleted?.Invoke(CurrentTask);
@@ -172,6 +176,11 @@ namespace VARLab.TradesElectrical
 
             completedCableMountingTasks.Add(CurrentTask);
             MountedObjectMap[cableTask.SelectedMountable] = cableTask;
+
+            Task newDefaultUITaskTab = DetermineWhichTask(CurrentTask,
+                                                          completedCableMountingTasks,
+                                                          supplyCableSelectionUI.MountableUITabOrderLeftToRightList);
+            updateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
 
             taskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
@@ -340,21 +349,22 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.SetSupplyCableBtnEnabled(true);
         }
 
-        private Task DetermineWhichTask(Task TaskToDefault)
+        private Task DetermineWhichTask(Task TaskToDefault, HashSet<Task> completedTasks, List<Task> mountableUITabOrderLeftToRightList)
         {
             Task defaultScreen = Task.None;
-            if (completedBoxMountingTasks.Contains(TaskToDefault))
+
+            if (completedTasks.Contains(TaskToDefault))
             {
-                defaultScreen = Task.None;
-                foreach (Task task in itemSelectionUI.MountableUITabOrderLeftToRightList)
+                foreach (var task in mountableUITabOrderLeftToRightList)
                 {
-                    if (!completedBoxMountingTasks.Contains(task) && task != Task.None && task != TaskToDefault)
+                    if (!completedTasks.Contains(task) && task != Task.None && task != TaskToDefault)
                     {
                         defaultScreen = task;
                         break;
                     }
                 }
             }
+
             return defaultScreen;
         }
     }

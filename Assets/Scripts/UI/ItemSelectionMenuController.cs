@@ -63,7 +63,6 @@ namespace VARLab.TradesElectrical
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private readonly Color DarkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
         private readonly Color TextGrey = new(0.70196f, 0.70196f, 0.70196f);
-        private readonly Color Transparent = new(0.0f, 0.0f, 0.0f, 0.0f);
 
         private const string BackButtonName = "BtnBack";
         private const string CloseButtonName = "BtnClose";
@@ -75,7 +74,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
         private readonly HashSet<Task> completedTasks = new();
         private readonly Dictionary<Task, List<Button>> disableableItemOptionsDict = new();
-        public readonly List<Task> MountableUITabOrderLeftToRightList = new();
+        public List<Task> MountableUITabOrderLeftToRightList;
         private Task currentTask = Task.None;
         private Task defaultTaskScreen = Task.MountFanBox;
         private bool defaultTaskTabViewSet = true;
@@ -85,7 +84,7 @@ namespace VARLab.TradesElectrical
             InitUI();
             DisplayMenu(false);
             PopulateDictionaryWithDisableableItems();
-            PopulateListWithTabOrderLeftToRight();
+            MountableUITabOrderLeftToRightList = SelectionUIHelper.GetTabOrderLeftToRight(bodyMain, "Mount");
         }
 
         public void DisplayMenu(bool display)
@@ -97,6 +96,7 @@ namespace VARLab.TradesElectrical
                 bodyMain.style.display = DisplayStyle.Flex;
                 backButtonContainer.style.display = DisplayStyle.Flex;
                 EnablePendingTaskTabs();
+
                 if (defaultTaskTabViewSet)
                 {
                     DisplayMenuWithDefaultTaskTab(defaultTaskScreen);
@@ -371,16 +371,7 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void PopulateListWithTabOrderLeftToRight()
-        {
-            int UNDERLINE_ELEMENT = 1;
-            foreach (var element in bodyMain.Q<VisualElement>("Tabs").Children().Skip(UNDERLINE_ELEMENT))
-            {
-                string elementName = "Mount" + element.name.Substring(0, element.name.Length - 3);
-                Enum.TryParse(elementName, out Task type);
-                MountableUITabOrderLeftToRightList.Add(type);
-            }
-        }
+
 
         private void DiscardMenu()
         {
