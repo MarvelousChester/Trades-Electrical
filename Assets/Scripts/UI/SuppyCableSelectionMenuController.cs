@@ -60,6 +60,8 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<string, Task> tabOptionsDict = new();
         private readonly Dictionary<Task, VisualElement> tabContainers = new();
         private readonly Dictionary<string, TemplateContainer> bodySubMenus = new();
+        private readonly Dictionary<Task, MountableName> selectedOptionMap = new();
+        private readonly Dictionary<Task, Button> selectedButtonMap = new();
 
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
@@ -312,11 +314,21 @@ namespace VARLab.TradesElectrical
 
             button.RegisterCallback<MouseOverEvent>((evt) =>
             {
+                if (selectedButtonMap.TryGetValue(currentTask, out Button selectedButton))
+                {
+                    // Skip highlighting on mouse hover if the button is the selected option
+                    if (selectedButton == button) { return; }
+                }
                 UIHelper.UpdateBorderColor(button, LightOrange);
             });
 
             button.RegisterCallback<MouseOutEvent>((evt) =>
             {
+                if (selectedButtonMap.TryGetValue(currentTask, out Button selectedButton))
+                {
+                    // Skip highlighting on mouse hover if the button is the selected option
+                    if (selectedButton == button) { return; }
+                }
                 UIHelper.UpdateBorderColor(button, Color.black);
             });
         }
@@ -333,8 +345,42 @@ namespace VARLab.TradesElectrical
                 ConfirmInfoChanged?.Invoke(cfi);
 
                 RouteSelected?.Invoke(route);
+                selectedOptionMap[currentTask] = route;
+                selectedButtonMap[currentTask] = buttonClicked;
                 DisplayMenu(false);
             }
+        }
+
+        private void HighlightSelectedOption(Task task, VisualElement cableRouteContainer)
+        {
+            VisualElement selectedLabels = rootContainer.Q<VisualElement>("SelectedLabelArray");
+            selectedLabels.Query<Label>().ForEach((label) =>
+            {
+                // Check if the selection option previously mapped to a task and if that's the case,
+                // compare the last character of "Selected" Label UI element and the selected route.
+                if (selectedOptionMap.TryGetValue(task, out MountableName route) &&
+                    label.name[^1] == route.ToString()[^1])
+                {
+                    label.style.visibility = new StyleEnum<Visibility>(Visibility.Visible);
+                }
+                else
+                {
+                    label.style.visibility = new StyleEnum<Visibility>(Visibility.Hidden);
+                }
+            });
+
+            cableRouteContainer.Query<Button>(className: "cable-route-button").ForEach(button =>
+            {
+                if (selectedButtonMap.TryGetValue(task, out Button selectedButton) &&
+                    button == selectedButton)
+                {
+                    UIHelper.UpdateBorderColor(button, Color.white);
+                }
+                else
+                {
+                    UIHelper.UpdateBorderColor(button, Color.black);
+                }
+            });
         }
 
         private void HandleTabClick(Task newTask, string buttonType)
@@ -438,6 +484,8 @@ namespace VARLab.TradesElectrical
             }
 
             currentSubMenu = subMenu;
+
+            HighlightSelectedOption(currentTask, subMenu);
         }
 
         private void HideSubMenus()
