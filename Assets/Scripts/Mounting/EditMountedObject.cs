@@ -16,6 +16,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent<string> UpdateReplaceButtonText { get; private set; } = new();
         [field: SerializeField] public UnityEvent<bool> SetEnabledMoveButton { get; private set; } = new();
         [field: SerializeField] public UnityEvent<bool> SetEnabledReplaceButton { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<bool> SetEnabledCancelButton { get; private set; } = new();
 
         [SerializeField] private UnityEvent hideEditDialog = new();
         [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
@@ -44,10 +45,6 @@ namespace VARLab.TradesElectrical
             }
             else if (Input.GetMouseButtonUp(LeftMouseButton))
             {
-                if (isDialogUIOpen)
-                {
-                    hideEditDialog?.Invoke();
-                }
 
                 Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
                 if (Physics.Raycast(ray, out RaycastHit hit) &&
@@ -94,6 +91,16 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// Invoked by <see cref="EditMountedObjectUI.MoveButtonPressed"/>
+        /// <see cref="EditMountedObjectUI.ReplaceButtonPressed"/>
+        /// <see cref="EditMountedObjectUI.CancelButtonPressed"/>
+        /// </summary>
+        public void HideEditDialog()
+        {
+            hideEditDialog?.Invoke();
+        }
+
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObjectUI.MoveButtonPressed"/>
         /// </summary>
         public void OnMoveButtonClick()
         {
@@ -114,6 +121,15 @@ namespace VARLab.TradesElectrical
             currentlyEditingTask = null;
         }
 
+        /// <summary>
+        /// Invoked by <see cref="EditMountedObjectUI.CancelButtonPressed"/>
+        /// </summary>
+        public void OnCancelButtonClick()
+        {
+            if (currentlyEditingTask == null) { return; }
+            currentlyEditingTask = null;
+        }
+
         private void UpdateUI(BoxMountingTask task)
         {
             string taskName = UIHelper.ToDescription(task.TaskName);
@@ -131,6 +147,7 @@ namespace VARLab.TradesElectrical
             {
                 SetEnabledMoveButton?.Invoke(true);
                 SetEnabledReplaceButton?.Invoke(true);
+                SetEnabledCancelButton?.Invoke(true);
             }
         }
     }

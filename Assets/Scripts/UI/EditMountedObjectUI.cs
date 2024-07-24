@@ -22,15 +22,21 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public UnityEvent ReplaceButtonPressed { get; private set; } = new();
 
+        [field: SerializeField]
+        public UnityEvent CancelButtonPressed { get; private set; } = new();
+
         private const string MoveButtonName = "BtnMove";
         private const string ReplaceButtonName = "BtnReplace";
+        private const string CancelButtonName = "BtnCancel";
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f, 1.0f);
         private readonly Color LightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
         private bool shouldMoveButtonEnabled = true;
         private bool shouldReplaceButtonEnabled = true;
+        private bool shouldCancelButtonEnabled = true;
         private VisualElement rootElement;
         private Button btnMove;
         private Button btnReplace;
+        private Button btnCancel;
 
         private void Start()
         {
@@ -75,6 +81,12 @@ namespace VARLab.TradesElectrical
             replaceText.text = text;
         }
 
+        public void SetCancelButtonText(string text)
+        {
+            Label cancelText = btnReplace.Q<Label>("Text");
+            cancelText.text = text;
+        }
+
         /// <summary>
         /// Invoked by <see cref="EditMountedObject.SetEnabledMoveButton"/>
         /// </summary>
@@ -95,6 +107,13 @@ namespace VARLab.TradesElectrical
             UpdateButtonColor();
         }
 
+        public void SetEnabledCancelButton(bool shouldEnable)
+        {
+            shouldCancelButtonEnabled = shouldEnable;
+            btnReplace.SetEnabled(shouldEnable);
+            UpdateButtonColor();
+        }
+
         private void InitUI()
         {
             rootElement = GetComponent<UIDocument>().rootVisualElement;
@@ -105,6 +124,9 @@ namespace VARLab.TradesElectrical
 
             btnReplace = rootElement.Q<Button>(ReplaceButtonName);
             SetupButton(btnReplace, ReplaceButtonPressed);
+
+            btnCancel = rootElement.Q<Button>(CancelButtonName);
+            SetupButton(btnCancel, CancelButtonPressed);
         }
 
         private void SetupButton(Button button, UnityEvent clickEvent)
@@ -182,6 +204,25 @@ namespace VARLab.TradesElectrical
                 text.style.color = Color.white;
                 UIHelper.UpdateBorderColor(btnMove, Color.clear);
                 btnMove.style.backgroundColor = Color.black;
+            }
+
+            if (!shouldCancelButtonEnabled)
+            {
+                VisualElement icon = btnCancel.Q<VisualElement>("Icon");
+                Label text = btnCancel.Q<Label>("Text");
+                icon.style.unityBackgroundImageTintColor = Color.grey;
+                text.style.color = Color.grey;
+                UIHelper.UpdateBorderColor(btnCancel, Color.clear);
+                Debug.Log("not enabled");
+            }
+            else
+            {
+                VisualElement icon = btnCancel.Q<VisualElement>("Icon");
+                Label text = btnCancel.Q<Label>("Text");
+                icon.style.unityBackgroundImageTintColor = Color.white;
+                text.style.color = Color.white;
+                UIHelper.UpdateBorderColor(btnCancel, Color.clear);
+                btnCancel.style.backgroundColor = Color.black;
             }
         }
     }

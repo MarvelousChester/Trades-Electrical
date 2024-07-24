@@ -265,6 +265,11 @@ namespace VARLab.TradesElectrical
             isMountableEditing = true;
         }
 
+        public void OnMountableEditExit()
+        {
+            isMountableEditing = false;
+        }
+
         private void OnBlendComplete()
         {
             if (currentState == State.PreviewMountLocation)
