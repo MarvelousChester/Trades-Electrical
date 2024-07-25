@@ -49,6 +49,7 @@ namespace VARLab.TradesElectrical
         private void Start()
         {
             navHandler = GetComponent<PointClickNavigation>();
+            navHandler.CameraPanSensitivity = 2f;
 
             waypoints = FindObjectsByType<Waypoint>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             locations = FindObjectsByType<MountLocation>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -60,8 +61,6 @@ namespace VARLab.TradesElectrical
             Vector3 playerPos =
                 new(startingWpPos.x, navHandler.Player.transform.position.y, startingWpPos.z);
             navHandler.Player.transform.position = playerPos;
-
-            WebGLCameraSensitivityHack();
             povCamera = navHandler.PovCam;
             recomposer = povCamera.GetComponent<CinemachineRecomposer>();
 
@@ -341,16 +340,5 @@ namespace VARLab.TradesElectrical
             isZoomAdjusting = false;
         }
 
-        /// <summary>
-        /// TODO: Find a proper way to fix the camera sensitivity
-        /// </summary>
-        private void WebGLCameraSensitivityHack()
-        {
-#if UNITY_EDITOR
-            navHandler.CameraPanSensitivity = 2.5f;
-#else
-            navHandler.CameraPanSensitivity = 1f;
-#endif
-        }
     }
 }
