@@ -15,8 +15,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent openToast { get; private set; } = new();
-        [field: SerializeField] public UnityEvent closeToast { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<ToastMessageType> openToast { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<ToastMessageType> closeToast { get; private set; } = new();
         [field: SerializeField] public UnityEvent<MountableName> RouteSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Task> TaskSelected { get; private set; } = new();
         [field: SerializeField] public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
@@ -62,6 +62,8 @@ namespace VARLab.TradesElectrical
         private Task defaultTaskScreen = Task.ConnectFanBoxToGangBox;
         private Task currentTask = Task.None;
         private TemplateContainer currentSubMenu = null;
+
+        private ToastMessageType msgTypeToast;
 
         private const string CloseButtonName = "BtnClose";
         private const string BackButtonContainerName = "BackBtnContainer";
@@ -165,15 +167,16 @@ namespace VARLab.TradesElectrical
                 {
                     if (button == correctCableButton)
                     {
-                        closeToast?.Invoke();
+                        closeToast?.Invoke(msgTypeToast);
                         ToggleBackContainerLabel(backLabel);
                         ToggleCurrentMenu();
                         OnlyEnableSelectedTab(currentTask);
                     }
                     else
                     {
+                        msgTypeToast = ToastMessageType.Error;
                         ResetWiresContainerState();
-                        openToast?.Invoke();
+                        openToast?.Invoke(msgTypeToast);
                         button.style.backgroundColor = Red;
                         StartCoroutine(nameof(CloseMessageAfterSeconds));
                     }
@@ -591,7 +594,7 @@ namespace VARLab.TradesElectrical
         IEnumerator CloseMessageAfterSeconds()
         {
             yield return new WaitForSeconds(HideToastMessageAfterSeconds);
-            toastMessage.style.visibility = Visibility.Hidden;
+            closeToast?.Invoke(msgTypeToast);
             isCloseMessageCoroutineComplete = true;
         }
 
@@ -601,7 +604,7 @@ namespace VARLab.TradesElectrical
 
             if (!isCloseMessageCoroutineComplete)
             {
-                toastMessage.style.visibility = Visibility.Hidden;
+                closeToast?.Invoke(msgTypeToast);
             }
 
             isCloseMessageCoroutineComplete = false;

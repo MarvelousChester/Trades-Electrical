@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using ArchUnitNET.Domain.Extensions;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using Random = System.Random;
@@ -43,6 +43,8 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> updateUI = new();
         [SerializeField] private UnityEvent<Task> updateNewDefaultItemSelectionTab = new();
         [SerializeField] private UnityEvent<Task> updateNewDefaultCableSelectionTab = new();
+        [SerializeField] private UnityEvent<ToastMessageType> closeToastMessage = new();
+        [SerializeField] private UnityEvent<ToastMessageType> openToastMessage = new();
         [SerializeField] private UnityEvent<ConfirmSelectionInfo> confirmInfoChanged = new();
         [SerializeField] private UnityEvent boxMountingWorkflowCompleted = new();
 
@@ -56,10 +58,10 @@ namespace VARLab.TradesElectrical
         private bool isEditingInProgress = false;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
         private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
-
+        private ToastMessageType currentToastMessageType;
         private const int TotalMountingTasks = 4;
 
-        
+
         private void Awake()
         {
             BoxMountingTask[] boxMountingTasks =
@@ -96,7 +98,7 @@ namespace VARLab.TradesElectrical
                 disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
             }
         }
-        
+
         /// <summary>
         /// Method That handles GC Invokes and updates the status of the mounting task.
         /// Invoked by <see cref="ReminderDialog.ConfirmButtonPressed"/>
@@ -109,12 +111,12 @@ namespace VARLab.TradesElectrical
                                                mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
                 bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
                                                  mountTask.CorrectLocation != mountTask.SelectedLocation;
-                                               
+
                 bool mountCorrectAndLocationIncorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
                                                         mountTask.CorrectLocation != mountTask.SelectedLocation;
                 bool mountIncorrectAndLocationCorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
                                                         mountTask.CorrectLocation == mountTask.SelectedLocation;
-                
+
                 if (mountAndLocationCorrect)
                 {
                     itemSelectionUI.DisableAllTaskOptions(mountTask.TaskName);
@@ -137,10 +139,10 @@ namespace VARLab.TradesElectrical
                     LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
                     HideRandomLocationOption(mountTask);
                 }
-                
+
             }
         }
-        
+
         /// <summary>
         /// Invoked by Task Handler -> Canvas -> Button Container Left button's OnClick events/>
         /// </summary>
@@ -163,7 +165,7 @@ namespace VARLab.TradesElectrical
             mountableUpdated?.Invoke(selectedMountable);
             bool notFirstTime = completedBoxMountingTasks.Contains(currentTask);
             if (boxMountingTaskMap.TryGetValue(CurrentTask, out BoxMountingTask boxMountingTask))
-            {   
+            {
                 if (isEditingInProgress || boxMountingTask.statusOfTask == MountableTaskStatus.ReplaceBoxOnly)
                 {
                     swapMountable?.Invoke(boxMountingTask, selectedMountable);
@@ -271,7 +273,7 @@ namespace VARLab.TradesElectrical
         {
             PreviewMountLocations();
         }
-        
+
         public void OnMountableMove(BoxMountingTask task)
         {
             isEditingInProgress = true;
@@ -343,7 +345,7 @@ namespace VARLab.TradesElectrical
             BoxMountingTask mountingTask = boxMountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-                
+
                 // Do not show locations marked to hide (after GC feedback)
                 if (hiddenLocationSet.Contains(mountLoc)) { continue; }
 
@@ -353,7 +355,11 @@ namespace VARLab.TradesElectrical
                     mountLoc.SpawnOptionMarker(locationMarker, mountableName);
                 }
             }
+
             previewingMountLocations?.Invoke(mountingTask);
+            currentToastMessageType = ToastMessageType.Info;
+            openToastMessage?.Invoke(currentToastMessageType);
+
         }
 
         /// <summary>
@@ -368,13 +374,13 @@ namespace VARLab.TradesElectrical
         public void LimitBoxOptions(Task task, MountableName currentSelected)
         {
             bool mountableChanged = !disabledTaskOption[task].Contains(currentSelected);
-            
+
             if (mountableChanged || disabledTaskOption[task].IsNullOrEmpty())
             {
                 DisableCurrentSelectedTaskOption(task, currentSelected);
                 int maxDisabableNum = disableableItemOptionsDict[task].Count;
-                if (maxDisabableNum == 0) { return;}
-                
+                if (maxDisabableNum == 0) { return; }
+
                 int randomNumber = new Random().Next(0, maxDisabableNum);
                 MountableName randomMountToDisable = disableableItemOptionsDict[task][randomNumber];
                 DisableTaskOption(task, randomMountToDisable);
@@ -452,5 +458,12 @@ namespace VARLab.TradesElectrical
 
             return defaultScreen;
         }
+
+        //coroutine for a timed toast message
+        //IEnumerator CloseMessageAfterSeconds(int seconds)
+        //{
+        //    yield return new WaitForSeconds(seconds);
+        //    closeToastMessage?.Invoke(currentToastMessageType);
+        //}
     }
 }
