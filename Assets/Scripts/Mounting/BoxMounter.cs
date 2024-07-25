@@ -1,4 +1,4 @@
-using System.Collections;
+    using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -30,7 +30,7 @@ namespace VARLab.TradesElectrical
                 FindObjectsByType<MountLocation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             HideAllMountLocations(shouldDestroy: true);
         }
-
+                    
         private void Update()
         {
             bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject;
@@ -126,10 +126,24 @@ namespace VARLab.TradesElectrical
 
         }
 
-        private void PreviewMountedObject(MountableName objName, MountLocation location)
+        private void PreviewMountedObject(MountableName objName, MountLocation  location)
         {
             if (location.MountedItem) { return; }
+            PlaceMountable(objName, location);
 
+            HideAllMountLocations(shouldDestroy: false);
+            previewMounting?.Invoke(location);
+            ShowMeasurementsAfterColliderEnables(location);
+            currentLocationMarker = null;
+        }
+        
+        /// <summary>
+        ///
+        /// Invoked by <see cref="BoxMounter.PreviewMountedObject">
+        /// </summary>
+        private void PlaceMountable(MountableName objName, MountLocation location)
+        {
+            if (location.MountedItem) { return; }
             Transform locatorTransform = location.transform;
             Vector3 colliderHalfSize = location.LocationCollider.bounds.size / 2;
             Vector3 offsetSide = Vector3.Scale(colliderHalfSize, locatorTransform.right);
@@ -156,11 +170,6 @@ namespace VARLab.TradesElectrical
             {
                 mountedObj.transform.Rotate(0f, 0f, 180f);
             }
-
-            HideAllMountLocations(shouldDestroy: false);
-            previewMounting?.Invoke(location);
-            ShowMeasurementsAfterColliderEnables(location);
-            currentLocationMarker = null;
         }
 
         /// <summary>
@@ -179,5 +188,22 @@ namespace VARLab.TradesElectrical
             yield return new WaitForSeconds(0.1f);
             showMeasurements?.Invoke(location.Measurements, mountedObj.GetComponentInChildren<Collider>());
         }
+        
+    #if UNITY_EDITOR
+        /// <summary>
+        /// Used for debugging purposes to place mountable
+        /// Invoked by <see cref="TaskSkipper.placeMountables"/>
+        /// </summary>
+        /// <param name="objName"></param>
+        /// <param name="location"></param>
+        public void DebugPlaceMountableWithoutConfirmation(MountableName objName, MountLocation location)
+        {
+            PlaceMountable(objName, location);
+            mountLoc = location;
+            mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
+        }
+    #endif   
     }
+    
+    
 }
