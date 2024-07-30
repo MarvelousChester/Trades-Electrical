@@ -185,6 +185,71 @@ MonoBehaviour:
     type: 3}
   tooltipRef: {fileID: 8414049167361747702, guid: 74b8e59cc274ca545837484ff15f58c1,
     type: 3}
+--- !u!1 &721749461332738788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1103506335803042729}
+  - component: {fileID: 6601125489009755997}
+  - component: {fileID: 9106824976733175510}
+  m_Layer: 0
+  m_Name: ScormManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1103506335803042729
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721749461332738788}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4459144410179286737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6601125489009755997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721749461332738788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c05af5011be344a21aaa4ec69676ef3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InitializeOnStart: 1
+  m_ScormMessageReceived:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &9106824976733175510
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721749461332738788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba715e2f5e5a7bd4fb6f033255b37011, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ScormMnger: {fileID: 6601125489009755997}
+  OnInitialize:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2123811870762375338
 GameObject:
   m_ObjectHideFlags: 0
@@ -2220,6 +2285,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1103506335803042729}
+  - {fileID: 2912537682969734335}
   - {fileID: 928592672645109839}
   - {fileID: 711893170482583718}
   - {fileID: 2251746509566919953}
@@ -2873,6 +2940,54 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   taskHandler: {fileID: 8710167803637243707}
+--- !u!1 &7192114894514403181
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2912537682969734335}
+  - component: {fileID: 8915714350993424947}
+  m_Layer: 0
+  m_Name: LearnerInfo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2912537682969734335
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7192114894514403181}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4459144410179286737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8915714350993424947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7192114894514403181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20dde9b029b953049b412b5a3d1f7b8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  InitializeLTIOnly:
+    m_PersistentCalls:
+      m_Calls: []
+  DeployedWebGL: 0
 --- !u!1 &7336053904197484882
 GameObject:
   m_ObjectHideFlags: 0
