@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -13,6 +14,12 @@ namespace VARLab.TradesElectrical
     
     public class TaskSelectionMenuController : MonoBehaviour
     {
+        [Description("NOTE: This is information only used during updating not initialization")]
+        [field: Header("Total Tasks Numbers")]
+        [field: SerializeField] public int TotalMountingTasks { get; private set; }
+        [field: SerializeField] public int TotalSupplyCableTasks { get; private set; }
+        [field: SerializeField] public int TotalDeviceButtonTasks { get; private set; }
+        
         [field: SerializeField]
         public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
 
@@ -176,22 +183,24 @@ namespace VARLab.TradesElectrical
         {
             installDevicesButton.Q<Button>().SetEnabled(false);
         }
+
+
         
         // Update Task Completion Numbers
         public void UpdateMountingCompleteTasksNum(int tasksCompleted)
         {
             Label label = selectAndMountBoxesButton.Q<Label>("LabelTaskCount");
-            label.text = $"Tasks Done: {tasksCompleted}/4";
+            label.text = $"Tasks Done: {tasksCompleted}/{TotalMountingTasks}";
         }
         public void UpdateSupplyCableCompletedTasksNum(int tasksCompleted)
         {
             Label label = runSupplyCableButton.Q<Label>("LabelTaskCount");
-            label.text = $"Tasks Done: {tasksCompleted}/16";
+            label.text = $"Tasks Done: {tasksCompleted}/{TotalSupplyCableTasks}";
         }
         public void UpdateDevicesCompletedTasksNum(int tasksCompleted)
         {
             Label label = installDevicesButton.Q<Label>("LabelTaskCount");
-            label.text = $"Tasks Done: {tasksCompleted}/3";
+            label.text = $"Tasks Done: {tasksCompleted}/{TotalDeviceButtonTasks}";
         }
         
         // Update Status Buttons

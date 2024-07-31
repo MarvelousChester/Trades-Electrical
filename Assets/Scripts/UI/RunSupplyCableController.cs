@@ -25,7 +25,8 @@ namespace VARLab.TradesElectrical
         private Sprite backButtonBlack;
         [SerializeField]
         private Sprite backButtonWhite;
-
+        
+        
         //private variables:
         private VisualElement rootContainer;
         private VisualElement bodyMain;
@@ -37,6 +38,11 @@ namespace VARLab.TradesElectrical
         private const string InProgressName = "LabelStatusInProgress";
         private const string NextTaskName = "LabelStatusNextTask";
         private const string CompleteStatusName = "LabelStatusComplete";
+        
+        // Buttons
+        private Button terminateCablesBtn;
+        private Button connectCablesBtn;
+        
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
         
         void Start()
@@ -107,7 +113,7 @@ namespace VARLab.TradesElectrical
             };
 
             //connect cables to box button
-            Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
+            connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
             connectCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(connectCablesBtn, amber);
@@ -125,7 +131,7 @@ namespace VARLab.TradesElectrical
             };
 
             //terminate cables in box button
-            Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
+            terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
             terminateCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(terminateCablesBtn, amber);
@@ -143,6 +149,26 @@ namespace VARLab.TradesElectrical
             };
         }
 
+        [field: SerializeField] public int SupplyCableToBoxesTotalTasks { get; private set; }
+        [field: SerializeField] public int TerminateCableTotalTasks { get; private set; }
+
+        private readonly string taskNumberStatusLabelName = "TaskCount";
+        
+        /// <summary>
+        /// Invoked by <see cref="TaskHandler.OnCableMounted"/>
+        /// </summary>
+        public void UpdateSupplyToBoxesCompleteTasksNum(int tasksCompleted)
+        {
+            Label label = connectCablesBtn.Q<Label>(taskNumberStatusLabelName);
+            label.text = $"Tasks Done: {tasksCompleted}/{SupplyCableToBoxesTotalTasks}";
+        }
+
+        public void UpdateTerminateCompleteTasksNum(int tasksCompleted)
+        {
+            Label label = terminateCablesBtn.Q<Label>(taskNumberStatusLabelName);
+            label.text = $"Tasks Done: {tasksCompleted}/{TerminateCableTotalTasks}";
+        }
+        
         public void SetConnectCablesToInProgress()
         {
             Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);

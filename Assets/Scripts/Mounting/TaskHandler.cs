@@ -1,3 +1,4 @@
+using System;
 using ArchUnitNET.Domain.Extensions;
 using System.Collections.Generic;
 using UnityEngine;
@@ -47,6 +48,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<ToastMessageType> openToastMessage = new();
         [SerializeField] private UnityEvent<ConfirmSelectionInfo> confirmInfoChanged = new();
         [SerializeField] private UnityEvent boxMountingWorkflowCompleted = new();
+        [SerializeField] private UnityEvent<int> UpdateSupplyToBoxesCompleteNumberStatus = new(); 
 
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
@@ -60,6 +62,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
         private ToastMessageType currentToastMessageType;
         private const int TotalMountingTasks = 4;
+        private int TotalSupplyCableTasksCompletedNum = 0;
 
 
         private void Awake()
@@ -264,8 +267,14 @@ namespace VARLab.TradesElectrical
             taskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
             isEditingInProgress = false;
+            
+            UpdateSupplyToBoxesCompleteNumberStatus?.Invoke(completedCableMountingTasks.Count);
+            TotalSupplyCableTasksCompletedNum = completedCableMountingTasks.Count;
+            taskSelectionUI.UpdateSupplyCableCompletedTasksNum(TotalSupplyCableTasksCompletedNum);
         }
 
+        
+        private int supplyCableMountingCompletedNum;
         /// <summary>
         /// Invoked by <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
         /// </summary>
