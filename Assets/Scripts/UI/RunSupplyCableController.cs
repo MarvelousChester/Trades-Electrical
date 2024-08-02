@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -13,20 +14,28 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent ConnectCablesButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent ShowCableQuiz { get; private set; } = new();
         [field: SerializeField] public UnityEvent TerminateCablesButtonPressed { get; private set; } = new();
 
+        public bool IsCableQuizCompleted
+        {
+            set
+            {
+                if (value)
+                {
+                    SwapButtonFunctionality(buttonName: ConnectCablesToBoxName,
+                        oldFunctionality: HandleShowCableQuizEvent,
+                        newFunctionality: HandleConnectCableButtonPressedEvent);
+                }
+            }
+        }
 
         //private serialized field variables:
-        [SerializeField]
-        private Sprite closeButtonBlack;
-        [SerializeField]
-        private Sprite closeButtonWhite;
-        [SerializeField]
-        private Sprite backButtonBlack;
-        [SerializeField]
-        private Sprite backButtonWhite;
-        
-        
+        [SerializeField] private Sprite closeButtonBlack;
+        [SerializeField] private Sprite closeButtonWhite;
+        [SerializeField] private Sprite backButtonBlack;
+        [SerializeField] private Sprite backButtonWhite;
+
         //private variables:
         private VisualElement rootContainer;
         private VisualElement bodyMain;
@@ -44,14 +53,14 @@ namespace VARLab.TradesElectrical
         private Button connectCablesBtn;
         
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
-        
+
         void Start()
         {
             InitUI();
             DisplayMenu(false);
         }
 
-        public void DisplayMenu(bool display) 
+        public void DisplayMenu(bool display)
         {
             if (display)
             {
@@ -70,6 +79,7 @@ namespace VARLab.TradesElectrical
 
             bodyMain.style.display = DisplayStyle.Flex;
         }
+
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
@@ -124,11 +134,7 @@ namespace VARLab.TradesElectrical
                 UIHelper.UpdateBorderColor(connectCablesBtn, Color.black);
             });
 
-            connectCablesBtn.clicked += () =>
-            {
-                ConnectCablesButtonPressed?.Invoke();
-                DisplayMenu(false);
-            };
+            connectCablesBtn.clicked += HandleShowCableQuizEvent;
 
             //terminate cables in box button
             terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
@@ -147,6 +153,29 @@ namespace VARLab.TradesElectrical
                 TerminateCablesButtonPressed?.Invoke();
                 DisplayMenu(false);
             };
+        }
+
+        private void SwapButtonFunctionality(string buttonName, Action oldFunctionality, Action newFunctionality)
+        {
+            Button button = rootContainer.Q<Button>(buttonName);
+
+            // Given that the `clicked` Action works with delegates (add/remove) we need to remove the old functionality,
+            // then add the new one
+            button.clicked -= newFunctionality; // Ensure that there is no duplicate functionality
+            button.clicked -= oldFunctionality;
+            button.clicked += newFunctionality;
+        }
+
+        private void HandleConnectCableButtonPressedEvent()
+        {
+            ConnectCablesButtonPressed?.Invoke();
+            DisplayMenu(false);
+        }
+
+        private void HandleShowCableQuizEvent()
+        {
+            ShowCableQuiz?.Invoke();
+            DisplayMenu(false);
         }
 
         [field: SerializeField] public int SupplyCableToBoxesTotalTasks { get; private set; }
