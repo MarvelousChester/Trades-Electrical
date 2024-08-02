@@ -161,6 +161,16 @@ namespace VARLab.TradesElectrical
             // TODO: Calling this for demo purposes only. Implement OnPreviewCable() as necessary.
             OnPreviewMountLocations(mountingTask);
         }
+        
+        /// <summary>
+        /// Invoked by <see cref="TerminateCableTaskHandler.OnTerminateTaskSelected"/>
+        /// </summary>
+        public void OnPreviewTerminateBox(TerminateCableTask terminateCable)
+        {
+            camPriorityManager.ActivateCamera(terminateCable.TaskViewCamera != null 
+                ? terminateCable.TaskViewCamera
+                : povCamera);
+        }
 
         /// <summary>
         /// Invoked by:
