@@ -47,7 +47,7 @@ namespace VARLab.TradesElectrical
                     CableMountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable] as CableMountingTask;
                     if (!mountingTask)
                     {
-                        Debug.LogError("Invalid mounting type!");
+                        Debug.Log("Invalid mounting type!");
                         return;
                     }
 

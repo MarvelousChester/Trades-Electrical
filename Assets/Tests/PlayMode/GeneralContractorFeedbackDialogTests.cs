@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -15,11 +14,6 @@ public class GeneralContractorFeedbackDialogTests
 
         private bool isMenuOpenedEventInvoked = false;
         private bool isMenuClosedEventInvoked = false;
-        private bool isAskFeedbackAgainButtonPressedEventInvoked = false;
-        private bool isWindowCloserButtonPressedEventInvoked = false;
-
-        private const string AskFeedbackAgainButtonName = "AskAgainBtn";
-        private const string WindowCloserButtonName = "BtnWindowCloser";
 
         [UnitySetUp]
         public IEnumerator Setup()
@@ -45,22 +39,12 @@ public class GeneralContractorFeedbackDialogTests
 
             isMenuClosedEventInvoked = false;
             uiController.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
-
-            isAskFeedbackAgainButtonPressedEventInvoked = false;
-            uiController.AskFeedbackAgainButtonPressed.AddListener(() => isAskFeedbackAgainButtonPressedEventInvoked = true);
-
-            isWindowCloserButtonPressedEventInvoked = false;
-            uiController.WindowCloserButtonPressed.AddListener(() => isWindowCloserButtonPressedEventInvoked = true);
-
-
         }
 
         [TearDown]
         public void TearDown(){
             isMenuOpenedEventInvoked = false;
             isMenuClosedEventInvoked = false;
-            isAskFeedbackAgainButtonPressedEventInvoked = false;
-            isWindowCloserButtonPressedEventInvoked = false;
 
             Object.Destroy(objMenu);
             objMenu = null;
@@ -87,26 +71,5 @@ public class GeneralContractorFeedbackDialogTests
             yield return null;
             Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
             Assert.IsTrue(isMenuClosedEventInvoked);
-        }
-
-        [UnityTest]
-        [Category("BuildServer")]
-        public IEnumerator ButtonTest(){
-            uiController.DisplayMenu(true);
-            yield return null;
-            Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-            Assert.IsFalse(isAskFeedbackAgainButtonPressedEventInvoked);
-            Assert.IsFalse(isWindowCloserButtonPressedEventInvoked);
-
-            Button askFeedbackAgainButton = rootContainer.Q<Button>(AskFeedbackAgainButtonName);
-            Button windowCloserButton = rootContainer.Q<Button>(WindowCloserButtonName);
-            var btnAskFeedbackAgainClick = new NavigationSubmitEvent() {target = askFeedbackAgainButton};
-            var btnWindowCloserClick = new NavigationSubmitEvent() {target = windowCloserButton};
-
-            askFeedbackAgainButton.SendEvent(btnAskFeedbackAgainClick);
-            windowCloserButton.SendEvent(btnWindowCloserClick);
-            yield return null;
-            Assert.IsTrue(isWindowCloserButtonPressedEventInvoked);
-            Assert.IsTrue(isAskFeedbackAgainButtonPressedEventInvoked);
         }
 }

@@ -56,7 +56,7 @@ namespace VARLab.TradesElectrical
                     BoxMountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable] as BoxMountingTask;
                     if (!mountingTask)
                     {
-                        Debug.LogError("Invalid mounting type!");
+                        Debug.Log("Invalid mounting type!");
                         return;
                     }
 

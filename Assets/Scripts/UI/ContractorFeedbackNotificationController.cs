@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -69,13 +67,6 @@ namespace VARLab.TradesElectrical
                 IconButtonPressed?.Invoke();
                 DisplayMenu(false);
             };
-        }
-
-        public void HideGreenBox(){
-            VisualElement greenBox = rootContainer.Q<VisualElement>(GreenBoxName);
-            Button btnCircle = rootContainer.Q<Button>(IconButtonName);
-            greenBox.style.display = DisplayStyle.None;
-            btnCircle.style.top = greenBox.resolvedStyle.top - 100;
         }
     }
 }

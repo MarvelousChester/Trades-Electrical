@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,29 +16,47 @@ namespace VARLab.TradesElectrical
         private Texture feedbackIconIncorrect;
 
         [field: SerializeField]
-        public UnityEvent AskFeedbackAgainButtonPressed { get; private set; } = new();
-
-        [field: SerializeField]
-        public UnityEvent WindowCloserButtonPressed { get; private set; } = new();
-
-        [field: SerializeField]
         public UnityEvent MenuOpened { get; private set; } = new();
 
         [field: SerializeField]
         public UnityEvent MenuClosed { get; private set; } = new();
 
+        [field: SerializeField] public UnityEvent ShowFeedbackButton { get; private set; } = new();
+        [field: SerializeField] public UnityEvent ClickedOutside { get; private set; } = new();
+
         private VisualElement rootContainer;
         private VisualElement bodyMain;
         public Dictionary<Task, VisualElement> TaskElements { get; } = new();
 
-        private const string AskFeedbackAgainButtonName = "AskAgainBtn";
-        private const string AskFeedbackAgainLabelName = "AskAgainLabel";
-        private const string WindowCloserButtonName = "BtnWindowCloser";
+        private bool isMouseOut;
 
         private void Start()
         {
             InitUI();
             DisplayMenu(false);
+        }
+
+        private void Update()
+        {
+            const int leftMouseButton = 0;
+            if (Input.GetMouseButtonDown(leftMouseButton))
+            {
+                // Making sure the window is open before validating mouse click
+                if (rootContainer.style.display == DisplayStyle.Flex && isMouseOut)
+                {
+                    DisplayMenu(false);
+                    ClickedOutside?.Invoke();
+
+                    if (!AllTasksCorrect())
+                    {
+                        ShowFeedbackButton?.Invoke();
+                    }
+                    else
+                    {
+                        gameObject.SetActive(false);
+                    }
+                }
+            }
         }
 
         public void DisplayMenu(bool display)
@@ -65,29 +82,8 @@ namespace VARLab.TradesElectrical
             Color black = new(0.106f, 0.106f, 0.106f);
             Color blue = new(0.302f, 0.322f, 1);
 
-            Button askFeedbackAgainButton = rootContainer.Q<Button>(AskFeedbackAgainButtonName);
-            Label askFeedbackAgainLabel = rootContainer.Q<Label>(AskFeedbackAgainLabelName);
-            askFeedbackAgainButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                askFeedbackAgainLabel.style.color = blue;
-            });
-
-            askFeedbackAgainButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                askFeedbackAgainLabel.style.color = black;
-            });
-
-            askFeedbackAgainButton.clicked += () =>
-            {
-                AskFeedbackAgainButtonPressed.Invoke();
-            };
-
-
-            Button windowCloserButton = rootContainer.Q<Button>(WindowCloserButtonName);
-            windowCloserButton.clicked += () =>
-            {
-                WindowCloserButtonPressed.Invoke();
-            };
+            rootContainer.RegisterCallback<MouseOutEvent>((e) => isMouseOut = true, TrickleDown.TrickleDown);
+            rootContainer.RegisterCallback<MouseEnterEvent>((e) => isMouseOut = false, TrickleDown.TrickleDown);
 
             VisualElement fanBox = rootContainer.Q<VisualElement>("FanBoxContainer");
             VisualElement lightBox = rootContainer.Q<VisualElement>("LightBoxContainer");
@@ -116,5 +112,21 @@ namespace VARLab.TradesElectrical
             element.style.backgroundImage = (StyleBackground)(condition ? feedbackIconCorrect : feedbackIconIncorrect);
         }
 
+        private bool AllTasksCorrect()
+        {
+            bool allCorrect = false;
+
+            foreach (VisualElement element in TaskElements.Values)
+            {
+                var boxImage = element.Q<VisualElement>("IndicatorBox").style.backgroundImage;
+                var locationImage = element.Q<VisualElement>("IndicatorLocation").style.backgroundImage;
+                allCorrect = boxImage == (StyleBackground)feedbackIconCorrect &&
+                             locationImage == (StyleBackground)feedbackIconCorrect;
+
+                if (!allCorrect) { break; }
+            }
+
+            return allCorrect;
+        }
     }
 }
