@@ -39,6 +39,8 @@ namespace VARLab.TradesElectrical
         private void Update()
         {
             const int leftMouseButton = 0;
+            VisualElement feedbackErrorContainer = rootContainer.Q<VisualElement>("ReviewLabelErrorContainer");
+            VisualElement feedbackCorrectContainer = rootContainer.Q<VisualElement>("ReviewLabelCorrectContainer");
             if (Input.GetMouseButtonDown(leftMouseButton))
             {
                 // Making sure the window is open before validating mouse click
@@ -50,12 +52,24 @@ namespace VARLab.TradesElectrical
                     if (!AllTasksCorrect())
                     {
                         ShowFeedbackButton?.Invoke();
+
                     }
                     else
                     {
                         gameObject.SetActive(false);
                     }
                 }
+            }
+
+            if (AllTasksCorrect())
+            {
+                feedbackErrorContainer.style.display = DisplayStyle.None;
+                feedbackCorrectContainer.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                feedbackErrorContainer.style.display = DisplayStyle.Flex;
+                feedbackCorrectContainer.style.display = DisplayStyle.None;
             }
         }
 
@@ -123,7 +137,7 @@ namespace VARLab.TradesElectrical
                 allCorrect = boxImage == (StyleBackground)feedbackIconCorrect &&
                              locationImage == (StyleBackground)feedbackIconCorrect;
 
-                if (!allCorrect) { break; }
+                if (!allCorrect) {break; }
             }
 
             return allCorrect;
