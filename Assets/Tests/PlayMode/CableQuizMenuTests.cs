@@ -112,6 +112,22 @@ public class CableQuizMenuTests
         controller.OpenToast.AddListener((_) => isOpenToastEventInvoked = true);
     }
 
+    [TearDown]
+    public void TearDown()
+    {
+        isMenuOpenedEventInvoked = false;
+        isMenuClosedEventInvoked = false;
+        isBackButtonPressedEventInvoked = false;
+        isCloseButtonPressedEventInvoked = false;
+        isCloseToastEventInvoked = false;
+        isOpenToastEventInvoked = false;
+        isQuizFinishedEventInvoked = false;
+
+        Object.Destroy(objMenu);
+        objMenu = null;
+        controller = null;
+        rootContainer = null;
+    }
 
     [UnityTest]
     [Category("BuildServer")]
