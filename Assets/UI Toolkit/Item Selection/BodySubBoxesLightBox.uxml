@@ -3,7 +3,7 @@
         <ui:ScrollView style="position: relative; flex-grow: initial; flex-shrink: initial; height: 768px;">
             <ui:VisualElement name="SelectionCategory" style="flex-grow: 1;">
                 <ui:VisualElement name="CategoryLabel" style="flex-grow: initial; height: auto; min-height: auto; padding-left: 8px; padding-right: 8px; margin-bottom: 12px;">
-                    <ui:VisualElement style="flex-grow: initial; height: 1px; background-color: rgb(117, 117, 117);" />
+                    <ui:VisualElement style="flex-grow: initial; height: 1px; background-color: rgb(117, 117, 117); display: none;" />
                 </ui:VisualElement>
                 <ui:VisualElement name="SelectionArray" style="flex-grow: initial; flex-direction: row; flex-shrink: initial; flex-wrap: wrap; justify-content: flex-start; display: flex;">
                     <ui:VisualElement name="BtnContainerOctagonalBracketBox" style="flex-grow: 1; width: 256px; height: auto;">
