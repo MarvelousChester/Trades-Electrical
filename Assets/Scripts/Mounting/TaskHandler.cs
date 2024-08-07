@@ -1,6 +1,5 @@
-using System;
-using ArchUnitNET.Domain.Extensions;
 using System.Collections.Generic;
+using ArchUnitNET.Domain.Extensions;
 using UnityEngine;
 using UnityEngine.Events;
 using Random = System.Random;
@@ -28,8 +27,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private ItemSelectionMenuController itemSelectionUI;
         [SerializeField] private SupplyCableSelectionMenuController supplyCableSelectionUI;
-        [Header("Events")]
-        [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
+        [Header("Events")] [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
         [SerializeField] private UnityEvent<Task> showSupplyCableSelectionMenu = new();
         [SerializeField] private UnityEvent<CableMountingTask> cableMountingTaskSelected = new();
         [SerializeField] private UnityEvent<MountableName> previewCable = new();
@@ -41,6 +39,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
         [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
         [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
+        [SerializeField] private UnityEvent allSupplyCableTasksCompleted = new();
         [SerializeField] private UnityEvent<Task> updateUI = new();
         [SerializeField] private UnityEvent<Task> updateNewDefaultItemSelectionTab = new();
         [SerializeField] private UnityEvent<Task> updateNewDefaultCableSelectionTab = new();
@@ -48,7 +47,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<ToastMessageType> openToastMessage = new();
         [SerializeField] private UnityEvent<ConfirmSelectionInfo> confirmInfoChanged = new();
         [SerializeField] private UnityEvent boxMountingWorkflowCompleted = new();
-        [SerializeField] private UnityEvent<int> UpdateSupplyToBoxesCompleteNumberStatus = new(); 
+        [SerializeField] private UnityEvent<int> UpdateSupplyToBoxesCompleteNumberStatus = new();
 
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
@@ -85,6 +84,7 @@ namespace VARLab.TradesElectrical
             {
                 disabledTaskOption.Add(task, new HashSet<MountableName>());
             }
+
             FillListWithDisabableMountTaskOptions();
         }
 
@@ -97,6 +97,7 @@ namespace VARLab.TradesElectrical
                 {
                     taskDisablableOptions.Add(mountOption);
                 }
+
                 taskDisablableOptions.Remove(mountTask.CorrectMountable);
                 disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
             }
@@ -115,10 +116,12 @@ namespace VARLab.TradesElectrical
                 bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
                                                  mountTask.CorrectLocation != mountTask.SelectedLocation;
 
-                bool mountCorrectAndLocationIncorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
-                                                        mountTask.CorrectLocation != mountTask.SelectedLocation;
-                bool mountIncorrectAndLocationCorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                                                        mountTask.CorrectLocation == mountTask.SelectedLocation;
+                bool mountCorrectAndLocationIncorrect =
+                    mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
+                    mountTask.CorrectLocation != mountTask.SelectedLocation;
+                bool mountIncorrectAndLocationCorrect =
+                    mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
+                    mountTask.CorrectLocation == mountTask.SelectedLocation;
 
                 if (mountAndLocationCorrect)
                 {
@@ -142,7 +145,6 @@ namespace VARLab.TradesElectrical
                     LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
                     HideRandomLocationOption(mountTask);
                 }
-
             }
         }
 
@@ -174,6 +176,7 @@ namespace VARLab.TradesElectrical
                     swapMountable?.Invoke(boxMountingTask, selectedMountable);
                     return;
                 }
+
                 if (notFirstTime && boxMountingTask.statusOfTask == MountableTaskStatus.SetBoxAndLocation)
                 {
                     swapMountable?.Invoke(boxMountingTask, MountableName.None);
@@ -182,6 +185,7 @@ namespace VARLab.TradesElectrical
                 {
                     swapMountable?.Invoke(boxMountingTask, MountableName.None);
                 }
+
                 PreviewMountLocations(selectedMountable);
             }
             else if (cableMountingTaskMap.TryGetValue(CurrentTask, out CableMountingTask cableMountingTask))
@@ -227,8 +231,8 @@ namespace VARLab.TradesElectrical
             MountedObjectMap[location.MountedItem] = mountingTask;
 
             Task newDefaultUITaskTab = DetermineWhichTask(CurrentTask,
-                                                          completedBoxMountingTasks,
-                                                          itemSelectionUI.MountableUITabOrderLeftToRightList);
+                completedBoxMountingTasks,
+                itemSelectionUI.MountableUITabOrderLeftToRightList);
             updateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
             taskSelectionUI.UpdateMountingCompleteTasksNum(completedBoxMountingTasks.Count);
 
@@ -260,21 +264,27 @@ namespace VARLab.TradesElectrical
             MountedObjectMap[cableTask.SelectedMountable] = cableTask;
 
             Task newDefaultUITaskTab = DetermineWhichTask(CurrentTask,
-                                                          completedCableMountingTasks,
-                                                          supplyCableSelectionUI.MountableUITabOrderLeftToRightList);
+                completedCableMountingTasks,
+                supplyCableSelectionUI.MountableUITabOrderLeftToRightList);
             updateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
 
             taskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
             isEditingInProgress = false;
-            
+
             UpdateSupplyToBoxesCompleteNumberStatus?.Invoke(completedCableMountingTasks.Count);
             TotalSupplyCableTasksCompletedNum = completedCableMountingTasks.Count;
             taskSelectionUI.UpdateSupplyCableCompletedTasksNum(TotalSupplyCableTasksCompletedNum);
+
+            if (HasAllSupplyCableTasksCompleted())
+            {
+                allSupplyCableTasksCompleted?.Invoke();
+            }
         }
 
-        
+
         private int supplyCableMountingCompletedNum;
+
         /// <summary>
         /// Invoked by <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
         /// </summary>
@@ -291,7 +301,8 @@ namespace VARLab.TradesElectrical
             // Given that the learner is able to move a Mounted Box through the Scene,
             // we need to keep the information in the ConfirmSelectionMenu synced
             string friendlyMountableName = mountableButtonTextMap[task.SelectedMountable.Name];
-            ConfirmSelectionInfo cfi = ItemSelectionMenuController.GetConfirmSelectionInfo(friendlyMountableName, task.TaskName);
+            ConfirmSelectionInfo cfi =
+                ItemSelectionMenuController.GetConfirmSelectionInfo(friendlyMountableName, task.TaskName);
             confirmInfoChanged?.Invoke(cfi);
 
             CurrentTask = task.TaskName;
@@ -331,13 +342,22 @@ namespace VARLab.TradesElectrical
 
             foreach (MountLocation location in mountingTask.LocationOptions)
             {
-                if (mountingTask.CorrectLocation == location) { continue; }
-                if (hiddenLocationSet.Contains(location)) { continue; }
+                if (mountingTask.CorrectLocation == location)
+                {
+                    continue;
+                }
+
+                if (hiddenLocationSet.Contains(location))
+                {
+                    continue;
+                }
+
                 if (mountingTask.SelectedLocation == location)
                 {
                     hiddenLocationSet.Add(location);
                     continue;
                 }
+
                 hideableLocations.Add(location);
             }
 
@@ -354,9 +374,11 @@ namespace VARLab.TradesElectrical
             BoxMountingTask mountingTask = boxMountingTaskMap[CurrentTask];
             foreach (MountLocation mountLoc in mountingTask.LocationOptions)
             {
-
                 // Do not show locations marked to hide (after GC feedback)
-                if (hiddenLocationSet.Contains(mountLoc)) { continue; }
+                if (hiddenLocationSet.Contains(mountLoc))
+                {
+                    continue;
+                }
 
                 mountLoc.Enable(true);
                 if (mountableName != MountableName.None && !mountLoc.MarkerObj)
@@ -368,7 +390,6 @@ namespace VARLab.TradesElectrical
             previewingMountLocations?.Invoke(mountingTask);
             currentToastMessageType = ToastMessageType.Info;
             openToastMessage?.Invoke(currentToastMessageType);
-
         }
 
         /// <summary>
@@ -380,6 +401,11 @@ namespace VARLab.TradesElectrical
             return completedBoxMountingTasks.Count == boxMountingTaskMap.Count;
         }
 
+        private bool HasAllSupplyCableTasksCompleted()
+        {
+            return completedCableMountingTasks.Count == cableMountingTaskMap.Count;
+        }
+
         public void LimitBoxOptions(Task task, MountableName currentSelected)
         {
             bool mountableChanged = !disabledTaskOption[task].Contains(currentSelected);
@@ -388,7 +414,10 @@ namespace VARLab.TradesElectrical
             {
                 DisableCurrentSelectedTaskOption(task, currentSelected);
                 int maxDisabableNum = disableableItemOptionsDict[task].Count;
-                if (maxDisabableNum == 0) { return; }
+                if (maxDisabableNum == 0)
+                {
+                    return;
+                }
 
                 int randomNumber = new Random().Next(0, maxDisabableNum);
                 MountableName randomMountToDisable = disableableItemOptionsDict[task][randomNumber];
@@ -402,6 +431,7 @@ namespace VARLab.TradesElectrical
             itemSelectionUI.DisableSelectedOption(task);
             disabledTaskOption[task].Add(currentSelected);
         }
+
         private void DisableTaskOption(Task task, MountableName mountableName)
         {
             disableableItemOptionsDict[task].Remove(mountableName);
@@ -449,7 +479,8 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.SetSupplyCableBtnEnabled(true);
         }
 
-        private Task DetermineWhichTask(Task TaskToDefault, HashSet<Task> completedTasks, List<Task> mountableUITabOrderLeftToRightList)
+        private Task DetermineWhichTask(Task TaskToDefault, HashSet<Task> completedTasks,
+            List<Task> mountableUITabOrderLeftToRightList)
         {
             Task defaultScreen = Task.None;
 

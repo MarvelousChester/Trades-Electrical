@@ -867,12 +867,12 @@ MonoBehaviour:
   <TerminateCablesButtonPressed>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
+  <SupplyCableToBoxesTotalTasks>k__BackingField: 4
+  <TerminateCableTotalTasks>k__BackingField: 12
   closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
   closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
   backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
   backButtonWhite: {fileID: 21300000, guid: fc3ee8c164da4e040913c2b8cdba0cdd, type: 3}
-  <SupplyCableToBoxesTotalTasks>k__BackingField: 4
-  <TerminateCableTotalTasks>k__BackingField: 12
 --- !u!1 &2522424145564956875
 GameObject:
   m_ObjectHideFlags: 0
@@ -4229,6 +4229,22 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
           VARLab.TradesElectrical
         m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  allSupplyCableTasksCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
+          VARLab.TradesElectrical
+        m_MethodName: SetTerminateCablesBtnState
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -17,6 +17,9 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent ShowCableQuiz { get; private set; } = new();
         [field: SerializeField] public UnityEvent TerminateCablesButtonPressed { get; private set; } = new();
 
+        [field: SerializeField] public int SupplyCableToBoxesTotalTasks { get; private set; }
+        [field: SerializeField] public int TerminateCableTotalTasks { get; private set; }
+
         public bool IsCableQuizCompleted
         {
             set
@@ -39,6 +42,8 @@ namespace VARLab.TradesElectrical
         //private variables:
         private VisualElement rootContainer;
         private VisualElement bodyMain;
+
+        private const string TaskNumberStatusLabelName = "TaskCount";
         private const string CloseButtonName = "BtnClose";
         private const string BackButtonName = "BtnBack";
         private const string ConnectCablesToBoxName = "BtnConnectCablesToBoxes";
@@ -47,14 +52,14 @@ namespace VARLab.TradesElectrical
         private const string InProgressName = "LabelStatusInProgress";
         private const string NextTaskName = "LabelStatusNextTask";
         private const string CompleteStatusName = "LabelStatusComplete";
-        
+
         // Buttons
         private Button terminateCablesBtn;
         private Button connectCablesBtn;
-        
+
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
 
-        void Start()
+        private void Start()
         {
             InitUI();
             DisplayMenu(false);
@@ -68,8 +73,6 @@ namespace VARLab.TradesElectrical
                 rootContainer.style.display = DisplayStyle.Flex;
 
                 // TODO: Remove this when we have this functionality
-                Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
-                terminateCablesBtn.SetEnabled(false);
             }
             else
             {
@@ -78,6 +81,47 @@ namespace VARLab.TradesElectrical
             }
 
             bodyMain.style.display = DisplayStyle.Flex;
+        }
+
+
+        /// <summary>
+        /// Invoked by <see cref="TaskHandler.OnCableMounted"/>
+        /// </summary>
+        public void UpdateSupplyToBoxesCompleteTasksNum(int tasksCompleted)
+        {
+            Label label = connectCablesBtn.Q<Label>(TaskNumberStatusLabelName);
+            label.text = $"Tasks Done: {tasksCompleted}/{SupplyCableToBoxesTotalTasks}";
+        }
+
+        public void UpdateTerminateCompleteTasksNum(int tasksCompleted)
+        {
+            Label label = terminateCablesBtn.Q<Label>(TaskNumberStatusLabelName);
+            label.text = $"Tasks Done: {tasksCompleted}/{TerminateCableTotalTasks}";
+        }
+
+        public void SetTerminateCablesBtnState(bool state)
+        {
+            terminateCablesBtn.SetEnabled(state);
+        }
+
+        public void SetConnectCablesToInProgress()
+        {
+            SetButtonToInProgress(connectCablesBtn);
+        }
+
+        public void SetTerminateCablesToInProgress()
+        {
+            SetButtonToInProgress(terminateCablesBtn);
+        }
+
+        public void SetConnectCablesToComplete()
+        {
+            SetButtonToComplete(connectCablesBtn);
+        }
+
+        public void SetTerminateCablesToComplete()
+        {
+            SetButtonToComplete(terminateCablesBtn);
         }
 
         private void InitUI()
@@ -138,6 +182,7 @@ namespace VARLab.TradesElectrical
 
             //terminate cables in box button
             terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
+            terminateCablesBtn.SetEnabled(false);
             terminateCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
             {
                 UIHelper.UpdateBorderColor(terminateCablesBtn, amber);
@@ -176,50 +221,6 @@ namespace VARLab.TradesElectrical
         {
             ShowCableQuiz?.Invoke();
             DisplayMenu(false);
-        }
-
-        [field: SerializeField] public int SupplyCableToBoxesTotalTasks { get; private set; }
-        [field: SerializeField] public int TerminateCableTotalTasks { get; private set; }
-
-        private readonly string taskNumberStatusLabelName = "TaskCount";
-        
-        /// <summary>
-        /// Invoked by <see cref="TaskHandler.OnCableMounted"/>
-        /// </summary>
-        public void UpdateSupplyToBoxesCompleteTasksNum(int tasksCompleted)
-        {
-            Label label = connectCablesBtn.Q<Label>(taskNumberStatusLabelName);
-            label.text = $"Tasks Done: {tasksCompleted}/{SupplyCableToBoxesTotalTasks}";
-        }
-
-        public void UpdateTerminateCompleteTasksNum(int tasksCompleted)
-        {
-            Label label = terminateCablesBtn.Q<Label>(taskNumberStatusLabelName);
-            label.text = $"Tasks Done: {tasksCompleted}/{TerminateCableTotalTasks}";
-        }
-        
-        public void SetConnectCablesToInProgress()
-        {
-            Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
-            SetButtonToInProgress(connectCablesBtn);
-        }
-
-        public void SetTerminateCablesToInProgress()
-        {
-            Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
-            SetButtonToInProgress(terminateCablesBtn);
-        }
-
-        public void SetConnectCablesToComplete()
-        {
-            Button connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
-            SetButtonToComplete(connectCablesBtn);
-        }
-
-        public void SetTerminateCablesToComplete()
-        {
-            Button terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
-            SetButtonToComplete(terminateCablesBtn);
         }
 
         private void SetButtonToComplete(Button button)
