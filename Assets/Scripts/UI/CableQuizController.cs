@@ -45,6 +45,10 @@ namespace VARLab.TradesElectrical
         [SerializeField] private Sprite optionARomexImage;
         [SerializeField] private Sprite optionBRomexImage;
         [SerializeField] private Sprite optionCsimImage;
+        
+        [SerializeField] private Sprite optionACutLength12;
+        [SerializeField] private Sprite optionBCutLength16;
+        [SerializeField] private Sprite optionCCutLength20;
 
         [SerializeField] private Sprite firstStepActive;
         [SerializeField] private Sprite secondStepActive;
@@ -329,13 +333,18 @@ namespace VARLab.TradesElectrical
         {
             instructionsLabel.text = LengthInstructionsText;
 
+            optionAButton.Q<VisualElement>(OptionButtonImageName).style.backgroundImage =
+                new StyleBackground(optionACutLength12);
+            optionBButton.Q<VisualElement>(OptionButtonImageName).style.backgroundImage =
+                new StyleBackground(optionBCutLength16);
+            optionCButton.Q<VisualElement>(OptionButtonImageName).style.backgroundImage =
+                new StyleBackground(optionCCutLength20);
+
             var selectionButtons = selectionArray.Query<Button>().ToList();
 
             foreach (var button in selectionButtons)
             {
                 var optionButtonImage = button.Q<VisualElement>(OptionButtonImageName);
-                optionButtonImage.style.backgroundImage =
-                    new StyleBackground(defaultOptionImage);
 
                 // Reset default option image scale mode to stretch-to-fill
                 optionButtonImage.style.backgroundPositionX = new BackgroundPosition(BackgroundPositionKeyword.Left);
