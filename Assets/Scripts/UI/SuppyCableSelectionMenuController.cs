@@ -329,6 +329,8 @@ namespace VARLab.TradesElectrical
 
             if (Enum.TryParse(buttonType, out MountableName route))
             {
+                tabContainers[currentTask].Q<VisualElement>("CheckMark").style.display = DisplayStyle.Flex;
+
                 // Change the Confirm Selection Menu information beforehand
                 ConfirmSelectionInfo cfi = GetConfirmSelectionInfo(route, currentTask);
                 ConfirmInfoChanged?.Invoke(cfi);
