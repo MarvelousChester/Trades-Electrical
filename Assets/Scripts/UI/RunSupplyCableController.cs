@@ -15,6 +15,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent ConnectCablesButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent ShowCableQuiz { get; private set; } = new();
+        [field: SerializeField] public UnityEvent ShowTerminateQuiz { get; private set; } = new();
         [field: SerializeField] public UnityEvent TerminateCablesButtonPressed { get; private set; } = new();
 
         [field: SerializeField] public int SupplyCableToBoxesTotalTasks { get; private set; }
@@ -29,6 +30,19 @@ namespace VARLab.TradesElectrical
                     SwapButtonFunctionality(buttonName: ConnectCablesToBoxName,
                         oldFunctionality: HandleShowCableQuizEvent,
                         newFunctionality: HandleConnectCableButtonPressedEvent);
+                }
+            }
+        }
+
+        public bool IsTerminateQuizCompleted
+        {
+            set
+            {
+                if (value)
+                {
+                    SwapButtonFunctionality(buttonName: TerminateCablesInBoxName,
+                        oldFunctionality: HandleShowTerminateQuizEvent,
+                        newFunctionality: HandleTerminateCablesButtonPressedEvent);
                 }
             }
         }
@@ -191,11 +205,7 @@ namespace VARLab.TradesElectrical
                 UIHelper.UpdateBorderColor(terminateCablesBtn, Color.black);
             });
 
-            terminateCablesBtn.clicked += () =>
-            {
-                TerminateCablesButtonPressed?.Invoke();
-                DisplayMenu(false);
-            };
+            terminateCablesBtn.clicked += HandleShowTerminateQuizEvent;
         }
 
         private void SwapButtonFunctionality(string buttonName, Action oldFunctionality, Action newFunctionality)
@@ -218,6 +228,18 @@ namespace VARLab.TradesElectrical
         private void HandleShowCableQuizEvent()
         {
             ShowCableQuiz?.Invoke();
+            DisplayMenu(false);
+        }
+
+        private void HandleShowTerminateQuizEvent()
+        {
+            ShowTerminateQuiz?.Invoke();
+            DisplayMenu(false);
+        }
+
+        private void HandleTerminateCablesButtonPressedEvent()
+        {
+            TerminateCablesButtonPressed?.Invoke();
             DisplayMenu(false);
         }
 

@@ -46,7 +46,7 @@ public class TerminateCablesQuizTests
     private const string cat0ButtonCText = "Remove 8-10\" or 200-250mm of cable sheathing ";
 
     private const string cat1ButtonAText = "2\" or 50mm of sheathing visible";
-    private const string cat1ButtonBText = "¼\" or 6mm of sheathing visible ";
+    private const string cat1ButtonBText = "Â¼\" or 6mm of sheathing visible ";
     private const string cat1ButtonCText = "No sheathing visible ";
 
     private readonly ToastMessageType toastTest = ToastMessageType.Error;
@@ -116,7 +116,7 @@ public class TerminateCablesQuizTests
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator isMenuOpenInvoked()
+    public IEnumerator IsMenuOpenInvoked()
     {
         SetInitialValues();
 
@@ -128,7 +128,7 @@ public class TerminateCablesQuizTests
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator isMenuClosedInvoked()
+    public IEnumerator IsMenuClosedInvoked()
     {
         SetInitialValues();
 
@@ -139,8 +139,8 @@ public class TerminateCablesQuizTests
     }
 
     [UnityTest]
-    [Category("BuilServer")]
-    public IEnumerator isCorrectAnswerEventCat0Invoked()
+    [Category("BuildServer")]
+    public IEnumerator IsCorrectAnswerEventCat0Invoked()
     {
         SetInitialValues();
         controller.DisplayUI(true);
@@ -156,8 +156,8 @@ public class TerminateCablesQuizTests
     }
 
     [UnityTest]
-    [Category("BuilServer")]
-    public IEnumerator isIncorrectAnswerEventCat0Invoked()
+    [Category("BuildServer")]
+    public IEnumerator IsIncorrectAnswerEventCat0Invoked()
     {
         SetInitialValues();
         controller.DisplayUI(true);
@@ -174,8 +174,8 @@ public class TerminateCablesQuizTests
     }
 
     [UnityTest]
-    [Category("BuilServer")]
-    public IEnumerator isCorrectAnswerEventCat1Invoked()
+    [Category("BuildServer")]
+    public IEnumerator IsCorrectAnswerEventCat1Invoked()
     {
         SetInitialValues();
         controller.DisplayUI(true);
@@ -198,8 +198,8 @@ public class TerminateCablesQuizTests
     }
 
     [UnityTest]
-    [Category("BuilServer")]
-    public IEnumerator isIncorrectAnswerEventCat1Invoked()
+    [Category("BuildServer")]
+    public IEnumerator IsIncorrectAnswerEventCat1Invoked()
     {
         SetInitialValues();
         controller.DisplayUI(true);
@@ -258,7 +258,7 @@ public class TerminateCablesQuizTests
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator quizCompleteEventEnvoked()
+    public IEnumerator QuizCompleteEventInvoked()
     {
         SetInitialValues();
         controller.DisplayUI(true);
@@ -279,20 +279,20 @@ public class TerminateCablesQuizTests
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator textCatagory0DisplayCorrect()
+    public IEnumerator TextCategory0DisplayCorrect()
     {
         SetInitialValues();
         controller.DisplayUI(true);
         yield return null;
-        Assert.AreEqual(optionAButton.text, cat0ButtonAText);
-        Assert.AreEqual(optionBButton.text, cat0ButtonBText);
-        Assert.AreEqual(optionCButton.text, cat0ButtonCText);
+        Assert.AreEqual(optionAButton.Q<Label>().text, cat0ButtonAText);
+        Assert.AreEqual(optionBButton.Q<Label>().text, cat0ButtonBText);
+        Assert.AreEqual(optionCButton.Q<Label>().text, cat0ButtonCText);
         Assert.AreEqual(InstructionsContainer.text, UnsheathInstructionsText);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator textCatagory1DisplayCorrect()
+    public IEnumerator TextCategory1DisplayCorrect()
     {
 
         SetInitialValues();
@@ -305,9 +305,9 @@ public class TerminateCablesQuizTests
         controller.DisplayUI(true);
         yield return null;
 
-        Assert.AreEqual(optionAButton.text, cat1ButtonAText);
-        Assert.AreEqual(optionBButton.text, cat1ButtonBText);
-        Assert.AreEqual(optionCButton.text, cat1ButtonCText);
+        Assert.AreEqual(optionAButton.Q<Label>().text, cat1ButtonAText);
+        Assert.AreEqual(optionBButton.Q<Label>().text, cat1ButtonBText);
+        Assert.AreEqual(optionCButton.Q<Label>().text, cat1ButtonCText);
         Assert.AreEqual(InstructionsContainer.text, SecurehInstructionsText);
     }
 }

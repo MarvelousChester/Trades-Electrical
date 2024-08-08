@@ -864,13 +864,29 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <TerminateCablesButtonPressed>k__BackingField:
+  <ShowTerminateQuiz>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 218515719278017073}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.UnsheathQuizUIController,
           VARLab.TradesElectrical
         m_MethodName: DisplayUI
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  <TerminateCablesButtonPressed>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1367820929890431733}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateWiresMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2815,6 +2831,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
+          VARLab.TradesElectrical
+        m_MethodName: set_IsTerminateQuizCompleted
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
   closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
   backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
@@ -2823,6 +2852,18 @@ MonoBehaviour:
   catagory0Grey: {fileID: 21300000, guid: d4132602e0177074490b6b12034b86ba, type: 3}
   catagory1Yellow: {fileID: 21300000, guid: 3dce5408bec180149a3496a68f1fe97f, type: 3}
   catagory1Grey: {fileID: 21300000, guid: 252527dde208a744abd09d516b606cbe, type: 3}
+  remove3InchesSheathingImage: {fileID: 21300000, guid: 719c7d51cd87e6b4783d0c7d0de043f4,
+    type: 3}
+  remove5InchesSheathingImage: {fileID: 21300000, guid: 8d5418bb135908647a2fb16e91c69fc5,
+    type: 3}
+  remove10InchesSheathingImage: {fileID: 21300000, guid: 1c514cc154b56234192481bdc3b3aa64,
+    type: 3}
+  tooLittleSecureCableImage: {fileID: 21300000, guid: 5ffb5eaaa782deb469a6193e8ba6e0d7,
+    type: 3}
+  justRightSecureCableImage: {fileID: 21300000, guid: dd7c21a0104a5b4439a50e96f79af915,
+    type: 3}
+  tooMuchSecureCableImage: {fileID: 21300000, guid: c22cf732d2125794888dc4b16e572aa1,
+    type: 3}
 --- !u!1 &5171153297160861286
 GameObject:
   m_ObjectHideFlags: 0

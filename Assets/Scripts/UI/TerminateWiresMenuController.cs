@@ -101,42 +101,37 @@ namespace VARLab.TradesElectrical
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
             {
                 PopulateCurrentLabelsMapping(button);
-                OnlyEnableOptionButtonLabel(button, TaskCountLabelName);
+                // Enable this line of code when the terminating options are available
+                // OnlyEnableOptionButtonLabel(button, TaskCountLabelName);
 
-                // PLACEHOLDER: Only terminating light box for this sprint
-                // PLEASE REMOVE IN THE FUTURE
-                if (button.name == "BtnLightBox")
+                // Placeholder: No termination option is available
+                OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
+                button.SetEnabled(false);
+                return;
+
+                // FUTURE PLACEHOLDER: Only terminating light box for the future as a POC
+                if (button.name != "BtnLightBox") return;
+
+                button.RegisterCallback<MouseDownEvent>((evt) =>
                 {
-                    button.RegisterCallback<MouseDownEvent>((evt) =>
-                    {
-                        button.style.backgroundColor = lightGrey;
-                        UIHelper.UpdateBorderColor(button, Color.white);
-                    }, TrickleDown.TrickleDown);
+                    button.style.backgroundColor = lightGrey;
+                    UIHelper.UpdateBorderColor(button, Color.white);
+                }, TrickleDown.TrickleDown);
 
-                    button.RegisterCallback<MouseOverEvent>((evt) =>
-                    {
-                        UIHelper.UpdateBorderColor(button, lightOrange);
-                    });
+                button.RegisterCallback<MouseOverEvent>((evt) => { UIHelper.UpdateBorderColor(button, lightOrange); });
 
-                    button.RegisterCallback<MouseOutEvent>((evt) =>
-                    {
-                        button.style.backgroundColor = darkGrey;
-                        UIHelper.UpdateBorderColor(button, Color.black);
-                    });
-
-                    button.clicked += () =>
-                    {
-                        currentTask = itemOptionToTaskMap[button.name];
-                        TerminateTaskSelected?.Invoke(currentTask);
-                        DisplayMenu(false);
-                    };
-                }
-                else
+                button.RegisterCallback<MouseOutEvent>((evt) =>
                 {
-                    // Placeholder
-                    OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
-                    button.SetEnabled(false);
-                }
+                    button.style.backgroundColor = darkGrey;
+                    UIHelper.UpdateBorderColor(button, Color.black);
+                });
+
+                button.clicked += () =>
+                {
+                    currentTask = itemOptionToTaskMap[button.name];
+                    TerminateTaskSelected?.Invoke(currentTask);
+                    DisplayMenu(false);
+                };
             });
         }
 
