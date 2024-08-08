@@ -12,11 +12,8 @@ namespace VARLab.TradesElectrical
 
         // UI Toolkit Elements to be queried
         private VisualElement rootContainer;
-        private VisualElement textBody;
 
         private const string ConfirmButtonName = "BtnConfirm";
-        private const string IconButtonName = "BtnCircle";
-        private const string GreenBoxName = "NotificationContainer";
 
         private void Start()
         {
@@ -33,7 +30,6 @@ namespace VARLab.TradesElectrical
             if (display)
             {
                 rootContainer.style.display = DisplayStyle.Flex;
-                textBody.style.display = DisplayStyle.Flex;
             }
             else
             {
@@ -44,27 +40,17 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            textBody = rootContainer.Q<VisualElement>("TextBody");
-            
+
             // Invoke the event to initialize the menu
             MenuInitialized?.Invoke(rootContainer);
 
             // Confirm button events
-            Button btnConfirm = textBody.Q<Button>(ConfirmButtonName);
+            Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
 
             btnConfirm.clicked += () =>
             {
                 // Invoke the ConfirmButtonPressed event
                 ConfirmButtonPressed?.Invoke();
-                DisplayMenu(false);
-            };
-
-            Button btnCircle = rootContainer.Q<Button>(IconButtonName);
-
-            btnCircle.clicked += () =>
-            {
-                // Invoke the IconButtonPressed event
-                IconButtonPressed?.Invoke();
                 DisplayMenu(false);
             };
         }
