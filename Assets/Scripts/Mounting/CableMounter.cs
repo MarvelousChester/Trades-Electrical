@@ -24,13 +24,12 @@ namespace VARLab.TradesElectrical
 
             if (mountable != null)
             {
-                SwapPreviewingMountable(mountable);
                 SetMountedCablesState(isMounted: false);
+                SwapPreviewingMountable(mountable);
                 previewingCableSelection?.Invoke(CurrentMountingTask);
-                return;
             }
         }
-        
+
         /// <summary>
         /// Invoked by <see cref="ConfirmSelectionMenuController.PreviewConfirmButtonPressed"/>
         /// </summary>
@@ -101,8 +100,8 @@ namespace VARLab.TradesElectrical
             mountingFinalized?.Invoke();
             SetMountedCablesState(isMounted: true);
         }
-        
-    #if UNITY_EDITOR
+
+#if UNITY_EDITOR
         /// <summary>
         /// Invoked by <see cref="TaskSkipper.PlaceCable"/>
         /// </summary>
@@ -113,6 +112,6 @@ namespace VARLab.TradesElectrical
             mountedCablesMap[CurrentMountingTask] = previewingMountable;
             previewingMountable.gameObject.SetActive(true);
         }
-    #endif
+#endif
     }
 }
