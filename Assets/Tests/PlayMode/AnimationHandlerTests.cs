@@ -1,17 +1,13 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using VARLab.TradesElectrical;
 
-public class AnimationTrigger
+public class AnimationHandlerTests
 {
     private GameObject mountable;
     private GameObject mountingAnimator;
@@ -20,22 +16,25 @@ public class AnimationTrigger
     private BoxMounter boxMounter;
     private GameObject fanBox;
     private GameObject mountLocation;
-    private string testScenePath;
-
+    private const string mountingAnimatorObjectName = "MountingAnimator";
+    private const string testScenePath = "Assets/Tests/PlayMode/TestScenes/AnimationTest.unity";
+    private const string fanBoxPrefabPath = "Assets/Prefab/Mounting/Boxes/Fan Box.prefab";
+    private const string mountLocationObjectName = "MountLocation";
+    
+    
     [UnitySetUp]
     [Category("BuildServer")] 
     public IEnumerator BeforeTest()
     {
-        testScenePath = "Assets/Tests/PlayMode/TestScenes/AnimationTest.unity";
         // Animator Object
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(testScenePath, new LoadSceneParameters(LoadSceneMode.Additive));
-        mountingAnimator = GameObject.Find("MountingAnimator");
+        mountingAnimator = GameObject.Find(mountingAnimatorObjectName);
         mountingAnimatorHandler = mountingAnimator.GetComponent<MountingAnimationHandler>();
         // Add Mountable Object
-        mountable = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefab/Equipment/Fan Box.prefab");
+        mountable = AssetDatabase.LoadAssetAtPath<GameObject>(fanBoxPrefabPath);
         fanBox = Object.Instantiate(mountable);
 
-        location = GameObject.Find("MountLocation").GetComponent<MountLocation>();
+        location = GameObject.Find(mountLocationObjectName).GetComponent<MountLocation>();
         
         location.MountedItem = fanBox.GetComponentInChildren<Mountable>();
         yield return null;
