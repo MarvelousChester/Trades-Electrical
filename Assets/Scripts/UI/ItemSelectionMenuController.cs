@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -11,37 +10,25 @@ namespace VARLab.TradesElectrical
 { 
     public class ItemSelectionMenuController : MonoBehaviour
     {
-        [SerializeField]
-        private Sprite backButtonBlack;
-        [SerializeField]
-        private Sprite backButtonWhite;
-
-        [SerializeField]
-        private Sprite closeButtonBlack;
-        [SerializeField]
-        private Sprite closeButtonWhite;
-
-        [SerializeField]
-        private Texture2D blockedCursorTexture;
-
-        [field: SerializeField]
-        public UnityEvent<MountableName> ItemSelected { get; private set; } = new();
+        [SerializeField] private Sprite backButtonBlack;
+        [SerializeField] private Sprite backButtonWhite;
+        [SerializeField] private Sprite closeButtonBlack;
+        [SerializeField] private Sprite closeButtonWhite;
+        [SerializeField] private Texture2D blockedCursorTexture;
         [SerializeField] private TaskHandler taskHandler;
-        [field: SerializeField]
-        public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
-        [SerializeField]
-        private UnityEvent menuOpened = new();
+        [SerializeField] private UnityEvent menuOpened = new();
+        [SerializeField] private UnityEvent menuClosed = new();
+        
+        [field: SerializeField] public UnityEvent<MountableName> ItemSelected { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         public UnityEvent MenuOpened { get => menuOpened; }
 
-        [SerializeField]
-        private UnityEvent menuClosed = new();
         public UnityEvent MenuClosed { get => menuClosed; }
 
         [FormerlySerializedAs("closeButtonPressed")]
         [SerializeField]
         private UnityEvent menuDiscarded = new();
         public UnityEvent MenuDiscarded { get => menuDiscarded; }
-
 
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
@@ -51,11 +38,9 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent<Dictionary<MountableName, string>> SetMountableButtonTextMap { get; private set; } = new();
 
         private Cursor blockedCursor;
-
         private VisualElement rootContainer;
         private VisualElement bodyMain;
-        private TemplateContainer currentSubMenu = null;
-
+        private TemplateContainer currentSubMenu;
         private VisualElement backButtonContainer;
 
         private readonly Color LightOrange = new(1.0f, 0.753f, 0.035f);
@@ -408,14 +393,7 @@ namespace VARLab.TradesElectrical
             }
             disableableItemOptionsDict.Clear();
         }
-        
-        public void EnableSelectedOption(Task task)
-        {
-            itemsSelectedDict[task].SetEnabled(true);
-            SetItemButtonCursor(itemsSelectedDict[task], new Cursor());
-        }
-        
-      
+
         private void DiscardMenu()
         {
             menuDiscarded?.Invoke();

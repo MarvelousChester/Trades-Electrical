@@ -7,8 +7,6 @@ using UnityEditor;
 using VARLab.TradesElectrical;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor.SceneManagement;
-using UnityEngine.SceneManagement;
 
 public class ItemSelectionMenuUITests
 {
@@ -299,27 +297,6 @@ public class ItemSelectionMenuUITests
         Assert.IsTrue(btn2.enabledSelf == false);
         Assert.IsTrue(btn3.enabledSelf == false);
         Assert.IsTrue(btn4.enabledSelf == false);
-        Assert.IsTrue(btn1.enabledSelf);
-    }
-
-
-    [UnityTest]
-    [Category("BuildServer")]
-    public IEnumerator EnableSelectedOption()
-    {
-        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
-        uiController.DisplayMenu(true);
-        Button btn1 = bodySubMenu.Q<Button>("BtnOctagonalBox");
-        var optionBtnClick = new NavigationSubmitEvent() { target = btn1 };
-        btn1.SendEvent(optionBtnClick);
-        uiController.DisableSelectedOption(disabledtask);
-        yield return null;
-        Assert.IsTrue(btn1.enabledSelf == false);
-
-        optionBtnClick = new NavigationSubmitEvent() { target = btn1 };
-        btn1.SendEvent(optionBtnClick);
-        uiController.EnableSelectedOption(disabledtask);
-        yield return null;
         Assert.IsTrue(btn1.enabledSelf);
     }
 

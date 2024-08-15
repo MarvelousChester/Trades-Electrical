@@ -1,9 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using Cinemachine;
+using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Assertions;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using VARLab.TradesElectrical;
@@ -21,6 +20,7 @@ public class TerminateWiresTest : MonoBehaviour
     private const string testScenePath = "Assets/Tests/PlayMode/TestScenes/TerminateTest.unity";
     
     [UnitySetUp]
+    [Category("BuildServer")]
     public IEnumerator BeforeTest()
     {
         yield return EditorSceneManager.LoadSceneAsyncInPlayMode(testScenePath, new LoadSceneParameters(LoadSceneMode.Single));
@@ -43,6 +43,7 @@ public class TerminateWiresTest : MonoBehaviour
     ///                  backend task set to expected task of TerminateLightBox
     ///                  camera is currently set to task camera
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator StartTerminateTask()
     {
         taskHandler.OnTerminateTaskSelected(lightBoxTask.TaskName);
@@ -57,6 +58,7 @@ public class TerminateWiresTest : MonoBehaviour
     
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator TerminateWire()
     {
         // Get Bond Wire For Test
@@ -92,6 +94,7 @@ public class TerminateWiresTest : MonoBehaviour
     }
     
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator EditTerminatedWire()
     {
         taskHandler.OnTerminateTaskSelected(lightBoxTask.TaskName);

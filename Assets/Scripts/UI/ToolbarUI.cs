@@ -121,7 +121,7 @@ namespace VARLab.TradesElectrical
         ///           <see cref="ConfirmSelectionMenuController.MenuClosed"/>
         ///           <see cref="ConfirmSelectionMenuController.PreviewRedoButtonPressed"/>
         ///           <see cref="SupplyCableSelectionMenuController.MenuOpened"/>
-        ///           <see cref="TaskHandler.previewingMountLocations"/>
+        ///           <see cref="TaskHandler.PreviewingMountLocations"/>
         /// </summary>
         public void SetTaskListBtnOn(bool status)
         {

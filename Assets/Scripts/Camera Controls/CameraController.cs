@@ -24,7 +24,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField, Header("Events")] public UnityEvent PreviewingMountable { get; private set; } = new();
 
         /// <summary>
-        /// Set by <see cref="TaskHandler.currentTaskUpdated"/>
+        /// Set by <see cref="TaskHandler.CurrentTaskUpdated"/>
         /// </summary>
         public Task CurrentTask { private get; set; } = Task.None;
 
@@ -69,7 +69,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="TaskHandler.previewingMountLocations"/>
+        /// Invoked by <see cref="TaskHandler.PreviewingMountLocations"/>
         /// </summary>
         public void OnPreviewMountLocations(MountingTask mountingTask)
         {

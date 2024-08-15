@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using ArchUnitNET.Domain.Extensions;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using Random = System.Random;
 
 namespace VARLab.TradesElectrical
@@ -14,7 +15,7 @@ namespace VARLab.TradesElectrical
             private set
             {
                 currentTask = value;
-                currentTaskUpdated?.Invoke(currentTask);
+                CurrentTaskUpdated?.Invoke(currentTask);
             }
         }
 
@@ -27,27 +28,70 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private ItemSelectionMenuController itemSelectionUI;
         [SerializeField] private SupplyCableSelectionMenuController supplyCableSelectionUI;
-        [Header("Events")] [SerializeField] private UnityEvent<Task> showEquipmentSelectionMenu = new();
-        [SerializeField] private UnityEvent<Task> showSupplyCableSelectionMenu = new();
-        [SerializeField] private UnityEvent<CableMountingTask> cableMountingTaskSelected = new();
-        [SerializeField] private UnityEvent<MountableName> previewCable = new();
-        [SerializeField] private UnityEvent<Task> taskCompleted = new();
-        [SerializeField] private UnityEvent<MountableName> mountableUpdated = new();
-        [SerializeField] private UnityEvent<BoxMountingTask, MountableName> swapMountable = new();
-        [SerializeField] private UnityEvent<MountableName> swapCable = new();
-        [SerializeField] private UnityEvent<BoxMountingTask> previewingMountLocations = new();
-        [SerializeField] private UnityEvent<Task, bool, bool> displaySelectionFeedback = new();
-        [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
-        [SerializeField] private UnityEvent allBoxMountingTasksCompleted = new();
-        [SerializeField] private UnityEvent allSupplyCableTasksCompleted = new();
-        [SerializeField] private UnityEvent<Task> updateUI = new();
-        [SerializeField] private UnityEvent<Task> updateNewDefaultItemSelectionTab = new();
-        [SerializeField] private UnityEvent<Task> updateNewDefaultCableSelectionTab = new();
-        [SerializeField] private UnityEvent<ToastMessageType> closeToastMessage = new();
-        [SerializeField] private UnityEvent<ToastMessageType> openToastMessage = new();
-        [SerializeField] private UnityEvent<ConfirmSelectionInfo> confirmInfoChanged = new();
-        [SerializeField] private UnityEvent boxMountingWorkflowCompleted = new();
-        [SerializeField] private UnityEvent<int> UpdateSupplyToBoxesCompleteNumberStatus = new();
+
+        [field: Header("Events")]
+
+        [field: FormerlySerializedAs("showEquipmentSelectionMenu")][field: SerializeField] 
+        public UnityEvent<Task> ShowEquipmentSelectionMenu { get; private set; } = new();
+
+        [field: FormerlySerializedAs("showSupplyCableSelectionMenu")][field: SerializeField]
+        public UnityEvent<Task> ShowSupplyCableSelectionMenu { get; private set; } = new();
+
+        [field: FormerlySerializedAs("cableMountingTaskSelected")][field: SerializeField]
+        public UnityEvent<CableMountingTask> CableMountingTaskSelected { get; private set; } = new();
+
+        [field: FormerlySerializedAs("previewCable")][field: SerializeField]
+        public UnityEvent<MountableName> PreviewCable { get; private set; } = new();
+
+        [field: FormerlySerializedAs("taskCompleted")][field: SerializeField]
+        public UnityEvent<Task> TaskCompleted { get; private set; } = new();
+
+        [field: FormerlySerializedAs("mountableUpdated")][field: SerializeField]
+        public UnityEvent<MountableName> MountableUpdated { get; private set; } = new();
+
+        [field: FormerlySerializedAs("swapMountable")][field: SerializeField]
+        public UnityEvent<BoxMountingTask, MountableName> SwapMountable { get; private set; } = new();
+
+        [field: FormerlySerializedAs("swapCable")][field: SerializeField]
+        public UnityEvent<MountableName> SwapCable { get; private set; } = new();
+
+        [field: FormerlySerializedAs("previewingMountLocations")][field: SerializeField]
+        public UnityEvent<BoxMountingTask> PreviewingMountLocations { get; private set; } = new();
+
+        [field: FormerlySerializedAs("displaySelectionFeedback")][field: SerializeField]
+        public UnityEvent<Task, bool, bool> DisplaySelectionFeedback { get; private set; } = new();
+
+        [field: FormerlySerializedAs("currentTaskUpdated")][field: SerializeField]
+        public UnityEvent<Task> CurrentTaskUpdated { get; private set; } = new();
+
+        [field: FormerlySerializedAs("allBoxMountingTasksCompleted")][field: SerializeField]
+        public UnityEvent AllBoxMountingTasksCompleted { get; private set; } = new();
+
+        [field: FormerlySerializedAs("allSupplyCableTasksCompleted")][field: SerializeField]
+        public UnityEvent AllSupplyCableTasksCompleted { get; private set; } = new();
+
+        [field: FormerlySerializedAs("updateUI")][field: SerializeField]
+        public UnityEvent<Task> UpdateUI { get; private set; } = new();
+
+        [field: FormerlySerializedAs("updateNewDefaultItemSelectionTab")][field: SerializeField]
+        public UnityEvent<Task> UpdateNewDefaultItemSelectionTab { get; private set; } = new();
+
+        [field: FormerlySerializedAs("updateNewDefaultCableSelectionTab")][field: SerializeField]
+        public UnityEvent<Task> UpdateNewDefaultCableSelectionTab { get; private set; } = new();
+
+        [field: FormerlySerializedAs("closeToastMessage")][field: SerializeField]
+        public UnityEvent<ToastMessageType> CloseToastMessage { get; private set; } = new();
+
+        [field: FormerlySerializedAs("openToastMessage")][field: SerializeField]
+        public UnityEvent<ToastMessageType> OpenToastMessage { get; private set; } = new();
+
+        [field: FormerlySerializedAs("confirmInfoChanged")][field: SerializeField]
+        public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
+
+        [field: FormerlySerializedAs("boxMountingWorkflowCompleted")][field: SerializeField]
+        public UnityEvent BoxMountingWorkflowCompleted { get; private set; } = new();
+
+        [field: SerializeField] public UnityEvent<int> MountedCableCountUpdated { get; private set; } = new();
 
         private Task currentTask = Task.None;
         private readonly Dictionary<Task, BoxMountingTask> boxMountingTaskMap = new();
@@ -61,7 +105,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
         private ToastMessageType currentToastMessageType;
         private const int TotalMountingTasks = 4;
-        private int TotalSupplyCableTasksCompletedNum = 0;
+        private int totalSupplyCableTasksCompletedNum = 0;
 
 
         private void Awake()
@@ -86,21 +130,6 @@ namespace VARLab.TradesElectrical
             }
 
             FillListWithDisabableMountTaskOptions();
-        }
-
-        private void FillListWithDisabableMountTaskOptions()
-        {
-            foreach (BoxMountingTask mountTask in boxMountingTaskMap.Values)
-            {
-                List<MountableName> taskDisablableOptions = new();
-                foreach (var mountOption in mountTask.MountableOptions)
-                {
-                    taskDisablableOptions.Add(mountOption);
-                }
-
-                taskDisablableOptions.Remove(mountTask.CorrectMountable);
-                disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
-            }
         }
 
         /// <summary>
@@ -157,7 +186,6 @@ namespace VARLab.TradesElectrical
             if (completedBoxMountingTasks.Contains(CurrentTask) || completedCableMountingTasks.Contains(CurrentTask))
             {
                 Debug.Log($"Task: {CurrentTask} already completed. Only editing is allowed.");
-                return;
             }
         }
 
@@ -167,23 +195,23 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnMountableSelected(MountableName selectedMountable)
         {
-            mountableUpdated?.Invoke(selectedMountable);
+            MountableUpdated?.Invoke(selectedMountable);
             bool notFirstTime = completedBoxMountingTasks.Contains(currentTask);
             if (boxMountingTaskMap.TryGetValue(CurrentTask, out BoxMountingTask boxMountingTask))
             {
                 if (isEditingInProgress || boxMountingTask.statusOfTask == MountableTaskStatus.ReplaceBoxOnly)
                 {
-                    swapMountable?.Invoke(boxMountingTask, selectedMountable);
+                    SwapMountable?.Invoke(boxMountingTask, selectedMountable);
                     return;
                 }
 
                 if (notFirstTime && boxMountingTask.statusOfTask == MountableTaskStatus.SetBoxAndLocation)
                 {
-                    swapMountable?.Invoke(boxMountingTask, MountableName.None);
+                    SwapMountable?.Invoke(boxMountingTask, MountableName.None);
                 }
                 else if (boxMountingTask.statusOfTask == MountableTaskStatus.ChangeLocation)
                 {
-                    swapMountable?.Invoke(boxMountingTask, MountableName.None);
+                    SwapMountable?.Invoke(boxMountingTask, MountableName.None);
                 }
 
                 PreviewMountLocations(selectedMountable);
@@ -192,12 +220,12 @@ namespace VARLab.TradesElectrical
             {
                 if (isEditingInProgress)
                 {
-                    swapCable?.Invoke(selectedMountable);
+                    SwapCable?.Invoke(selectedMountable);
                     return;
                 }
 
-                cableMountingTaskSelected?.Invoke(cableMountingTask);
-                previewCable?.Invoke(selectedMountable);
+                CableMountingTaskSelected?.Invoke(cableMountingTask);
+                PreviewCable?.Invoke(selectedMountable);
             }
         }
 
@@ -233,17 +261,17 @@ namespace VARLab.TradesElectrical
             Task newDefaultUITaskTab = DetermineWhichTask(CurrentTask,
                 completedBoxMountingTasks,
                 itemSelectionUI.MountableUITabOrderLeftToRightList);
-            updateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
+            UpdateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
             taskSelectionUI.UpdateMountingCompleteTasksNum(completedBoxMountingTasks.Count);
 
-            taskCompleted?.Invoke(CurrentTask);
+            TaskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
             isEditingInProgress = false;
 
             // Verify if all mounting tasks have been completed
             if (HasAllBoxMountingTasksCompleted())
             {
-                allBoxMountingTasksCompleted?.Invoke();
+                AllBoxMountingTasksCompleted?.Invoke();
             }
         }
 
@@ -266,24 +294,21 @@ namespace VARLab.TradesElectrical
             Task newDefaultUITaskTab = DetermineWhichTask(CurrentTask,
                 completedCableMountingTasks,
                 supplyCableSelectionUI.MountableUITabOrderLeftToRightList);
-            updateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
+            UpdateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
 
-            taskCompleted?.Invoke(CurrentTask);
+            TaskCompleted?.Invoke(CurrentTask);
             CurrentTask = Task.None;
             isEditingInProgress = false;
 
-            UpdateSupplyToBoxesCompleteNumberStatus?.Invoke(completedCableMountingTasks.Count);
-            TotalSupplyCableTasksCompletedNum = completedCableMountingTasks.Count;
-            taskSelectionUI.UpdateSupplyCableCompletedTasksNum(TotalSupplyCableTasksCompletedNum);
+            MountedCableCountUpdated?.Invoke(completedCableMountingTasks.Count);
+            totalSupplyCableTasksCompletedNum = completedCableMountingTasks.Count;
+            taskSelectionUI.UpdateSupplyCableCompletedTasksNum(totalSupplyCableTasksCompletedNum);
 
             if (HasAllSupplyCableTasksCompleted())
             {
-                allSupplyCableTasksCompleted?.Invoke();
+                AllSupplyCableTasksCompleted?.Invoke();
             }
         }
-
-
-        private int supplyCableMountingCompletedNum;
 
         /// <summary>
         /// Invoked by <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
@@ -296,14 +321,14 @@ namespace VARLab.TradesElectrical
         public void OnMountableMove(BoxMountingTask task)
         {
             isEditingInProgress = true;
-            mountableUpdated?.Invoke(task.SelectedMountable.Name);
+            MountableUpdated?.Invoke(task.SelectedMountable.Name);
 
             // Given that the learner is able to move a Mounted Box through the Scene,
             // we need to keep the information in the ConfirmSelectionMenu synced
             string friendlyMountableName = mountableButtonTextMap[task.SelectedMountable.Name];
             ConfirmSelectionInfo cfi =
                 ItemSelectionMenuController.GetConfirmSelectionInfo(friendlyMountableName, task.TaskName);
-            confirmInfoChanged?.Invoke(cfi);
+            ConfirmInfoChanged?.Invoke(cfi);
 
             CurrentTask = task.TaskName;
             task.SelectedLocation = null;
@@ -316,7 +341,7 @@ namespace VARLab.TradesElectrical
         {
             isEditingInProgress = true;
             CurrentTask = task.TaskName;
-            showEquipmentSelectionMenu?.Invoke(CurrentTask);
+            ShowEquipmentSelectionMenu?.Invoke(CurrentTask);
         }
 
         /// <summary>
@@ -327,8 +352,27 @@ namespace VARLab.TradesElectrical
         {
             isEditingInProgress = true;
             CurrentTask = task.TaskName;
-            cableMountingTaskSelected?.Invoke(task);
-            showSupplyCableSelectionMenu?.Invoke(CurrentTask);
+            CableMountingTaskSelected?.Invoke(task);
+            ShowSupplyCableSelectionMenu?.Invoke(CurrentTask);
+        }
+
+        private void LimitBoxOptions(Task task, MountableName currentSelected)
+        {
+            bool mountableChanged = !disabledTaskOption[task].Contains(currentSelected);
+
+            if (mountableChanged || disabledTaskOption[task].IsNullOrEmpty())
+            {
+                DisableCurrentSelectedTaskOption(task, currentSelected);
+                int maxDisabableNum = disableableItemOptionsDict[task].Count;
+                if (maxDisabableNum == 0)
+                {
+                    return;
+                }
+
+                int randomNumber = new Random().Next(0, maxDisabableNum);
+                MountableName randomMountToDisable = disableableItemOptionsDict[task][randomNumber];
+                DisableTaskOption(task, randomMountToDisable);
+            }
         }
 
         /// <summary>
@@ -387,9 +431,9 @@ namespace VARLab.TradesElectrical
                 }
             }
 
-            previewingMountLocations?.Invoke(mountingTask);
+            PreviewingMountLocations?.Invoke(mountingTask);
             currentToastMessageType = ToastMessageType.Info;
-            openToastMessage?.Invoke(currentToastMessageType);
+            OpenToastMessage?.Invoke(currentToastMessageType);
         }
 
         /// <summary>
@@ -405,23 +449,19 @@ namespace VARLab.TradesElectrical
         {
             return completedCableMountingTasks.Count == cableMountingTaskMap.Count;
         }
-
-        public void LimitBoxOptions(Task task, MountableName currentSelected)
+        
+        private void FillListWithDisabableMountTaskOptions()
         {
-            bool mountableChanged = !disabledTaskOption[task].Contains(currentSelected);
-
-            if (mountableChanged || disabledTaskOption[task].IsNullOrEmpty())
+            foreach (BoxMountingTask mountTask in boxMountingTaskMap.Values)
             {
-                DisableCurrentSelectedTaskOption(task, currentSelected);
-                int maxDisabableNum = disableableItemOptionsDict[task].Count;
-                if (maxDisabableNum == 0)
+                List<MountableName> taskDisablableOptions = new();
+                foreach (var mountOption in mountTask.MountableOptions)
                 {
-                    return;
+                    taskDisablableOptions.Add(mountOption);
                 }
 
-                int randomNumber = new Random().Next(0, maxDisabableNum);
-                MountableName randomMountToDisable = disableableItemOptionsDict[task][randomNumber];
-                DisableTaskOption(task, randomMountToDisable);
+                taskDisablableOptions.Remove(mountTask.CorrectMountable);
+                disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
             }
         }
 
@@ -447,7 +487,7 @@ namespace VARLab.TradesElectrical
                 BoxMountingTask mountingTask = kvp.Value;
                 bool isCorrectLocation = mountingTask.SelectedLocation == mountingTask.CorrectLocation;
                 bool isCorrectMountable = mountingTask.SelectedMountable.Name == mountingTask.CorrectMountable;
-                displaySelectionFeedback?.Invoke(kvp.Key, isCorrectMountable, isCorrectLocation);
+                DisplaySelectionFeedback?.Invoke(kvp.Key, isCorrectMountable, isCorrectLocation);
                 if (isCorrectLocation && isCorrectMountable)
                 {
                     tasksCorrect += 1;
@@ -457,7 +497,7 @@ namespace VARLab.TradesElectrical
             if (tasksCorrect == TotalMountingTasks)
             {
                 SetupCableTask();
-                boxMountingWorkflowCompleted?.Invoke();
+                BoxMountingWorkflowCompleted?.Invoke();
             }
             else
             {
@@ -479,16 +519,16 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.SetSupplyCableBtnEnabled(true);
         }
 
-        private Task DetermineWhichTask(Task TaskToDefault, HashSet<Task> completedTasks,
+        private Task DetermineWhichTask(Task taskToDefault, HashSet<Task> completedTasks,
             List<Task> mountableUITabOrderLeftToRightList)
         {
             Task defaultScreen = Task.None;
 
-            if (completedTasks.Contains(TaskToDefault))
+            if (completedTasks.Contains(taskToDefault))
             {
                 foreach (var task in mountableUITabOrderLeftToRightList)
                 {
-                    if (!completedTasks.Contains(task) && task != Task.None && task != TaskToDefault)
+                    if (!completedTasks.Contains(task) && task != Task.None && task != taskToDefault)
                     {
                         defaultScreen = task;
                         break;
@@ -499,6 +539,7 @@ namespace VARLab.TradesElectrical
             return defaultScreen;
         }
 
+        // TODO: This should be in the ToastMessageUI class
         //coroutine for a timed toast message
         //IEnumerator CloseMessageAfterSeconds(int seconds)
         //{

@@ -112,7 +112,7 @@ namespace VARLab.TradesElectrical
         /// A method to change the information of the menu and its state (installing/previewing)
         /// 
         /// Invoked by:
-        /// <see cref="TaskHandler.confirmInfoChanged"/>
+        /// <see cref="TaskHandler.ConfirmInfoChanged"/>
         /// <see cref="SupplyCableSelectionMenuController.ConfirmInfoChanged"/>
         /// <see cref="ItemSelectionMenuController.ConfirmInfoChanged"/>
         /// </summary>

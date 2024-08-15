@@ -1875,49 +1875,7 @@ MonoBehaviour:
   closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
   blockedCursorTexture: {fileID: 2800000, guid: a856cb83983e1974788fa6af159c2681,
     type: 3}
-  <ItemSelected>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: OnMountableSelected
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   taskHandler: {fileID: 8710167803637243707}
-  <MenuInitialized>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: OnMenuInitialize
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   menuOpened:
     m_PersistentCalls:
       m_Calls:
@@ -1959,6 +1917,48 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  <ItemSelected>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ResetSelectedButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <MenuInitialized>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4064380466818369359}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
+        m_MethodName: OnMenuInitialize
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
   menuDiscarded:
     m_PersistentCalls:
@@ -4453,7 +4453,7 @@ MonoBehaviour:
   taskSelectionUI: {fileID: 4248921790035688669}
   itemSelectionUI: {fileID: 6568166179299571392}
   supplyCableSelectionUI: {fileID: 7789893344408109388}
-  showEquipmentSelectionMenu:
+  <ShowEquipmentSelectionMenu>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6568166179299571392}
@@ -4469,7 +4469,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  showSupplyCableSelectionMenu:
+  <ShowSupplyCableSelectionMenu>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7789893344408109388}
@@ -4485,7 +4485,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  cableMountingTaskSelected:
+  <CableMountingTaskSelected>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7852304801406507619}
@@ -4500,7 +4500,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  previewCable:
+  <PreviewCable>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7852304801406507619}
@@ -4551,7 +4551,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  taskCompleted:
+  <TaskCompleted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4492838507239124483}
@@ -4566,7 +4566,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  mountableUpdated:
+  <MountableUpdated>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5146219402385849464}
@@ -4581,7 +4581,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  swapMountable:
+  <SwapMountable>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5146219402385849464}
@@ -4596,7 +4596,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  swapCable:
+  <SwapCable>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7852304801406507619}
@@ -4611,7 +4611,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  previewingMountLocations:
+  <PreviewingMountLocations>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4492838507239124483}
@@ -4686,7 +4686,7 @@ MonoBehaviour:
           m_StringArgument: Select one location to preview
           m_BoolArgument: 1
         m_CallState: 2
-  displaySelectionFeedback:
+  <DisplaySelectionFeedback>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5595143557808674245}
@@ -4702,7 +4702,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  currentTaskUpdated:
+  <CurrentTaskUpdated>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4492838507239124483}
@@ -4717,7 +4717,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  allBoxMountingTasksCompleted:
+  <AllBoxMountingTasksCompleted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
@@ -4733,7 +4733,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  allSupplyCableTasksCompleted:
+  <AllSupplyCableTasksCompleted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6498591267463313089}
@@ -4749,7 +4749,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  updateUI:
+  <UpdateUI>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6568166179299571392}
@@ -4765,7 +4765,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  updateNewDefaultItemSelectionTab:
+  <UpdateNewDefaultItemSelectionTab>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6568166179299571392}
@@ -4781,7 +4781,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  updateNewDefaultCableSelectionTab:
+  <UpdateNewDefaultCableSelectionTab>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7789893344408109388}
@@ -4797,7 +4797,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  closeToastMessage:
+  <CloseToastMessage>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
@@ -4812,7 +4812,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  openToastMessage:
+  <OpenToastMessage>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
@@ -4851,7 +4851,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  confirmInfoChanged:
+  <ConfirmInfoChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8396014305516568487}
@@ -4867,7 +4867,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  boxMountingWorkflowCompleted:
+  <BoxMountingWorkflowCompleted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6923646004838138384}
@@ -4894,7 +4894,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  UpdateSupplyToBoxesCompleteNumberStatus:
+  <MountedCableCountUpdated>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6498591267463313089}

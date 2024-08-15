@@ -14,7 +14,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
 
         /// <summary>
-        /// Set by <see cref="TaskHandler.mountableUpdated"/>
+        /// Set by <see cref="TaskHandler.MountableUpdated"/>
         /// </summary>
         public MountableName CurrentMountable { private get; set; } = MountableName.None;
 
@@ -105,7 +105,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked by <see cref="TaskHandler.swapMountable"/>
+        /// Invoked by <see cref="TaskHandler.SwapMountable"/>
         /// </summary>
         /// <param name="task">Currently editing task</param>
         /// <param name="newMountable">Mountable type that will replace the old mountable</param>
