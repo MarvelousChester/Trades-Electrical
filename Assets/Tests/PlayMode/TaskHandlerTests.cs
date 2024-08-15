@@ -24,7 +24,7 @@ public class TaskHandlerTests
     MountableName boxOptionsIncorrect;
 
     [UnitySetUp]
-    public IEnumerator Setup()
+    public IEnumerator BeforeTest()
     {
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");

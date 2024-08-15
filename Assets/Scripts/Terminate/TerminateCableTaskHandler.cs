@@ -1,115 +1,119 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using VARLab.TradesElectrical;
 
-
-public class TerminateCableTaskHandler : MonoBehaviour
+namespace VARLab.TradesElectrical
 {
-    public Task CurrentTask
+    public class TerminateCableTaskHandler : MonoBehaviour
     {
-        get => currentTask;
-        private set
+        public Task CurrentTask
         {
-            currentTask = value;
-            currentTaskUpdated?.Invoke(currentTask);
+            get => currentTask;
+            private set
+            {
+                currentTask = value;
+                currentTaskUpdated?.Invoke(currentTask);
+            }
         }
-    }
 
 
-    public bool IsDoingSubTask { get; private set; }= false ;
-    
-    [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
-    [SerializeField] private UnityEvent<TerminateCableTask> ViewTerminateBoxCamera = new();
-    
-    private Dictionary<Task, TerminateCableTask> terminateCableTaskMap { get; set; }= new();
-    private Task currentTask = Task.None;
-    
-    private void Awake()
-    {
-        TerminateCableTask[] terminateCableTasks =
-            FindObjectsByType<TerminateCableTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        public bool IsDoingSubTask { get; private set; } = false;
 
-        foreach (TerminateCableTask task in terminateCableTasks)
+        [SerializeField] private UnityEvent<Task> currentTaskUpdated = new();
+        [SerializeField] private UnityEvent<TerminateCableTask> ViewTerminateBoxCamera = new();
+
+        // TODO Set as private set but public get
+        private Dictionary<Task, TerminateCableTask> terminateCableTaskMap { get; set; } = new();
+        private Task currentTask = Task.None;
+
+        private void Awake()
         {
-            terminateCableTaskMap.Add(task.TaskName, task);
-            Debug.Log(task.TaskName);
-        }
-    }
+            TerminateCableTask[] terminateCableTasks =
+                FindObjectsByType<TerminateCableTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
 
-    private void CableTerminated()
-    {
-        if (CurrentTask == Task.None)
+            foreach (TerminateCableTask task in terminateCableTasks)
+            {
+                terminateCableTaskMap.Add(task.TaskName, task);
+                Debug.Log(task.TaskName);
+            }
+        }
+
+        private void CableTerminated()
         {
-            Debug.LogError("Trying to Terminate without a task!");
-            return;
-        }
-        IsDoingSubTask = false;
-    }
-    
-    public void OnTerminateTaskSelected(Task task)
-    {
-        CurrentTask = task;
-        ViewTerminateBoxCamera?.Invoke(terminateCableTaskMap[currentTask]);
-        SetEnabledTaskWires(task, true);
-    }
+            if (CurrentTask == Task.None)
+            {
+                Debug.LogError("Trying to Terminate without a task!");
+                return;
+            }
 
-    private void SetEnabledTaskWires(Task task, bool isEnable)
-    {
-        foreach (WireSubTask wire in terminateCableTaskMap[task].Wires)
+            IsDoingSubTask = false;
+        }
+
+        public void OnTerminateTaskSelected(Task task)
         {
-            wire.gameObject.SetActive(isEnable);
+            CurrentTask = task;
+            ViewTerminateBoxCamera?.Invoke(terminateCableTaskMap[currentTask]);
+            SetEnabledTaskWires(task, true);
         }
-    }
 
-    /// <summary>
-    /// Invoked from <see cref="TerminationInteraction.Update"/>
-    /// </summary>
-    public void WireSelected(WireSubTask wire)
-    {
-        IsDoingSubTask = true;
-        terminateCableTaskMap[currentTask].SelectedWire = wire;
-        terminateCableTaskMap[currentTask].Status = TerminateTaskStatus.Editing;
-        terminateCableTaskMap[currentTask].EnableCurrnetWiresTerminateCableOptions(true);
-    }
+        private void SetEnabledTaskWires(Task task, bool isEnable)
+        {
+            // TODO Disable Colidiers instead of gameobject itself
+            foreach (WireSubTask wire in terminateCableTaskMap[task].Wires)
+            {
+                wire.gameObject.SetActive(isEnable);
+            }
+        }
 
-    public void ReplaceWire(WireSubTask wire)
-    {
-        IsDoingSubTask = true;
-        terminateCableTaskMap[currentTask].RemoveFinalizedWire(wire.Type);
-        terminateCableTaskMap[currentTask].OrbSelected = null;
-        terminateCableTaskMap[currentTask].EnableCurrnetWiresTerminateCableOptions(true);
-    }
-    
-    /// <summary>
-    /// Invoked from <see cref="TerminationInteraction.Update"/>
-    /// </summary>
-    public void OrbSelected(TerminateCableLocation location)
-    {
-        SetUpTerminateCableTaskDataForPlacement(location);
-        PlaceCableInLocationOption(location);
-    }
+        /// <summary>
+        /// Invoked from <see cref="TerminationInteraction.Update"/>
+        /// </summary>
+        public void WireSelected(WireSubTask wire)
+        {
+            IsDoingSubTask = true;
+            terminateCableTaskMap[currentTask].SelectedWire = wire;
+            terminateCableTaskMap[currentTask].Status = TerminateTaskStatus.Editing;
+            terminateCableTaskMap[currentTask].EnableCurrnetWiresTerminateCableOptions(true);
+        }
 
-    private void SetUpTerminateCableTaskDataForPlacement(TerminateCableLocation location)
-    {
-        WireSubTask selectedWire = terminateCableTaskMap[currentTask].SelectedWire;
-        terminateCableTaskMap[currentTask].OrbSelected = location;
-        terminateCableTaskMap[currentTask].SelectedWire.WireAnchoredTo = location.wirePositionToMountWireOn;
-        
-        location.wirePositionToMountWireOn.AnchoredWired = selectedWire;
-        location.wirePositionToMountWireOn.AnchoredWired.Status = TerminateTaskStatus.Editing;
-        
-        terminateCableTaskMap[currentTask].WireBeingPlaced = selectedWire;
-        terminateCableTaskMap[currentTask].WireBeingPlaced.Type = selectedWire.Type;
-    }
+        public void ReplaceWire(WireSubTask wire)
+        {
+            IsDoingSubTask = true;
+            terminateCableTaskMap[currentTask].RemoveFinalizedWire(wire.Type);
+            terminateCableTaskMap[currentTask].OrbSelected = null;
+            terminateCableTaskMap[currentTask].EnableCurrnetWiresTerminateCableOptions(true);
+        }
 
-    private void PlaceCableInLocationOption(TerminateCableLocation location)
-    {
-        terminateCableTaskMap[currentTask].EnableCurrnetWiresTerminateCableOptions(false);
-        terminateCableTaskMap[currentTask].EnableTerminateFinalOption(location);
-        terminateCableTaskMap[currentTask].SelectedWire.gameObject.SetActive(false);
-        CableTerminated();
+        /// <summary>
+        /// Invoked from <see cref="TerminationInteraction.Update"/>
+        /// </summary>
+        public void OrbSelected(TerminateCableLocation location)
+        {
+            SetUpTerminateCableTaskDataForPlacement(location);
+            PlaceCableInLocationOption(location);
+        }
+
+        private void SetUpTerminateCableTaskDataForPlacement(TerminateCableLocation location)
+        {
+            WireSubTask selectedWire = terminateCableTaskMap[currentTask].SelectedWire;
+            terminateCableTaskMap[currentTask].OrbSelected = location;
+            terminateCableTaskMap[currentTask].SelectedWire.WireAnchoredTo = location.wirePositionToMountWireOn;
+
+            location.wirePositionToMountWireOn.AnchoredWired = selectedWire;
+            location.wirePositionToMountWireOn.AnchoredWired.Status = TerminateTaskStatus.Editing;
+
+            terminateCableTaskMap[currentTask].WireBeingPlaced = selectedWire;
+            terminateCableTaskMap[currentTask].WireBeingPlaced.Type = selectedWire.Type;
+        }
+
+        private void PlaceCableInLocationOption(TerminateCableLocation location)
+        {
+            terminateCableTaskMap[currentTask].EnableCurrnetWiresTerminateCableOptions(false);
+            terminateCableTaskMap[currentTask].EnableTerminateFinalOption(location);
+            terminateCableTaskMap[currentTask].SelectedWire.gameObject.SetActive(false);
+            CableTerminated();
+        }
+
+
     }
-    
-    
 }
