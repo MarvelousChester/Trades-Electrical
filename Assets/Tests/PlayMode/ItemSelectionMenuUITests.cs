@@ -7,6 +7,8 @@ using UnityEditor;
 using VARLab.TradesElectrical;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 
 public class ItemSelectionMenuUITests
 {
@@ -23,6 +25,7 @@ public class ItemSelectionMenuUITests
     private Task selectedTask = Task.None;
     private Task defaultTabOpenedOn;
     private MountableName selectedItem = MountableName.None;
+    private Task disabledtask = Task.MountFanBox;
 
     private const string BackButtonName = "BtnBack";
     private const string CloseButtonName = "BtnClose";
@@ -229,6 +232,121 @@ public class ItemSelectionMenuUITests
         Assert.AreEqual(selectedItem, MountableName.TwoGangBox);
     }
 
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator DisableAllTaskOptions()
+    {
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        
+        uiController.DisplayMenu(true);
+        uiController.DisableAllTaskOptions(disabledtask);
+        yield return null;
+        Button btn1 = bodySubMenu.Q<Button>("BtnOctagonalBox");
+        Button btn2 = bodySubMenu.Q<Button>("BtnSquareBox");
+        Button btn3 = bodySubMenu.Q<Button>("BtnFanBox");
+        Button btn4 = bodySubMenu.Q<Button>("BtnOctagonalBracketBox");
+
+        Assert.IsTrue(btn1.enabledSelf == false);
+        Assert.IsTrue(btn2.enabledSelf == false);
+        Assert.IsTrue(btn3.enabledSelf == false);
+        Assert.IsTrue(btn4.enabledSelf == false);
+
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator DisableSelectedOption()
+    {
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        uiController.DisplayMenu(true);
+        Button btn1 = bodySubMenu.Q<Button>("BtnOctagonalBox");
+        var optionBtnClick = new NavigationSubmitEvent() { target = btn1 };
+        btn1.SendEvent(optionBtnClick);
+        uiController.DisableSelectedOption(disabledtask);
+        yield return null;
+        Assert.IsTrue(btn1.enabledSelf == false);
+    }
+
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator DisableTaskOption()
+    {
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        uiController.DisplayMenu(true);
+        Button btn1 = bodySubMenu.Q<Button>("BtnOctagonalBox");
+        uiController.DisableTaskOption(disabledtask,MountableName.OctagonalBox);
+        yield return null;
+
+        Assert.IsTrue(btn1.enabledSelf == false);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator EnableOnlySelectedOption()
+    {
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        uiController.DisplayMenu(true);
+        Button btn1 = bodySubMenu.Q<Button>("BtnOctagonalBox");
+        var optionBtnClick = new NavigationSubmitEvent() { target = btn1 };
+        btn1.SendEvent(optionBtnClick);
+        uiController.EnableOnlySelectedOption(disabledtask);
+        yield return null;
+        Button btn2 = bodySubMenu.Q<Button>("BtnSquareBox");
+        Button btn3 = bodySubMenu.Q<Button>("BtnFanBox");
+        Button btn4 = bodySubMenu.Q<Button>("BtnOctagonalBracketBox");
+
+        Assert.IsTrue(btn2.enabledSelf == false);
+        Assert.IsTrue(btn3.enabledSelf == false);
+        Assert.IsTrue(btn4.enabledSelf == false);
+        Assert.IsTrue(btn1.enabledSelf);
+    }
+
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator EnableSelectedOption()
+    {
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        uiController.DisplayMenu(true);
+        Button btn1 = bodySubMenu.Q<Button>("BtnOctagonalBox");
+        var optionBtnClick = new NavigationSubmitEvent() { target = btn1 };
+        btn1.SendEvent(optionBtnClick);
+        uiController.DisableSelectedOption(disabledtask);
+        yield return null;
+        Assert.IsTrue(btn1.enabledSelf == false);
+
+        optionBtnClick = new NavigationSubmitEvent() { target = btn1 };
+        btn1.SendEvent(optionBtnClick);
+        uiController.EnableSelectedOption(disabledtask);
+        yield return null;
+        Assert.IsTrue(btn1.enabledSelf);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator EnableMenuWithEmptyTask()
+    {
+        Task emptyTask = Task.None;
+        uiController.DisplayMenu(emptyTask);
+        yield return null;
+
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
+        Assert.IsTrue(bodySubMenu.style.display == DisplayStyle.None);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator SetNewDefaultTab()
+    {
+        var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
+        Task newTask = Task.MountGangBox;
+        uiController.SetNewDefaultTaskTab(newTask);
+        uiController.DisplayMenu(true);
+        yield return null;
+
+        Assert.IsTrue(bodySubMenu.style.display == DisplayStyle.Flex);
+    }
     private IEnumerator OpenSubMenu()
     {
         uiController.DisplayMenu(true);

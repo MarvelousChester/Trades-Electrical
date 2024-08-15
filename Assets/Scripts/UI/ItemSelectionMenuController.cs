@@ -415,17 +415,7 @@ namespace VARLab.TradesElectrical
             SetItemButtonCursor(itemsSelectedDict[task], new Cursor());
         }
         
-        private void PopulateListWithTabOrderLeftToRight()
-        {
-            int UNDERLINE_ELEMENT = 1;
-            foreach (var element in bodyMain.Q<VisualElement>("Tabs").Children().Skip(UNDERLINE_ELEMENT))
-            {
-                string elementName = "Mount" + element.name.Substring(0, element.name.Length - 3);
-                Enum.TryParse(elementName, out Task type);
-                MountableUITabOrderLeftToRightList.Add(type);
-            }
-        }
-
+      
         private void DiscardMenu()
         {
             menuDiscarded?.Invoke();
@@ -572,23 +562,6 @@ namespace VARLab.TradesElectrical
                 string btnName = task.ToString().Replace("Mount", "Btn");
                 tabOptionsDict.Add(btnName, task);
             }
-        }
-        
-        private void HandleItemSelectedUIForBlock(Button itemBtn)
-        {
-            // Disable the item selected
-            itemBtn.SetEnabled(false);
-
-            // Set the cursor to blocked
-            SetItemButtonCursor(itemBtn, blockedCursor);
-
-            // Enable the previous item for this task and reset its cursor
-            if (itemsSelectedDict.ContainsKey(currentTask))
-            {
-                itemsSelectedDict[currentTask].SetEnabled(true);
-                SetItemButtonCursor(itemsSelectedDict[currentTask], new Cursor());
-            }
-            itemsSelectedDict[currentTask] = itemBtn;
         }
 
         private void SetItemButtonCursor(Button itemBtn, Cursor cursor)
