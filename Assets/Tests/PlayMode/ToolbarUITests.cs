@@ -111,6 +111,7 @@ public class ToolbarUITests
         var btnTaskListClick = new NavigationSubmitEvent() { target = btnTaskList };
 
         Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        btnInspectionResults.SetEnabled(true);
         var btnInspectionResultsClick = new NavigationSubmitEvent() { target = btnInspectionResults };
 
         Button btnHelp = toolbar.Q<Button>("BtnHelp");
@@ -145,4 +146,119 @@ public class ToolbarUITests
         yield return null;
         Assert.IsTrue(isSettingsBtnPressedEventInvoked);
     }
+
+    [UnityTest]
+    public IEnumerator FocusOnTaskListBtnTest()
+    {
+        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        uiController.FocusOnTaskListBtn();
+
+        yield return null;
+        Assert.IsTrue(btnTaskList.enabledSelf);
+        Assert.IsFalse(btnInspectionResults.enabledSelf);
+        Assert.IsFalse(btnProjectSpecs.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator FocusOnProjectSpecsTest()
+    {
+        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        uiController.FocusOnProjectSpecs();
+
+        yield return null;
+        Assert.IsFalse(btnTaskList.enabledSelf);
+        Assert.IsTrue(btnProjectSpecs.enabledSelf);
+        Assert.IsFalse(btnInspectionResults.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator FocusOnInspectionResultsTest()
+    {
+        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        uiController.FocusInspectionResults();
+
+        yield return null;
+        Assert.IsFalse(btnTaskList.enabledSelf);
+        Assert.IsFalse(btnProjectSpecs.enabledSelf);
+        Assert.IsTrue(btnInspectionResults.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator ResetFocusTest()
+    {
+        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        uiController.ResetFocus();
+
+        yield return null;
+        Assert.IsTrue(btnTaskList.enabledSelf);
+        Assert.IsTrue(btnProjectSpecs.enabledSelf);
+        Assert.IsFalse(btnInspectionResults.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator SetTaskListBtnOnTest()
+    {
+        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+
+        yield return null;
+        uiController.SetTaskListBtnOn(true);
+        Assert.IsTrue(btnTaskList.enabledSelf);
+
+        yield return null;
+        uiController.SetTaskListBtnOn(false);
+        Assert.IsFalse(btnTaskList.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator SetProjectSpecsBtnOnTest()
+    {
+        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+
+        yield return null;
+        uiController.SetProjectSpecsBtnOn(true);
+        Assert.IsTrue(btnProjectSpecs.enabledSelf);
+
+        yield return null;
+        uiController.SetProjectSpecsBtnOn(false);
+        Assert.IsFalse(btnProjectSpecs.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator SetInspectionResultsBtnOnTest()
+    {
+        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+
+        yield return null;
+        uiController.SetInspectionResultsBtnOn(true);
+        Assert.IsTrue(btnInspectionResults.enabledSelf);
+
+        yield return null;
+        uiController.SetInspectionResultsBtnOn(false);
+        Assert.IsFalse(btnInspectionResults.enabledSelf);
+    }
+
+    [UnityTest]
+    public IEnumerator ResetSelectedbuttonTest()
+    {
+        List<VisualElement> optionButtonArray = toolbar.Q<VisualElement>("OptionsBackground").Query(className: "btn-container").ToList();
+
+        uiController.ResetSelectedButton();
+
+        yield return null;
+        foreach (VisualElement btnContainer in optionButtonArray)
+        {
+            VisualElement highlightBar = btnContainer.Q<VisualElement>("HighlightBar");
+            Assert.IsTrue(highlightBar.style.display == DisplayStyle.None);
+        }
+    }
+
+
 }
