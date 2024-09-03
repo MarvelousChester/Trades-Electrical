@@ -22,10 +22,10 @@ namespace VARLab.TradesElectrical
         public UnityEvent MenuClosed { get; private set; } = new();
 
         [field: SerializeField] public UnityEvent ShowFeedbackButton { get; private set; } = new();
+        [field: SerializeField] public UnityEvent AllBoxMountingTasksCorrect { get; private set; } = new();
         [field: SerializeField] public UnityEvent ClickedOutside { get; private set; } = new();
 
         private VisualElement rootContainer;
-        private VisualElement bodyMain;
         public Dictionary<Task, VisualElement> TaskElements { get; } = new();
 
         private bool isMouseOut;
@@ -33,7 +33,7 @@ namespace VARLab.TradesElectrical
         private void Start()
         {
             InitUI();
-            DisplayMenu(false);
+            rootContainer.style.display = DisplayStyle.None;
         }
 
         private void Update()
@@ -48,16 +48,6 @@ namespace VARLab.TradesElectrical
                 {
                     DisplayMenu(false);
                     ClickedOutside?.Invoke();
-
-                    if (!AllTasksCorrect())
-                    {
-                        ShowFeedbackButton?.Invoke();
-
-                    }
-                    else
-                    {
-                        gameObject.SetActive(false);
-                    }
                 }
             }
 
@@ -78,21 +68,28 @@ namespace VARLab.TradesElectrical
             if (display)
             {
                 MenuOpened.Invoke();
+                rootContainer.style.display = DisplayStyle.Flex;
             }
             else
             {
                 MenuClosed.Invoke();
-            }
+                rootContainer.style.display = DisplayStyle.None;
 
-            rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
-            bodyMain.style.display = DisplayStyle.Flex;
+                if (AllTasksCorrect())
+                {
+                    AllBoxMountingTasksCorrect?.Invoke();
+                }
+                else
+                {
+                    ShowFeedbackButton?.Invoke();
+                }
+            }
         }
 
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(rootContainer);
-            bodyMain = rootContainer.Q<VisualElement>("FeedbackContainer");
             Color black = new(0.106f, 0.106f, 0.106f);
             Color blue = new(0.302f, 0.322f, 1);
 

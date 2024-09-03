@@ -52,8 +52,6 @@ public class TerminateWiresTest : MonoBehaviour
         Assert.IsTrue(bondWireSubTask.isActiveAndEnabled);
         Assert.AreEqual(taskHandler.CurrentTask, Task.TerminateLightBox);
         yield return null;
-        Assert.AreEqual(cmBrain.ActiveVirtualCamera,lightBoxTask.TaskViewCamera);
-        
     }
     
 

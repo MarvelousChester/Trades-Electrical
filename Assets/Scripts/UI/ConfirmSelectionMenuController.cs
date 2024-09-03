@@ -60,12 +60,11 @@ namespace VARLab.TradesElectrical
         private void Start()
         {
             InitUI();
-            DisplayMenu(false);
+            rootContainer.style.display = DisplayStyle.None;
         }
 
         public void DisplayMenu(bool display)
         {
-
             if (display)
             {
                 menuOpened.Invoke();

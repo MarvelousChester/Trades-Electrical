@@ -8,7 +8,9 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private PointClickNavigation navHandler;
         [SerializeField] private TaskHandler taskHandler;
-        
+
+        // TODO: Listen to UI-related events in TaskHandler and distribute them to UI controllers
+
         public UIBlocker Blocker { get; private set; }
 
         private void Awake()

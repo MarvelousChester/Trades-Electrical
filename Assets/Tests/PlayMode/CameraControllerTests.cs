@@ -6,7 +6,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using VARLab.TradesElectrical;
-using Task = VARLab.TradesElectrical.Task;
 
 public class CameraControllerTests
 {
@@ -46,7 +45,6 @@ public class CameraControllerTests
         GameObject gangBoxTaskObj = GameObject.Find("Mount Gang Box Task");
         BoxMountingTask mountingTask = gangBoxTaskObj.GetComponent<BoxMountingTask>();
 
-        camController.CurrentTask = Task.MountGangBox;
         camController.OnPreviewMountLocations(mountingTask);
         yield return new WaitForSeconds(0.5f);
 
@@ -54,10 +52,14 @@ public class CameraControllerTests
         Assert.AreEqual(DefaultZoomScale, recomposer.m_ZoomScale);
 
         MountLocation mountLocation = GameObject.Find("Location 1").GetComponent<MountLocation>();
-        camController.CurrentTask = Task.MountGangBox;
-        camController.OnPreviewMountable(mountLocation);
+        mountingTask.SelectedLocation = mountLocation;
+
+        camController.OnPreviewMountable(mountingTask, false);
         yield return new WaitForSeconds(3);
-        Assert.AreEqual(povCam, cmBrain.ActiveVirtualCamera);
+
+        CinemachineVirtualCamera camLocation1 =
+            GameObject.Find("Virtual Camera Location 1").GetComponent<CinemachineVirtualCamera>();
+        Assert.AreEqual(camLocation1, cmBrain.ActiveVirtualCamera);
 
         CameraConfigurations configs = GameObject.Find("Waypoint 1").GetComponent<CameraConfigurations>();
         Assert.AreNotEqual(1, configs.CameraSettingsMap[mountingTask.TaskName].zoomScale);
@@ -82,13 +84,16 @@ public class CameraControllerTests
         dummyMountable.transform.position = mountingTask.SelectedLocation.transform.position;
         mountingTask.SelectedMountable = dummyMountable;
 
-        camController.OnPreviewMountable(mountingTask);
+        camController.OnPreviewMountable(mountingTask, true);
         yield return new WaitForSeconds(1);
 
         CameraConfigurations configs = GameObject.Find("Waypoint 2").GetComponent<CameraConfigurations>();
         Assert.AreNotEqual(DefaultZoomScale, configs.CameraSettingsMap[mountingTask.TaskName].zoomScale);
         Assert.AreEqual(configs.CameraSettingsMap[mountingTask.TaskName].zoomScale, recomposer.m_ZoomScale);
-        Assert.AreEqual(povCam, cmBrain.ActiveVirtualCamera);
+
+        CinemachineVirtualCamera camLocation2 =
+            GameObject.Find("Virtual Camera Location 2").GetComponent<CinemachineVirtualCamera>();
+        Assert.AreEqual(camLocation2, cmBrain.ActiveVirtualCamera);
 
         camController.Reset();
         yield return new WaitForSeconds(1);

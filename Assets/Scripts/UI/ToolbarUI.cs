@@ -81,7 +81,7 @@ namespace VARLab.TradesElectrical
         public void FocusOnTaskListBtn()
         {
             taskListBtn.SetEnabled(true);
-            projectSpecsBtn.SetEnabled(false);
+            projectSpecsBtn.SetEnabled(true);
             inspectionResultsBtn.SetEnabled(false);
         }
         public void FocusOnProjectSpecs()

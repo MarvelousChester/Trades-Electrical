@@ -1,65 +1,34 @@
-    using System.Collections;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.EventSystems;
+using Random = System.Random;
 
 namespace VARLab.TradesElectrical
 {
-    public class BoxMounter : MonoBehaviour, IMounter
+    public class BoxMounter : Mounter, IReplaceable, IMovable
     {
+        [SerializeField] private GameObject locationMarker;
         [SerializeField] private EquipmentFactory factory;
 
-        [SerializeField, Header("Events")] private UnityEvent<MountLocation> previewMounting = new();
+        [field: SerializeField]
+        public UnityEvent<BoxMountingTask> PreviewingMountLocations { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<ToastMessageType> OpenToastMessage { get; private set; } = new();
+
+        [SerializeField, Header("Events")] private UnityEvent<MountingTask, bool> previewMounting = new();
         [SerializeField] private UnityEvent<MountLocation> mountingFinalized = new();
         [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
 
-        /// <summary>
-        /// Set by <see cref="TaskHandler.MountableUpdated"/>
-        /// </summary>
-        public MountableName CurrentMountable { private get; set; } = MountableName.None;
-
         private MountLocation[] mountLocations;
-        private GameObject mountedObj = null;
-        private MountLocation mountLoc = null;
-        // This flag is used to avoid unintentional mouse clicks on location markers when panning
-        private Transform currentLocationMarker = null;
+        private GameObject mountedObj;
+        private MountLocation mountLoc;
+        private readonly HashSet<MountLocation> hiddenLocationSet = new();
 
         private void Awake()
         {
             mountLocations =
                 FindObjectsByType<MountLocation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             HideAllMountLocations(shouldDestroy: true);
-        }
-                    
-        private void Update()
-        {
-            bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject;
-            const int LeftMouseButton = 0;
-            if (Input.GetMouseButtonDown(LeftMouseButton))
-            {
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform.parent.TryGetComponent(out MountLocation _) &&
-                    !clickTakenOnUI)
-                {
-                    currentLocationMarker = hit.transform;
-                }
-            }
-            else if (Input.GetMouseButtonUp(LeftMouseButton))
-            {
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform == currentLocationMarker &&
-                    hit.transform.parent.TryGetComponent(out MountLocation mountLocation) &&
-                    !clickTakenOnUI)
-
-                {
-                    mountLoc = mountLocation;
-                    OnMountPreview(CurrentMountable);
-                }
-
-                currentLocationMarker = null;
-            }
         }
 
         /// <summary>
@@ -80,67 +49,142 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        public void OnMountPreview(MountableName selectedMountable)
+        public override void OnMountPreview(MountingTask mountingTask)
         {
-            PreviewMountedObject(CurrentMountable, mountLoc);
+            BoxMountingTask boxMountingTask = mountingTask as BoxMountingTask;
+            if (!boxMountingTask)
+            {
+                Debug.LogError("Trying to preview an invalid box");
+                return;
+            }
+
+            mountLoc = boxMountingTask.SelectedLocation;
+            PreviewMountedObject(boxMountingTask);
         }
 
-        /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.InstallConfirmButtonPressed"/>
-        /// </summary>
-        public void OnMountConfirm()
+        public override void OnMountConfirm()
         {
             mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
             mountingFinalized?.Invoke(mountLoc);
             HideAllMountLocations(shouldDestroy: true);
         }
 
-        /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.InstallRedoButtonPressed"/>
-        /// </summary>
-        public void OnMountRedo()
+        public override void OnMountRedo()
         {
             mountLoc.MountedItem = null;
             Destroy(mountedObj);
         }
 
-        /// <summary>
-        /// Invoked by <see cref="TaskHandler.SwapMountable"/>
-        /// </summary>
-        /// <param name="task">Currently editing task</param>
-        /// <param name="newMountable">Mountable type that will replace the old mountable</param>
-        public void SwapMountedObject(BoxMountingTask task, MountableName newMountable)
+        public bool OnMountableReplace(MountingTask mountingTask)
         {
-            Transform oldMountable = task.SelectedMountable.transform.parent;
-            Destroy(oldMountable.gameObject);
-            if (newMountable != MountableName.None)
+            BoxMountingTask task = (BoxMountingTask)mountingTask;
+            if (!task)
             {
-                GameObject newObj = factory.Spawn(newMountable);
-                newObj.transform.SetPositionAndRotation(oldMountable.position, oldMountable.rotation);
-                newObj.name = $"{newMountable} - {task.SelectedLocation.name}";
-                newObj.SetActive(true);
-                
-                task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
-                mountingFinalized?.Invoke(task.SelectedLocation);
+                Debug.LogError("Trying to swap an invalid box!");
+                return false;
             }
 
+            Transform oldMountable = task.SelectedMountable.transform.parent;
+            Destroy(oldMountable.gameObject);
+
+            MountableName requestedMountable = mountingTask.RequestedMountableName;
+            if (requestedMountable != MountableName.None)
+            {
+                GameObject newObj = factory.Spawn(requestedMountable);
+                newObj.transform.SetPositionAndRotation(oldMountable.position, oldMountable.rotation);
+                newObj.name = $"{requestedMountable} - {task.SelectedLocation.name}";
+                newObj.SetActive(true);
+
+                task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
+                mountingFinalized?.Invoke(task.SelectedLocation);
+
+                task.SelectedMountable = task.SelectedLocation.MountedItem;
+            }
+
+            return true;
         }
 
-        private void PreviewMountedObject(MountableName objName, MountLocation  location)
+        public void OnMountableMove(MountingTask mountingTask)
         {
+            Transform currentlyMountedBox = mountingTask.SelectedMountable.transform.parent;
+            Destroy(currentlyMountedBox.gameObject);
+            PreviewMountLocations(mountingTask);
+        }
+
+        public void PreviewMountLocations(MountingTask mountingTask)
+        {
+            BoxMountingTask boxMountingTask = mountingTask as BoxMountingTask;
+            foreach (MountLocation location in boxMountingTask.LocationOptions)
+            {
+                // Do not show locations marked to hide (after GC feedback)
+                if (hiddenLocationSet.Contains(location))
+                {
+                    continue;
+                }
+
+                location.Enable(true);
+                MountableName requestedMountable = boxMountingTask.RequestedMountableName;
+                if (boxMountingTask.RequestedMountableName != MountableName.None && !location.MarkerObj)
+                {
+                    location.SpawnOptionMarker(locationMarker, requestedMountable);
+                }
+            }
+
+            PreviewingMountLocations?.Invoke(boxMountingTask);
+            OpenToastMessage?.Invoke(ToastMessageType.Info);
+        }
+
+        /// <summary>
+        /// Add a random location to the hide set EXCEPT the one already selected
+        /// and the correct location.
+        /// </summary>
+        /// <param name="mountingTask">Current mounting task</param>
+        public void HideRandomLocationOption(BoxMountingTask mountingTask)
+        {
+            List<MountLocation> hideableLocations = new();
+
+            foreach (MountLocation location in mountingTask.LocationOptions)
+            {
+                if (mountingTask.CorrectLocation == location)
+                {
+                    continue;
+                }
+
+                if (hiddenLocationSet.Contains(location))
+                {
+                    continue;
+                }
+
+                if (mountingTask.SelectedLocation == location)
+                {
+                    hiddenLocationSet.Add(location);
+                    continue;
+                }
+
+                hideableLocations.Add(location);
+            }
+
+            // Generate a random number from the range of 0 to hideableLocations.Count
+            int randomIndex = new Random().Next(hideableLocations.Count);
+            if (hideableLocations.Count > 0)
+            {
+                hiddenLocationSet.Add(hideableLocations[randomIndex]);
+            }
+        }
+
+        private void PreviewMountedObject(BoxMountingTask boxMountingTask)
+        {
+            MountLocation location = boxMountingTask.SelectedLocation;
             if (location.MountedItem) { return; }
-            PlaceMountable(objName, location);
+
+            PlaceMountable(boxMountingTask.RequestedMountableName, location);
+            boxMountingTask.SelectedMountable = mountedObj.GetComponentInChildren<Mountable>();
 
             HideAllMountLocations(shouldDestroy: false);
-            previewMounting?.Invoke(location);
+            previewMounting?.Invoke(boxMountingTask, false);
             ShowMeasurementsAfterColliderEnables(location);
-            currentLocationMarker = null;
         }
-        
-        /// <summary>
-        ///
-        /// Invoked by <see cref="BoxMounter.PreviewMountedObject">
-        /// </summary>
+
         private void PlaceMountable(MountableName objName, MountLocation location)
         {
             if (location.MountedItem) { return; }
@@ -204,6 +248,4 @@ namespace VARLab.TradesElectrical
         }
     #endif   
     }
-    
-    
 }

@@ -158,7 +158,7 @@ public class ToolbarUITests
         yield return null;
         Assert.IsTrue(btnTaskList.enabledSelf);
         Assert.IsFalse(btnInspectionResults.enabledSelf);
-        Assert.IsFalse(btnProjectSpecs.enabledSelf);
+        Assert.IsTrue(btnProjectSpecs.enabledSelf);
     }
 
     [UnityTest]

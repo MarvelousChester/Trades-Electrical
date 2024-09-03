@@ -169,6 +169,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6022065626794674614}
+  - {fileID: 8897756837731999034}
   - {fileID: 7433590810851488969}
   - {fileID: 7153248762694986074}
   - {fileID: 461080296329487151}
@@ -336,6 +337,69 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!1 &5480788435105301306
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8897756837731999034}
+  - component: {fileID: 3102722441238683479}
+  m_Layer: 0
+  m_Name: Camera Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8897756837731999034
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5480788435105301306}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5726171876153490128}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3102722441238683479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5480788435105301306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  navHandler: {fileID: 650663209859585106}
+  startingWaypoint: {fileID: 3454603207793921871}
+  defaultLookAtTarget: {fileID: 4476336084188411632}
+  <PreviewingMountable>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &6191798195935015417
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +660,6 @@ GameObject:
   - component: {fileID: 6022065626794674614}
   - component: {fileID: 7810971503884083055}
   - component: {fileID: 650663209859585106}
-  - component: {fileID: 8101929180536791014}
   m_Layer: 0
   m_Name: Navigation Handler
   m_TagString: Untagged
@@ -645,13 +708,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lookAtAfterWalking: {fileID: 0}
-  minDistanceToLookAt: 1
+  lookAtTarget: {fileID: 0}
+  lookAtTransitionDistance: 1
   <CameraRecenteringHeight>k__BackingField: 1.4
+  CameraPanSensitivity: 1
   <WalkStarted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8101929180536791014}
+      - m_Target: {fileID: 3102722441238683479}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: OnWalkStart
         m_Mode: 0
@@ -666,7 +730,7 @@ MonoBehaviour:
   <WalkCompleted>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8101929180536791014}
+      - m_Target: {fileID: 3102722441238683479}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: OnWalkComplete
         m_Mode: 0
@@ -680,36 +744,6 @@ MonoBehaviour:
         m_CallState: 2
   <Player>k__BackingField: {fileID: 1757958930424607811}
   <PovCam>k__BackingField: {fileID: 6460397701966063814}
---- !u!114 &8101929180536791014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8589229441061513094}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  startingWaypoint: {fileID: 3454603207793921871}
-  defaultLookAtTarget: {fileID: 4476336084188411632}
-  <PreviewingMountable>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
 --- !u!1001 &8072047268761238966
 PrefabInstance:
   m_ObjectHideFlags: 0

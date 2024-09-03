@@ -11,20 +11,8 @@ public class TaskHandlerTests
     private TaskHandler taskHandler;
     private EquipmentFactory equipmentFactory;
 
-    private bool mountableUpdatedInvoked;
-    private bool swapMountableInvoked;
-    private bool previewingMountLocationsInvoked;
-    private bool taskCompletedInvoked;
     private bool showEquipmentSelectionMenuInvoked;
-    private bool cableMountingTaskSelectedInvoked;
-    private bool previewCableInvoked;
-    private bool swapCableInvoked;
     private bool showSupplyCableSelectionMenuInvoked;
-
-    // Currently testing states. These mostly set by UnityEvent callbacks. Refer to SetupEvents().
-    private BoxMountingTask currentBoxMountingTask;
-    private CableMountingTask currentCableMountingTask;
-    private MountableName currentMountableName;
     private Task currentTask;
 
     [UnitySetUp]
@@ -50,49 +38,112 @@ public class TaskHandlerTests
     {
         SceneManager.UnloadSceneAsync("TaskHandlerTest");
 
-        mountableUpdatedInvoked = false;
-        swapMountableInvoked = false;
-        previewingMountLocationsInvoked = false;
-        taskCompletedInvoked = false;
         showEquipmentSelectionMenuInvoked = false;
-        cableMountingTaskSelectedInvoked = false;
-        previewCableInvoked = false;
-        swapCableInvoked = false;
         showSupplyCableSelectionMenuInvoked = false;
-
-        currentBoxMountingTask = null;
-        currentCableMountingTask = null;
-        currentMountableName = MountableName.None;
-        currentTask = Task.None;
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator MountableSelectedTest()
+    public IEnumerator SelectAndMountBox()
     {
         const Task selectedTask = Task.MountLightBox;
         const MountableName selectedMountableName = MountableName.OctagonalBox;
         MountingTask expectedMountingTask = GameObject.Find("Mount Light Box Task").GetComponent<BoxMountingTask>();
 
-        Assert.AreEqual(null, currentBoxMountingTask);
+        foreach (MountLocation location in ((BoxMountingTask)expectedMountingTask).LocationOptions)
+        {
+            // Mount locations are disabled
+            Assert.IsFalse(location.isActiveAndEnabled);
 
-        yield return SelectBoxMountingTaskAndBoxFromMenu(selectedTask, selectedMountableName);
+            var markerCollider = location.GetComponentInChildren<SphereCollider>();
+            // Location markers (orbs) are not present
+            Assert.IsNull(markerCollider);
+        }
 
-        Assert.AreEqual(expectedMountingTask, currentBoxMountingTask);
+        yield return SelectTaskAndMountableFromMenu(selectedTask, selectedMountableName);
+
+        foreach (MountLocation location in ((BoxMountingTask)expectedMountingTask).LocationOptions)
+        {
+            // Mount locations are enabled
+            Assert.IsTrue(location.isActiveAndEnabled);
+
+            var markerCollider = location.GetComponentInChildren<SphereCollider>();
+            // Location markers (orbs) are visible
+            Assert.IsNotNull(markerCollider);
+        }
+
+        // Select a random location option
+        MountLocation selectedLocation = ((BoxMountingTask)expectedMountingTask).LocationOptions[1];
+        string expectedName = $"{selectedMountableName.ToString()} - {selectedLocation.name}";
+        GameObject spawnedObject = GameObject.Find(expectedName);
+        Assert.IsNull(spawnedObject);
+
+        // Click on a mount location
+        taskHandler.OnMountLocationClick(selectedLocation);
+        yield return new WaitForSeconds(0.5f);
+
+        spawnedObject = GameObject.Find(expectedName);
+        Assert.IsNotNull(spawnedObject);
+
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        Mountable savedMountable = expectedMountingTask.SelectedMountable;
+        Assert.AreEqual(spawnedObject.GetComponentInChildren<Mountable>(), savedMountable);
+    }
+    
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator SelectAndMountSupplyCable()
+    {
+        const Task selectedTask = Task.ConnectLightBoxToGangBox;
+        const MountableName selectedMountableName = MountableName.LightToGangB;
+        MountingTask expectedMountingTask =
+            GameObject.Find("Connect Light Box to Gang Task").GetComponent<CableMountingTask>();
+
+        const string firstCableName = "Light Box to Gang Box Incorrect 1";
+        GameObject expectedObjectToEnable = GameObject.Find(firstCableName);
+        Assert.IsNull(expectedObjectToEnable);
+
+        yield return SelectTaskAndMountableFromMenu(selectedTask, selectedMountableName);
+
+        expectedObjectToEnable = GameObject.Find(firstCableName);
+        Assert.IsNotNull(expectedObjectToEnable);
+        Mountable expectedMountable = expectedObjectToEnable.GetComponent<Mountable>();
+        Assert.IsTrue(expectedMountable.isActiveAndEnabled);
+
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        Mountable savedMountable = expectedMountingTask.SelectedMountable;
+        Assert.AreEqual(expectedMountable, savedMountable);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator MountableEditThroughTaskMenu()
+    public IEnumerator EditBoxThroughTaskMenu()
     {
         const Task selectedTask = Task.MountGangBox;
         const MountableName firstMountableSelection = MountableName.DeviceBox;
         BoxMountingTask expectedMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
 
-        yield return MountBoxThroughMenuForFirstTime(selectedTask, firstMountableSelection, expectedMountingTask);
+        yield return SelectTaskAndMountableFromMenu(selectedTask, firstMountableSelection);
 
-        // Fast-forward to user selecting a location and done confirming it
-        previewingMountLocationsInvoked = false;
+        // Select a random location option
+        MountLocation firstLocationSelection = expectedMountingTask.LocationOptions[1];
+        // Click on a mount location
+        taskHandler.OnMountLocationClick(firstLocationSelection);
+        yield return new WaitForSeconds(0.5f);
+
+        string expectedFirstObjName = $"{firstMountableSelection.ToString()} - {firstLocationSelection.name}";
+        GameObject firstSpawnedObject = GameObject.Find(expectedFirstObjName);
+        Assert.IsNotNull(firstSpawnedObject);
+
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
 
         const MountableName secondMountableSelection = MountableName.TwoGangBox;
         // Editing a mounted box through the Select & Mount Box menu
@@ -100,239 +151,189 @@ public class TaskHandlerTests
         taskHandler.OnMountableSelected(secondMountableSelection);
         yield return null;
 
-        Assert.AreEqual(expectedMountingTask, currentBoxMountingTask);
-        // When swapping a box through the menu, SwapMountable should have MountableName = None
-        Assert.AreEqual(MountableName.None, currentMountableName);
-        Assert.IsTrue(swapMountableInvoked);
-        Assert.IsTrue(previewingMountLocationsInvoked);
+        MountLocation secondLocationSelection = expectedMountingTask.LocationOptions[2];
+        taskHandler.OnMountLocationClick(secondLocationSelection);
+        yield return new WaitForSeconds(0.5f);
+
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        string expectedSecondObjName = $"{secondMountableSelection.ToString()} - {secondLocationSelection.name}";
+        GameObject secondSpawnedObject = GameObject.Find(expectedSecondObjName);
+        Assert.IsNotNull(secondSpawnedObject);
+
+        firstSpawnedObject = GameObject.Find(expectedFirstObjName);
+        Assert.IsNull(firstSpawnedObject);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator ReplaceMountableByClickingOnIt()
+    public IEnumerator ReplaceBoxByClickingOnIt()
     {
         const Task selectedTask = Task.MountGangBox;
         const MountableName firstMountableSelection = MountableName.DeviceBox;
         BoxMountingTask expectedMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
 
-        yield return MountBoxThroughMenuForFirstTime(selectedTask, firstMountableSelection, expectedMountingTask);
+        yield return SelectTaskAndMountableFromMenu(selectedTask, firstMountableSelection);
 
-        // Fast-forward to user selecting a location and done confirming it
-        previewingMountLocationsInvoked = false;
-        // Reset currentTask
-        currentTask = Task.None;
+        // Select a random location option
+        MountLocation firstLocationSelection = expectedMountingTask.LocationOptions[1];
+        // Click on a mount location
+        taskHandler.OnMountLocationClick(firstLocationSelection);
+        yield return new WaitForSeconds(0.5f);
+
+        string expectedFirstObjName = $"{firstMountableSelection.ToString()} - {firstLocationSelection.name}";
+        GameObject firstSpawnedObject = GameObject.Find(expectedFirstObjName);
+        Assert.IsNotNull(firstSpawnedObject);
+
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
 
         Assert.IsFalse(showEquipmentSelectionMenuInvoked);
+        currentTask = Task.None;
 
         // Click on Replace option of edit mounted object dialog
         taskHandler.OnMountableReplace(expectedMountingTask);
+        yield return null;
 
         Assert.IsTrue(showEquipmentSelectionMenuInvoked);
-        Assert.AreEqual(expectedMountingTask.TaskName, currentTask);
+        currentTask = selectedTask;
+
+        const MountableName secondMountableSelection = MountableName.ThreeGangBox;
+        string expectedSecondObjName = $"{secondMountableSelection.ToString()} - {firstLocationSelection.name}";
+
+        GameObject secondSpawnedObject = GameObject.Find(expectedSecondObjName);
+        Assert.IsNull(secondSpawnedObject);
+
+        // Select the replacement from Task Menu
+        yield return SelectTaskAndMountableFromMenu(selectedTask, secondMountableSelection);
+
+        secondSpawnedObject = GameObject.Find(expectedSecondObjName);
+        // New Mountable is spawned
+        Assert.IsNotNull(secondSpawnedObject);
+
+        firstSpawnedObject = GameObject.Find(expectedFirstObjName);
+        // Old Mountable is destroyed
+        Assert.IsNull(firstSpawnedObject);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator MoveMountableByClickingOnIt()
+    public IEnumerator MoveBoxByClickingOnIt()
     {
         const Task selectedTask = Task.MountGangBox;
-        const MountableName firstMountableSelection = MountableName.DeviceBox;
+        const MountableName mountableSelection = MountableName.DeviceBox;
         BoxMountingTask expectedMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
 
-        yield return MountBoxThroughMenuForFirstTime(selectedTask, firstMountableSelection, expectedMountingTask);
+        yield return SelectTaskAndMountableFromMenu(selectedTask, mountableSelection);
 
-        // Fast-forward to user selecting a location and done confirming it
-        previewingMountLocationsInvoked = false;
-        // Reset currentTask
-        currentMountableName = MountableName.None;
-        mountableUpdatedInvoked = false;
+        // Select a random location option
+        MountLocation firstLocationSelection = expectedMountingTask.LocationOptions[0];
+        // Click on a mount location
+        taskHandler.OnMountLocationClick(firstLocationSelection);
+        yield return new WaitForSeconds(0.5f);
+        
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
 
+        string expectedFirstObjName = $"{mountableSelection.ToString()} - {firstLocationSelection.name}";
+        GameObject firstSpawnedObject = GameObject.Find(expectedFirstObjName);
+        Assert.IsNotNull(firstSpawnedObject);
+        
+        foreach (MountLocation location in expectedMountingTask.LocationOptions)
+        {
+            // Mount locations are disabled
+            Assert.IsFalse(location.isActiveAndEnabled);
+
+            var markerCollider = location.GetComponentInChildren<SphereCollider>();
+            // Location markers (orbs) are not present
+            Assert.IsNull(markerCollider);
+        }
+        
         // Click on Move option of edit mounted object dialog
         taskHandler.OnMountableMove(expectedMountingTask);
+        yield return null;
+        
+        foreach (MountLocation location in expectedMountingTask.LocationOptions)
+        {
+            // Mount locations are disabled
+            Assert.IsTrue(location.isActiveAndEnabled);
 
-        Assert.IsTrue(previewingMountLocationsInvoked);
-        Assert.IsTrue(mountableUpdatedInvoked);
-        Assert.AreEqual(expectedMountingTask.SelectedMountable.Name, currentMountableName);
+            var markerCollider = location.GetComponentInChildren<SphereCollider>();
+            // Location markers (orbs) are not present
+            Assert.IsNotNull(markerCollider);
+        }
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator SelectAndMountASupplyCable()
+    public IEnumerator ReplaceSupplyCableByClickingOnIt()
     {
         const Task selectedTask = Task.ConnectLightBoxToGangBox;
         const MountableName selectedMountableName = MountableName.LightToGangB;
         CableMountingTask expectedMountingTask =
             GameObject.Find("Connect Light Box to Gang Task").GetComponent<CableMountingTask>();
 
-        Assert.AreEqual(null, currentCableMountingTask);
-        Assert.AreEqual(MountableName.None, currentMountableName);
+        const string firstCableName = "Light Box to Gang Box Incorrect 1";
+        GameObject firstCableObj = GameObject.Find(firstCableName);
+        Assert.IsNull(firstCableObj);
 
-        yield return SelectSupplyCableFromMenu(selectedTask, selectedMountableName);
+        yield return SelectTaskAndMountableFromMenu(selectedTask, selectedMountableName);
 
-        Assert.AreEqual(expectedMountingTask, currentCableMountingTask);
-        Assert.AreEqual(selectedMountableName, currentMountableName);
-    }
+        firstCableObj = GameObject.Find(firstCableName);
+        Assert.IsNotNull(firstCableObj);
+        Mountable firstMountable = firstCableObj.GetComponent<Mountable>();
+        Assert.IsTrue(firstMountable.isActiveAndEnabled);
 
-    [UnityTest]
-    [Category("BuildServer")]
-    public IEnumerator ReplaceSupplyCableThroughScene()
-    {
-        const Task selectedTask = Task.ConnectLightBoxToGangBox;
-        const MountableName oldMountableName = MountableName.LightToGangB;
-        CableMountingTask expectedMountingTask =
-            GameObject.Find("Connect Light Box to Gang Task").GetComponent<CableMountingTask>();
+        // Confirm selection
+        taskHandler.OnMountConfirm();
+        yield return null;
 
-        Assert.AreEqual(null, currentCableMountingTask);
-        Assert.AreEqual(MountableName.None, currentMountableName);
+        Mountable savedMountable = expectedMountingTask.SelectedMountable;
+        Assert.AreEqual(firstMountable, savedMountable);
 
-        yield return SelectSupplyCableFromMenu(selectedTask, oldMountableName);
-
-        Assert.AreEqual(expectedMountingTask, currentCableMountingTask);
-        Assert.AreEqual(oldMountableName, currentMountableName);
-
-        // Reset event states before replacing the cable
-        cableMountingTaskSelectedInvoked = false;
-        previewCableInvoked = false;
-        
         Assert.IsFalse(showSupplyCableSelectionMenuInvoked);
-        Assert.IsFalse(swapCableInvoked);
+        currentTask = Task.None;
 
-        // Click on the supply cable in the scene
-        taskHandler.OnCableReplace(expectedMountingTask);
+        taskHandler.OnMountableReplace(expectedMountingTask);
+        yield return null;
 
-        Assert.IsTrue(cableMountingTaskSelectedInvoked);
         Assert.IsTrue(showSupplyCableSelectionMenuInvoked);
+        currentTask = selectedTask;
 
-        // Reset event states before selecting the cable on menu
-        cableMountingTaskSelectedInvoked = false;
-        previewCableInvoked = false;
+        const MountableName newMountableName = MountableName.LightToGangC;
+        GameObject secondCableObj = GameObject.Find("Light Box to Gang Box Correct");
+        Assert.IsNull(secondCableObj);
 
-        Assert.IsFalse(swapCableInvoked);
+        yield return SelectTaskAndMountableFromMenu(selectedTask, newMountableName);
 
-        const MountableName newMountableName = MountableName.LightToGangA;
-        // Select a new cable route on the menu
-        taskHandler.OnMountableSelected(newMountableName);
-
-        Assert.IsTrue(swapCableInvoked);
-        Assert.IsFalse(cableMountingTaskSelectedInvoked);
-        Assert.IsFalse(previewCableInvoked);
+        secondCableObj = GameObject.Find("Light Box to Gang Box Correct");
+        Assert.IsNotNull(secondCableObj);
+        Mountable secondMountable = secondCableObj.GetComponent<Mountable>();
+        Assert.IsTrue(secondMountable.isActiveAndEnabled);
+        
+        firstCableObj = GameObject.Find(firstCableName);
+        Assert.IsNull(firstCableObj);
     }
 
-    private IEnumerator SelectSupplyCableFromMenu(Task selectedTask, MountableName selectedMountableName)
+    private IEnumerator SelectTaskAndMountableFromMenu(Task selectedTask, MountableName selectedMountableName)
     {
-        Assert.IsFalse(mountableUpdatedInvoked);
-        Assert.IsFalse(cableMountingTaskSelectedInvoked);
-        Assert.IsFalse(previewCableInvoked);
-        Assert.IsFalse(swapCableInvoked);
-
-        // Simulate selecting the task tab in Supply Cable to Boxes menu
-        taskHandler.OnMountingTaskClick(selectedTask);
-        // Simulate selecting a cable route in Supply Cable to Boxes menu
-        taskHandler.OnMountableSelected(selectedMountableName);
-        yield return null;
-
-        Assert.IsTrue(mountableUpdatedInvoked);
-        Assert.IsTrue(cableMountingTaskSelectedInvoked);
-        Assert.IsTrue(previewCableInvoked);
-        Assert.IsFalse(swapCableInvoked);
-
-        Assert.AreEqual(selectedMountableName, currentMountableName);
-    }
-
-    private IEnumerator MountBoxThroughMenuForFirstTime(
-        Task selectedTask, MountableName firstMountableSelection, BoxMountingTask expectedMountingTask)
-    {
-        yield return SelectBoxMountingTaskAndBoxFromMenu(selectedTask, firstMountableSelection);
-        Assert.AreEqual(expectedMountingTask, currentBoxMountingTask);
-
-        // Select a random LocationOption to mount
-        MountLocation selectedMountLocation = expectedMountingTask.LocationOptions[1];
-        // Spawn the box Mountable and link it to MountLocation
-        Mountable spawnedBox = equipmentFactory.Spawn(currentMountableName).GetComponentInChildren<Mountable>();
-        selectedMountLocation.MountedItem = spawnedBox;
-        yield return null;
-
-        // Artificially mount the test box at the selected location to finalize mounting task
-        taskHandler.OnEquipmentMounted(selectedMountLocation);
-
-        Assert.IsTrue(taskCompletedInvoked);
-        Assert.AreEqual(Task.MountGangBox, currentTask);
-    }
-
-    private IEnumerator SelectBoxMountingTaskAndBoxFromMenu(Task selectedTask, MountableName selectedMountableName)
-    {
-        Assert.IsFalse(mountableUpdatedInvoked);
-        Assert.IsFalse(swapMountableInvoked);
-
         // Simulate selecting the task tab in the Select & Mount Box menu
         taskHandler.OnMountingTaskClick(selectedTask);
         // Simulate selecting a box in the Select & Mount Box menu
         taskHandler.OnMountableSelected(selectedMountableName);
         yield return null;
-
-        Assert.IsTrue(mountableUpdatedInvoked);
-        Assert.IsFalse(swapMountableInvoked);
-        Assert.IsTrue(previewingMountLocationsInvoked);
-        Assert.IsFalse(taskCompletedInvoked);
-
-        Assert.AreEqual(selectedMountableName, currentMountableName);
     }
 
     private void SetupEvents()
     {
-        taskHandler.MountableUpdated.AddListener(mountableName =>
-        {
-            mountableUpdatedInvoked = true;
-            currentMountableName = mountableName;
-        });
-
-        taskHandler.SwapMountable.AddListener((mountingTask, mountableName) =>
-        {
-            currentBoxMountingTask = mountingTask;
-            currentMountableName = mountableName;
-        });
-
-        taskHandler.PreviewingMountLocations.AddListener(boxMountingTask =>
-        {
-            previewingMountLocationsInvoked = true;
-            currentBoxMountingTask = boxMountingTask;
-        });
-
-        taskHandler.SwapMountable.AddListener((boxMountingTask, mountableName) =>
-        {
-            swapMountableInvoked = true;
-            currentBoxMountingTask = boxMountingTask;
-            currentMountableName = mountableName;
-        });
-
-        taskHandler.TaskCompleted.AddListener(task =>
-        {
-            taskCompletedInvoked = true;
-            currentTask = task;
-        });
-
         taskHandler.ShowEquipmentSelectionMenu.AddListener(task =>
         {
             showEquipmentSelectionMenuInvoked = true;
             currentTask = task;
-        });
-
-        taskHandler.CableMountingTaskSelected.AddListener(cableMountingTask =>
-        {
-            cableMountingTaskSelectedInvoked = true;
-            currentCableMountingTask = cableMountingTask;
-        });
-
-        taskHandler.PreviewCable.AddListener(mountableName =>
-        {
-            previewCableInvoked = true;
-            currentMountableName = mountableName;
-        });
-
-        taskHandler.SwapCable.AddListener(mountableName =>
-        {
-            swapCableInvoked = true;
-            currentMountableName = mountableName;
         });
 
         taskHandler.ShowSupplyCableSelectionMenu.AddListener(task =>

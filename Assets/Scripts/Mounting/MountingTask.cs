@@ -8,6 +8,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public Task TaskName { get; private set; }
 
+        public MountableName RequestedMountableName { get; set; }
+
         public Mountable SelectedMountable { get; set; }
 
         [field: SerializeField]

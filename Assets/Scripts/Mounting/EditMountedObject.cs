@@ -1,13 +1,13 @@
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.EventSystems;
 
 namespace VARLab.TradesElectrical
 {
     public class EditMountedObject : MonoBehaviour
     {
         [field: SerializeField, Header("Events")]
-        public UnityEvent<BoxMountingTask> StartEditing { get; private set; } = new();
+        public UnityEvent<MountingTask> StartEditing { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<MountingTask, bool> UpdateCamera { get; private set; } = new();
 
         public bool IsGCFeedbackInvoked { private get; set; } = false;
 
@@ -23,70 +23,41 @@ namespace VARLab.TradesElectrical
 
         // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
         private Mountable currentMountable;
-        private BoxMountingTask currentlyEditingTask = null;
+        private MountingTask currentlyEditingTask;
+        private bool isAllBoxMountingTasksCorrect;
 
-        private bool isDialogUIOpen = false;
-
-        private void Update()
+        public void OnMountableClick(Mountable clickedMountable)
         {
-            bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject != null;
-
-            const int LeftMouseButton = 0;
-            if (Input.GetMouseButtonDown(LeftMouseButton))
+            if (!taskHandler.MountedObjectMap.TryGetValue(clickedMountable, out MountingTask mountingTask))
             {
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform.TryGetComponent(out Mountable mountable) &&
-                    taskHandler.CurrentTask == Task.None &&
-                    !clickTakenOnUI)
-                {
-                    currentMountable = mountable;
-                }
+                Debug.Log($"Make sure the mountable: {clickedMountable.transform.parent.name} is mounted " +
+                          $"before editing");
+                return;
             }
-            else if (Input.GetMouseButtonUp(LeftMouseButton))
+
+            currentlyEditingTask = mountingTask;
+
+            if (mountingTask is BoxMountingTask boxMountingTask)
             {
-
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                if (Physics.Raycast(ray, out RaycastHit hit) &&
-                    hit.transform.TryGetComponent(out Mountable mountable) &&
-                    mountable == currentMountable &&
-                    taskHandler.CurrentTask == Task.None &&
-                    !clickTakenOnUI)
+                if (isAllBoxMountingTasksCorrect)
                 {
-                    BoxMountingTask mountingTask = taskHandler.MountedObjectMap[currentMountable] as BoxMountingTask;
-                    if (!mountingTask)
-                    {
-                        Debug.Log("Invalid mounting type!");
-                        return;
-                    }
-
-                    showMeasurements?.Invoke(
-                        mountingTask.SelectedLocation.Measurements,
-                        mountingTask.SelectedMountable.GetComponent<Collider>());
-                    currentlyEditingTask = mountingTask;
-                    UpdateUI(currentlyEditingTask);
-                    StartEditing?.Invoke(currentlyEditingTask);
+                    Debug.Log("All box mounting tasks are done. Unable to edit boxes anymore.");
+                    return;
                 }
 
-                currentMountable = null;
+                showMeasurements?.Invoke(
+                    boxMountingTask.SelectedLocation.Measurements,
+                    boxMountingTask.SelectedMountable.GetComponent<Collider>());
+                UpdateUI(boxMountingTask);
+                UpdateCamera?.Invoke(currentlyEditingTask, true);
             }
-        }
+            else if (mountingTask is CableMountingTask cableMountingTask)
+            {
+                // TODO: Update camera when editing cables
+                UpdateUIForCable();
+            }
 
-        /// <summary>
-        /// Invoked by <see cref="EditMountedObjectUI.DialogOpened"/>
-        /// </summary>
-        public void OnEditDialogOpen()
-        {
-            isDialogUIOpen = true;
-
-        }
-
-        /// <summary>
-        /// Invoked by <see cref="EditMountedObjectUI.DialogClosed"/>
-        /// </summary>
-        public void OnEditDialogClose()
-        {
-            isDialogUIOpen = false;
+            StartEditing?.Invoke(currentlyEditingTask);
         }
 
         /// <summary>
@@ -106,7 +77,7 @@ namespace VARLab.TradesElectrical
         {
             if (currentlyEditingTask == null) { return; }
 
-            taskHandler.OnMountableMove(currentlyEditingTask);
+            taskHandler.OnMountableMove((BoxMountingTask)currentlyEditingTask);
             currentlyEditingTask = null;
         }
 
@@ -126,8 +97,12 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void OnCancelButtonClick()
         {
-            if (currentlyEditingTask == null) { return; }
             currentlyEditingTask = null;
+        }
+
+        public void OnAllBoxMountingTasksCorrect()
+        {
+            isAllBoxMountingTasksCorrect = true;
         }
 
         private void UpdateUI(BoxMountingTask task)
@@ -149,6 +124,16 @@ namespace VARLab.TradesElectrical
                 SetEnabledReplaceButton?.Invoke(true);
                 SetEnabledCancelButton?.Invoke(true);
             }
+        }
+
+        private void UpdateUIForCable()
+        {
+            UpdateMoveButtonText?.Invoke($"Move Cable");
+            UpdateReplaceButtonText?.Invoke("Replace Cable");
+
+            SetEnabledMoveButton?.Invoke(false);
+            SetEnabledReplaceButton?.Invoke(true);
+            SetEnabledCancelButton?.Invoke(true);
         }
     }
 }

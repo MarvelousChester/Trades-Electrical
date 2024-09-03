@@ -4,64 +4,70 @@ using UnityEngine.Events;
 
 namespace VARLab.TradesElectrical
 {
-    public class CableMounter : MonoBehaviour, IMounter
+    public class CableMounter : Mounter, IReplaceable
     {
-        public CableMountingTask CurrentMountingTask { private get; set; }
-
         [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
         [SerializeField] private UnityEvent<Task> openCableRouteSelection = new();
         [SerializeField] private UnityEvent mountingFinalized = new();
 
         private Mountable previewingMountable;
         private readonly Dictionary<CableMountingTask, Mountable> mountedCablesMap = new();
+        private CableMountingTask currentMountingTask;
 
-        /// <summary>
-        /// Invoked by: <see cref="TaskHandler.previewCable"/>
-        /// </summary>
-        public void OnMountPreview(MountableName selectedMountable)
+        public override void OnMountPreview(MountingTask mountingTask)
         {
-            Mountable mountable = GetMountableFromMountableName(selectedMountable);
+            currentMountingTask = mountingTask as CableMountingTask;
+            if (!currentMountingTask)
+            {
+                Debug.LogError("Trying to preview an invalid cable");
+                return;
+            }
 
-            if (mountable != null)
+            Mountable mountable = GetMountableFromMountableName(mountingTask.RequestedMountableName);
+            if (mountable)
             {
                 SetMountedCablesState(isMounted: false);
                 SwapPreviewingMountable(mountable);
-                previewingCableSelection?.Invoke(CurrentMountingTask);
+                previewingCableSelection?.Invoke(currentMountingTask);
             }
         }
 
-        /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.PreviewConfirmButtonPressed"/>
-        /// </summary>
-        public void OnMountConfirm()
+        public override void OnMountConfirm()
         {
             FinalizeMountingCable();
         }
 
-        /// <summary>
-        /// Invoked by <see cref="ConfirmSelectionMenuController.PreviewRedoButtonPressed"/>
-        /// </summary>
-        public void OnMountRedo()
+        public override void OnMountRedo()
         {
-            CurrentMountingTask.SelectedMountable = null;
+            currentMountingTask.SelectedMountable = null;
             previewingMountable.gameObject.SetActive(false);
             SetMountedCablesState(isMounted: true);
-            openCableRouteSelection?.Invoke(CurrentMountingTask.TaskName);
+            openCableRouteSelection?.Invoke(currentMountingTask.TaskName);
         }
 
-        public void SwapMountedObject(MountableName mountableName)
+        public bool OnMountableReplace(MountingTask mountingTask)
         {
-            Mountable mountable = GetMountableFromMountableName(mountableName);
+            currentMountingTask = (CableMountingTask)mountingTask;
+            if (!currentMountingTask)
+            {
+                Debug.LogError("Trying to swap an invalid cable!");
+                return false;
+            }
+
+            MountableName requestedMountable = mountingTask.RequestedMountableName;
+            Mountable mountable = GetMountableFromMountableName(requestedMountable);
             SwapPreviewingMountable(mountable);
 
             FinalizeMountingCable();
+
+            return true;
         }
 
         private Mountable GetMountableFromMountableName(MountableName selectedMountable)
         {
             // Sticking to the iterative method to find the mountable instead of using a data container like
             // a HashSet because the max number of cable selection options is going to be 3.
-            foreach (Mountable mountable in CurrentMountingTask.MountableOptions)
+            foreach (Mountable mountable in currentMountingTask.MountableOptions)
             {
                 if (mountable.Name == selectedMountable)
                 {
@@ -75,7 +81,7 @@ namespace VARLab.TradesElectrical
         private void SwapPreviewingMountable(Mountable newMountable)
         {
             // Hide the existing cable of the same mounting task if present
-            if (mountedCablesMap.TryGetValue(CurrentMountingTask, out Mountable oldMountable))
+            if (mountedCablesMap.TryGetValue(currentMountingTask, out Mountable oldMountable))
             {
                 oldMountable.gameObject.SetActive(false);
             }
@@ -95,9 +101,9 @@ namespace VARLab.TradesElectrical
 
         private void FinalizeMountingCable()
         {
-            mountedCablesMap[CurrentMountingTask] = previewingMountable;
-            CurrentMountingTask.SelectedMountable = previewingMountable;
-            mountingFinalized?.Invoke();
+            mountedCablesMap[currentMountingTask] = previewingMountable;
+            currentMountingTask.SelectedMountable = previewingMountable;
+            // mountingFinalized?.Invoke();
             SetMountedCablesState(isMounted: true);
         }
 
@@ -109,7 +115,7 @@ namespace VARLab.TradesElectrical
         public void DebugPlaceCableWithoutConfirmation(Mountable selectedMountable)
         {
             previewingMountable = selectedMountable;
-            mountedCablesMap[CurrentMountingTask] = previewingMountable;
+            mountedCablesMap[currentMountingTask] = previewingMountable;
             previewingMountable.gameObject.SetActive(true);
         }
 #endif

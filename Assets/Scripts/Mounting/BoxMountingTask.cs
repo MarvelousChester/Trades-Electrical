@@ -14,6 +14,6 @@ namespace VARLab.TradesElectrical
 
         public MountLocation SelectedLocation { get; set; } = null;
 
-        public MountableTaskStatus statusOfTask { get; set; } = MountableTaskStatus.SetBoxAndLocation;
+        public MountableAction Action { get; set; } = MountableAction.Move | MountableAction.Replace;
     }
 }

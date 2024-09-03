@@ -5334,7 +5334,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 4300000, guid: f38c8ea59aeed0945bd4c5ac1740417a, type: 2}
 --- !u!1 &2932912435586803798
 GameObject:
   m_ObjectHideFlags: 0
@@ -10042,7 +10042,6 @@ GameObject:
   - component: {fileID: 1665823150737544676}
   - component: {fileID: 2077888277104902334}
   - component: {fileID: 1818146390393341492}
-  - component: {fileID: 8706898241526722245}
   m_Layer: 0
   m_Name: Home Run to Gang Box Incorrect 2
   m_TagString: Untagged
@@ -11130,28 +11129,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!64 &1818146390393341492
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4544988502450850685}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 136c89f21edd5b24683903f3489e44ba, type: 2}
---- !u!64 &8706898241526722245
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -22183,7 +22160,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 4300000, guid: 6ec1171fab3229d45968db40754afab8, type: 2}
 --- !u!1 &7791159285606053946
 GameObject:
   m_ObjectHideFlags: 0
@@ -22243,7 +22220,6 @@ GameObject:
   - component: {fileID: 2642672316451450740}
   - component: {fileID: 8875752341211765132}
   - component: {fileID: 5001896187803576962}
-  - component: {fileID: 8564236002354297002}
   m_Layer: 0
   m_Name: Home Run to Gang Box Correct
   m_TagString: Untagged
@@ -23410,28 +23386,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!64 &5001896187803576962
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8767797084950026086}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 3d6e99f1f732fb848be79993f9c73483, type: 2}
---- !u!64 &8564236002354297002
 MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
