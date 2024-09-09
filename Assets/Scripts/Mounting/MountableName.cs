@@ -50,6 +50,30 @@ namespace VARLab.TradesElectrical
         [Description("LightToGangB")]
         LightToGangB,
         [Description("LightToGangC")]
-        LightToGangC
+        LightToGangC,
+        [Description("FanToGangASecured")]
+        FanToGangASecured,
+        [Description("FanToGangBSecured")]
+        FanToGangBSecured,
+        [Description("FanToGangCSecured")]
+        FanToGangCSecured,
+        [Description("HomeRunToGangASecured")]
+        HomeRunToGangASecured,
+        [Description("HomeRunToGangBSecured")]
+        HomeRunToGangBSecured,
+        [Description("HomeRunToGangCSecured")]
+        HomeRunToGangCSecured,
+        [Description("OutletToGangASecured")]
+        OutletToGangASecured,
+        [Description("OutletToGangBSecured")]
+        OutletToGangBSecured,
+        [Description("OutletToGangCSecured")]
+        OutletToGangCSecured,
+        [Description("LightToGangASecured")]
+        LightToGangASecured,
+        [Description("LightToGangBSecured")]
+        LightToGangBSecured,
+        [Description("LightToGangCSecured")]
+        LightToGangCSecured,
     }
 }
