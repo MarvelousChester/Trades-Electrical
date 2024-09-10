@@ -6,7 +6,7 @@ namespace VARLab.TradesElectrical
     {
         None = -1,
         [Description("Device box")]
-        DeviceBox,
+        DeviceBox = 000,
         [Description("2-gang box")]
         TwoGangBox,
         [Description("3-gang box")]
@@ -28,7 +28,7 @@ namespace VARLab.TradesElectrical
         [Description("Octagonal Bracket box")]
         OctagonalBracketBox,
         [Description("FanToGangA")]
-        FanToGangA,
+        FanToGangA = 100,
         [Description("FanToGangB")]
         FanToGangB,
         [Description("FanToGangC")]
@@ -75,5 +75,11 @@ namespace VARLab.TradesElectrical
         LightToGangBSecured,
         [Description("LightToGangCSecured")]
         LightToGangCSecured,
+        [Description("Bond Wire")]
+        BondWire = 200,
+        [Description("Neutral Wire")]
+        NeutralWire,
+        [Description("Hot Wire")]
+        HotWire,
     }
 }

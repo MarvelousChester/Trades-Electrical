@@ -442,80 +442,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1 &2092350460583169472
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1863622530418562856}
-  - component: {fileID: 1762806745189658854}
-  m_Layer: 0
-  m_Name: TerminateCableHandler
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1863622530418562856
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092350460583169472}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 711893170482583718}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1762806745189658854
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2092350460583169472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88aa80f931009dd469f2535f223f654a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  currentTaskUpdated:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 160367565983331039}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: set_CurrentTask
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ViewTerminateBoxCamera:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7293866464283553458}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewTerminateBox
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &2123811870762375338
 GameObject:
   m_ObjectHideFlags: 0
@@ -1253,8 +1179,8 @@ MonoBehaviour:
   <ClickOnMountLocation>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+      - m_Target: {fileID: 5146219402385849464}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.BoxMounter, VARLab.TradesElectrical
         m_MethodName: OnMountLocationClick
         m_Mode: 0
         m_Arguments:
@@ -1271,6 +1197,36 @@ MonoBehaviour:
       - m_Target: {fileID: 2106913176701287930}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.EditMountedObject, VARLab.TradesElectrical
         m_MethodName: OnMountableClick
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <ClickOnWire>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <ClickOnTerminationOption>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9160379722658889577}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
+        m_MethodName: OnTerminationOptionClick
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1466,7 +1422,7 @@ GameObject:
   - component: {fileID: 269007557556789185}
   - component: {fileID: 5146219402385849464}
   m_Layer: 0
-  m_Name: Box Mounting
+  m_Name: Box Mounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2569,6 +2525,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: SetTaskListBtnOn
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <MenuClosed>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -2630,10 +2598,22 @@ MonoBehaviour:
   <TerminateTaskSelected>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1762806745189658854}
-        m_TargetAssemblyTypeName: TerminateCableTaskHandler, VARLab.TradesElectrical
-        m_MethodName: OnTerminateTaskSelected
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountingTaskClick
         m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ResetSelectedButton
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2718,9 +2698,9 @@ Transform:
   - {fileID: 5419452426628119387}
   - {fileID: 269007557556789185}
   - {fileID: 5128095944692762078}
+  - {fileID: 1672963905444764305}
   - {fileID: 6729373528677694120}
   - {fileID: 7325670181564035683}
-  - {fileID: 4777711212117151071}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5136793496368278051
@@ -3471,7 +3451,7 @@ GameObject:
   - component: {fileID: 5128095944692762078}
   - component: {fileID: 7852304801406507619}
   m_Layer: 0
-  m_Name: Cable Mounting
+  m_Name: Cable Mounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3696,7 +3676,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   navHandler: {fileID: 5130039528911005111}
   taskHandler: {fileID: 8710167803637243707}
---- !u!1 &7443880296017317771
+--- !u!1 &7439458204364631458
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3704,23 +3684,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4777711212117151071}
-  - component: {fileID: 4407935664802036251}
-  - component: {fileID: 2960439650084746853}
+  - component: {fileID: 1672963905444764305}
+  - component: {fileID: 9160379722658889577}
   m_Layer: 0
-  m_Name: TerminateCable
+  m_Name: Wire Mounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4777711212117151071
+--- !u!4 &1672963905444764305
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7443880296017317771}
+  m_GameObject: {fileID: 7439458204364631458}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -3729,25 +3708,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2251746509566919953}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4407935664802036251
+--- !u!114 &9160379722658889577
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7443880296017317771}
+  m_GameObject: {fileID: 7439458204364631458}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 301fa56f87333524baeaa33bdc31323e, type: 3}
+  m_Script: {fileID: 11500000, guid: 08c146fdf81efbf47857e03ce6e6da7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  taskHandler: {fileID: 1762806745189658854}
-  <PreviewTerminateOptions>k__BackingField:
+  FocusCameraOnTheBox:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1762806745189658854}
-        m_TargetAssemblyTypeName: TerminateCableTaskHandler, VARLab.TradesElectrical
-        m_MethodName: WireSelected
+      - m_Target: {fileID: 7293866464283553458}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: OnPreviewTerminateBox
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3757,12 +3735,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <OrbSelected>k__BackingField:
+  ShowConfirmationDialog:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1762806745189658854}
-        m_TargetAssemblyTypeName: TerminateCableTaskHandler, VARLab.TradesElectrical
-        m_MethodName: OrbSelected
+      - m_Target: {fileID: 8396014305516568487}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: DisplayMenu
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3772,26 +3751,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2960439650084746853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7443880296017317771}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6a44eb04c90ff04aa10064355cba77f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  taskHandler: {fileID: 1762806745189658854}
-  <StartEditing>k__BackingField:
+  MountingFinalized:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1762806745189658854}
-        m_TargetAssemblyTypeName: TerminateCableTaskHandler, VARLab.TradesElectrical
-        m_MethodName: ReplaceWire
-        m_Mode: 0
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ResetFocus
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4276,6 +4242,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 9160379722658889577}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
+        m_MethodName: Init
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <ClickedOutside>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
@@ -4561,7 +4539,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1630131881932713498}
-  - {fileID: 1863622530418562856}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8710167803637243707
@@ -4582,6 +4559,7 @@ MonoBehaviour:
   runSupplyCableUI: {fileID: 6498591267463313089}
   boxMounter: {fileID: 5146219402385849464}
   cableMounter: {fileID: 7852304801406507619}
+  wireMounter: {fileID: 9160379722658889577}
   <ShowEquipmentSelectionMenu>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -5064,12 +5042,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5635711193083245029}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &160367565983331039 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5480788435105301306, guid: 066442ac7683a5f4d82b843302e5bfc2,
-    type: 3}
-  m_PrefabInstance: {fileID: 5635711193083245029}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &5130039528911005111 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 650663209859585106, guid: 066442ac7683a5f4d82b843302e5bfc2,
@@ -5088,7 +5060,7 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 5635711193083245029}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 160367565983331039}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}

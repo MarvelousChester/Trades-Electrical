@@ -31,8 +31,6 @@ public class TerminateWiresMenuTests
     private const string NotAvailableLabelName = "LabelStatusNotAvailable";
     private const string CompleteLabelName = "LabelStatusComplete";
 
-    private int maxWireOptions;
-
     [UnitySetUp]
     [Category("BuildServer")]
     public IEnumerator Setup()
@@ -56,9 +54,6 @@ public class TerminateWiresMenuTests
         rootContainer = uiDoc.rootVisualElement;
         controller.gameObject.SetActive(true);
         yield return null;
-
-        // One-time fetch
-        maxWireOptions = TerminateWiresMenuController.GetMaxWireOptions();
 
         // Event listeners
         isMenuOpenedEventInvoked = false;

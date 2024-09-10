@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -10,6 +12,8 @@ public class TaskHandlerTests
 {
     private TaskHandler taskHandler;
     private EquipmentFactory equipmentFactory;
+    private BoxMounter boxMounter;
+    private WireMounter wireMounter;
 
     private bool showEquipmentSelectionMenuInvoked;
     private bool showSupplyCableSelectionMenuInvoked;
@@ -26,6 +30,8 @@ public class TaskHandlerTests
         GameObject[] allObjects = TestUtils.GetAllObjects();
         (_, taskHandler) = TestUtils.FindGameObject<TaskHandler>(allObjects, "Task Handler");
         (_, equipmentFactory) = TestUtils.FindGameObject<EquipmentFactory>(allObjects, "Equipment Factory");
+        (_, boxMounter) = TestUtils.FindGameObject<BoxMounter>(allObjects, "Box Mounter");
+        (_, wireMounter) = TestUtils.FindGameObject<WireMounter>(allObjects, "Wire Mounter");
 
         SetupEvents();
 
@@ -79,7 +85,7 @@ public class TaskHandlerTests
         Assert.IsNull(spawnedObject);
 
         // Click on a mount location
-        taskHandler.OnMountLocationClick(selectedLocation);
+        boxMounter.OnMountLocationClick(selectedLocation);
         yield return new WaitForSeconds(0.5f);
 
         spawnedObject = GameObject.Find(expectedName);
@@ -134,7 +140,7 @@ public class TaskHandlerTests
         // Select a random location option
         MountLocation firstLocationSelection = expectedMountingTask.LocationOptions[1];
         // Click on a mount location
-        taskHandler.OnMountLocationClick(firstLocationSelection);
+        boxMounter.OnMountLocationClick(firstLocationSelection);
         yield return new WaitForSeconds(0.5f);
 
         string expectedFirstObjName = $"{firstMountableSelection.ToString()} - {firstLocationSelection.name}";
@@ -152,7 +158,7 @@ public class TaskHandlerTests
         yield return null;
 
         MountLocation secondLocationSelection = expectedMountingTask.LocationOptions[2];
-        taskHandler.OnMountLocationClick(secondLocationSelection);
+        boxMounter.OnMountLocationClick(secondLocationSelection);
         yield return new WaitForSeconds(0.5f);
 
         // Confirm selection
@@ -180,7 +186,7 @@ public class TaskHandlerTests
         // Select a random location option
         MountLocation firstLocationSelection = expectedMountingTask.LocationOptions[1];
         // Click on a mount location
-        taskHandler.OnMountLocationClick(firstLocationSelection);
+        boxMounter.OnMountLocationClick(firstLocationSelection);
         yield return new WaitForSeconds(0.5f);
 
         string expectedFirstObjName = $"{firstMountableSelection.ToString()} - {firstLocationSelection.name}";
@@ -232,7 +238,7 @@ public class TaskHandlerTests
         // Select a random location option
         MountLocation firstLocationSelection = expectedMountingTask.LocationOptions[0];
         // Click on a mount location
-        taskHandler.OnMountLocationClick(firstLocationSelection);
+        boxMounter.OnMountLocationClick(firstLocationSelection);
         yield return new WaitForSeconds(0.5f);
         
         // Confirm selection
@@ -317,6 +323,82 @@ public class TaskHandlerTests
         
         firstCableObj = GameObject.Find(firstCableName);
         Assert.IsNull(firstCableObj);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator SelectABoxToTerminate()
+    {
+        const Task selectedTask = Task.TerminateLightBox;
+
+        // Assume all the box mounting tasks are completed. We will manually spawn the required box.
+        GameObject hostBoxObj = equipmentFactory.Spawn(MountableName.OctagonalBracketBox);
+
+        List<InteractableWire> initialWires = FetchInitialWires(hostBoxObj);
+        Assert.IsFalse(AllObjectsActive(initialWires));
+
+        // Init the WireMounter to fetch newly spawned boxes
+        wireMounter.Init();
+        yield return null;
+
+        // Simulate selecting the task tab in the Select & Mount Box menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+        yield return new WaitForSeconds(1f);
+
+        Assert.IsTrue(AllObjectsActive(initialWires));
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator TerminateWire()
+    {
+        const Task selectedTask = Task.TerminateLightBox;
+        const MountableName selectedMountableName = MountableName.HotWire;
+        const TerminationOptionType selectedTerminationOption = TerminationOptionType.TuckedNeat;
+        WireMountingTask wireMountingTask =
+            GameObject.Find("Terminate Light Box Task").GetComponent<WireMountingTask>();
+
+        // Assume all the box mounting tasks are completed. We will manually spawn the required box.
+        equipmentFactory.Spawn(MountableName.OctagonalBracketBox);
+
+        // Init the WireMounter to fetch newly spawned boxes
+        wireMounter.Init();
+        yield return null;
+
+        // Simulate selecting the task tab in the Select & Mount Box menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+        yield return new WaitForSeconds(1f);
+
+        // Select a wire option
+        taskHandler.OnMountableSelected(selectedMountableName);
+        yield return null;
+
+        // Click on a yellow orb in the box
+        wireMounter.OnTerminationOptionClick(selectedTerminationOption);
+
+        Assert.IsEmpty(wireMountingTask.SelectedOptionsMap);
+
+        // Click on the confirm button
+        taskHandler.OnMountConfirm();
+
+        Assert.IsNotEmpty(wireMountingTask.SelectedOptionsMap);
+        Assert.AreEqual(selectedTerminationOption, wireMountingTask.SelectedOptionsMap[selectedMountableName]);
+    }
+
+    private bool AllObjectsActive(List<InteractableWire> wires)
+    {
+        foreach (InteractableWire wire in wires)
+        {
+            if (!wire.gameObject.activeSelf) { return false; }
+        }
+
+        return true;
+    }
+
+    private List<InteractableWire> FetchInitialWires(GameObject baseObGameObject)
+    {
+        var interactableWires = baseObGameObject.GetComponentsInChildren<InteractableWire>(true);
+        return interactableWires.Where(wire => wire.Option == TerminationOptionType.None).ToList();
     }
 
     private IEnumerator SelectTaskAndMountableFromMenu(Task selectedTask, MountableName selectedMountableName)

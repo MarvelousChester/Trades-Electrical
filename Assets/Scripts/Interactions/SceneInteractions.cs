@@ -8,6 +8,10 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField] public UnityEvent<MountLocation> ClickOnMountLocation { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Mountable> ClickOnMountable { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<MountableName> ClickOnWire { get; private set; } = new();
+
+        [field: SerializeField]
+        public UnityEvent<TerminationOptionType> ClickOnTerminationOption { get; private set; } = new();
 
         private const int LeftMouseButton = 0;
 
@@ -68,11 +72,21 @@ namespace VARLab.TradesElectrical
                 // Clicked on a mount location option (Yellow orb)
                 ClickOnMountLocation?.Invoke(mountLocation);
             }
+            else if (hit.transform.TryGetComponent(out InteractableWire wire))
+            {
+                // Clicked on a wire/conductor in the scene
+                ClickOnWire?.Invoke(wire.Name);
+            }
             else if (hit.transform.TryGetComponent(out Mountable mountable) &&
                      mountable == currentMountable)
             {
                 // Clicked on a mountable in the scene
                 ClickOnMountable?.Invoke(mountable);
+            }
+            else if (hit.transform.TryGetComponent(out WireTerminationOption terminationOption))
+            {
+                // Clicked on a wire termination option in a box (small yellow orb)
+                ClickOnTerminationOption?.Invoke(terminationOption.Option);
             }
         }
     }

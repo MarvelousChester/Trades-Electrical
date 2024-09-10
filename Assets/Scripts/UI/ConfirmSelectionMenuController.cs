@@ -68,14 +68,20 @@ namespace VARLab.TradesElectrical
             if (display)
             {
                 menuOpened.Invoke();
+                rootContainer.style.display = DisplayStyle.Flex;
             }
             else
             {
                 menuClosed.Invoke();
+                rootContainer.style.display = DisplayStyle.None;
             }
+        }
 
-            rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
-            bodyMain.style.display = DisplayStyle.Flex;
+        public void DisplayMenu(ConfirmSelectionInfo info)
+        {
+            HandleConfirmSelectionInfoChange(info);
+            menuOpened.Invoke();
+            rootContainer.style.display = DisplayStyle.Flex;
         }
 
         private void InitUI()

@@ -3,7 +3,12 @@ guid: c3cb2b8d3b29f2d40aa5c881c821be53
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: CopperWire
+    second: {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

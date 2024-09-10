@@ -46,6 +46,7 @@ namespace VARLab.TradesElectrical
         private const string NotAvailableLabelName = "LabelStatusNotAvailable";
         private const string CompleteLabelName = "LabelStatusComplete";
 
+        // TODO: Do we really need this? Come back to this when implementing completed task counter
         private int maxWireOptions;
 
         /// <summary>
@@ -106,7 +107,6 @@ namespace VARLab.TradesElectrical
 
             // One-time setup
             PopulateTerminateTasksMaps();
-            maxWireOptions = GetMaxWireOptions();
 
             // Categorized option buttons events
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
@@ -117,8 +117,7 @@ namespace VARLab.TradesElectrical
 
                 // Placeholder: No termination option is available
                 OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
-                button.SetEnabled(false);
-                return;
+                button.SetEnabled(true);
 
                 // FUTURE PLACEHOLDER: Only terminating light box for the future as a POC
                 if (button.name != "BtnLightBox") return;
@@ -198,17 +197,6 @@ namespace VARLab.TradesElectrical
             {
                 SetTaskCountLabelText(button, currentCompletedSubTasksCount);
             }
-        }
-
-        /// <summary>
-        ///     Calculates the maximum number of wire options, excluding the None option.
-        /// </summary>
-        /// <returns>The maximum number of wire options.</returns>
-        public static int GetMaxWireOptions()
-        {
-            return Enum.GetValues(typeof(WireOptions))
-                .Cast<WireOptions>()
-                .Count(option => option != WireOptions.None);
         }
 
         /// <summary>

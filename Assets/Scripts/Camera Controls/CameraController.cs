@@ -139,12 +139,12 @@ namespace VARLab.TradesElectrical
         }
         
         /// <summary>
-        /// Invoked by <see cref="TerminateCableTaskHandler.OnTerminateTaskSelected"/>
+        /// Invoked by <see cref="WireMounter.FocusCameraOnTheBox"/>
         /// </summary>
-        public void OnPreviewTerminateBox(TerminateCableTask terminateCable)
+        public void OnPreviewTerminateBox(WireMountingTask wireMountingTask)
         {
-            camPriorityManager.ActivateCamera(terminateCable.TaskViewCamera != null 
-                ? terminateCable.TaskViewCamera
+            camPriorityManager.ActivateCamera(wireMountingTask.TaskPreviewCamera
+                ? wireMountingTask.TaskPreviewCamera
                 : povCamera);
         }
 

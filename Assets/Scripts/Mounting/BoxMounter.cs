@@ -22,6 +22,7 @@ namespace VARLab.TradesElectrical
         private MountLocation[] mountLocations;
         private GameObject mountedObj;
         private MountLocation mountLoc;
+        private BoxMountingTask previewingMountingTask;
         private readonly HashSet<MountLocation> hiddenLocationSet = new();
 
         private void Awake()
@@ -29,6 +30,30 @@ namespace VARLab.TradesElectrical
             mountLocations =
                 FindObjectsByType<MountLocation>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             HideAllMountLocations(shouldDestroy: true);
+        }
+
+        public void PreviewMountLocations(MountingTask mountingTask)
+        {
+            BoxMountingTask boxMountingTask = mountingTask as BoxMountingTask;
+            previewingMountingTask = boxMountingTask;
+            foreach (MountLocation location in boxMountingTask.LocationOptions)
+            {
+                // Do not show locations marked to hide (after GC feedback)
+                if (hiddenLocationSet.Contains(location))
+                {
+                    continue;
+                }
+
+                location.Enable(true);
+                MountableName requestedMountable = boxMountingTask.RequestedMountableName;
+                if (boxMountingTask.RequestedMountableName != MountableName.None && !location.MarkerObj)
+                {
+                    location.SpawnOptionMarker(locationMarker, requestedMountable);
+                }
+            }
+
+            PreviewingMountLocations?.Invoke(boxMountingTask);
+            OpenToastMessage?.Invoke(ToastMessageType.Info);
         }
 
         /// <summary>
@@ -67,12 +92,15 @@ namespace VARLab.TradesElectrical
             mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
             mountingFinalized?.Invoke(mountLoc);
             HideAllMountLocations(shouldDestroy: true);
+            previewingMountingTask = null;
         }
 
         public override void OnMountRedo()
         {
             mountLoc.MountedItem = null;
             Destroy(mountedObj);
+
+            PreviewMountLocations(previewingMountingTask);
         }
 
         public bool OnMountableReplace(MountingTask mountingTask)
@@ -111,27 +139,14 @@ namespace VARLab.TradesElectrical
             PreviewMountLocations(mountingTask);
         }
 
-        public void PreviewMountLocations(MountingTask mountingTask)
+        /// <summary>
+        /// Invoked when a learner clicks on a location option (yellow orb)
+        /// </summary>
+        /// <param name="clickedLocation">Selected location</param>
+        public void OnMountLocationClick(MountLocation clickedLocation)
         {
-            BoxMountingTask boxMountingTask = mountingTask as BoxMountingTask;
-            foreach (MountLocation location in boxMountingTask.LocationOptions)
-            {
-                // Do not show locations marked to hide (after GC feedback)
-                if (hiddenLocationSet.Contains(location))
-                {
-                    continue;
-                }
-
-                location.Enable(true);
-                MountableName requestedMountable = boxMountingTask.RequestedMountableName;
-                if (boxMountingTask.RequestedMountableName != MountableName.None && !location.MarkerObj)
-                {
-                    location.SpawnOptionMarker(locationMarker, requestedMountable);
-                }
-            }
-
-            PreviewingMountLocations?.Invoke(boxMountingTask);
-            OpenToastMessage?.Invoke(ToastMessageType.Info);
+            previewingMountingTask.SelectedLocation = clickedLocation;
+            OnMountPreview(previewingMountingTask);
         }
 
         /// <summary>

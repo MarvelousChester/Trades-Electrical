@@ -184,7 +184,7 @@ MonoBehaviour:
   trigger:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1014221768}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: TerminateCableTaskHandler, VARLab.TradesElectrical
         m_MethodName: OnTerminateTaskSelected
         m_Mode: 0
@@ -489,18 +489,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 389ae4d4a58e3de469590923b921219f, type: 3}
---- !u!114 &1014221768 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1762806745189658854, guid: 389ae4d4a58e3de469590923b921219f,
-    type: 3}
-  m_PrefabInstance: {fileID: 1014221767}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88aa80f931009dd469f2535f223f654a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1026808590 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1454406121673457998, guid: 6e07033d9ad17264e969edd8663aaae3,
