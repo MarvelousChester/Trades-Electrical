@@ -1,11 +1,30 @@
 using UnityEngine;
 using VARLab.CloudSave;
+
 namespace VARLab.TradesElectrical
 {
+
+    /// <summary>
+    ///     Extends the <see cref="ExperienceSaveHandler"/> to provide 
+    ///     DLX-specific save & load functionality to Trades Electrical.
+    /// </summary>
+    /// <remarks>
+    ///     Currently just connects the CloudSave actions to listeners which
+    ///     log to the console, however further CloudSave code will be added 
+    ///     here to react to learner interaction and trigger automatic saving
+    ///     & on-demand reloading of save files.
+    /// </remarks>
     public class CloudSaveAdapter : ExperienceSaveHandler
     {
 
-        private void Start()
+        public const string TradesElectricalContainer = "trades-electrical";
+
+        public void Reset()
+        {
+            Container = TradesElectricalContainer;
+        }
+
+        protected virtual void Start()
         {
             OnSaveComplete.AddListener((response) =>
             {
@@ -26,29 +45,9 @@ namespace VARLab.TradesElectrical
             });
         }
 
-        private void Update()
+        public void UpdateFileName(string name)
         {
-            // NOTE: The purpose of the below code is just to demonstrate
-            // how to access CORE CloudSave APIs. Remove if no longer needed.
-#if UNITY_EDITOR
-            if (Input.GetKeyUp(KeyCode.S))
-            {
-                Debug.Log("Saving..");
-                Save();
-            }
-
-            if (Input.GetKeyUp(KeyCode.L))
-            {
-                Debug.Log("Loading..");
-                Load();
-            }
-
-            if (Input.GetKeyUp(KeyCode.D))
-            {
-                Debug.Log("Deleting..");
-                Delete();
-            }
-#endif
+            Blob = name;
         }
     }
 }

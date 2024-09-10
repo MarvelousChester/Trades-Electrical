@@ -1,21 +1,31 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using VARLab.SCORM;
 using VARLab.LTIPackage;
+using VARLab.SCORM;
 
 namespace VARLab.TradesElectrical
 {
-    public delegate void OnInitializeEvent();
+
+    /// <summary>
+    ///     Responsible for integrating SCORM/LTI login with the DLX runtime
+    /// </summary>
+    /// <remarks>
+    ///     This will later be refactored into a 'LearnerSessionManager' which will
+    ///     receive credentials from either LTI or SCORM, depending on the environment, 
+    ///     then pass credentials to CloudSave and Analytics services for identification
+    /// </remarks>
     public class SCORMIntegrator : MonoBehaviour
     {
         public static SCORMIntegrator instance;
-        public ScormManager ScormMnger;
+        public ScormManager ScormManager;
 
-        public UnityEvent OnInitialize;
+        public UnityEvent<string> OnInitialize;
         public static string LearnerId { get; private set; }
         public static bool Initialized { get; private set; } = false;
+
+        public static bool IsCompleted =>
+            instance && ScormManager.GetCompletionStatus() == StudentRecord.CompletionStatusType.completed;
 
         private void Start()
         {
@@ -26,20 +36,19 @@ namespace VARLab.TradesElectrical
                 ScormManager.Initialize();
                 StartCoroutine(Startup());
             }
-            else if(ScormManager.IsDeployedWebGL)
+            else if (ScormManager.IsDeployedWebGL)
             {
                 LearnerId = LearnerInfo.UserID;
-                OnInitialize?.Invoke();
+                OnInitialize?.Invoke(LearnerId);
             }
         }
 
         private void Awake()
         {
-            //Since this sim is using LTI disable auto initialization of scorm
-            ScormMnger.InitializeOnStart = false;
+            //Since this sim is using LTI, disable auto initialization of scorm
+            ScormManager.InitializeOnStart = false;
             instance = this;
             LearnerId = SystemInfo.deviceUniqueIdentifier;
-
         }
 
         public IEnumerator Startup()
@@ -51,31 +60,30 @@ namespace VARLab.TradesElectrical
 
         private void InitializeData()
         {
+            if (!ScormManager.Instance)
+            {
+                Debug.LogWarning("ScormManager is not available, cannot set learner ID from SCORM");
+                return;
+            }
+
             // Must be set to incomplete at the start so that the LMS does not set to complete as soom as the student opens the Module
             ScormManager.SetCompletionStatus(StudentRecord.CompletionStatusType.incomplete);
             LearnerId = ScormManager.GetLearnerId();
             Initialized = true;
-            OnInitialize?.Invoke();
+            OnInitialize?.Invoke(LearnerId);
             Debug.Log($"eConestoga Learner ID: {LearnerId}");
         }
 
         public static void Completed()
         {
-            if (instance != null)
-                instance._Completed();
+            if (!instance) { return; }
+            
+            instance.CompletedInternal();
         }
 
-        private void _Completed()
+        private void CompletedInternal()
         {
             ScormManager.SetCompletionStatus(StudentRecord.CompletionStatusType.completed);
-        }
-
-        public static bool IsCompleted()
-        {
-            if (instance == null)
-                return false;
-
-            return ScormManager.GetCompletionStatus() == StudentRecord.CompletionStatusType.completed;
         }
     }
 }

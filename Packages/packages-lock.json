@@ -122,9 +122,9 @@
       "depth": 0,
       "source": "registry",
       "dependencies": {
-        "com.unity.settings-manager": "1.0.3",
+        "com.unity.ugui": "1.0.0",
         "com.unity.mathematics": "1.2.1",
-        "com.unity.ugui": "1.0.0"
+        "com.unity.settings-manager": "1.0.3"
       },
       "url": "https://packages.unity.com"
     },
@@ -140,7 +140,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.testtools.codecoverage": {
-      "version": "1.2.5",
+      "version": "1.2.6",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -185,23 +185,13 @@
       "url": "http://upm.core.varlab.org:4873"
     },
     "com.varlab.cloudsave": {
-      "version": "1.0.1",
+      "version": "1.1.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.0.2"
       },
       "url": "http://upm.core.varlab.org:4873"
-    },
-    "com.varlab.core.interfaces": {
-      "version": "ssh://git@bitbucket.org/VARLab/core-interfaces.git#upm",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.unity.textmeshpro": "3.0.6",
-        "com.unity.nuget.newtonsoft-json": "3.0.2"
-      },
-      "hash": "95eb7f6ecb21d00e12e9607e2e8b3ae0193c8cee"
     },
     "com.varlab.corecinema": {
       "version": "0.1.4",
@@ -210,6 +200,13 @@
       "dependencies": {
         "com.unity.cinemachine": "2.8.9"
       },
+      "url": "http://upm.core.varlab.org:4873"
+    },
+    "com.varlab.developertools": {
+      "version": "1.1.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {},
       "url": "http://upm.core.varlab.org:4873"
     },
     "com.varlab.navigation.pointclick": {
