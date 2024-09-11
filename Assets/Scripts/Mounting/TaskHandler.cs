@@ -107,10 +107,10 @@ namespace VARLab.TradesElectrical
             {
                 currentMountingTask = wireMountingTask;
                 currentMounter = wireMounter;
-                ((WireMounter)wireMounter).ZoomIntoBox(wireMountingTask);
+                ((WireMounter)wireMounter).PrepareToPreview(wireMountingTask);
             }
         }
-
+        
         /// <summary>
         /// Invoked when a learner selects a mountable from a Task List menu
         /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>

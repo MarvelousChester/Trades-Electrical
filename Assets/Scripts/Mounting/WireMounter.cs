@@ -6,6 +6,8 @@ namespace VARLab.TradesElectrical
 {
     public class WireMounter : Mounter
     {
+        [field: SerializeField]
+        public UnityEvent<bool> SetEnableOtherInteractables { get; private set; }= new();
         public UnityEvent<WireMountingTask> FocusCameraOnTheBox = new();
         public UnityEvent<ConfirmSelectionInfo> ShowConfirmationDialog = new();
         public UnityEvent MountingFinalized = new();
@@ -60,9 +62,10 @@ namespace VARLab.TradesElectrical
             previewingMountingTask.SelectedOptionsMap.Add(selectedWire, selectedOption);
 
             MountingFinalized?.Invoke();
+            SetEnableOtherInteractables.Invoke(true);
             previewingMountingTask = null;
         }
-
+        
         public override void OnMountRedo()
         {
             // Hide currently previewing wire
@@ -72,14 +75,20 @@ namespace VARLab.TradesElectrical
             SetActiveInitialWires(previewingMountingTask, true);
         }
 
-        public void ZoomIntoBox(WireMountingTask mountingTask)
+        public void PrepareToPreview(WireMountingTask mountingTask)
+        {
+            ZoomIntoBox(mountingTask);
+            // Show initial wires
+            SetActiveInitialWires(mountingTask, true);
+            SetEnableOtherInteractables.Invoke(false);
+        }
+
+        private void ZoomIntoBox(WireMountingTask mountingTask)
         {
             // Camera zooms into the box. This will show interactable wires (bond, neutral and hot) 
             FocusCameraOnTheBox?.Invoke(mountingTask);
-            // Show initial wires
-            SetActiveInitialWires(mountingTask, true);
         }
-
+        
         /// <summary>
         /// Invoked when a learner clicks on a termination option in a box (small yellow orb)
         /// </summary>

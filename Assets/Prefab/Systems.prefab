@@ -3560,6 +3560,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08c146fdf81efbf47857e03ce6e6da7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <SetEnableOtherInteractables>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableCableMountablesColliders
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   FocusCameraOnTheBox:
     m_PersistentCalls:
       m_Calls:
@@ -4085,6 +4112,18 @@ MonoBehaviour:
       - m_Target: {fileID: 9160379722658889577}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
         m_MethodName: Init
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: FetchBoxMountableColliders
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
