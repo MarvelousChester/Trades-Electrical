@@ -14,8 +14,7 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField]
         public CinemachineVirtualCamera TaskPreviewCamera { get; private set; }
-        
-        [field: SerializeField]
+
         public Mountable PreviewingMountable { get; set; }
     }
 }
