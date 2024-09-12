@@ -34,7 +34,6 @@ namespace VARLab.TradesElectrical
         private VisualElement backButtonContainer;
 
         private readonly Dictionary<string, Task> itemOptionToTaskMap = new();
-        private readonly Dictionary<Task, int> completedSubTasksMap = new();
         private readonly Dictionary<Button, Dictionary<string, Label>> optionButtonToLabelsMap = new();
 
         private Task currentTask;
@@ -42,12 +41,9 @@ namespace VARLab.TradesElectrical
         private const string BackButtonContainerName = "BackBtnLabel";
         private const string CloseButtonName = "BtnClose";
 
-        private const string TaskCountLabelName = "TaskCount";
+        private const string AvailableLabelName = "LabelStatusAvailable";
         private const string NotAvailableLabelName = "LabelStatusNotAvailable";
         private const string CompleteLabelName = "LabelStatusComplete";
-
-        // TODO: Do we really need this? Come back to this when implementing completed task counter
-        private int maxWireOptions;
 
         /// <summary>
         ///     Handles the MonoBehavior.Start Event to initialize UI elements
@@ -104,23 +100,22 @@ namespace VARLab.TradesElectrical
                 DisplayMenu(false);
             };
 
-
             // One-time setup
-            PopulateTerminateTasksMaps();
+            PopulateItemOptionToTaskMap();
 
             // Categorized option buttons events
             rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
             {
                 PopulateCurrentLabelsMapping(button);
-                // Enable this line of code when the terminating options are available
-                // OnlyEnableOptionButtonLabel(button, TaskCountLabelName);
+                OnlyEnableOptionButtonLabel(button, AvailableLabelName);
 
-                // Placeholder: No termination option is available
-                OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
-                button.SetEnabled(true);
-
-                // FUTURE PLACEHOLDER: Only terminating light box for the future as a POC
-                if (button.name != "BtnLightBox") return;
+                // To-do: Remove placeholder condition when other termination options are available
+                if (button.name != "BtnLightBox")
+                {
+                    OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
+                    button.SetEnabled(false);
+                    return;
+                }
 
                 button.RegisterCallback<MouseDownEvent>((evt) =>
                 {
@@ -170,48 +165,21 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        ///     Handles the completion of a sub-task within the current task
+        ///     Handles the event when all wires in a box are terminated
         /// </summary>
-        /// <param name="taskName">
-        ///     The name of the completed sub-task.
-        /// </param>
-        public void OnSubTaskCompletion(Task taskName)
+        /// <param name="mountingTask">The mounting task that is being processed</param>
+        public void HandleAllWiresTerminated(MountingTask mountingTask)
         {
-            if (taskName == Task.None) return;
-            currentTask = taskName;
+            if (mountingTask.TaskName == Task.None) return;
+            currentTask = mountingTask.TaskName;
 
             // Fetch the current button mapping the task name to its associated button
             var buttonName = Array.Find(itemOptionToTaskMap.Keys.ToArray(),
                 button => itemOptionToTaskMap[button] == currentTask);
             var button = rootContainer.Q<Button>(className: "item-option", name: buttonName);
 
-            // Determine and handle whether all subTasks have been completed or not
-            var currentCompletedSubTasksCount = ++completedSubTasksMap[currentTask];
-            if (currentCompletedSubTasksCount == maxWireOptions)
-            {
-                // TODO: Confirm what should be done when all sub tasks have been completed for a specific box
-                OnlyEnableOptionButtonLabel(button, CompleteLabelName);
-                button.SetEnabled(false);
-            }
-            else
-            {
-                SetTaskCountLabelText(button, currentCompletedSubTasksCount);
-            }
-        }
-
-        /// <summary>
-        ///     Updates the task count label on the specified button to display the current progress of
-        ///     completed sub-tasks.
-        /// </summary>
-        /// <param name="button">The button whose task count label needs to be updated.</param>
-        /// <param name="currentCompletedSubTasks">
-        ///     The current number of completed sub-tasks for the associated
-        ///     task.
-        /// </param>
-        private void SetTaskCountLabelText(Button button, int currentCompletedSubTasks)
-        {
-            optionButtonToLabelsMap[button][TaskCountLabelName].text =
-                $"{currentCompletedSubTasks} of {maxWireOptions} complete";
+            // Mark mounting task as completed
+            OnlyEnableOptionButtonLabel(button, CompleteLabelName);
         }
 
         /// <summary>
@@ -246,13 +214,13 @@ namespace VARLab.TradesElectrical
         /// <param name="button">The button whose labels need to be mapped.</param>
         private void PopulateCurrentLabelsMapping(Button button)
         {
-            var taskCountLabel = button.Q<Label>(TaskCountLabelName);
+            var availableLabel = button.Q<Label>(AvailableLabelName);
             var notAvailableLabel = button.Q<Label>(NotAvailableLabelName);
             var completeLabel = button.Q<Label>(CompleteLabelName);
 
             var currentLabelsMap = new Dictionary<string, Label>
             {
-                { TaskCountLabelName, taskCountLabel },
+                { AvailableLabelName, availableLabel },
                 { NotAvailableLabelName, notAvailableLabel },
                 { CompleteLabelName, completeLabel }
             };
@@ -261,10 +229,10 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        ///     Populates the maps that keep track of terminate-related tasks and their completion status.
-        ///     This method currently handles the itemOptionToTaskMap and completedSubTasksMap.
+        ///     Populates the itemOptionToTaskMap with button name to terminate task
+        ///     mappings
         /// </summary>
-        private void PopulateTerminateTasksMaps()
+        private void PopulateItemOptionToTaskMap()
         {
             foreach (Task task in Enum.GetValues(typeof(Task)))
             {
@@ -276,9 +244,6 @@ namespace VARLab.TradesElectrical
                 // Translate a terminate task to a button name and add it to the itemOptionMap
                 var btnName = taskName.Replace("Terminate", "Btn");
                 itemOptionToTaskMap.Add(btnName, task);
-
-                // Initialize current key in completedSubTasksMap
-                completedSubTasksMap.Add(task, 0);
             }
         }
     }

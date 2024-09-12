@@ -1,7 +1,9 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using VARLab.TradesElectrical;
@@ -16,6 +18,7 @@ public class TerminateWiresMenuTests
     private GameObject objMenu;
     private TerminateWiresMenuController controller;
     private VisualElement rootContainer;
+    private MountingTask terminateLightBoxTask;
 
     // Event listeners
     private bool isMenuOpenedEventInvoked;
@@ -27,14 +30,20 @@ public class TerminateWiresMenuTests
     private const string BackButtonName = "BtnBack";
     private const string CloseButtonName = "BtnClose";
     private const string BtnLightBoxName = "BtnLightBox";
-    private const string TaskCountLabelName = "TaskCount";
+    private const string AvailableLabelName = "LabelStatusAvailable";
     private const string NotAvailableLabelName = "LabelStatusNotAvailable";
     private const string CompleteLabelName = "LabelStatusComplete";
+    private const string ScenePath = "Assets/Tests/PlayMode/TestScenes/TerminateWiresControllerTest.unity";
+    private const string TerminateLightBoxTaskName = "Terminate Light Box Task";
 
     [UnitySetUp]
     [Category("BuildServer")]
     public IEnumerator Setup()
     {
+        // Load test scene
+        yield return EditorSceneManager.LoadSceneAsyncInPlayMode(
+            ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+
         // Setup main panel and visual tree asset
         var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
@@ -119,10 +128,8 @@ public class TerminateWiresMenuTests
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }
 
-    /*
-     * TODO: Uncomment the two following test cases when item option buttons have functionality implemented
-     * Please refer to the foreach block in line 112 of the 'TerminatesWiresMenuController.cs' file
-     * [UnityTest]
+
+    [UnityTest]
     [Category("BuildServer")]
     public IEnumerator ClickItemOptionTest()
     {
@@ -150,9 +157,9 @@ public class TerminateWiresMenuTests
         Assert.IsTrue(isMenuClosedEventInvoked);
         Assert.AreEqual(Task.TerminateLightBox, currentTask);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
-    }*/
+    }
 
-    /*[UnityTest]
+    [UnityTest]
     [Category("BuildServer")]
     public IEnumerator CompleteSubTasksTest()
     {
@@ -160,8 +167,6 @@ public class TerminateWiresMenuTests
         VerifyInitialValues();
 
         // Arrange
-        var countCompletedTasks = 0;
-
         controller.DisplayMenu(true);
         yield return null;
 
@@ -170,34 +175,28 @@ public class TerminateWiresMenuTests
 
         // Fetch the necessary fields
         var itemOptionButton = rootContainer.Q<Button>(BtnLightBoxName);
-        var taskCountLabel = itemOptionButton.Q<Label>(TaskCountLabelName);
+        var availableLabel = itemOptionButton.Q<Label>(AvailableLabelName);
         var notAvailableLabel = itemOptionButton.Q<Label>(NotAvailableLabelName);
         var completeLabel = itemOptionButton.Q<Label>(CompleteLabelName);
 
-        // First Act (Task Count Label Change)
-        controller.OnSubTaskCompletion(Task.TerminateLightBox);
-        countCompletedTasks++;
-        yield return null;
+        // Find setup task object
+        GameObject terminateLightBoxObj = GameObject.Find(TerminateLightBoxTaskName);
+        terminateLightBoxTask = terminateLightBoxObj.GetComponent<WireMountingTask>();
 
-        // First Assert
+        // First Assert Before Act
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, notAvailableLabel.style.display);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, completeLabel.style.display);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, taskCountLabel.style.display);
-        Assert.AreEqual($"{countCompletedTasks} of {maxWireOptions} complete", taskCountLabel.text);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, availableLabel.style.display);
 
-        // Last Act (Complete All Sub Tasks)
-        while (countCompletedTasks < maxWireOptions)
-        {
-            controller.OnSubTaskCompletion(Task.TerminateLightBox);
-            countCompletedTasks++;
-            yield return null;
-        }
+        // Act
+        controller.HandleAllWiresTerminated(terminateLightBoxTask);
+        yield return null;
 
         // Last Assert
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, taskCountLabel.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, availableLabel.style.display);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, notAvailableLabel.style.display);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, completeLabel.style.display);
-    }*/
+    }
 
     [UnityTest]
     [Category("BuildServer")]
