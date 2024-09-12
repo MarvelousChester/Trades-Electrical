@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 238874899495239412}
   - component: {fileID: 4296498698119478384}
   - component: {fileID: 6529870118155425382}
+  - component: {fileID: 4972649771000264161}
   m_Layer: 0
   m_Name: Inside Entry Door
   m_TagString: Untagged
@@ -110,6 +111,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &4972649771000264161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 96009983652164369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &98204834701849582
 GameObject:
   m_ObjectHideFlags: 0
@@ -620,6 +635,7 @@ GameObject:
   - component: {fileID: 4379039758139219971}
   - component: {fileID: 7752545559068857523}
   - component: {fileID: 6267388324013141856}
+  - component: {fileID: 7916667180863070926}
   m_Layer: 0
   m_Name: Between Tub and Toilet
   m_TagString: Untagged
@@ -718,6 +734,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &7916667180863070926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292131452670027219}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &303795022772931479
 GameObject:
   m_ObjectHideFlags: 0
@@ -730,6 +760,7 @@ GameObject:
   - component: {fileID: 8393861294896538699}
   - component: {fileID: 2581143990431036119}
   - component: {fileID: 2427956999027264666}
+  - component: {fileID: 4897946205022871105}
   m_Layer: 0
   m_Name: Right of Entry Door
   m_TagString: Untagged
@@ -828,6 +859,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &4897946205022871105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303795022772931479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &363186307220785963
 GameObject:
   m_ObjectHideFlags: 0
@@ -1768,6 +1813,7 @@ GameObject:
   - component: {fileID: 9143172371211700762}
   - component: {fileID: 2688567958840277773}
   - component: {fileID: 5746338414183480302}
+  - component: {fileID: 6758361034244161966}
   m_Layer: 0
   m_Name: Centre of Room
   m_TagString: Untagged
@@ -1866,6 +1912,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &6758361034244161966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142988096691779039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &2329933334066287267
 GameObject:
   m_ObjectHideFlags: 0
@@ -2534,6 +2594,7 @@ GameObject:
   - component: {fileID: 6042016169868791649}
   - component: {fileID: 5888130481600421281}
   - component: {fileID: 2393212476304239730}
+  - component: {fileID: 5115059173328768372}
   m_Layer: 0
   m_Name: Above Bathtub
   m_TagString: Untagged
@@ -2632,6 +2693,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &5115059173328768372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2681686913623409751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &2772686815263338678
 GameObject:
   m_ObjectHideFlags: 0
@@ -2644,6 +2719,7 @@ GameObject:
   - component: {fileID: 6154393779541110035}
   - component: {fileID: 8661447493902588674}
   - component: {fileID: 5586743572311458553}
+  - component: {fileID: 78460910522164339}
   m_Layer: 0
   m_Name: Above Shower Stall
   m_TagString: Untagged
@@ -2934,6 +3010,7 @@ GameObject:
   - component: {fileID: 7596614635885784711}
   - component: {fileID: 8716564657036270180}
   - component: {fileID: 1417014780266931710}
+  - component: {fileID: 306243155923937717}
   m_Layer: 0
   m_Name: Above Vanity
   m_TagString: Untagged
@@ -3032,6 +3109,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &306243155923937717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3212671970112013509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &3255198813442064055
 GameObject:
   m_ObjectHideFlags: 0
@@ -3101,6 +3192,7 @@ GameObject:
   - component: {fileID: 6083494656293747629}
   - component: {fileID: 4805513327782837955}
   - component: {fileID: 6988673652925632333}
+  - component: {fileID: 933313940107736977}
   m_Layer: 0
   m_Name: Behind Door Swing
   m_TagString: Untagged
@@ -3806,6 +3898,7 @@ GameObject:
   - component: {fileID: 4483447554176747879}
   - component: {fileID: 4754152008445495267}
   - component: {fileID: 1267792317590988802}
+  - component: {fileID: 8578102118855126910}
   m_Layer: 0
   m_Name: 'Beside Toilet/Window '
   m_TagString: Untagged
@@ -4027,6 +4120,7 @@ GameObject:
   - component: {fileID: 330936734907459659}
   - component: {fileID: 6731335838845903898}
   - component: {fileID: 385842679189563131}
+  - component: {fileID: 6603448187264424512}
   m_Layer: 0
   m_Name: Beside Bathtub
   m_TagString: Untagged
@@ -4125,6 +4219,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &6603448187264424512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5330250457359399961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &5484395430060617404
 GameObject:
   m_ObjectHideFlags: 0
@@ -4654,6 +4762,7 @@ GameObject:
   - component: {fileID: 5522463163343250025}
   - component: {fileID: 1789967846939269889}
   - component: {fileID: 3331696895881836160}
+  - component: {fileID: 2774404140767444222}
   m_Layer: 0
   m_Name: Behind Vanity
   m_TagString: Untagged
@@ -4752,6 +4861,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &2774404140767444222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6384329544638148574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &6595988681363313788
 GameObject:
   m_ObjectHideFlags: 0
@@ -5407,6 +5530,7 @@ GameObject:
   - component: {fileID: 7979632201257106069}
   - component: {fileID: 1966615746354980193}
   - component: {fileID: 4746492021872126229}
+  - component: {fileID: 2513266452596137837}
   m_Layer: 0
   m_Name: Beside Toilet/Window Low
   m_TagString: Untagged
@@ -5505,6 +5629,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &2513266452596137837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7046072272309716322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &7302001027303271547
 GameObject:
   m_ObjectHideFlags: 0
@@ -6651,6 +6789,7 @@ GameObject:
   - component: {fileID: 3563017314664131485}
   - component: {fileID: 3232353336263863468}
   - component: {fileID: 6930489563007685964}
+  - component: {fileID: 7834567674038339282}
   m_Layer: 0
   m_Name: Above Entry Door
   m_TagString: Untagged
@@ -6749,6 +6888,20 @@ MonoBehaviour:
   VerticalPanLimit: 30
   MouseSensitivity: 1
   UseZoomScaling: 1
+--- !u!114 &7834567674038339282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8936849992345160004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6896f5a657adf0a41b508e3c06364a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OverrideDefaults: 0
+  ZoomMultiplier: 2
 --- !u!1 &8949371589132041363
 GameObject:
   m_ObjectHideFlags: 0

@@ -225,7 +225,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewMountable
+        m_MethodName: PreviewedMounting
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -237,7 +237,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnMountableEdit
+        m_MethodName: MountableEdited
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -352,7 +352,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnEditDialogClose
+        m_MethodName: EditDialogClosed
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1290,7 +1290,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewMountLocations
+        m_MethodName: PreviewedMountingLocations
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1392,7 +1392,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewMountable
+        m_MethodName: PreviewedMounting
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1443,7 +1443,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewComplete
+        m_MethodName: SwitchDefaultCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1695,7 +1695,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewComplete
+        m_MethodName: SwitchDefaultCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1978,19 +1978,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: Reset
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 7293866464283553458}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewComplete
+        m_MethodName: SwitchDefaultCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2884,7 +2872,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnMountableEdit
+        m_MethodName: MountableEdited
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2923,7 +2911,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnMountableEdit
+        m_MethodName: MountableEdited
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2962,7 +2950,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnMountableEditExit
+        m_MethodName: MountableEditedExit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3275,7 +3263,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewCable
+        m_MethodName: PreviewedCable
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3496,7 +3484,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b2a1038bbf317c4283d380d6e0110c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  navHandler: {fileID: 5130039528911005111}
+  cameraController: {fileID: 7293866464283553458}
   taskHandler: {fileID: 8710167803637243707}
 --- !u!1 &7439458204364631458
 GameObject:
@@ -4871,13 +4859,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
+      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
       propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8396014305516568487}
+    - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DisplayMenu
+      objectReference: {fileID: 0}
+    - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VARLab.TradesElectrical.ConfirmSelectionMenuController, VARLab.TradesElectrical
+      objectReference: {fileID: 0}
+    - target: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,
+        type: 3}
+      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 2.277
       objectReference: {fileID: 0}
     - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
@@ -4887,7 +4905,7 @@ PrefabInstance:
     - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.112
       objectReference: {fileID: 0}
     - target: {fileID: 5726171876153490128, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}

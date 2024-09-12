@@ -1,12 +1,11 @@
 using UnityEngine;
 using UnityEngine.UIElements;
-using VARLab.Navigation.PointClick;
 
 namespace VARLab.TradesElectrical
 {
     public class UIHandler : MonoBehaviour
     {
-        [SerializeField] private PointClickNavigation navHandler;
+        [SerializeField] private CameraController cameraController;
         [SerializeField] private TaskHandler taskHandler;
 
         // TODO: Listen to UI-related events in TaskHandler and distribute them to UI controllers
@@ -21,9 +20,7 @@ namespace VARLab.TradesElectrical
 
         public void EnableSceneInteraction(bool enable)
         {
-            navHandler.EnableNavigation(enable);
-            navHandler.EnableCameraPanAndZoom(enable);
-
+            cameraController.cameraPOVHandler.EnableCameraPanAndZoom(enable);
         }
 
         /// <summary>

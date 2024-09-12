@@ -40,7 +40,7 @@ namespace VARLab.TradesElectrical
         public override void OnMountRedo()
         {
             currentMountingTask.SelectedMountable = null;
-            previewingMountable.gameObject.SetActive(false);
+            currentMountingTask.PreviewingMountable.gameObject.SetActive(false);
             SetMountedCablesState(isMounted: true);
             openCableRouteSelection?.Invoke(currentMountingTask.TaskName);
         }
@@ -86,7 +86,7 @@ namespace VARLab.TradesElectrical
                 oldMountable.gameObject.SetActive(false);
             }
 
-            previewingMountable = newMountable;
+            currentMountingTask.PreviewingMountable = newMountable;
             newMountable.gameObject.SetActive(true);
         }
 
@@ -101,8 +101,8 @@ namespace VARLab.TradesElectrical
 
         private void FinalizeMountingCable()
         {
-            mountedCablesMap[currentMountingTask] = previewingMountable;
-            currentMountingTask.SelectedMountable = previewingMountable;
+            mountedCablesMap[currentMountingTask] = currentMountingTask.PreviewingMountable;
+            currentMountingTask.SelectedMountable = currentMountingTask.PreviewingMountable;
             mountingFinalized?.Invoke(currentMountingTask);
             SetMountedCablesState(isMounted: true);
 
@@ -116,9 +116,9 @@ namespace VARLab.TradesElectrical
         /// <param name="selectedMountable"></param>
         public void DebugPlaceCableWithoutConfirmation(Mountable selectedMountable)
         {
-            previewingMountable = selectedMountable;
-            mountedCablesMap[currentMountingTask] = previewingMountable;
-            previewingMountable.gameObject.SetActive(true);
+            currentMountingTask.PreviewingMountable = selectedMountable;
+            mountedCablesMap[currentMountingTask] = currentMountingTask.PreviewingMountable;
+            currentMountingTask.PreviewingMountable.gameObject.SetActive(true);
         }
 #endif
     }
