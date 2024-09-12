@@ -15,7 +15,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TerminationOptionType correctOptionNeutralWire;
         [SerializeField] private TerminationOptionType correctOptionHotWire;
 
-        private void Start()
+        private void Awake()
         {
             CorrectOptionsMap = new Dictionary<MountableName, TerminationOptionType>()
             {

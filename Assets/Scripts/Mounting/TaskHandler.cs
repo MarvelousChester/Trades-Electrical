@@ -184,7 +184,6 @@ namespace VARLab.TradesElectrical
         public void OnMountConfirm()
         {
             currentMounter.OnMountConfirm();
-            MountingTaskCompleted(currentMountingTask);
         }
 
         /// <summary>
@@ -195,6 +194,16 @@ namespace VARLab.TradesElectrical
         public void OnMountRedo()
         {
             currentMounter.OnMountRedo();
+        }
+
+        /// <summary>
+        /// Invoked when the mounting task is completed. Some tasks can have continuous
+        /// subtasks, therefore this method gets invoked when all the subtasks are done.
+        /// </summary>
+        /// <param name="mountingTask">Relevant MountingTask</param>
+        public void OnMountingTaskComplete(MountingTask mountingTask)
+        {
+            MountingTaskCompleted(mountingTask);
         }
 
         /// <summary>

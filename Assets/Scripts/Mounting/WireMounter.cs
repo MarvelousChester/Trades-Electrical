@@ -8,9 +8,9 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField]
         public UnityEvent<bool> SetEnableOtherInteractables { get; private set; }= new();
-        public UnityEvent<WireMountingTask> FocusCameraOnTheBox = new();
+        public UnityEvent<WireMountingTask> Previewing = new();
         public UnityEvent<ConfirmSelectionInfo> ShowConfirmationDialog = new();
-        public UnityEvent MountingFinalized = new();
+        public UnityEvent<MountingTask> MountingFinalized = new();
 
         private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
@@ -61,9 +61,18 @@ namespace VARLab.TradesElectrical
             TerminationOptionType selectedOption = previewingMountingTask.RequestedOptionType;
             previewingMountingTask.SelectedOptionsMap.Add(selectedWire, selectedOption);
 
-            MountingFinalized?.Invoke();
-            SetEnableOtherInteractables.Invoke(true);
-            previewingMountingTask = null;
+            if (previewingMountingTask.SelectedOptionsMap.Count == previewingMountingTask.CorrectOptionsMap.Count)
+            {
+                // All wires in the box are terminated
+                MountingFinalized?.Invoke(previewingMountingTask);
+                SetEnableOtherInteractables.Invoke(true);
+                previewingMountingTask = null;
+            }
+            else
+            {
+                // Some wires left to terminate, go back and preview them
+                SetActiveInitialWires(previewingMountingTask, true);
+            }
         }
         
         public override void OnMountRedo()
@@ -77,18 +86,12 @@ namespace VARLab.TradesElectrical
 
         public void PrepareToPreview(WireMountingTask mountingTask)
         {
-            ZoomIntoBox(mountingTask);
+            Previewing?.Invoke(mountingTask);
             // Show initial wires
             SetActiveInitialWires(mountingTask, true);
             SetEnableOtherInteractables.Invoke(false);
         }
 
-        private void ZoomIntoBox(WireMountingTask mountingTask)
-        {
-            // Camera zooms into the box. This will show interactable wires (bond, neutral and hot) 
-            FocusCameraOnTheBox?.Invoke(mountingTask);
-        }
-        
         /// <summary>
         /// Invoked when a learner clicks on a termination option in a box (small yellow orb)
         /// </summary>

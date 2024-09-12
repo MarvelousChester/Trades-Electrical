@@ -139,7 +139,7 @@ namespace VARLab.TradesElectrical
         }
         
         /// <summary>
-        /// Invoked by <see cref="WireMounter.FocusCameraOnTheBox"/>
+        /// Invoked by <see cref="WireMounter.Previewing"/>
         /// </summary>
         public void OnPreviewTerminateBox(WireMountingTask wireMountingTask)
         {

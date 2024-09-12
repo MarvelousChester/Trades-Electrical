@@ -16,8 +16,10 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent<ToastMessageType> OpenToastMessage { get; private set; } = new();
 
         [SerializeField, Header("Events")] private UnityEvent<MountingTask, bool> previewMounting = new();
-        [SerializeField] private UnityEvent<MountLocation> mountingFinalized = new();
+        [SerializeField] private UnityEvent<MountingTask> mountingFinalized = new();
+        [SerializeField] private UnityEvent<MountLocation> playMountingAnimation = new();
         [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
+        [SerializeField] private UnityEvent hideMeasurements = new();
 
         private MountLocation[] mountLocations;
         private GameObject mountedObj;
@@ -90,13 +92,18 @@ namespace VARLab.TradesElectrical
         public override void OnMountConfirm()
         {
             mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
-            mountingFinalized?.Invoke(mountLoc);
+            mountingFinalized?.Invoke(previewingMountingTask);
+            playMountingAnimation?.Invoke(mountLoc);
+            hideMeasurements?.Invoke();
             HideAllMountLocations(shouldDestroy: true);
             previewingMountingTask = null;
         }
 
         public override void OnMountRedo()
         {
+            hideMeasurements?.Invoke();
+            HideAllMountLocations(shouldDestroy: false);
+
             mountLoc.MountedItem = null;
             Destroy(mountedObj);
 
@@ -124,7 +131,8 @@ namespace VARLab.TradesElectrical
                 newObj.SetActive(true);
 
                 task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
-                mountingFinalized?.Invoke(task.SelectedLocation);
+                mountingFinalized?.Invoke(task);
+                playMountingAnimation?.Invoke(task.SelectedLocation);
 
                 task.SelectedMountable = task.SelectedLocation.MountedItem;
             }

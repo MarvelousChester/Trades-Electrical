@@ -8,7 +8,7 @@ namespace VARLab.TradesElectrical
     {
         [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
         [SerializeField] private UnityEvent<Task> openCableRouteSelection = new();
-        [SerializeField] private UnityEvent mountingFinalized = new();
+        [SerializeField] private UnityEvent<MountingTask> mountingFinalized = new();
 
         private Mountable previewingMountable;
         private readonly Dictionary<CableMountingTask, Mountable> mountedCablesMap = new();
@@ -103,8 +103,10 @@ namespace VARLab.TradesElectrical
         {
             mountedCablesMap[currentMountingTask] = previewingMountable;
             currentMountingTask.SelectedMountable = previewingMountable;
-            // mountingFinalized?.Invoke();
+            mountingFinalized?.Invoke(currentMountingTask);
             SetMountedCablesState(isMounted: true);
+
+            currentMountingTask = null;
         }
 
 #if UNITY_EDITOR
