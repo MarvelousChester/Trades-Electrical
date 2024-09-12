@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -16,8 +17,6 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField] public UnityEvent<VisualElement> ToastInitialized { get; private set; } = new();
 
-        private ToastMessageType toastType;
-
         private Label msgLabel;
         private VisualElement rootElement;
 
@@ -26,8 +25,6 @@ namespace VARLab.TradesElectrical
         private VisualElement errorIcon;
         private VisualElement messageContainer;
         private VisualElement bodyMain;
-
-        private string toastMessage;
 
         private readonly Color Red = new(0.69f, 0.0f, 0.125f, 1.0f);
         private readonly Color Green = new(0.29f, 0.75f, 0.49f, 1.0f);
@@ -46,54 +43,59 @@ namespace VARLab.TradesElectrical
             HideVisualComponents();
         }
 
-        //used by other controllers in events
-        public void Display(bool status)
+        /// <summary>
+        /// Display a toast message with or without a timeout
+        /// </summary>
+        /// <param name="type">Toast message type</param>
+        /// <param name="message">Message text</param>
+        /// <param name="timeout">
+        /// Timeout value in seconds. Any negative value will not auto
+        /// hide the toast. <see cref="Hide"/> must be called to hide in this case.</param>
+        public void Show(ToastMessageType type, string message, float timeout = 5f)
         {
-            Display(toastType, toastMessage, status);
+            Display(type, message, timeout);
         }
 
-        public void SetToastMessage(string message)
+        /// <summary>
+        /// Hide the toast message
+        /// </summary>
+        public void Hide()
         {
-            toastMessage = message;
-        }
-
-        public void SetToastMsgType(ToastMessageType type)
-        {
-            toastType = type;
+            HideVisualComponents();
         }
 
         //used within the class
-        private void Display(ToastMessageType MsgType, string message, bool status)
+        private void Display(ToastMessageType msgType, string message, float timeout)
         {
-            HideVisualComponents();
-
-            if (status)
+            if (timeout > 0)
             {
-                msgLabel.text = message;
-                if (MsgType == ToastMessageType.Error)
-                {
-                    bodyMain.style.backgroundColor = Red;
-                    errorIcon.style.display = DisplayStyle.Flex;
-                }
-                else if (MsgType == ToastMessageType.Success)
-                {
-                    bodyMain.style.backgroundColor = Green;
-                    successIcon.style.display = DisplayStyle.Flex;
-                }
-                else if (MsgType == ToastMessageType.Info)
-                {
-                    bodyMain.style.backgroundColor = Blue;
-                    infoIcon.style.display = DisplayStyle.Flex;
-                }
-                else
-                {
-                    return;
-                }
-
-                rootElement.style.display = DisplayStyle.Flex;
-                msgLabel.style.display = DisplayStyle.Flex;
-                messageContainer.style.display = DisplayStyle.Flex;
+                StartCoroutine(HideAfterTimeout(timeout));
             }
+
+            msgLabel.text = message;
+            if (msgType == ToastMessageType.Error)
+            {
+                bodyMain.style.backgroundColor = Red;
+                errorIcon.style.display = DisplayStyle.Flex;
+            }
+            else if (msgType == ToastMessageType.Success)
+            {
+                bodyMain.style.backgroundColor = Green;
+                successIcon.style.display = DisplayStyle.Flex;
+            }
+            else if (msgType == ToastMessageType.Info)
+            {
+                bodyMain.style.backgroundColor = Blue;
+                infoIcon.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                return;
+            }
+
+            rootElement.style.display = DisplayStyle.Flex;
+            msgLabel.style.display = DisplayStyle.Flex;
+            messageContainer.style.display = DisplayStyle.Flex;
         }
 
         private void HideVisualComponents()
@@ -110,6 +112,11 @@ namespace VARLab.TradesElectrical
             rootElement.style.display = DisplayStyle.None;
             messageContainer.style.display = DisplayStyle.None;
         }
+        
+        private IEnumerator HideAfterTimeout(float timeout)
+        {
+            yield return new WaitForSeconds(timeout);
+            HideVisualComponents();
+        }
     }
-
 }

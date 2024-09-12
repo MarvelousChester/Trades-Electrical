@@ -14,10 +14,9 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent AnswerCorrectPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent CloseToast { get; private set; } = new();
 
         [field: SerializeField]
-        public UnityEvent<ToastMessageType> AnswerIncorrectPressed { get; private set; } = new();
+        public UnityEvent<ToastMessageType, string, float> AnswerIncorrectPressed { get; private set; } = new();
 
         [field: SerializeField] public UnityEvent QuizComplete { get; private set; } = new();
 
@@ -83,7 +82,8 @@ namespace VARLab.TradesElectrical
         private const string cat1text = "Secure Cables";
         private const string BackButtonText = "Run Supply Cables";
         private readonly ToastMessageType toast = ToastMessageType.Error;
-        private const int HideToastMessageAfterSeconds = 3;
+        private const int ToastTimeout = 3;
+        private const string ToastText = "Incorrect";
 
         private bool isCloseMessageCoroutineComplete;
 
@@ -169,15 +169,13 @@ namespace VARLab.TradesElectrical
                 //invoke if answer is correct or not here and set is question 1 complete bool
                 if (isQuestion1Complete)
                 {
-                    AnswerIncorrectPressed?.Invoke(toast);
+                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
                     OptionABtn.style.backgroundColor = red;
-                    StartCoroutine(nameof(CloseMessageAfterSeconds));
                 }
                 else
                 {
-                    AnswerIncorrectPressed?.Invoke(toast);
+                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
                     OptionABtn.style.backgroundColor = red;
-                    StartCoroutine(nameof(CloseMessageAfterSeconds));
                 }
             };
 
@@ -199,9 +197,8 @@ namespace VARLab.TradesElectrical
                 }
                 else
                 {
-                    AnswerIncorrectPressed?.Invoke(toast);
+                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
                     OptionBBtn.style.backgroundColor = red;
-                    StartCoroutine(nameof(CloseMessageAfterSeconds));
                 }
             };
 
@@ -218,9 +215,8 @@ namespace VARLab.TradesElectrical
                 //invoke if answer is correct or not here and set is question 1 complete bool
                 if (isQuestion1Complete)
                 {
-                    AnswerIncorrectPressed?.Invoke(toast);
+                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
                     OptionCBtn.style.backgroundColor = red;
-                    StartCoroutine(nameof(CloseMessageAfterSeconds));
                 }
                 else
                 {
@@ -299,27 +295,6 @@ namespace VARLab.TradesElectrical
                 button.style.backgroundColor = darkGrey;
                 UIHelper.UpdateBorderColor(button, Color.black);
             }
-
-            StopCloseMessageCoroutine();
-        }
-
-        private IEnumerator CloseMessageAfterSeconds()
-        {
-            yield return new WaitForSeconds(HideToastMessageAfterSeconds);
-            CloseToast?.Invoke();
-            isCloseMessageCoroutineComplete = true;
-        }
-
-        private void StopCloseMessageCoroutine()
-        {
-            StopCoroutine(nameof(CloseMessageAfterSeconds));
-
-            if (!isCloseMessageCoroutineComplete)
-            {
-                CloseToast?.Invoke();
-            }
-
-            isCloseMessageCoroutineComplete = false;
         }
     }
 }

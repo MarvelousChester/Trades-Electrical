@@ -18,7 +18,6 @@ public class CableQuizMenuTests
     private bool isMenuClosedEventInvoked;
     private bool isCloseButtonPressedEventInvoked;
     private bool isBackButtonPressedEventInvoked;
-    private bool isCloseToastEventInvoked;
     private bool isQuizFinishedEventInvoked;
     private bool isOpenToastEventInvoked;
 
@@ -102,14 +101,11 @@ public class CableQuizMenuTests
         isBackButtonPressedEventInvoked = false;
         controller.BackButtonPressed.AddListener(() => isBackButtonPressedEventInvoked = true);
 
-        isCloseToastEventInvoked = false;
-        controller.CloseToast.AddListener(() => isCloseToastEventInvoked = true);
-
         isQuizFinishedEventInvoked = false;
         controller.QuizFinished.AddListener(() => isQuizFinishedEventInvoked = true);
 
         isOpenToastEventInvoked = false;
-        controller.OpenToast.AddListener((_) => isOpenToastEventInvoked = true);
+        controller.OpenToast.AddListener((_, _, _) => isOpenToastEventInvoked = true);
     }
 
     [TearDown]
@@ -119,7 +115,6 @@ public class CableQuizMenuTests
         isMenuClosedEventInvoked = false;
         isBackButtonPressedEventInvoked = false;
         isCloseButtonPressedEventInvoked = false;
-        isCloseToastEventInvoked = false;
         isOpenToastEventInvoked = false;
         isQuizFinishedEventInvoked = false;
 
@@ -216,7 +211,6 @@ public class CableQuizMenuTests
         yield return null;
 
         // Assert
-        Assert.IsTrue(isCloseToastEventInvoked);
         Assert.IsTrue(isOpenToastEventInvoked);
     }
 
@@ -330,7 +324,6 @@ public class CableQuizMenuTests
         yield return null;
 
         // Assert
-        Assert.IsTrue(isCloseToastEventInvoked);
         Assert.IsTrue(isOpenToastEventInvoked);
     }
 
@@ -373,7 +366,6 @@ public class CableQuizMenuTests
         Assert.IsFalse(isMenuClosedEventInvoked);
         Assert.IsFalse(isBackButtonPressedEventInvoked);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
-        Assert.IsFalse(isCloseToastEventInvoked);
         Assert.IsFalse(isOpenToastEventInvoked);
 
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);

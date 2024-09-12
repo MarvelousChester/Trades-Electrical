@@ -12,7 +12,7 @@ public class ToastMessageUITests
     private GameObject objMenu;
     private ToastMessageUI uiController;
     private VisualElement rootContainer;
-    private ToastMessageType Msgtype;
+    private ToastMessageType msgtype;
     private VisualElement infoIcon;
     private VisualElement successIcon;
     private VisualElement errorIcon;
@@ -43,11 +43,9 @@ public class ToastMessageUITests
     [Category("BuildServer")]
     public IEnumerator SetTextCorrectly()
     {
-        Msgtype = ToastMessageType.Success;
+        msgtype = ToastMessageType.Success;
         string text = "hello world";
-        uiController.SetToastMessage(text);
-        uiController.SetToastMsgType(Msgtype);
-        uiController.Display(true);
+        uiController.Show(msgtype, text);
         yield return null;
         Assert.AreEqual(rootContainer.Q<Label>("Message").text,text);
 
@@ -57,11 +55,9 @@ public class ToastMessageUITests
     [Category("BuildServer")]
     public IEnumerator SetCorrectIcon()
     {
-        Msgtype = ToastMessageType.Success;
+        msgtype = ToastMessageType.Success;
         string text = "hello world";
-        uiController.SetToastMessage(text);
-        uiController.SetToastMsgType(Msgtype);
-        uiController.Display(true);
+        uiController.Show(msgtype, text);
         yield return null;
         Assert.IsTrue(successIcon.style.display == DisplayStyle.Flex);
 
@@ -71,11 +67,9 @@ public class ToastMessageUITests
     [Category("BuildServer")]
     public IEnumerator SetInfoIcon()
     {
-        Msgtype = ToastMessageType.Info;
+        msgtype = ToastMessageType.Info;
         string text = "hello world";
-        uiController.SetToastMessage(text);
-        uiController.SetToastMsgType(Msgtype);
-        uiController.Display(true);
+        uiController.Show(msgtype, text);
         yield return null;
         Assert.IsTrue(infoIcon.style.display == DisplayStyle.Flex);
 
@@ -85,11 +79,9 @@ public class ToastMessageUITests
     [Category("BuildServer")]
     public IEnumerator SetErrorIcon()
     {
-        Msgtype = ToastMessageType.Error;
+        msgtype = ToastMessageType.Error;
         string text = "hello world";
-        uiController.SetToastMessage(text);
-        uiController.SetToastMsgType(Msgtype);
-        uiController.Display(true);
+        uiController.Show(msgtype, text);
         yield return null;
         Assert.IsTrue(errorIcon.style.display == DisplayStyle.Flex);
 

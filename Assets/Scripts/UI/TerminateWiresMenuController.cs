@@ -168,7 +168,7 @@ namespace VARLab.TradesElectrical
         ///     Handles the event when all wires in a box are terminated
         /// </summary>
         /// <param name="mountingTask">The mounting task that is being processed</param>
-        public void HandleAllWiresTerminated(MountingTask mountingTask)
+        public void HandleAllWiresTerminated(WireMountingTask mountingTask)
         {
             if (mountingTask.TaskName == Task.None) return;
             currentTask = mountingTask.TaskName;

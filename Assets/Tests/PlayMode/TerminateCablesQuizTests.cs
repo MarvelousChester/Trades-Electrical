@@ -101,7 +101,7 @@ public class TerminateCablesQuizTests
         controller.AnswerCorrectPressed.AddListener(() => isCorrectAnswerEventInvoked = true);
 
         isIncorrectEventInvoked = false;
-        controller.AnswerIncorrectPressed.AddListener((toastTest) => isIncorrectEventInvoked = true);
+        controller.AnswerIncorrectPressed.AddListener((type, msg, timeout) => isIncorrectEventInvoked = true);
     }
 
     private void SetInitialValues()

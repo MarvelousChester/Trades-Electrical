@@ -1300,18 +1300,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMessage
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Select a location to preview
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
         m_MethodName: SetTaskListBtnOn
@@ -1336,49 +1324,13 @@ MonoBehaviour:
           m_StringArgument: Select one location to preview
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Select one location to preview
-          m_BoolArgument: 1
-        m_CallState: 2
   <OpenToastMessage>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMsgType
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
+        m_MethodName: Show
         m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMessage
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Select a location to preview
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1403,9 +1355,9 @@ MonoBehaviour:
           m_BoolArgument: 1
         m_CallState: 2
       - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
+        m_MethodName: Hide
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2656,39 +2608,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <CloseToast>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   <AnswerIncorrectPressed>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMessage
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Incorrect
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMsgType
+        m_MethodName: Show
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2697,18 +2622,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
   <QuizComplete>k__BackingField:
     m_PersistentCalls:
@@ -3574,7 +3487,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewTerminateBox
+        m_MethodName: PreviewedTerminateBox
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3629,7 +3542,7 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: OnPreviewComplete
+        m_MethodName: SwitchDefaultCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3655,6 +3568,21 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateWiresMenuController,
           VARLab.TradesElectrical
         m_MethodName: HandleAllWiresTerminated
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  ShowFeedback:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3141767512208520746}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
+        m_MethodName: Show
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4317,40 +4245,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <CloseToast>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   <OpenToast>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMsgType
+        m_MethodName: Show
         m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4358,21 +4259,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-  <SetToastMessage>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: SetToastMessage
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
   <QuizFinished>k__BackingField:
     m_PersistentCalls:
@@ -4982,18 +4868,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 5635711193083245029}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5130039528911005111 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 650663209859585106, guid: 066442ac7683a5f4d82b843302e5bfc2,
-    type: 3}
-  m_PrefabInstance: {fileID: 5635711193083245029}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: df02f012d3dc1c841bd1dcfb301d29a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &7293866464283553458 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3102722441238683479, guid: 066442ac7683a5f4d82b843302e5bfc2,

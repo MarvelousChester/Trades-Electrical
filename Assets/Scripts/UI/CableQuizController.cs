@@ -12,9 +12,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent CloseToast { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<ToastMessageType> OpenToast { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<string> SetToastMessage { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<ToastMessageType, string, float> OpenToast { get; private set; } = new();
         [field: SerializeField] public UnityEvent QuizFinished { get; private set; } = new();
 
         private VisualElement rootContainer;
@@ -102,11 +100,13 @@ namespace VARLab.TradesElectrical
         private readonly Color activeTextBlack = new(0.10588235f, 0.10588235f, 0.10588235f);
         private readonly Color inactiveTextGrey = new(0.70196f, 0.70196f, 0.70196f);
 
-        private const int HideToastMessageAfterSeconds = 3;
+        private const int ToastTimeout = 3;
 
         private bool isSelectingCableType = true;
         private bool isCloseMessageCoroutineComplete;
         private bool isFirstToastHandshakeComplete;
+
+        private string toastText;
 
         private void Start()
         {
@@ -228,13 +228,13 @@ namespace VARLab.TradesElectrical
                     ResetOptionContainerState();
                     OnlyEnableCurrentCategory();
                     SetCableLengthInformation();
-                    SetToastMessage?.Invoke(CableLengthToastMessageText);
+                    toastText = CableLengthToastMessageText;
                 }
                 else
                 {
                     if (!isFirstToastHandshakeComplete)
                     {
-                        SetToastMessage?.Invoke(SupplyCableToastMessageText);
+                        toastText = SupplyCableToastMessageText;
                         isFirstToastHandshakeComplete = true;
                     }
 
@@ -259,9 +259,8 @@ namespace VARLab.TradesElectrical
         private void HandleErrorSelection(Button buttonSelected)
         {
             ResetOptionContainerState();
-            OpenToast?.Invoke(toastMessageType);
+            OpenToast?.Invoke(toastMessageType, toastText, ToastTimeout);
             buttonSelected.style.backgroundColor = red;
-            StartCoroutine(nameof(CloseMessageAfterSeconds));
         }
 
         private void SetInitialMenuInformation()
@@ -371,27 +370,6 @@ namespace VARLab.TradesElectrical
                 button.style.backgroundColor = darkGrey;
                 UIHelper.UpdateBorderColor(button, Color.black);
             }
-
-            StopCloseMessageCoroutine();
-        }
-
-        private IEnumerator CloseMessageAfterSeconds()
-        {
-            yield return new WaitForSeconds(HideToastMessageAfterSeconds);
-            CloseToast?.Invoke();
-            isCloseMessageCoroutineComplete = true;
-        }
-
-        private void StopCloseMessageCoroutine()
-        {
-            StopCoroutine(nameof(CloseMessageAfterSeconds));
-
-            if (!isCloseMessageCoroutineComplete)
-            {
-                CloseToast?.Invoke();
-            }
-
-            isCloseMessageCoroutineComplete = false;
         }
     }
 }

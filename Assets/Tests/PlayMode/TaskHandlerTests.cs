@@ -353,7 +353,7 @@ public class TaskHandlerTests
     public IEnumerator TerminateWire()
     {
         const Task selectedTask = Task.TerminateLightBox;
-        const MountableName selectedMountableName = MountableName.HotWire;
+        const MountableName selectedMountableName = MountableName.BondWire;
         const TerminationOptionType selectedTerminationOption = TerminationOptionType.TuckedNeat;
         WireMountingTask wireMountingTask =
             GameObject.Find("Terminate Light Box Task").GetComponent<WireMountingTask>();

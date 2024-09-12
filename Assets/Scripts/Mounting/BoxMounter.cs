@@ -13,7 +13,11 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField]
         public UnityEvent<BoxMountingTask> PreviewingMountLocations { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<ToastMessageType> OpenToastMessage { get; private set; } = new();
+
+        [field: SerializeField]
+        public UnityEvent<ToastMessageType, string, float> OpenToastMessage { get; private set; } = new();
+
+        private const string LocationSelectionToastText = "Select a location to preview";
 
         [SerializeField, Header("Events")] private UnityEvent<MountingTask, bool> previewMounting = new();
         [SerializeField] private UnityEvent<MountingTask> mountingFinalized = new();
@@ -55,7 +59,7 @@ namespace VARLab.TradesElectrical
             }
 
             PreviewingMountLocations?.Invoke(boxMountingTask);
-            OpenToastMessage?.Invoke(ToastMessageType.Info);
+            OpenToastMessage?.Invoke(ToastMessageType.Info, LocationSelectionToastText, -1);
         }
 
         /// <summary>

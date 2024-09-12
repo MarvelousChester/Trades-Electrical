@@ -10,11 +10,22 @@ namespace VARLab.TradesElectrical
         public UnityEvent<bool> SetEnableOtherInteractables { get; private set; }= new();
         public UnityEvent<WireMountingTask> Previewing = new();
         public UnityEvent<ConfirmSelectionInfo> ShowConfirmationDialog = new();
-        public UnityEvent<MountingTask> MountingFinalized = new();
+        public UnityEvent<WireMountingTask> MountingFinalized = new();
+        public UnityEvent<ToastMessageType, string, float> ShowFeedback = new();
+
+        private static readonly MountableName[] TerminationSequence = new[]
+        {
+            MountableName.BondWire,
+            MountableName.NeutralWire,
+            MountableName.HotWire
+        };
+
+        private const string WrongWireFeedback = "Try again. Wires must be terminated in correct order.";
 
         private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
         private WireMountingTask previewingMountingTask;
+        private int currentTerminationIndex;
 
         public void Init()
         {
@@ -27,14 +38,44 @@ namespace VARLab.TradesElectrical
         /// This will show interactable wires to terminate.
         /// </summary>
         /// <param name="mountingTask">Relevant wire mounting task</param>
+        public void PrepareToPreview(WireMountingTask mountingTask)
+        {
+            Previewing?.Invoke(mountingTask);
+            // Show initial wires
+            SetActiveInitialWires(mountingTask, true);
+            SetEnableOtherInteractables.Invoke(false);
+        }
+
+        /// <summary>
+        /// Invokes when clicking on an interactable wire
+        /// </summary>
+        /// <param name="mountingTask">Relevant wire mounting task</param>
         public void ShowTerminationOptions(WireMountingTask mountingTask)
         {
+            if (mountingTask.RequestedMountableName != TerminationSequence[currentTerminationIndex])
+            {
+                // Abort! Provide immediate feedback
+                ShowFeedback?.Invoke(ToastMessageType.Error, WrongWireFeedback, 3f);
+                return;
+            }
+
+            currentTerminationIndex++;
             previewingMountingTask = mountingTask;
 
             // Show termination options (small yellow orbs in the box)
             SetActiveTerminationOptions(mountingTask, true);
             // Hide initial interactable wires
             SetActiveInitialWires(mountingTask, false);
+        }
+
+        /// <summary>
+        /// Invoked when clicking on a termination option in a box (small yellow orb)
+        /// </summary>
+        /// <param name="clickedOption">Selected termination option</param>
+        public void OnTerminationOptionClick(TerminationOptionType clickedOption)
+        {
+            previewingMountingTask.RequestedOptionType = clickedOption;
+            OnMountPreview(previewingMountingTask);
         }
 
         public override void OnMountPreview(MountingTask mountingTask)
@@ -67,6 +108,7 @@ namespace VARLab.TradesElectrical
                 MountingFinalized?.Invoke(previewingMountingTask);
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
+                currentTerminationIndex = 0;
             }
             else
             {
@@ -74,32 +116,16 @@ namespace VARLab.TradesElectrical
                 SetActiveInitialWires(previewingMountingTask, true);
             }
         }
-        
+
         public override void OnMountRedo()
         {
             // Hide currently previewing wire
             previewingMountingTask.SelectedMountable.gameObject.SetActive(false);
             previewingMountingTask.SelectedMountable = null;
 
+            currentTerminationIndex--;
+
             SetActiveInitialWires(previewingMountingTask, true);
-        }
-
-        public void PrepareToPreview(WireMountingTask mountingTask)
-        {
-            Previewing?.Invoke(mountingTask);
-            // Show initial wires
-            SetActiveInitialWires(mountingTask, true);
-            SetEnableOtherInteractables.Invoke(false);
-        }
-
-        /// <summary>
-        /// Invoked when a learner clicks on a termination option in a box (small yellow orb)
-        /// </summary>
-        /// <param name="clickedOption">Selected termination option</param>
-        public void OnTerminationOptionClick(TerminationOptionType clickedOption)
-        {
-            previewingMountingTask.RequestedOptionType = clickedOption;
-            OnMountPreview(previewingMountingTask);
         }
 
         private void OpenConfirmationDialog(WireMountingTask task)

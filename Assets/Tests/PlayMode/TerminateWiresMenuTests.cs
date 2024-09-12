@@ -18,7 +18,7 @@ public class TerminateWiresMenuTests
     private GameObject objMenu;
     private TerminateWiresMenuController controller;
     private VisualElement rootContainer;
-    private MountingTask terminateLightBoxTask;
+    private WireMountingTask terminateLightBoxTask;
 
     // Event listeners
     private bool isMenuOpenedEventInvoked;
