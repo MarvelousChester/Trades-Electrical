@@ -48,6 +48,7 @@ It is possible to get some finer control of the objects from the Spline Instanti
 [RequireComponent(typeof(SplineInstantiate))]
 [RequireComponent(typeof(MeshFilter))]
 [RequireComponent(typeof(MeshRenderer))]
+[RequireComponent(typeof(MeshCollider))]
 public class CustomMeshSplineExtrude : MonoBehaviour
 {
     private const string MeshPath = "Assets/Mesh Assets/";
@@ -66,14 +67,15 @@ public class CustomMeshSplineExtrude : MonoBehaviour
         };
         string meshName = "poly_" + name;
         GetComponent<MeshFilter>().sharedMesh = generatedMesh;
+        GetComponent<MeshCollider>().sharedMesh = generatedMesh;
 #if UNITY_EDITOR
         AssetDatabase.CreateAsset(GetComponent<MeshFilter>().sharedMesh, MeshPath + meshName + ".asset");
 #endif
-
+        
         GatherMeshes();
         FaceWinder();
     }
-
+    
     public void ClearMesh()
     {
         if (TryGetComponent(out MeshFilter meshFilter) && meshFilter.sharedMesh)
