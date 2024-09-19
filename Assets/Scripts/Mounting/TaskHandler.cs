@@ -223,11 +223,7 @@ namespace VARLab.TradesElectrical
                 ItemSelectionMenuController.GetConfirmSelectionInfo(friendlyMountableName, task.TaskName);
             ConfirmInfoChanged?.Invoke(cfi);
 
-            // Destroy currently selected Mountable reference from relevant BoxMountingTask
-            task.SelectedLocation = null;
-            Destroy(task.SelectedMountable.transform.parent.gameObject);
-
-            ((BoxMounter)boxMounter).PreviewMountLocations(task);
+            MoveMountable((IMovable)boxMounter, task);
         }
 
         /// <summary>

@@ -17,6 +17,12 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public UnityEvent<ToastMessageType, string, float> OpenToastMessage { get; private set; } = new();
 
+        [field: SerializeField] 
+        public UnityEvent<Mountable> BoxMounted { get; private set; } = new();
+        
+        [field: SerializeField] 
+        public UnityEvent<Mountable> BoxDestroyed { get; private set; } = new();
+
         private const string LocationSelectionToastText = "Select a location to preview";
 
         [SerializeField, Header("Events")] private UnityEvent<MountingTask, bool> previewMounting = new();
@@ -95,7 +101,10 @@ namespace VARLab.TradesElectrical
 
         public override void OnMountConfirm()
         {
-            mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
+            Mountable mountedItem = mountedObj.GetComponentInChildren<Mountable>();
+            mountLoc.MountedItem = mountedItem;
+            BoxMounted?.Invoke(mountedItem);
+            
             mountingFinalized?.Invoke(previewingMountingTask);
             playMountingAnimation?.Invoke(mountLoc);
             hideMeasurements?.Invoke();
@@ -122,19 +131,25 @@ namespace VARLab.TradesElectrical
                 Debug.LogError("Trying to swap an invalid box!");
                 return false;
             }
-
-            Transform oldMountable = task.SelectedMountable.transform.parent;
-            Destroy(oldMountable.gameObject);
+            
+            Mountable oldMountable = task.SelectedMountable;
+            BoxDestroyed?.Invoke(oldMountable);
+            
+            Transform oldMountableTransform = oldMountable.transform.parent;
+            Destroy(oldMountableTransform.gameObject);
 
             MountableName requestedMountable = mountingTask.RequestedMountableName;
             if (requestedMountable != MountableName.None)
             {
                 GameObject newObj = factory.Spawn(requestedMountable);
-                newObj.transform.SetPositionAndRotation(oldMountable.position, oldMountable.rotation);
+                newObj.transform.SetPositionAndRotation(oldMountableTransform.position, oldMountableTransform.rotation);
                 newObj.name = $"{requestedMountable} - {task.SelectedLocation.name}";
                 newObj.SetActive(true);
-
-                task.SelectedLocation.MountedItem = newObj.GetComponentInChildren<Mountable>();
+                
+                Mountable mountedItem = newObj.GetComponentInChildren<Mountable>();
+                BoxMounted?.Invoke(mountedItem);
+                task.SelectedLocation.MountedItem = mountedItem;
+                
                 mountingFinalized?.Invoke(task);
                 playMountingAnimation?.Invoke(task.SelectedLocation);
 
@@ -146,8 +161,10 @@ namespace VARLab.TradesElectrical
 
         public void OnMountableMove(MountingTask mountingTask)
         {
-            Transform currentlyMountedBox = mountingTask.SelectedMountable.transform.parent;
-            Destroy(currentlyMountedBox.gameObject);
+            Mountable currentItem = mountingTask.SelectedMountable;
+            BoxDestroyed?.Invoke(currentItem);
+            Transform currentlyMountedBoxTransform = currentItem.transform.parent;
+            Destroy(currentlyMountedBoxTransform.gameObject);
             PreviewMountLocations(mountingTask);
         }
 

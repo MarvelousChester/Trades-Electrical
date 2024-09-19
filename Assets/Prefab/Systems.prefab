@@ -220,6 +220,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: SetTaskListBtnOn
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: SetInspectionResultsBtnOn
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <UpdateCamera>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -353,6 +377,18 @@ MonoBehaviour:
       - m_Target: {fileID: 7293866464283553458}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: EditDialogClosed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ResetFocus
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1033,6 +1069,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   <ClickOnWire>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -1324,6 +1372,18 @@ MonoBehaviour:
           m_StringArgument: Select one location to preview
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Select one location to preview
+          m_BoolArgument: 0
+        m_CallState: 2
   <OpenToastMessage>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -1338,6 +1398,36 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  <BoxMounted>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: AddBoxMountableCollider
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  <BoxDestroyed>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: RemoveBoxMountableCollider
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
   previewMounting:
     m_PersistentCalls:
@@ -1421,6 +1511,18 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
         m_MethodName: OnMountingTaskComplete
         m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2846,6 +2948,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   <CancelButtonPressed>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -2884,6 +2998,18 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1 &5377630126310944832
 GameObject:
@@ -4071,18 +4197,6 @@ MonoBehaviour:
       - m_Target: {fileID: 9160379722658889577}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
         m_MethodName: Init
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2522133799167614212}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
-        m_MethodName: FetchBoxMountableColliders
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

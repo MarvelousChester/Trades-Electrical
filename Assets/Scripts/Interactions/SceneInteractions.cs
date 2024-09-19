@@ -17,14 +17,16 @@ namespace VARLab.TradesElectrical
         private const int LeftMouseButton = 0;
 
         private Camera mainCam;
+
         // This flag is used to avoid unintentional mouse clicks on location markers when panning
         private Transform currentLocationMarker;
-        // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
-        private Mountable currentMountable; 
 
-        private List<Collider> boxColliders = new List<Collider>();
+        // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
+        private Mountable currentMountable;
+
+        private HashSet<Collider> boxColliders = new HashSet<Collider>();
         private List<Collider> supplyCableColliders = new List<Collider>();
-        
+
         private void Start()
         {
             mainCam = Camera.main;
@@ -37,16 +39,24 @@ namespace VARLab.TradesElectrical
             {
                 bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject;
                 Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
-                if (!Physics.Raycast(ray, out RaycastHit hit)) { return; }
-                if (clickTakenOnUI) { return; }
+                if (!Physics.Raycast(ray, out RaycastHit hit))
+                {
+                    return;
+                }
+
+                if (clickTakenOnUI)
+                {
+                    return;
+                }
 
                 // Flagging GameObjects captured on mouse button down to make sure that the
                 // mouse pointer is still on the same object when mouse button up. This will avoid
                 // unintentional clicks when panning.
-                if (hit.transform.parent.TryGetComponent(out MountLocation _)) 
+                if (hit.transform.parent.TryGetComponent(out MountLocation _))
                 {
                     currentLocationMarker = hit.transform;
                 }
+
                 if (hit.transform.TryGetComponent(out Mountable mountable))
                 {
                     currentMountable = mountable;
@@ -65,46 +75,15 @@ namespace VARLab.TradesElectrical
                 currentMountable = null;
             }
         }
-        
+
         /// <summary>
-        /// Invoked by <see cref="GeneralContractorFeedbackController.AllBoxMountingTasksCorrect"/>
-        /// Fetching colliders of mounted electrical boxes. We are fetching these separately because
-        /// these Mountables are spawned at runtime.
+        ///     Enables or disables the colliders for box mountables.
+        ///     Invoked by
+        ///     <see cref="WireMounter.SetEnableOtherInteractables " />
+        ///     <see cref="EditMountedObject.hideEditDialog" />
+        ///     <see cref="BoxMounter.PreviewingMountLocations" />
         /// </summary>
-        public void FetchBoxMountableColliders()
-        {
-            BoxMountingTask[] mountingTasks =
-                FindObjectsByType<BoxMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            BoxCollider boxCollider;
-
-            foreach (BoxMountingTask box in  mountingTasks)
-            {
-                if (box.SelectedMountable.gameObject.TryGetComponent<BoxCollider>(out boxCollider))
-                {
-                    boxColliders.Add(boxCollider);
-                }
-            }
-        }
-
-        private void FetchSupplyCableColliders()
-        {
-            CableMountingTask[] cableMountingTasks =
-                FindObjectsByType<CableMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            MeshCollider collider; 
-
-            foreach (CableMountingTask cableTask in cableMountingTasks)
-            {
-                foreach (Mountable cable in cableTask.MountableOptions)
-                {
-                     if (cable.gameObject.TryGetComponent<MeshCollider>(out collider))
-                     {
-                         supplyCableColliders.Add(collider);
-                     }
-                }
-            }
-        }
-        
-        /// Invoked by <see cref="WireMounter.SetEnableOtherInteractables "/>
+        /// <param name="enable">A boolean indicating whether to enable/disable the colliders.</param>
         public void SetEnableBoxMountablesColliders(bool enable)
         {
             foreach (var box in boxColliders)
@@ -112,8 +91,13 @@ namespace VARLab.TradesElectrical
                 box.enabled = enable;
             }
         }
-        
-        /// Invoked by <see cref="WireMounter.SetEnableOtherInteractables "/>
+
+        /// <summary>
+        ///     Enables or disables the colliders for cable mountables.
+        ///     Invoked by
+        ///     <see cref="WireMounter.SetEnableOtherInteractables " />
+        /// </summary>
+        /// <param name="enable">A boolean indicating whether to enable/disable the colliders.</param>
         public void SetEnableCableMountablesColliders(bool enable)
         {
             foreach (var collider in supplyCableColliders)
@@ -121,12 +105,67 @@ namespace VARLab.TradesElectrical
                 collider.enabled = enable;
             }
         }
-        
+
+        /// <summary>
+        ///     Adds a BoxCollider to the HashSet collection
+        /// </summary>
+        /// <param name="newMountable">The mountable object that contains the BoxCollider component</param>
+        public void AddBoxMountableCollider(Mountable newMountable)
+        {
+            BoxCollider boxCollider = newMountable.GetComponent<BoxCollider>();
+
+            if (boxCollider)
+            {
+                boxColliders.Add(boxCollider);
+            }
+        }
+
+        /// <summary>
+        ///     Removes a BoxCollider from the HashSet collection
+        /// </summary>
+        /// <param name="mountable">The mountable object that contains the BoxCollider component</param>
+        public void RemoveBoxMountableCollider(Mountable mountable)
+        {
+            BoxCollider boxCollider = mountable.GetComponent<BoxCollider>();
+
+            if (boxCollider)
+            {
+                boxColliders.Remove(boxCollider);
+            }
+        }
+
+        /// <summary>
+        ///     Fetches all supply cable colliders from the active <see cref="CableMountingTask" /> objects.
+        /// </summary>
+        private void FetchSupplyCableColliders()
+        {
+            CableMountingTask[] cableMountingTasks =
+                FindObjectsByType<CableMountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            MeshCollider collider;
+
+            foreach (CableMountingTask cableTask in cableMountingTasks)
+            {
+                foreach (Mountable cable in cableTask.MountableOptions)
+                {
+                    if (cable.gameObject.TryGetComponent<MeshCollider>(out collider))
+                    {
+                        supplyCableColliders.Add(collider);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Handles interactions in the Scene by detecting clicks on various interactable objects
+        /// </summary>
         private void HandleInteraction()
         {
             Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit)) { return; }
-            
+            if (!Physics.Raycast(ray, out RaycastHit hit))
+            {
+                return;
+            }
+
             if (hit.transform.parent.TryGetComponent(out MountLocation mountLocation) &&
                 hit.transform == currentLocationMarker)
             {
