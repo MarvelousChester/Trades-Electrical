@@ -12,11 +12,10 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent PreviewingMountable { get; private set; } = new();
 
-        private CinemachineCameraPriorityManager camPriorityManager;
-        private bool isMountableEditing;
-
         public CameraPOVHandler cameraPOVHandler { get; private set; }
-        
+
+        private CinemachineCameraPriorityManager camPriorityManager;
+
         private void Awake()
         {
             camPriorityManager = Camera.main.GetComponent<CinemachineCameraPriorityManager>();
@@ -36,13 +35,14 @@ namespace VARLab.TradesElectrical
         /// <summary>
         ///     Invoked by <see cref="BoxMounter.previewMounting" />
         /// </summary>
-        public void PreviewedMounting(MountingTask mountingTask, bool isEditing)
+        public void PreviewedMounting(BoxMountingTask boxMountingTask)
         {
-            var mountLocation = ((BoxMountingTask)mountingTask).SelectedLocation;
+            var mountLocation = boxMountingTask.SelectedLocation;
             if (mountLocation.CameraPosition == null)
+            {
                 Debug.LogWarning($"{mountLocation.name} location has no given preview camera");
+            }
             SwitchCamera(mountLocation.CameraPosition);
-            if (!isEditing) PreviewingMountable?.Invoke();
 
             RecenterDefaultCameraToLastTask(mountLocation.transform.position);
         }
@@ -68,14 +68,6 @@ namespace VARLab.TradesElectrical
             cameraPOVHandler.SetPovCamRecenterVector(lastTaskPosition, DefaultCamera.transform.position);
             cameraPOVHandler.EnableRecenterCamera(true);
         }
-        
-        /// <summary>
-        ///     Invoked by <see cref="EditMountedObject.hideEditDialog" />
-        /// </summary>
-        public void EditDialogClosed()
-        {
-            if (!isMountableEditing) SwitchDefaultCamera();
-        }
 
         public void SwitchCamera(CinemachineVirtualCamera camera)
         {
@@ -86,16 +78,6 @@ namespace VARLab.TradesElectrical
         {
             cameraPOVHandler.EnableRecenterCamera(false);
             SwitchCamera(DefaultCamera);
-        }
-
-        public void MountableEdited()
-        {
-            isMountableEditing = true;
-        }
-
-        public void MountableEditedExit()
-        {
-            isMountableEditing = false;
         }
     }
 }

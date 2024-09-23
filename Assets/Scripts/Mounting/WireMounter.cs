@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using static VARLab.TradesElectrical.ObjectInteractionWidget;
 
 namespace VARLab.TradesElectrical
 {
@@ -12,6 +14,10 @@ namespace VARLab.TradesElectrical
         public UnityEvent<ConfirmSelectionInfo> ShowConfirmationDialog = new();
         public UnityEvent<WireMountingTask> MountingFinalized = new();
         public UnityEvent<ToastMessageType, string, float> ShowFeedback = new();
+        public UnityEvent ShowInteractionWidget = new();
+        public UnityEvent<ButtonType, Action> AddButton = new();
+        public UnityEvent ResetCamera = new();
+        public UnityEvent EnableTaskListButton = new();
 
         private static readonly MountableName[] TerminationSequence = new[]
         {
@@ -24,8 +30,20 @@ namespace VARLab.TradesElectrical
 
         private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
+        private readonly Dictionary<Task, WireMountingTask> allWireMountingTaskMap = new();
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
+
+        private void Start()
+        {
+            WireMountingTask[] wireMountingTasks = FindObjectsByType<WireMountingTask>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            
+            foreach (WireMountingTask wireMountingTask in wireMountingTasks)
+            {
+                allWireMountingTaskMap.Add(wireMountingTask.TaskName, wireMountingTask);
+            }
+        }
 
         public void Init()
         {
@@ -78,6 +96,24 @@ namespace VARLab.TradesElectrical
             OnMountPreview(previewingMountingTask);
         }
 
+        public void OnHostBoxClick(Mountable mountable)
+        {
+            InteractableWire fetchedWire = mountable.GetComponentInChildren<InteractableWire>();
+            if (!fetchedWire)
+            {
+                return;
+            }
+
+            // Mountable has interactable wires
+            WireMountingTask task = allWireMountingTaskMap[fetchedWire.TerminationTask];
+            if (task.SelectedOptionsMap.Count != 0)
+            {
+                Previewing.Invoke(task);
+                SetEnableOtherInteractables?.Invoke(false);
+                ShowInitialInteractionUI();
+            }
+        }
+
         public override void OnMountPreview(MountingTask mountingTask)
         {
             if (mountingTask is not WireMountingTask wireMountingTask)
@@ -106,6 +142,7 @@ namespace VARLab.TradesElectrical
             {
                 // All wires in the box are terminated
                 MountingFinalized?.Invoke(previewingMountingTask);
+                ResetCamera?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
                 currentTerminationIndex = 0;
@@ -126,6 +163,17 @@ namespace VARLab.TradesElectrical
             currentTerminationIndex--;
 
             SetActiveInitialWires(previewingMountingTask, true);
+        }
+
+        private void ShowInitialInteractionUI()
+        {
+            AddButton?.Invoke(ButtonType.GoBack, () =>
+            {
+                ResetCamera?.Invoke();
+                EnableTaskListButton?.Invoke();
+                SetEnableOtherInteractables.Invoke(true);
+            });
+            ShowInteractionWidget?.Invoke();
         }
 
         private void OpenConfirmationDialog(WireMountingTask task)

@@ -1,25 +1,28 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
+using static VARLab.TradesElectrical.ObjectInteractionWidget;
 
 namespace VARLab.TradesElectrical
 {
     public class EditMountedObject : MonoBehaviour
     {
-        [field: SerializeField, Header("Events")]
-        public UnityEvent<MountingTask> StartEditing { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<MountingTask, bool> UpdateCamera { get; private set; } = new();
+        [SerializeField] private TaskHandler taskHandler;
+
+        [Header("Backend Events")]
+        public UnityEvent<BoxMountingTask> PreviewBox = new();
+        public UnityEvent ResetCamera = new();
+        public UnityEvent HideMeasurements = new();
+        public UnityEvent<bool> EnableBoxColliders = new();
+
+        [Header("UI Events")]
+        public UnityEvent ShowInteractionWidget = new();
+        public UnityEvent HideInteractionWidget = new();
+        public UnityEvent<ButtonType, Action> AddButton = new();
+        public UnityEvent<ButtonType, string> UpdateButtonText = new();
+        public UnityEvent<ButtonType, bool> SetEnabledButton = new();
 
         public bool IsGCFeedbackInvoked { private get; set; } = false;
-
-        [SerializeField] private TaskHandler taskHandler;
-        [field: SerializeField] public UnityEvent<string> UpdateMoveButtonText { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<string> UpdateReplaceButtonText { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<bool> SetEnabledMoveButton { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<bool> SetEnabledReplaceButton { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<bool> SetEnabledCancelButton { get; private set; } = new();
-
-        [SerializeField] private UnityEvent hideEditDialog = new();
-        [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
 
         // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
         private Mountable currentMountable;
@@ -45,59 +48,16 @@ namespace VARLab.TradesElectrical
                     return;
                 }
 
-                showMeasurements?.Invoke(
-                    boxMountingTask.SelectedLocation.Measurements,
-                    boxMountingTask.SelectedMountable.GetComponent<Collider>());
-                UpdateUI(boxMountingTask);
-                UpdateCamera?.Invoke(currentlyEditingTask, true);
+                PreviewBox?.Invoke(boxMountingTask);
+                SetupWidgetForEditingBoxes(boxMountingTask);
             }
             else if (mountingTask is CableMountingTask cableMountingTask)
             {
                 // TODO: Update camera when editing cables
-                UpdateUIForCable();
+                SetupWidgetForEditingCables();
             }
 
-            StartEditing?.Invoke(currentlyEditingTask);
-        }
-
-        /// <summary>
-        /// Invoked by <see cref="EditMountedObjectUI.MoveButtonPressed"/>
-        /// <see cref="EditMountedObjectUI.ReplaceButtonPressed"/>
-        /// <see cref="EditMountedObjectUI.CancelButtonPressed"/>
-        /// </summary>
-        public void HideEditDialog()
-        {
-            hideEditDialog?.Invoke();
-        }
-
-        /// <summary>
-        /// Invoked by <see cref="EditMountedObjectUI.MoveButtonPressed"/>
-        /// </summary>
-        public void OnMoveButtonClick()
-        {
-            if (currentlyEditingTask == null) { return; }
-
-            taskHandler.OnMountableMove((BoxMountingTask)currentlyEditingTask);
-            currentlyEditingTask = null;
-        }
-
-        /// <summary>
-        /// Invoked by <see cref="EditMountedObjectUI.ReplaceButtonPressed"/>
-        /// </summary>
-        public void OnReplaceButtonClick()
-        {
-            if (currentlyEditingTask == null) { return; }
-
-            taskHandler.OnMountableReplace(currentlyEditingTask);
-            currentlyEditingTask = null;
-        }
-
-        /// <summary>
-        /// Invoked by <see cref="EditMountedObjectUI.CancelButtonPressed"/>
-        /// </summary>
-        public void OnCancelButtonClick()
-        {
-            currentlyEditingTask = null;
+            ShowInteractionWidget?.Invoke();
         }
 
         public void OnAllBoxMountingTasksCorrect()
@@ -105,35 +65,70 @@ namespace VARLab.TradesElectrical
             isAllBoxMountingTasksCorrect = true;
         }
 
-        private void UpdateUI(BoxMountingTask task)
+        private void HideUIWidget()
         {
+            HideInteractionWidget?.Invoke();
+            HideMeasurements?.Invoke();
+            ResetCamera?.Invoke();
+            EnableBoxColliders?.Invoke(true);
+        }
+
+        private void OnMoveButtonClick()
+        {
+            if (currentlyEditingTask == null) { return; }
+
+            taskHandler.OnMountableMove((BoxMountingTask)currentlyEditingTask);
+            currentlyEditingTask = null;
+
+            HideUIWidget();
+        }
+
+        private void OnReplaceButtonClick()
+        {
+            if (currentlyEditingTask == null) { return; }
+
+            taskHandler.OnMountableReplace(currentlyEditingTask);
+            currentlyEditingTask = null;
+            
+            HideUIWidget();
+        }
+
+        private void OnCancelButtonClick()
+        {
+            currentlyEditingTask = null;
+            HideUIWidget();
+        }
+
+        private void SetupWidgetForEditingBoxes(BoxMountingTask task)
+        {
+            AddButton?.Invoke(ButtonType.Move, OnMoveButtonClick);
+            AddButton?.Invoke(ButtonType.Replace, OnReplaceButtonClick);
+            AddButton?.Invoke(ButtonType.GoBack, OnCancelButtonClick);
+
             string taskName = UIHelper.ToDescription(task.TaskName);
-            UpdateMoveButtonText?.Invoke($"Move {taskName}");
-            UpdateReplaceButtonText?.Invoke($"Replace {taskName}");
+            UpdateButtonText?.Invoke(ButtonType.Move, $"Move {taskName}");
+            UpdateButtonText?.Invoke(ButtonType.Replace, $"Replace {taskName}");
 
             if (IsGCFeedbackInvoked)
             {
                 bool isCorrectLocation = task.SelectedLocation == task.CorrectLocation;
-                SetEnabledMoveButton?.Invoke(!isCorrectLocation);
+                SetEnabledButton?.Invoke(ButtonType.Move, !isCorrectLocation);
                 bool isCorrectMountable = task.SelectedMountable.Name == task.CorrectMountable;
-                SetEnabledReplaceButton?.Invoke(!isCorrectMountable);
+                SetEnabledButton?.Invoke(ButtonType.Replace, !isCorrectMountable);
             }
             else
             {
-                SetEnabledMoveButton?.Invoke(true);
-                SetEnabledReplaceButton?.Invoke(true);
-                SetEnabledCancelButton?.Invoke(true);
+                SetEnabledButton?.Invoke(ButtonType.Move, true);
+                SetEnabledButton?.Invoke(ButtonType.Replace, true);
             }
         }
 
-        private void UpdateUIForCable()
+        private void SetupWidgetForEditingCables()
         {
-            UpdateMoveButtonText?.Invoke($"Move Cable");
-            UpdateReplaceButtonText?.Invoke("Replace Cable");
+            AddButton?.Invoke(ButtonType.Replace, OnReplaceButtonClick);
+            AddButton?.Invoke(ButtonType.GoBack, OnCancelButtonClick);
 
-            SetEnabledMoveButton?.Invoke(false);
-            SetEnabledReplaceButton?.Invoke(true);
-            SetEnabledCancelButton?.Invoke(true);
+            UpdateButtonText?.Invoke(ButtonType.Replace, $"Replace Cable");
         }
     }
 }

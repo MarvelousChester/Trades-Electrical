@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -9,32 +11,34 @@ namespace VARLab.TradesElectrical
     ///     simulation.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public class EditMountedObjectUI : MonoBehaviour
+    public class ObjectInteractionWidget : MonoBehaviour
     {
         // Serialized Unity Events
         [field: SerializeField] public UnityEvent<VisualElement> DialogInitialized { get; private set; } = new();
-        [field: SerializeField] public UnityEvent DialogOpened { get; private set; } = new();
-        [field: SerializeField] public UnityEvent DialogClosed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent MoveButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent ReplaceButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent CancelButtonPressed { get; private set; } = new();
+        [field: SerializeField] public UnityEvent WidgetOpened { get; private set; } = new();
+        [field: SerializeField] public UnityEvent WidgetClosed { get; private set; } = new();
+
+        public enum ButtonType
+        {
+            Move,
+            Replace,
+            GoBack,
+        }
+
+        private const string MoveButtonName = "BtnMove";
+        private const string ReplaceButtonName = "BtnReplace";
+        private const string GoBackButtonName = "BtnGoBack";
 
         // Utility variables
         private VisualElement rootElement;
         private Button btnMove;
         private Button btnReplace;
-        private Button btnCancel;
+        private Button btnGoBack;
 
-        private const string MoveButtonName = "BtnMove";
-        private const string ReplaceButtonName = "BtnReplace";
-        private const string CancelButtonName = "BtnCancel";
+        private readonly Dictionary<Button, Action> addedButtons = new();
 
         private readonly Color lightOrange = new(1.0f, 0.753f, 0.035f, 1.0f);
         private readonly Color lightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
-
-        private bool shouldEnableMoveButton = true;
-        private bool shouldEnableReplaceButton = true;
-        private bool shouldEnableCancelButton = true;
 
         /// <summary>
         ///     Handles the MonoBehavior.Start Event to initialize UI elements
@@ -43,86 +47,84 @@ namespace VARLab.TradesElectrical
         private void Start()
         {
             InitUI();
-            Display(false);
+            rootElement.style.display = DisplayStyle.None;
         }
 
-        /// <summary>
-        ///     Displays or hides the menu based on the provided boolean value.
-        ///     Invoked by:
-        ///     <see cref="EditMountedObject.StartEditing" />
-        ///     <see cref="EditMountedObject.hideEditDialog" />
-        /// </summary>
-        /// <param name="display">True to display the menu, false to hide it.</param>
-        public void Display(bool display)
+        public void Open()
         {
-            if (display)
+            rootElement.style.display = DisplayStyle.Flex;
+            WidgetOpened?.Invoke();
+        }
+
+        public void Close()
+        {
+            rootElement.style.display = DisplayStyle.None;
+            ResetButtons();
+            WidgetClosed?.Invoke();
+        }
+
+        public void AddButton(ButtonType type, Action callback)
+        {
+            Button button = GetButtonFromType(type);
+            button.clicked += callback;
+        
+            addedButtons.TryAdd(button, callback);
+            button.style.display = DisplayStyle.Flex;
+        }
+
+        public void SetButtonText(ButtonType type, string text)
+        {
+            Button button = GetButtonFromType(type);
+            if (!addedButtons.ContainsKey(button))
             {
-                rootElement.style.display = DisplayStyle.Flex;
-                DialogOpened?.Invoke();
+                Debug.LogWarning($"Add {type.ToString()} button before setting text");
+                return;
             }
-            else
+
+            Label buttonLabel = button.Q<Label>("Text");
+            buttonLabel.text = text;
+        }
+
+        public void SetButtonEnabled(ButtonType type, bool enable)
+        {
+            Button button = GetButtonFromType(type);
+            if (!addedButtons.ContainsKey(button))
             {
-                rootElement.style.display = DisplayStyle.None;
-                DialogClosed?.Invoke();
+                Debug.LogWarning($"Add {type.ToString()} button before setting it enable/disable");
+                return;
             }
-        }
 
-        /// <summary>
-        ///     Sets the text of the Move button.
-        ///     Invoked by <see cref="EditMountedObject.UpdateMoveButtonText" />
-        /// </summary>
-        /// <param name="text">The new text to be displayed on the Move button.</param>
-        public void SetMoveButtonText(string text)
-        {
-            Label moveText = btnMove.Q<Label>("Text");
-            moveText.text = text;
-        }
-
-        /// <summary>
-        ///     Sets the text of the Replace button.
-        ///     Invoked by <see cref="EditMountedObject.UpdateReplaceButtonText" />
-        /// </summary>
-        /// <param name="text">The new text to be displayed on the Replace button.</param>
-        public void SetReplaceButtonText(string text)
-        {
-            Label replaceText = btnReplace.Q<Label>("Text");
-            replaceText.text = text;
-        }
-
-        /// <summary>
-        ///     Enables or deactivates the Move button and updates the overall UI state
-        ///     Invoked by <see cref="EditMountedObject.SetEnabledMoveButton" />
-        /// </summary>
-        /// <param name="shouldEnable">True to enable the Move button, False to deactivate it.</param>
-        public void SetEnabledMoveButton(bool shouldEnable)
-        {
-            shouldEnableMoveButton = shouldEnable;
-            btnMove.SetEnabled(shouldEnable);
+            button.SetEnabled(enable);
             UpdateUIState();
         }
 
-        /// <summary>
-        ///     Enables or deactivates the Replace button and updates the overall UI state
-        ///     Invoked by <see cref="EditMountedObject.SetEnabledReplaceButton" />
-        /// </summary>
-        /// <param name="shouldEnable">True to enable the Replace button, False to deactivate it.</param>
-        public void SetEnabledReplaceButton(bool shouldEnable)
+        private void ResetButtons()
         {
-            shouldEnableReplaceButton = shouldEnable;
-            btnReplace.SetEnabled(shouldEnable);
-            UpdateUIState();
+            if (addedButtons.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var (button, callback) in addedButtons)
+            {
+                // Unsubscribe from subscribed button click events
+                button.clicked -= callback;
+                // Hide each button
+                button.style.display = DisplayStyle.None;
+                button.SetEnabled(true);
+            }
+            addedButtons.Clear();
         }
 
-        /// <summary>
-        ///     Enables or deactivates the Cancel button and updates the overall UI state
-        ///     Invoked by <see cref="EditMountedObject.SetEnabledCancelButton" />
-        /// </summary>
-        /// <param name="shouldEnable">True to enable the Cancel button, False to deactivate it.</param>
-        public void SetEnabledCancelButton(bool shouldEnable)
+        private Button GetButtonFromType(ButtonType type)
         {
-            shouldEnableCancelButton = shouldEnable;
-            btnCancel.SetEnabled(shouldEnable);
-            UpdateUIState();
+            return type switch
+            {
+                ButtonType.Move => btnMove,
+                ButtonType.Replace => btnReplace,
+                ButtonType.GoBack => btnGoBack,
+                _ => null
+            };
         }
 
         /// <summary>
@@ -134,13 +136,11 @@ namespace VARLab.TradesElectrical
             DialogInitialized?.Invoke(rootElement);
 
             btnMove = rootElement.Q<Button>(MoveButtonName);
-            SetupButton(btnMove, MoveButtonPressed);
-
+            SetupButton(btnMove);
             btnReplace = rootElement.Q<Button>(ReplaceButtonName);
-            SetupButton(btnReplace, ReplaceButtonPressed);
-
-            btnCancel = rootElement.Q<Button>(CancelButtonName);
-            SetupButton(btnCancel, CancelButtonPressed);
+            SetupButton(btnReplace);
+            btnGoBack = rootElement.Q<Button>(GoBackButtonName);
+            SetupButton(btnGoBack);
         }
 
         /// <summary>
@@ -148,8 +148,11 @@ namespace VARLab.TradesElectrical
         /// </summary>
         /// <param name="button">The button to be set up.</param>
         /// <param name="clickEvent">The event to be invoked when the button is clicked.</param>
-        private void SetupButton(Button button, UnityEvent clickEvent)
+        private void SetupButton(Button button)
         {
+            // Hide each button initially
+            button.style.display = DisplayStyle.None;
+
             var icon = button.Q<VisualElement>("Icon");
             var text = button.Q<Label>("Text");
 
@@ -180,7 +183,8 @@ namespace VARLab.TradesElectrical
                 UIHelper.UpdateBorderColor(button, lightOrange);
                 icon.style.unityBackgroundImageTintColor = lightOrange;
                 text.style.color = lightOrange;
-                clickEvent?.Invoke();
+
+                Close();
             };
         }
 
@@ -190,7 +194,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private void UpdateUIState()
         {
-            if (!shouldEnableReplaceButton)
+            if (!btnReplace.enabledSelf)
             {
                 UpdateDeactivatedButtonStyle(btnReplace);
             }
@@ -199,7 +203,7 @@ namespace VARLab.TradesElectrical
                 UpdateEnabledButtonStyle(btnReplace);
             }
 
-            if (!shouldEnableMoveButton)
+            if (!btnMove.enabledSelf)
             {
                 UpdateDeactivatedButtonStyle(btnMove);
             }
@@ -208,13 +212,13 @@ namespace VARLab.TradesElectrical
                 UpdateEnabledButtonStyle(btnMove);
             }
 
-            if (!shouldEnableCancelButton)
+            if (!btnGoBack.enabledSelf)
             {
-                UpdateDeactivatedButtonStyle(btnCancel);
+                UpdateDeactivatedButtonStyle(btnGoBack);
             }
             else
             {
-                UpdateEnabledButtonStyle(btnCancel);
+                UpdateEnabledButtonStyle(btnGoBack);
             }
         }
 

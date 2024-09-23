@@ -1,20 +1,22 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using VARLab.TradesElectrical;
+using static VARLab.TradesElectrical.ObjectInteractionWidget;
 
 /// <summary>
 ///     Provides a test suite for the EditMountedObjectUI class, ensuring its UI and functionality work as
 ///     expected.
 /// </summary>
-public class EditMountedObjectUITests
+public class ObjectInteractionWidgetTests
 {
     // Setup objects
     private GameObject uiGameObj;
-    private EditMountedObjectUI uiController;
+    private ObjectInteractionWidget interactionWidgetController;
     private VisualElement rootElement;
 
     // Event listeners
@@ -22,15 +24,15 @@ public class EditMountedObjectUITests
     private bool isDialogClosedEventInvoked = false;
     private bool isMoveButtonPressedEventInvoked = false;
     private bool isReplaceButtonPressedEventInvoked = false;
-    private bool isCancelButtonPressedEventInvoked = false;
+    private bool isGoBackButtonPressedEventInvoked = false;
 
     // Utility variables to find elements
     private const string MoveButtonName = "BtnMove";
     private const string ReplaceButtonName = "BtnReplace";
-    private const string CancelButtonName = "BtnCancel";
+    private const string GoBackButtonName = "BtnGoBack";
 
     // Utility variables for tests
-    private const string ExpectedCancelText = "Cancel";
+    private const string ExpectedGoBackText = "Go Back";
     private const string ReplaceText = "Replace ...";
     private const string MoveText = "Move ...";
 
@@ -42,7 +44,7 @@ public class EditMountedObjectUITests
         var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         var uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/EditMountedObjectDialog.uxml");
+            "Assets/UI Toolkit/ObjectInteractionWidget.uxml");
 
         // Setup UI document
         uiGameObj = new GameObject("Edit Mounted Object Dialog");
@@ -54,25 +56,16 @@ public class EditMountedObjectUITests
         rootElement = uiDoc.rootVisualElement;
 
         // Setup UI controller
-        uiController = uiGameObj.AddComponent<EditMountedObjectUI>();
-        uiController.gameObject.SetActive(true);
+        interactionWidgetController = uiGameObj.AddComponent<ObjectInteractionWidget>();
+        interactionWidgetController.gameObject.SetActive(true);
         yield return null;
 
         // Event listeners
         isDialogOpenedEventInvoked = false;
-        uiController.DialogOpened.AddListener(() => isDialogOpenedEventInvoked = true);
+        interactionWidgetController.WidgetOpened.AddListener(() => isDialogOpenedEventInvoked = true);
 
         isDialogClosedEventInvoked = false;
-        uiController.DialogClosed.AddListener(() => isDialogClosedEventInvoked = true);
-
-        isMoveButtonPressedEventInvoked = false;
-        uiController.MoveButtonPressed.AddListener(() => isMoveButtonPressedEventInvoked = true);
-
-        isReplaceButtonPressedEventInvoked = false;
-        uiController.ReplaceButtonPressed.AddListener(() => isReplaceButtonPressedEventInvoked = true);
-
-        isCancelButtonPressedEventInvoked = false;
-        uiController.CancelButtonPressed.AddListener(() => isCancelButtonPressedEventInvoked = true);
+        interactionWidgetController.WidgetClosed.AddListener(() => isDialogClosedEventInvoked = true);
     }
 
     [TearDown]
@@ -83,10 +76,10 @@ public class EditMountedObjectUITests
         isDialogClosedEventInvoked = false;
         isMoveButtonPressedEventInvoked = false;
         isReplaceButtonPressedEventInvoked = false;
-        isCancelButtonPressedEventInvoked = false;
+        isGoBackButtonPressedEventInvoked = false;
 
         Object.Destroy(uiGameObj);
-        uiController = null;
+        interactionWidgetController = null;
         rootElement = null;
     }
 
@@ -98,7 +91,7 @@ public class EditMountedObjectUITests
         VerifyInitialValues();
 
         // Show Act
-        uiController.Display(true);
+        interactionWidgetController.Open();
         yield return null;
 
         // Show Assert
@@ -107,7 +100,7 @@ public class EditMountedObjectUITests
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootElement.style.display);
 
         // Hide Act
-        uiController.Display(false);
+        interactionWidgetController.Close();
         yield return null;
 
         // Hide Assert
@@ -122,34 +115,49 @@ public class EditMountedObjectUITests
         // Pre-arrange check
         VerifyInitialValues();
 
-        // Arrange
-        uiController.Display(true);
-        yield return null;
-
         // Ensure the root container is visible and expected flags haven't changed
         Assert.IsFalse(isMoveButtonPressedEventInvoked);
         Assert.IsFalse(isReplaceButtonPressedEventInvoked);
-        Assert.IsFalse(isCancelButtonPressedEventInvoked);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootElement.style.display);
+        Assert.IsFalse(isGoBackButtonPressedEventInvoked);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootElement.style.display);
 
         var btnMove = rootElement.Q<Button>(MoveButtonName);
         var btnReplace = rootElement.Q<Button>(ReplaceButtonName);
-        var btnCancel = rootElement.Q<Button>(CancelButtonName);
+        var btnGoBack = rootElement.Q<Button>(GoBackButtonName);
 
         var btnMoveClick = new NavigationSubmitEvent() { target = btnMove };
         var btnReplaceClick = new NavigationSubmitEvent() { target = btnReplace };
-        var btnCancelClick = new NavigationSubmitEvent() { target = btnCancel };
+        var btnGoBackClick = new NavigationSubmitEvent() { target = btnGoBack };
 
-        // Act
-        btnMove.SendEvent(btnMoveClick);
-        btnReplace.SendEvent(btnReplaceClick);
-        btnCancel.SendEvent(btnCancelClick);
-        yield return null;
+        Dictionary<Button, NavigationSubmitEvent> buttonSubmitEvents = new()
+        {
+            { btnMove, btnMoveClick },
+            { btnReplace, btnReplaceClick },
+            { btnGoBack, btnGoBackClick },
+        };
+
+        // Click each button in buttonSubmitEvents
+        foreach (var kvp in buttonSubmitEvents)
+        {
+            // Arrange: We have to setup each time before simulating clicks as the widget will close when clicking
+            // on each button
+            interactionWidgetController.AddButton(ButtonType.Move, () => isMoveButtonPressedEventInvoked = true);
+            interactionWidgetController.AddButton(ButtonType.Replace, () => isReplaceButtonPressedEventInvoked = true);
+            interactionWidgetController.AddButton(ButtonType.GoBack, () => isGoBackButtonPressedEventInvoked = true);
+
+            interactionWidgetController.Open();
+            yield return null;
+            Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootElement.style.display);
+
+            // Act
+            kvp.Key.SendEvent(kvp.Value);
+            yield return null;
+        }
 
         // Assert
         Assert.IsTrue(isMoveButtonPressedEventInvoked);
         Assert.IsTrue(isReplaceButtonPressedEventInvoked);
-        Assert.IsTrue(isCancelButtonPressedEventInvoked);
+        Assert.IsTrue(isGoBackButtonPressedEventInvoked);
     }
 
     [UnityTest]
@@ -160,7 +168,7 @@ public class EditMountedObjectUITests
         VerifyInitialValues();
 
         // Arrange
-        uiController.Display(true);
+        interactionWidgetController.Open();
         yield return null;
 
         // Ensure the root container is visible
@@ -168,21 +176,24 @@ public class EditMountedObjectUITests
 
         var btnMove = rootElement.Q<Button>(MoveButtonName);
         var btnReplace = rootElement.Q<Button>(ReplaceButtonName);
-        var btnCancel = rootElement.Q<Button>(CancelButtonName);
+        var btnCancel = rootElement.Q<Button>(GoBackButtonName);
 
         var moveBtnLabel = btnMove.Q<Label>();
         var replaceBtnLabel = btnReplace.Q<Label>();
         var cancelBtnLabel = btnCancel.Q<Label>();
 
+        interactionWidgetController.AddButton(ButtonType.Move, () => isMoveButtonPressedEventInvoked = true);
+        interactionWidgetController.AddButton(ButtonType.Replace, () => isReplaceButtonPressedEventInvoked = true);
+
         // Act
-        uiController.SetMoveButtonText(MoveText);
-        uiController.SetReplaceButtonText(ReplaceText);
+        interactionWidgetController.SetButtonText(ButtonType.Move, MoveText);
+        interactionWidgetController.SetButtonText(ButtonType.Replace, ReplaceText);
         yield return null;
 
         // Assert
         Assert.AreEqual(MoveText, moveBtnLabel.text);
         Assert.AreEqual(ReplaceText, replaceBtnLabel.text);
-        Assert.AreEqual(ExpectedCancelText, cancelBtnLabel.text);
+        Assert.AreEqual(ExpectedGoBackText, cancelBtnLabel.text);
     }
 
     [UnityTest]
@@ -193,7 +204,7 @@ public class EditMountedObjectUITests
         VerifyInitialValues();
 
         // Arrange
-        uiController.Display(true);
+        interactionWidgetController.Open();
         yield return null;
 
         // Ensure the root container is visible
@@ -201,12 +212,16 @@ public class EditMountedObjectUITests
 
         var btnMove = rootElement.Q<Button>(MoveButtonName);
         var btnReplace = rootElement.Q<Button>(ReplaceButtonName);
-        var btnCancel = rootElement.Q<Button>(CancelButtonName);
+        var btnCancel = rootElement.Q<Button>(GoBackButtonName);
+
+        interactionWidgetController.AddButton(ButtonType.Move, () => isMoveButtonPressedEventInvoked = true);
+        interactionWidgetController.AddButton(ButtonType.Replace, () => isReplaceButtonPressedEventInvoked = true);
+        interactionWidgetController.AddButton(ButtonType.GoBack, () => isGoBackButtonPressedEventInvoked = true);
 
         // Act (Deactivate)
-        uiController.SetEnabledMoveButton(false);
-        uiController.SetEnabledReplaceButton(false);
-        uiController.SetEnabledCancelButton(false);
+        interactionWidgetController.SetButtonEnabled(ButtonType.Move, false);
+        interactionWidgetController.SetButtonEnabled(ButtonType.Replace, false);
+        interactionWidgetController.SetButtonEnabled(ButtonType.GoBack, false);
         yield return null;
 
         // Assert (Deactivate)
@@ -215,9 +230,9 @@ public class EditMountedObjectUITests
         Assert.IsFalse(btnCancel.enabledInHierarchy);
 
         // Act (Activate)
-        uiController.SetEnabledMoveButton(true);
-        uiController.SetEnabledReplaceButton(true);
-        uiController.SetEnabledCancelButton(true);
+        interactionWidgetController.SetButtonEnabled(ButtonType.Move, true);
+        interactionWidgetController.SetButtonEnabled(ButtonType.Replace, true);
+        interactionWidgetController.SetButtonEnabled(ButtonType.GoBack, true);
         yield return null;
 
         // Assert (Activate)
@@ -232,7 +247,7 @@ public class EditMountedObjectUITests
         Assert.IsFalse(isDialogClosedEventInvoked);
         Assert.IsFalse(isMoveButtonPressedEventInvoked);
         Assert.IsFalse(isReplaceButtonPressedEventInvoked);
-        Assert.IsFalse(isCancelButtonPressedEventInvoked);
+        Assert.IsFalse(isGoBackButtonPressedEventInvoked);
 
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootElement.style.display);
     }

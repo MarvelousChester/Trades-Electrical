@@ -23,9 +23,12 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] 
         public UnityEvent<Mountable> BoxDestroyed { get; private set; } = new();
 
+        public UnityEvent AskForConfirmation = new();
+
         private const string LocationSelectionToastText = "Select a location to preview";
 
-        [SerializeField, Header("Events")] private UnityEvent<MountingTask, bool> previewMounting = new();
+        [Header("Events")]
+        [SerializeField] private UnityEvent<BoxMountingTask> previewMounting = new();
         [SerializeField] private UnityEvent<MountingTask> mountingFinalized = new();
         [SerializeField] private UnityEvent<MountLocation> playMountingAnimation = new();
         [SerializeField] private UnityEvent<MeasurementMarkers, Collider> showMeasurements = new();
@@ -219,14 +222,16 @@ namespace VARLab.TradesElectrical
         private void PreviewMountedObject(BoxMountingTask boxMountingTask)
         {
             MountLocation location = boxMountingTask.SelectedLocation;
-            if (location.MountedItem) { return; }
+            if (!location.MountedItem) // Previewing for the first time (when mounting)
+            {
+                PlaceMountable(boxMountingTask.RequestedMountableName, location);
+                boxMountingTask.SelectedMountable = mountedObj.GetComponentInChildren<Mountable>();
+                HideAllMountLocations(shouldDestroy: false);
+                AskForConfirmation?.Invoke();
+            }
 
-            PlaceMountable(boxMountingTask.RequestedMountableName, location);
-            boxMountingTask.SelectedMountable = mountedObj.GetComponentInChildren<Mountable>();
-
-            HideAllMountLocations(shouldDestroy: false);
-            previewMounting?.Invoke(boxMountingTask, false);
-            ShowMeasurementsAfterColliderEnables(location);
+            previewMounting?.Invoke(boxMountingTask);
+            ShowMeasurementsAfterColliderEnables(boxMountingTask);
         }
 
         private void PlaceMountable(MountableName objName, MountLocation location)
@@ -266,15 +271,16 @@ namespace VARLab.TradesElectrical
         /// immediately become active once the host GameObject become active. Therefore, we are
         /// giving a bit of time to enable colliders to show measurements.
         /// </summary>
-        private void ShowMeasurementsAfterColliderEnables(MountLocation location)
+        private void ShowMeasurementsAfterColliderEnables(BoxMountingTask task)
         {
-            StartCoroutine(ShowMeasurementsAfterDelayCoroutine(location));
+            StartCoroutine(ShowMeasurementsAfterDelayCoroutine(task));
         }
 
-        private IEnumerator ShowMeasurementsAfterDelayCoroutine(MountLocation location)
+        private IEnumerator ShowMeasurementsAfterDelayCoroutine(BoxMountingTask task)
         {
             yield return new WaitForSeconds(0.1f);
-            showMeasurements?.Invoke(location.Measurements, mountedObj.GetComponentInChildren<Collider>());
+            showMeasurements?.Invoke(task.SelectedLocation.Measurements,
+                                     task.SelectedMountable.GetComponent<Collider>());
         }
         
     #if UNITY_EDITOR

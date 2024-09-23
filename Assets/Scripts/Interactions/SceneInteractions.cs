@@ -88,7 +88,7 @@ namespace VARLab.TradesElectrical
         {
             foreach (var box in boxColliders)
             {
-                box.enabled = enable;
+                box.gameObject.layer = LayerMask.NameToLayer(enable ? "Default" : "Ignore Raycast");
             }
         }
 
@@ -102,7 +102,7 @@ namespace VARLab.TradesElectrical
         {
             foreach (var collider in supplyCableColliders)
             {
-                collider.enabled = enable;
+                collider.gameObject.layer = LayerMask.NameToLayer(enable ? "Default" : "Ignore Raycast");
             }
         }
 

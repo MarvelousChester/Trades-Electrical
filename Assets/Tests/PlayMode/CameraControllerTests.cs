@@ -51,7 +51,7 @@ public class CameraControllerTests
         var mountLocation = GameObject.Find("Location 1").GetComponent<MountLocation>();
         mountingTask.SelectedLocation = mountLocation;
 
-        cameraController.PreviewedMounting(mountingTask, false);
+        cameraController.PreviewedMounting(mountingTask);
         yield return new WaitForSeconds(2);
 
         Assert.AreEqual(mountingTask.SelectedLocation.CameraPosition, cmBrain.ActiveVirtualCamera);
