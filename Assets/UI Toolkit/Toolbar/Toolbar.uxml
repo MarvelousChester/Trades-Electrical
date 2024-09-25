@@ -35,5 +35,5 @@
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:Instance template="ToolBarClolsed" name="ToolbarClosed" style="height: 100%; display: flex; width: 60px; max-width: none;" />
+    <ui:Instance template="ToolBarClolsed" name="ToolbarClosed" style="height: 100%; width: 60px; max-width: none; display: none;" />
 </ui:UXML>

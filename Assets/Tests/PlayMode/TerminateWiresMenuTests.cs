@@ -48,7 +48,11 @@ public class TerminateWiresMenuTests
         var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         var uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/Terminate Cables Menu.uxml");
+            "Assets/UI Toolkit/Tasks/TerminateCablesMenu.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         // Setup UI Doc
         objMenu = new("Terminate Wires Menu Tests");

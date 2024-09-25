@@ -53,7 +53,7 @@ public class ToolbarUITests
         uiController.TaskListBtnPressed.AddListener(() => isTaskListBtnPressedEventInvoked = true);
         uiController.InspectionResultsBtnPressed.AddListener(() => isInspectionResultsBtnPressedEventInvoked = true);
         uiController.HelpBtnPressed.AddListener(() => isHelpBtnPressedEventInvoked = true);
-        uiController.SettingsBtnPressed.AddListener(() => isSettingsBtnPressedEventInvoked = true);
+        uiController.SettingsButtonPressed.AddListener(() => isSettingsBtnPressedEventInvoked = true);
     }
 
     [TearDown]

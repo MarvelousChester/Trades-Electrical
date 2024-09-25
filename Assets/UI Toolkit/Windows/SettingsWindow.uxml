@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/styles.uss?fileID=7433441132597879392&amp;guid=4845223a35bad7145a02684451d12f8c&amp;type=3#styles" />
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/ProjectSpecification.uss?fileID=7433441132597879392&amp;guid=8332d04e5764c25418ca328657830b55&amp;type=3#ProjectSpecification" />
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="Window" class="window" style="width: 700px;">
+            <ui:VisualElement name="Header" class="header">
+                <ui:VisualElement name="Trim" class="header-trim" />
+                <ui:VisualElement name="Background" class="header-background">
+                    <ui:Label text="Settings" name="HeaderText" display-tooltip-when-elided="true" class="h1 header-text" />
+                </ui:VisualElement>
+                <ui:Button display-tooltip-when-elided="true" name="BtnClose" class="small-button small-button__close" />
+            </ui:VisualElement>
+            <ui:VisualElement name="Content" class="content">
+                <ui:Label text="Simulation" name="LayoutTitle" display-tooltip-when-elided="true" class="h2" />
+                <ui:DropdownField label="Measurement Units" index="-1" choices="System.Collections.Generic.List`1[System.String]" />
+                <ui:Slider picking-mode="Ignore" label="Mouse Sensitivity" value="42" high-value="100" />
+                <ui:VisualElement name="Underline" class="underline" />
+                <ui:Label text="Graphics" name="LayoutTitle" display-tooltip-when-elided="true" class="h2" />
+                <ui:DropdownField label="Quality" index="-1" choices="System.Collections.Generic.List`1[System.String]" />
+                <ui:Toggle label="Shadows" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

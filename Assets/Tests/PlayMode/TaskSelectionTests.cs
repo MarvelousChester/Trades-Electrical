@@ -32,7 +32,11 @@ public class TaskSelectionTests
     {
         PanelSettings panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>("Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/TaskSelectionMenu.uxml");
+            "Assets/UI Toolkit/Tasks/TaskSelectionMenu.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         uiGameObj = new("Task Selection Menu");
         UIDocument uiDoc = uiGameObj.AddComponent<UIDocument>();

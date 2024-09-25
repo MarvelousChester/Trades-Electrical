@@ -1,18 +1,20 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI%20Toolkit/styles.uss?fileID=7433441132597879392&amp;guid=4845223a35bad7145a02684451d12f8c&amp;type=3#styles" />
-    <Style src="project://database/Assets/UI%20Toolkit/ProjectSpecification.uss?fileID=7433441132597879392&amp;guid=8332d04e5764c25418ca328657830b55&amp;type=3#ProjectSpecification" />
-    <ui:VisualElement name="MainBody" style="width: 1920px; height: 1080px; flex-shrink: 0; justify-content: center; align-items: center; flex-direction: row; flex-grow: 1; align-self: center;">
-        <ui:VisualElement name="Window" class="window" style="margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0;">
-            <ui:VisualElement name="Header" style="height: 84px;">
-                <ui:VisualElement name="Trim" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Art/Sprites/UI/ui-border.png?fileID=2800000&amp;guid=05752d9697503314c810937ebdec2cea&amp;type=3#ui-border&apos;); height: 24px; position: absolute; border-top-left-radius: 10px; border-bottom-left-radius: 0; border-top-right-radius: 10px; border-bottom-right-radius: 0; width: 100%;" />
-                <ui:VisualElement name="Background" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/ui-panel-corner.png?fileID=2800000&amp;guid=9bbae05e30bd74949bd144ba21dec5b2&amp;type=3#ui-panel-corner&apos;); width: 580px; height: 84px; position: absolute;" />
-                <ui:Label text="Project Specifications" name="HeaderText" display-tooltip-when-elided="true" class="h1" style="position: absolute; left: 24px; top: 12px;" />
-                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnClose" class="small-button" style="position: absolute; top: 32px; right: 32px; background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Close%20button.png?fileID=2800000&amp;guid=cd56dacc87737504ba1594fa63f11300&amp;type=3#Close button&apos;);" />
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/styles.uss?fileID=7433441132597879392&amp;guid=4845223a35bad7145a02684451d12f8c&amp;type=3#styles" />
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/ProjectSpecification.uss?fileID=7433441132597879392&amp;guid=8332d04e5764c25418ca328657830b55&amp;type=3#ProjectSpecification" />
+    <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
+    <ui:VisualElement name="Screen" class="screen">
+        <ui:VisualElement name="Window" class="window">
+            <ui:VisualElement name="Header" class="header">
+                <ui:VisualElement name="Trim" class="header-trim" />
+                <ui:VisualElement name="Background" class="header-background">
+                    <ui:Label text="Project Specifications" name="HeaderText" display-tooltip-when-elided="true" class="h1 header-text" />
+                </ui:VisualElement>
+                <ui:Button display-tooltip-when-elided="true" name="BtnClose" class="small-button small-button__close" />
             </ui:VisualElement>
-            <ui:VisualElement name="Content" style="padding-left: 0; padding-right: 0; padding-top: 0; padding-bottom: 0; margin-left: 26px; margin-right: 26px; margin-top: 26px; margin-bottom: 26px; flex-grow: 1;">
-                <ui:Label text="Bathroom Layout &amp; Specifications" name="LayoutTitle" display-tooltip-when-elided="true" class="h2" style="margin-bottom: 12px;" />
-                <ui:VisualElement name="Underline" style="height: 2px; background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Line%209.png?fileID=2800000&amp;guid=b50bf16b6dcfad74d8af90b5e3030ff5&amp;type=3#Line 9&apos;); flex-shrink: 0;" />
-                <ui:VisualElement name="BathroomLayout" style="flex-direction: row; margin-left: 0; margin-right: 0; margin-top: 32px; margin-bottom: 32px; justify-content: space-between;">
+            <ui:VisualElement name="Content" class="content">
+                <ui:Label text="Bathroom Layout &amp; Specifications" name="LayoutTitle" display-tooltip-when-elided="true" class="h2" />
+                <ui:VisualElement name="Underline" class="underline" />
+                <ui:VisualElement name="BathroomLayout" style="flex-direction: row; justify-content: space-between; margin-top: 12px;">
                     <ui:VisualElement name="DiagramImage" style="background-image: url(&apos;project://database/Assets/Art/Diagrams/Bathroom%20Floor%20Plan.png?fileID=2800000&amp;guid=cd828c55956a5e142b3c58fc7f1a6058&amp;type=3#Bathroom Floor Plan&apos;); -unity-background-scale-mode: scale-to-fit; height: 671px; width: 1001px; align-self: center;" />
                     <ui:VisualElement name="LayoutInfoText" style="padding-left: 8px; padding-right: 8px;">
                         <ui:VisualElement name="FanBoxText" class="info-box">

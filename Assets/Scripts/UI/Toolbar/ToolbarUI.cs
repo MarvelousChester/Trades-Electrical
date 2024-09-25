@@ -8,6 +8,8 @@ namespace VARLab.TradesElectrical
     [RequireComponent(typeof(UIDocument))]
     public class ToolbarUI : MonoBehaviour
     {
+        // Evends need just be fields
+
         [field: SerializeField] public UnityEvent<VisualElement> ToolbarInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent ToolbarOpened { get; private set; } = new();
         [field: SerializeField] public UnityEvent ToolbarHidden { get; private set; } = new();
@@ -15,8 +17,11 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent TaskListBtnPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent InspectionResultsBtnPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent HelpBtnPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent SettingsBtnPressed { get; private set; } = new();
+        
+        /// <summary> Event invoked when the "Settings" button is pressed </summary>
+        public UnityEvent SettingsButtonPressed = new();
 
+        // This colour assignment will be set instead through pseudo-classes (:hover, :hover:active)
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
         private VisualElement toolbar;
         private TemplateContainer closeTab;
@@ -24,6 +29,7 @@ namespace VARLab.TradesElectrical
         private Button taskListBtn;
         private Button projectSpecsBtn;
         private Button inspectionResultsBtn;
+        private Button settingsBtn;
         
         private void Start()
         {
@@ -60,6 +66,7 @@ namespace VARLab.TradesElectrical
             closeTab = rootElement.Q<TemplateContainer>("ToolbarClosed");
             toolbar = rootElement.Q<VisualElement>("Toolbar");
 
+            // Why call this method to iterate over all buttons, and then query for the individual buttons later?
             SetupOptionButtons(toolbar.Q<VisualElement>("OptionsBackground"));
 
             Button hideBtn = toolbar.Q<Button>("BtnHideToolbar");
@@ -71,6 +78,9 @@ namespace VARLab.TradesElectrical
             taskListBtn = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
             projectSpecsBtn = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
             inspectionResultsBtn = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+            
+            // Configure settings menu
+            settingsBtn = toolbar.Q<Button>("BtnSettings");
             
             ToolbarInitialized?.Invoke(rootElement);
         }
@@ -142,7 +152,8 @@ namespace VARLab.TradesElectrical
         
         private void SetupOptionButtons(VisualElement root)
         {
-            optionButtonArray = root.Query(className: "btn-container").ToList();
+            // Querying for elements when I have specifically found all elements I could need in Init()? Why
+            optionButtonArray = root.Query(className: "btn-container").ToList();    
             foreach (VisualElement btnContainer in optionButtonArray)
             {
                 Button button = btnContainer.Q<Button>();
@@ -153,6 +164,7 @@ namespace VARLab.TradesElectrical
 
                 switch (btnContainer.name)
                 {
+                    // And then a switch-case when I could deal with each individual case? WHy
                     case "ProjectSpecsBtnContainer":
                         btnContainer.Q<Button>().clicked += () =>
                         {
@@ -191,6 +203,7 @@ namespace VARLab.TradesElectrical
                 });
             }
 
+
             List<Button> defaultButtonArray = root.Query<Button>().ToList();
             foreach (Button button in defaultButtonArray)
             {
@@ -200,10 +213,11 @@ namespace VARLab.TradesElectrical
                         button.clicked += () => HelpBtnPressed?.Invoke();
                         break;
                     case "BtnSettings":
-                        button.clicked += () => SettingsBtnPressed?.Invoke();
+                        button.clicked += () => SettingsButtonPressed?.Invoke();
                         break;
                 }
 
+                // Replace with class selector switching
                 button.RegisterCallback<MouseOverEvent>((evt) =>
                 {
                     button.style.unityBackgroundImageTintColor = amber;

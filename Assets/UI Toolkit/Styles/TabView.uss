@@ -1,0 +1,73 @@
+.tab {
+}
+
+.tab-bar {
+    flex-direction: row;
+}
+
+.tab-button {
+    flex-grow: 1;
+    height: 56px;
+    flex-direction: row;
+    background-color: rgba(255, 255, 255, 0);
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    width: 25%;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 6px;
+    border-bottom-color: rgba(255, 255, 255, 0);
+    justify-content: center;
+    align-items: center;
+}
+
+.tab-button:hover:enabled {
+    border-bottom-color: rgba(255, 187, 9, 0.5);
+    border-bottom-width: 6px;
+}
+
+.tab-button:active:enabled {
+    border-bottom-color: rgb(255, 187, 9);
+    border-bottom-width: 6px;
+}
+
+.tab-button:disabled {
+    opacity: 0.5;
+}
+
+.tab-button__selected {
+    border-bottom-color: rgb(255, 187, 9);
+    border-bottom-width: 6px;
+}
+
+.tab-title {
+    font-size: 26px;
+    -unity-font-style: normal;
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.tab-checkmark {
+    background-image: url('project://database/Assets/Art/Sprites/UI/Icons/Checkmark%202.png?fileID=2800000&guid=1bc08629181b5cd4c83ca23462ae0ebb&type=3#Checkmark 2');
+    width: 24px;
+    height: 24px;
+    -unity-background-scale-mode: scale-to-fit;
+    left: -24px;
+    display: flex;
+}
+
+.tab-container {
+}

@@ -2,30 +2,37 @@
 
 namespace VARLab.TradesElectrical
 {
+    /// <summary>
+    ///     Enumerators describing all possible mountables in the sim
+    /// </summary>
+    /// <remarks>
+    ///     The <see cref="DescriptionAttribute"/> is used to provide a 
+    ///     "friendly" text description for each mountable
+    /// </remarks>
     public enum MountableName
     {
         None = -1,
-        [Description("Device box")]
-        DeviceBox = 000,
-        [Description("2-gang box")]
+        [Description("3x2x3\" Device Box")]
+        DeviceBox = 0,
+        [Description("2-1/2\" 2-Gang Box")]
         TwoGangBox,
-        [Description("3-gang box")]
+        [Description("2-1/2\" 3-Gang Box")]
         ThreeGangBox,
-        [Description("4-gang box")]
+        [Description("2-1/2\" 4-Gang Box")]
         FourGangBox,
-        [Description("Octagonal box")]
+        [Description("4 x 1-1/2\" Octagonal Box")]
         OctagonalBox,
-        [Description("Square box")]
+        [Description("4-11/16\" Square Box")]
         SquareBox,
-        [Description("Round box")]
+        [Description("4 x 1/4\" Round Box")]
         RoundBox,
-        [Description("Fan Box")]
+        [Description("9-1/4\" x 9-3/4\" Standard Exhaust Fan Box")]
         FanBox,
-        [Description("Device box low-depth")]
+        [Description("3x2x1-1/2\" Device Box")]
         DeviceBoxLowDepth,
-        [Description("Utility box")]
+        [Description("1110 Utility Box")]
         UtilityBox,
-        [Description("Octagonal Bracket box")]
+        [Description("4 x 1-1/2\" Octagonal Box")]
         OctagonalBracketBox,
         [Description("FanToGangA")]
         FanToGangA = 100,

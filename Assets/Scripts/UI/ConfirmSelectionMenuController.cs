@@ -119,7 +119,7 @@ namespace VARLab.TradesElectrical
         /// Invoked by:
         /// <see cref="TaskHandler.ConfirmInfoChanged"/>
         /// <see cref="SupplyCableSelectionMenuController.ConfirmInfoChanged"/>
-        /// <see cref="ItemSelectionMenuController.ConfirmInfoChanged"/>
+        /// <see cref="BoxMountingSelectionMenuController.ConfirmInfoChanged"/>
         /// </summary>
         /// <param name="info">a struct containing all the necessary information to change the state of the menu</param>
         public void HandleConfirmSelectionInfoChange(ConfirmSelectionInfo info)

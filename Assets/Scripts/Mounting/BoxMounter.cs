@@ -72,8 +72,8 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Invoked from <see cref="ItemSelectionMenuController.MenuDiscarded"/>
-        /// Invoked from <see cref="ItemSelectionMenuController.MenuOpened"/>
+        /// Invoked from <see cref="BoxMountingSelectionMenuController.Cancelled"/>
+        /// Invoked from <see cref="BoxMountingSelectionMenuController.MenuOpened"/>
         /// Invoked from <see cref="ConfirmSelectionMenuController.InstallConfirmButtonPressed"/>
         /// </summary>
         public void HideAllMountLocations(bool shouldDestroy)

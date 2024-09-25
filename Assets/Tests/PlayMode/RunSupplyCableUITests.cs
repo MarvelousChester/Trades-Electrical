@@ -49,7 +49,11 @@ public class RunSupplyCableUITests
         var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         var uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/RunSupplyCableMenu.uxml");
+            "Assets/UI Toolkit/Tasks/RunSupplyCableMenu.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         // Setup UI Doc
         objMenu = new GameObject("Run Supply Cables Menu Test");

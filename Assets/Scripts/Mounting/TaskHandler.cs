@@ -15,7 +15,7 @@ namespace VARLab.TradesElectrical
         public bool IsGCFeedbackInvoked { private get; set; }
 
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
-        [SerializeField] private ItemSelectionMenuController itemSelectionUI;
+        [SerializeField] private BoxMountingSelectionMenuController itemSelectionUI;
         [SerializeField] private SupplyCableSelectionMenuController supplyCableSelectionUI;
         [SerializeField] private RunSupplyCableController runSupplyCableUI;
 
@@ -81,7 +81,7 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// Invoked when the learner selects a tab of a Task List menu
-        /// <see cref="ItemSelectionMenuController.TaskSelected"/>
+        /// <see cref="BoxMountingSelectionMenuController.TaskSelected"/>
         /// <see cref="SupplyCableSelectionMenuController.TaskSelected"/>
         /// </summary>
         /// <param name="task">Selected task</param>
@@ -113,7 +113,7 @@ namespace VARLab.TradesElectrical
         
         /// <summary>
         /// Invoked when a learner selects a mountable from a Task List menu
-        /// Invoked by <see cref="ItemSelectionMenuController.ItemSelected"/>
+        /// Invoked by <see cref="BoxMountingSelectionMenuController.ItemSelected"/>
         /// Invoked by <see cref="SupplyCableSelectionMenuController.RouteSelected"/>
         /// </summary>
         /// <param name="selectedMountable">Selected mountable type</param>
@@ -168,7 +168,7 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// Invoked when the learner close a Task List menu without selecting a mountable type
-        /// <see cref="ItemSelectionMenuController.MenuDiscarded"/>
+        /// <see cref="BoxMountingSelectionMenuController.Cancelled"/>
         /// <see cref="SupplyCableSelectionMenuController.CloseButtonPressed"/>
         /// </summary>
         public void OnIncompleteEquipmentSelection()
@@ -218,9 +218,7 @@ namespace VARLab.TradesElectrical
 
             // Given that the learner is able to move a Mounted Box through the Scene,
             // we need to keep the information in the ConfirmSelectionMenu synced
-            string friendlyMountableName = mountableButtonTextMap[task.SelectedMountable.Name];
-            ConfirmSelectionInfo cfi =
-                ItemSelectionMenuController.GetConfirmSelectionInfo(friendlyMountableName, task.TaskName);
+            ConfirmSelectionInfo cfi = UIHelper.GetConfirmSelectionInfo(task.SelectedMountable.Name, task.TaskName);
             ConfirmInfoChanged?.Invoke(cfi);
 
             MoveMountable((IMovable)boxMounter, task);
@@ -268,7 +266,7 @@ namespace VARLab.TradesElectrical
             {
                 Task newDefaultUITaskTab = DetermineWhichTask(task,
                     completedMountingTasks,
-                    itemSelectionUI.MountableUITabOrderLeftToRightList);
+                    itemSelectionUI.TaskTabs);
                 UpdateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
 
                 int completedTaskCount = completedMountingTasks.OfType<BoxMountingTask>().Count();
@@ -313,7 +311,7 @@ namespace VARLab.TradesElectrical
 
             if (mountableChanged || disabledTaskOption[task].Count == 0)
             {
-                DisableCurrentSelectedTaskOption(task, currentSelected);
+                DisableTaskOption(task, currentSelected);
                 int maxDisabableNum = disableableItemOptionsDict[task].Count;
                 if (maxDisabableNum == 0)
                 {
@@ -361,17 +359,10 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void DisableCurrentSelectedTaskOption(Task task, MountableName currentSelected)
-        {
-            disableableItemOptionsDict[task].Remove(currentSelected);
-            itemSelectionUI.DisableSelectedOption(task);
-            disabledTaskOption[task].Add(currentSelected);
-        }
-
         private void DisableTaskOption(Task task, MountableName mountableName)
         {
             disableableItemOptionsDict[task].Remove(mountableName);
-            itemSelectionUI.DisableTaskOption(task, mountableName);
+            itemSelectionUI.SetTaskOptionEnabled(task, mountableName, false);
             disabledTaskOption[task].Add(mountableName);
         }
 
@@ -460,12 +451,13 @@ namespace VARLab.TradesElectrical
 
                 if (mountAndLocationCorrect)
                 {
-                    itemSelectionUI.DisableAllTaskOptions(mountTask.TaskName);
+                    itemSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
                     mountTask.Action = MountableAction.None;
                 }
                 else if (mountCorrectAndLocationIncorrect)
                 {
-                    itemSelectionUI.EnableOnlySelectedOption(mountTask.TaskName);
+                    // Sets all options disabled except for the selected element
+                    itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name, true);
                     mountTask.Action = MountableAction.Move;
                     ((BoxMounter)boxMounter).HideRandomLocationOption(mountTask);
                 }

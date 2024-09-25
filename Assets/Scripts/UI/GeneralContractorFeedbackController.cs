@@ -39,6 +39,7 @@ namespace VARLab.TradesElectrical
         private void Update()
         {
             const int leftMouseButton = 0;
+            // Should not be querying on update!!!
             VisualElement feedbackErrorContainer = rootContainer.Q<VisualElement>("ReviewLabelErrorContainer");
             VisualElement feedbackCorrectContainer = rootContainer.Q<VisualElement>("ReviewLabelCorrectContainer");
             if (Input.GetMouseButtonDown(leftMouseButton))

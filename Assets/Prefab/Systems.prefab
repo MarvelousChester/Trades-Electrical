@@ -62,6 +62,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6130d15895bf44742a757e84c1994244, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Document: {fileID: 5866533310262942276}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
   <MenuInitialized>k__BackingField:
     m_PersistentCalls:
       m_Calls:
@@ -111,8 +119,6 @@ MonoBehaviour:
   <MenuClosed>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
 --- !u!1 &646388810221921245
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,18 +219,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.BoxMounter, VARLab.TradesElectrical
         m_MethodName: OnMountPreview
         m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2522133799167614212}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
-        m_MethodName: SetEnableBoxMountablesColliders
-        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -824,10 +818,6 @@ MonoBehaviour:
         m_CallState: 2
   <SupplyCableToBoxesTotalTasks>k__BackingField: 4
   <TerminateCableTotalTasks>k__BackingField: 12
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
-  backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
-  backButtonWhite: {fileID: 21300000, guid: fc3ee8c164da4e040913c2b8cdba0cdd, type: 3}
 --- !u!1 &2522424145564956875
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,9 +939,21 @@ MonoBehaviour:
   <HelpBtnPressed>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  <SettingsBtnPressed>k__BackingField:
+  SettingsButtonPressed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6276197725898238161}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Toggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2664494036181588485
 GameObject:
   m_ObjectHideFlags: 0
@@ -1130,6 +1132,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e78525d6eabf8d041a8b3a6e7b0fd0c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Document: {fileID: 7369497421761877881}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: FocusOnTaskListBtn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: TaskList
+          m_BoolArgument: 0
+        m_CallState: 2
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
   <TotalMountingTasks>k__BackingField: 4
   <TotalSupplyCableTasks>k__BackingField: 16
   <TotalDeviceButtonTasks>k__BackingField: 3
@@ -1148,8 +1170,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
   closeButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -1835,7 +1855,7 @@ GameObject:
   - component: {fileID: 7326179434560540375}
   - component: {fileID: 6568166179299571392}
   m_Layer: 0
-  m_Name: Item Selection Menu
+  m_Name: Box Mounting Selection Menu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1882,17 +1902,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 3493102450067214539}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 690a886e440a8e64f8fd0a20e5dbe985, type: 3}
+  m_Script: {fileID: 11500000, guid: 97c86b7a9bd7a464089f1b75b0417e35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
-  backButtonWhite: {fileID: 21300000, guid: fc3ee8c164da4e040913c2b8cdba0cdd, type: 3}
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
-  blockedCursorTexture: {fileID: 2800000, guid: a856cb83983e1974788fa6af159c2681,
-    type: 3}
-  taskHandler: {fileID: 8710167803637243707}
-  menuOpened:
+  Document: {fileID: 7326179434560540375}
+  OpenOnStart: 0
+  Opened:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -1919,7 +1934,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  menuClosed:
+  Closed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -1934,34 +1949,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <ItemSelected>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: OnMountableSelected
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  <MenuInitialized>k__BackingField:
+  Initialized:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -1976,7 +1964,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  menuDiscarded:
+  Cancelled:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8710167803637243707}
@@ -2015,7 +2003,46 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <BackButtonPressed>k__BackingField:
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  ItemSelected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_MethodName: ResetSelectedButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  BackButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4248921790035688669}
@@ -2031,7 +2058,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <CloseButtonPressed>k__BackingField:
+  CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
@@ -2058,7 +2085,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <TaskSelected>k__BackingField:
+  TaskSelected:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8710167803637243707}
@@ -2073,7 +2100,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <ConfirmInfoChanged>k__BackingField:
+  ConfirmInfoChanged:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8396014305516568487}
@@ -2089,22 +2116,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <SetMountableButtonTextMap>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: SetMountableButtonTextMap
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  MountableUITabOrderLeftToRightList: 
+  DefaultTab: 3
+  FallbackTab: 3
 --- !u!1 &3550270194429567280
 GameObject:
   m_ObjectHideFlags: 0
@@ -2425,10 +2438,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
-  backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
-  backButtonWhite: {fileID: 21300000, guid: fc3ee8c164da4e040913c2b8cdba0cdd, type: 3}
 --- !u!1 &4482086439660784113
 GameObject:
   m_ObjectHideFlags: 0
@@ -3326,12 +3335,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5227234778916125879}
   - {fileID: 3730475019833355082}
   - {fileID: 5042303370984628165}
   - {fileID: 2172485447136603253}
   - {fileID: 5741285352038775250}
   - {fileID: 8996900935107247766}
+  - {fileID: 5227234778916125879}
   - {fileID: 1127577906354322345}
   - {fileID: 3822116254965061085}
   - {fileID: 6930499011395312008}
@@ -3341,6 +3350,7 @@ Transform:
   - {fileID: 924558332456301107}
   - {fileID: 4312582620542745757}
   - {fileID: 5987567826585790848}
+  - {fileID: 7196326847039350302}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4064380466818369359
@@ -4300,6 +4310,76 @@ MonoBehaviour:
   secondStepActive: {fileID: 21300000, guid: 3dce5408bec180149a3496a68f1fe97f, type: 3}
   firstStepInactive: {fileID: 21300000, guid: d4132602e0177074490b6b12034b86ba, type: 3}
   secondStepInactive: {fileID: 21300000, guid: 252527dde208a744abd09d516b606cbe, type: 3}
+--- !u!1 &8117630007420416846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7196326847039350302}
+  - component: {fileID: 492844549944040031}
+  - component: {fileID: 6276197725898238161}
+  m_Layer: 0
+  m_Name: Settings Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7196326847039350302
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8117630007420416846}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &492844549944040031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8117630007420416846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 16dba2ebf0ce5c74b9ff86ece92ccb5d,
+    type: 3}
+  m_SortingOrder: 0
+--- !u!114 &6276197725898238161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8117630007420416846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6062a7f306b39d4389a919585b9dd6a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 492844549944040031}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8287314694768675238
 GameObject:
   m_ObjectHideFlags: 0

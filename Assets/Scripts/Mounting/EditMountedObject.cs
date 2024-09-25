@@ -49,6 +49,7 @@ namespace VARLab.TradesElectrical
                 }
 
                 PreviewBox?.Invoke(boxMountingTask);
+                EnableBoxColliders?.Invoke(false);
                 SetupWidgetForEditingBoxes(boxMountingTask);
             }
             else if (mountingTask is CableMountingTask cableMountingTask)
@@ -70,7 +71,15 @@ namespace VARLab.TradesElectrical
             HideInteractionWidget?.Invoke();
             HideMeasurements?.Invoke();
             ResetCamera?.Invoke();
-            EnableBoxColliders?.Invoke(true);
+
+            if (!currentlyEditingTask)
+            {
+                EnableBoxColliders?.Invoke(true);
+            }
+            else
+            {
+                currentlyEditingTask = null;
+            }
         }
 
         private void OnMoveButtonClick()
@@ -78,7 +87,6 @@ namespace VARLab.TradesElectrical
             if (currentlyEditingTask == null) { return; }
 
             taskHandler.OnMountableMove((BoxMountingTask)currentlyEditingTask);
-            currentlyEditingTask = null;
 
             HideUIWidget();
         }
@@ -88,8 +96,7 @@ namespace VARLab.TradesElectrical
             if (currentlyEditingTask == null) { return; }
 
             taskHandler.OnMountableReplace(currentlyEditingTask);
-            currentlyEditingTask = null;
-            
+
             HideUIWidget();
         }
 

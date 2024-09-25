@@ -60,20 +60,12 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        // Private Serialized Fields
-        [SerializeField] private Sprite closeButtonBlack;
-        [SerializeField] private Sprite closeButtonWhite;
-        [SerializeField] private Sprite backButtonBlack;
-        [SerializeField] private Sprite backButtonWhite;
-
         // Utility Variables
         private VisualElement rootContainer;
-        private VisualElement bodyMain;
 
         private const string TaskNumberStatusLabelName = "TaskCount";
         private const string CloseButtonName = "BtnClose";
         private const string BackButtonName = "BtnBack";
-        private const string BodyMainName = "WindowContainer";
         private const string ConnectCablesToBoxName = "BtnConnectCablesToBoxes";
         private const string TerminateCablesInBoxName = "BtnTerminateCables";
         private const string NotAvailableName = "LabelStatusNotAvailable";
@@ -112,8 +104,6 @@ namespace VARLab.TradesElectrical
                 MenuClosed.Invoke();
                 rootContainer.style.display = DisplayStyle.None;
             }
-
-            bodyMain.style.display = DisplayStyle.Flex;
         }
 
 
@@ -186,19 +176,9 @@ namespace VARLab.TradesElectrical
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(rootContainer);
-            bodyMain = rootContainer.Q<VisualElement>(BodyMainName);
 
             // Close button events
             Button closeButton = rootContainer.Q<Button>(CloseButtonName);
-            closeButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
-            });
-
-            closeButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                closeButton.style.backgroundImage = new StyleBackground(closeButtonBlack);
-            });
 
             closeButton.clicked += () =>
             {
@@ -208,15 +188,6 @@ namespace VARLab.TradesElectrical
 
             // Back button events
             Button backButton = rootContainer.Q<Button>(BackButtonName);
-            backButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
-            });
-
-            backButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                backButton.style.backgroundImage = new StyleBackground(backButtonBlack);
-            });
 
             backButton.clicked += () =>
             {
@@ -226,31 +197,11 @@ namespace VARLab.TradesElectrical
 
             // Connect Cables to Box button events
             connectCablesBtn = rootContainer.Q<Button>(ConnectCablesToBoxName);
-            connectCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(connectCablesBtn, amber);
-            });
-
-            connectCablesBtn.RegisterCallback<MouseOutEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(connectCablesBtn, Color.black);
-            });
-
             connectCablesBtn.clicked += HandleShowCableQuizEvent;
 
             // Terminate Cables in Box button events
             terminateCablesBtn = rootContainer.Q<Button>(TerminateCablesInBoxName);
             terminateCablesBtn.SetEnabled(false);
-            terminateCablesBtn.RegisterCallback<MouseOverEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(terminateCablesBtn, amber);
-            });
-
-            terminateCablesBtn.RegisterCallback<MouseOutEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(terminateCablesBtn, Color.black);
-            });
-
             terminateCablesBtn.clicked += HandleShowTerminateQuizEvent;
         }
 

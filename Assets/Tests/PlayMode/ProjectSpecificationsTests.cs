@@ -21,15 +21,19 @@ public class ProjectSpecificationsTests
     [UnitySetUp]
     public IEnumerator Setup()
     {
-        PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
+        PanelSettings panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/ProjectSpecificationWindow.uxml");
+            "Assets/UI Toolkit/Windows/ProjectSpecificationWindow.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         objMenu = new("Project Specifications Menu Test");
         UIDocument uiDoc = objMenu.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);
-        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = pannelSettings;
+        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
@@ -48,8 +52,8 @@ public class ProjectSpecificationsTests
         uiController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
     }
 
-    [TearDown]
-    public void TearDown()
+    [UnityTearDown]
+    public IEnumerator UnityTearDown()
     {
         isMenuOpenedEventInvoked = false;
         isMenuClosedEventInvoked = false;
@@ -58,7 +62,7 @@ public class ProjectSpecificationsTests
         objMenu = null;
         uiController = null;
         rootContainer = null;
-       
+        yield return null;
     }
 
     [UnityTest]

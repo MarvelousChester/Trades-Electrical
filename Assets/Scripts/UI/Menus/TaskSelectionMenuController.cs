@@ -12,8 +12,26 @@ namespace VARLab.TradesElectrical
         Unavailable
     }
     
-    public class TaskSelectionMenuController : MonoBehaviour
+    public class TaskSelectionMenuController : MenuController
     {
+        // TODO move these strings to UIHelper since they will be used in multiple elements
+        private const string StatusNotAvailable = "NOT AVAILABLE";
+        private const string StatusInProgress = "IN PROGRESS";
+        private const string StatusComplete = "COMPLETE";
+
+        // Id Labels
+        private const string SelectAndMountBoxesButtonName = "BtnSelectAndMountBoxes";
+        private const string RunSupplyCableButtonName = "BtnRunSupplyCable";
+        private const string InstallDevicesButtonName = "BtnInstallDevices";
+        private const string statusLabel = "StatusLabel";
+
+        // These colours can ALL be applied to the relevant elements as class identifiers
+        private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
+        private readonly Color green = new(0.29f, 0.75f, 0.49f, 1.0f);
+        private readonly Color gray = new(0.85f, 0.85f, 0.85f, 1.0f);
+
+
+        // Do these need to be exposed as serialized fields? Can they be injected from another controller?
         [Description("NOTE: This is information only used during updating not initialization")]
         [field: Header("Total Tasks Numbers")]
         [field: SerializeField] public int TotalMountingTasks { get; private set; }
@@ -23,11 +41,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
 
-        [SerializeField]
-        private Sprite closeButtonBlack;
-        [SerializeField]
-        private Sprite closeButtonWhite;
-
+        // TODO filter this out into a "closeable" interface? Maybe? Is this even needed?
         [SerializeField]
         private UnityEvent closeButtonPressed = new();
         public UnityEvent CloseButtonPressed { get => closeButtonPressed; }
@@ -44,36 +58,30 @@ namespace VARLab.TradesElectrical
         private UnityEvent installDevicesButtonPressed = new();
         public UnityEvent InstallDevicesButtonPressed { get => installDevicesButtonPressed; }
 
+        // TODO replace with parent Opened event
         [SerializeField]
         private UnityEvent menuOpened = new();
         public UnityEvent MenuOpened { get => menuOpened;  }
 
+        // TODO replace with parent Closed event
         [SerializeField]
         private UnityEvent menuClosed = new();
         public UnityEvent MenuClosed { get => menuClosed; }
 
-        private VisualElement rootContainer;
-        private VisualElement bodyMain;
         private Button selectAndMountBoxesButton;
         private Button runSupplyCableButton;
         private Button installDevicesButton;
         
-        private const string CloseButtonName = "BtnClose";
-        private const string SelectAndMountBoxesButtonName = "BtnSelectAndMountBoxes";
-        private const string RunSupplyCableButtonName = "BtnRunSupplyCable";
-        private const string InstallDevicesButtonName = "BtnInstallDevices";
-        private const string statusLabel = "StatusLabel";
-        private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
-        private readonly Color green = new(0.29f, 0.75f, 0.49f, 1.0f);
-        private readonly Color gray = new(0.85f, 0.85f, 0.85f, 1.0f);
-        
-        // Start is called before the first frame update
-        void Start()
+
+        // Start is called in the parent class
+
+
+        public override void Initialize()
         {
-            InitUI();
-            DisplayMenu(false);
+            InitUI();   // going to replace this with the actual method contents once cleaned up
         }
-        
+
+        // Can be replaced with SetDisplay(bool) in parent
         public void DisplayMenu(bool display)
         {
             if(display)
@@ -85,44 +93,23 @@ namespace VARLab.TradesElectrical
                 MenuClosed.Invoke();
             }
 
-            rootContainer.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
-            bodyMain.style.display = DisplayStyle.Flex;
+            Root.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
         }
         
         private void InitUI()
         {
-            rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            MenuInitialized?.Invoke(rootContainer);
-            bodyMain = rootContainer.Q<VisualElement>("WindowContainer");
+            Root = GetComponent<UIDocument>().rootVisualElement;
+            MenuInitialized?.Invoke(Root);
 
-            // Close button events
-            Button closeButton = rootContainer.Q<Button>(CloseButtonName);
-            closeButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
-            });
-
-            closeButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                closeButton.style.backgroundImage = new StyleBackground(closeButtonBlack);
-            });
-
+            // Configure the "Close" button
+            Button closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
             closeButton.clicked += () =>
             {
                 closeButtonPressed?.Invoke();
                 DisplayMenu(false);
             };
 
-            selectAndMountBoxesButton = rootContainer.Q<Button>(SelectAndMountBoxesButtonName);
-            selectAndMountBoxesButton.RegisterCallback<MouseOverEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(selectAndMountBoxesButton, amber);
-            });
-            
-            selectAndMountBoxesButton.RegisterCallback<MouseOutEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(selectAndMountBoxesButton, Color.black);
-            });
+            selectAndMountBoxesButton = Root.Q<Button>(SelectAndMountBoxesButtonName);
 
             selectAndMountBoxesButton.clicked += () =>
             {
@@ -130,18 +117,9 @@ namespace VARLab.TradesElectrical
                 DisplayMenu(false);
             };
 
-            runSupplyCableButton = rootContainer.Q<Button>(RunSupplyCableButtonName);
+            runSupplyCableButton = Root.Q<Button>(RunSupplyCableButtonName);
             // TODO: Enable when integrating this task
             runSupplyCableButton.Q<Button>().SetEnabled(false);
-            runSupplyCableButton.RegisterCallback<MouseOverEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(runSupplyCableButton, amber);
-            });
-            
-            runSupplyCableButton.RegisterCallback<MouseOutEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(runSupplyCableButton, Color.black);
-            });
 
             runSupplyCableButton.clicked += () =>
             {
@@ -149,18 +127,9 @@ namespace VARLab.TradesElectrical
                 DisplayMenu(false);
             };
 
-            installDevicesButton = rootContainer.Q<Button>(InstallDevicesButtonName);
+            installDevicesButton = Root.Q<Button>(InstallDevicesButtonName);
             // TODO: Enable when integrating this task
             installDevicesButton.Q<Button>().SetEnabled(false);
-            installDevicesButton.RegisterCallback<MouseOverEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(installDevicesButton, amber);
-            });
-
-            installDevicesButton.RegisterCallback<MouseOutEvent>(evt =>
-            {
-                UIHelper.UpdateBorderColor(installDevicesButton, Color.black);
-            });
 
             installDevicesButton.clicked += () =>
             {
@@ -235,26 +204,24 @@ namespace VARLab.TradesElectrical
                 LabelStatusNotAvailable(label);
             }
         }
-        
+
         private void LabelStatusNotAvailable(Label label)
         {
             label.style.backgroundColor = gray;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
-            label.text = "NOT AVAILABLE";
+            label.text = StatusNotAvailable;
         }
         private void LabelStatusInProgress(Label label)
         {
             label.style.backgroundColor = amber;
             label.style.unityFontStyleAndWeight = FontStyle.Normal;
-            label.text = "IN PROGRESS";
+            label.text = StatusInProgress;
         }
         private void LabelStatusComplete(Label label)
         {
             label.style.backgroundColor = green;
             label.style.unityFontStyleAndWeight = FontStyle.Normal;
-            label.text = "COMPLETE";
+            label.text = StatusComplete;
         }
     }
-    
 }
-

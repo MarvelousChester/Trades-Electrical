@@ -13,17 +13,19 @@ namespace VARLab.TradesElectrical
     /// </summary>
     public class TerminateWiresMenuController : MonoBehaviour
     {
+        private const string BackButtonContainerName = "BackBtnLabel";
+        private const string CloseButtonName = "BtnClose";
+
+        private const string AvailableLabelName = "LabelStatusAvailable";
+        private const string NotAvailableLabelName = "LabelStatusNotAvailable";
+        private const string CompleteLabelName = "LabelStatusComplete";
+
         [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Task> TerminateTaskSelected { get; private set; } = new();
-
-        [SerializeField] private Sprite closeButtonBlack;
-        [SerializeField] private Sprite closeButtonWhite;
-        [SerializeField] private Sprite backButtonBlack;
-        [SerializeField] private Sprite backButtonWhite;
 
         private readonly Color lightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color lightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
@@ -37,13 +39,6 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Button, Dictionary<string, Label>> optionButtonToLabelsMap = new();
 
         private Task currentTask;
-
-        private const string BackButtonContainerName = "BackBtnLabel";
-        private const string CloseButtonName = "BtnClose";
-
-        private const string AvailableLabelName = "LabelStatusAvailable";
-        private const string NotAvailableLabelName = "LabelStatusNotAvailable";
-        private const string CompleteLabelName = "LabelStatusComplete";
 
         /// <summary>
         ///     Handles the MonoBehavior.Start Event to initialize UI elements
@@ -65,15 +60,6 @@ namespace VARLab.TradesElectrical
 
             // Close button events
             var closeButton = rootContainer.Q<Button>(CloseButtonName);
-            closeButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                closeButton.style.backgroundImage = new StyleBackground(closeButtonWhite);
-            });
-
-            closeButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                closeButton.style.backgroundImage = new StyleBackground(closeButtonBlack);
-            });
 
             closeButton.clicked += () =>
             {
@@ -84,15 +70,6 @@ namespace VARLab.TradesElectrical
             // Back button events
             backButtonContainer = rootContainer.Q<VisualElement>(BackButtonContainerName);
             var backButton = backButtonContainer.Q<Button>();
-            backButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                backButton.style.backgroundImage = new StyleBackground(backButtonWhite);
-            });
-
-            backButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                backButton.style.backgroundImage = new StyleBackground(backButtonBlack);
-            });
 
             backButton.clicked += () =>
             {
@@ -116,20 +93,6 @@ namespace VARLab.TradesElectrical
                     button.SetEnabled(false);
                     return;
                 }
-
-                button.RegisterCallback<MouseDownEvent>((evt) =>
-                {
-                    button.style.backgroundColor = lightGrey;
-                    UIHelper.UpdateBorderColor(button, Color.white);
-                }, TrickleDown.TrickleDown);
-
-                button.RegisterCallback<MouseOverEvent>((evt) => { UIHelper.UpdateBorderColor(button, lightOrange); });
-
-                button.RegisterCallback<MouseOutEvent>((evt) =>
-                {
-                    button.style.backgroundColor = darkGrey;
-                    UIHelper.UpdateBorderColor(button, Color.black);
-                });
 
                 button.clicked += () =>
                 {
