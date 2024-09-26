@@ -7,7 +7,10 @@ namespace VARLab.TradesElectrical
         None,
         BentOut,
         TuckedNeat,
-        TiedToBond
+        TiedToBond,
+        TwoHotInOne,
+        FourInOneHot,
+        FourInOneNeutral,
     }
 
     public class WireTerminationOption : MonoBehaviour
