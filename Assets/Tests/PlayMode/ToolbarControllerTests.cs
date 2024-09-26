@@ -7,10 +7,10 @@ using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using VARLab.TradesElectrical;
 
-public class ToolbarUITests
+public class ToolbarControllerTests
 {
     private GameObject uiGameObj;
-    private ToolbarUI uiController;
+    private ToolbarController uiController;
     private VisualElement rootElement;
     private VisualElement toolbar;
     private VisualElement closeTab;
@@ -42,17 +42,17 @@ public class ToolbarUITests
         closeTab = rootElement.Q<TemplateContainer>("ToolbarClosed");
         toolbar = rootElement.Q<VisualElement>("Toolbar");
 
-        uiController = uiGameObj.AddComponent<ToolbarUI>();
+        uiController = uiGameObj.AddComponent<ToolbarController>();
         uiController.gameObject.SetActive(true);
         yield return null;
 
-        uiController.ToolbarInitialized.AddListener((root) => isToolbarInitializedEventInvoked = true);
-        uiController.ToolbarOpened.AddListener(() => isToolbarOpenedEventInvoked = true);
-        uiController.ToolbarHidden.AddListener(() => isToolbarHiddenEventInvoked = true);
-        uiController.ProjectSpecsBtnPressed.AddListener(() => isProjectSpecsBtnPressedEventInvoked = true);
-        uiController.TaskListBtnPressed.AddListener(() => isTaskListBtnPressedEventInvoked = true);
-        uiController.InspectionResultsBtnPressed.AddListener(() => isInspectionResultsBtnPressedEventInvoked = true);
-        uiController.HelpBtnPressed.AddListener(() => isHelpBtnPressedEventInvoked = true);
+        uiController.Initialized.AddListener((root) => isToolbarInitializedEventInvoked = true);
+        uiController.Shown.AddListener(() => isToolbarOpenedEventInvoked = true);
+        uiController.Hidden.AddListener(() => isToolbarHiddenEventInvoked = true);
+        uiController.ProjectSpecsButtonPressed.AddListener(() => isProjectSpecsBtnPressedEventInvoked = true);
+        uiController.TaskListButtonPressed.AddListener(() => isTaskListBtnPressedEventInvoked = true);
+        uiController.InspectionResultsButtonPressed.AddListener(() => isInspectionResultsBtnPressedEventInvoked = true);
+        uiController.HelpButtonPressed.AddListener(() => isHelpBtnPressedEventInvoked = true);
         uiController.SettingsButtonPressed.AddListener(() => isSettingsBtnPressedEventInvoked = true);
     }
 
@@ -104,13 +104,13 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator ToolbarButtonClickTest()
     {
-        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
         var btnProjectSpecsClick = new NavigationSubmitEvent() { target = btnProjectSpecs };
 
-        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+        Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
         var btnTaskListClick = new NavigationSubmitEvent() { target = btnTaskList };
 
-        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>(ToolbarController.InspectionResultsButtonId).Q<Button>();
         btnInspectionResults.SetEnabled(true);
         var btnInspectionResultsClick = new NavigationSubmitEvent() { target = btnInspectionResults };
 
@@ -140,7 +140,7 @@ public class ToolbarUITests
 
         btnHelp.SendEvent(btnHelpClick);
         yield return null;
-        Assert.IsTrue(isHelpBtnPressedEventInvoked);
+        Assert.IsFalse(isHelpBtnPressedEventInvoked); // Help button is disabled until it is needed
 
         btnSettings.SendEvent(btnSettingsClick);
         yield return null;
@@ -150,9 +150,9 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator FocusOnTaskListBtnTest()
     {
-        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
-        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>(ToolbarController.InspectionResultsButtonId).Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
         uiController.FocusOnTaskListBtn();
 
         yield return null;
@@ -164,9 +164,9 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator FocusOnProjectSpecsTest()
     {
-        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
-        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>(ToolbarController.InspectionResultsButtonId).Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
         uiController.FocusOnProjectSpecs();
 
         yield return null;
@@ -178,9 +178,9 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator FocusOnInspectionResultsTest()
     {
-        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
-        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>(ToolbarController.InspectionResultsButtonId).Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
         uiController.FocusInspectionResults();
 
         yield return null;
@@ -192,9 +192,9 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator ResetFocusTest()
     {
-        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
-        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
-        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>(ToolbarController.InspectionResultsButtonId).Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
         uiController.ResetFocus();
 
         yield return null;
@@ -206,7 +206,7 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator SetTaskListBtnOnTest()
     {
-        Button btnTaskList = toolbar.Q<VisualElement>("TaskListBtnContainer").Q<Button>();
+        Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
 
         yield return null;
         uiController.SetTaskListBtnOn(true);
@@ -220,7 +220,7 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator SetProjectSpecsBtnOnTest()
     {
-        Button btnProjectSpecs = toolbar.Q<VisualElement>("ProjectSpecsBtnContainer").Q<Button>();
+        Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
 
         yield return null;
         uiController.SetProjectSpecsBtnOn(true);
@@ -234,7 +234,7 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator SetInspectionResultsBtnOnTest()
     {
-        Button btnInspectionResults = toolbar.Q<VisualElement>("InspectionResultsBtnContainer").Q<Button>();
+        Button btnInspectionResults = toolbar.Q<VisualElement>(ToolbarController.InspectionResultsButtonId).Q<Button>();
 
         yield return null;
         uiController.SetInspectionResultsBtnOn(true);
@@ -248,15 +248,14 @@ public class ToolbarUITests
     [UnityTest]
     public IEnumerator ResetSelectedbuttonTest()
     {
-        List<VisualElement> optionButtonArray = toolbar.Q<VisualElement>("OptionsBackground").Query(className: "btn-container").ToList();
+        List<VisualElement> optionButtonArray = toolbar.Query<VisualElement>(className: ToolbarController.ClassTaskButton).ToList();
 
         uiController.ResetSelectedButton();
 
         yield return null;
         foreach (VisualElement btnContainer in optionButtonArray)
         {
-            VisualElement highlightBar = btnContainer.Q<VisualElement>("HighlightBar");
-            Assert.IsTrue(highlightBar.style.display == DisplayStyle.None);
+            Assert.IsFalse(btnContainer.ClassListContains(ToolbarController.ClassTaskButtonSelected));
         }
     }
 

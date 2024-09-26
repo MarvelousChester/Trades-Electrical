@@ -63,10 +63,10 @@ public class TaskSelectionTests
         uiController.InstallDevicesButtonPressed.AddListener(() => isInstallDevicesButtonPressedInvoked = true);
         
         isMenuOpenedEventInvoked = false;
-        uiController.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+        uiController.Opened.AddListener(() => isMenuOpenedEventInvoked = true);
         
         isMenuClosedInvoked = false;
-        uiController.MenuClosed.AddListener(() => isMenuClosedInvoked = true);
+        uiController.Closed.AddListener(() => isMenuClosedInvoked = true);
     }
     
     [TearDown]

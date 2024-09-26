@@ -9,7 +9,7 @@ using VARLab.TradesElectrical;
 public class ProjectSpecificationsTests
 {
     private GameObject objMenu;
-    private ProjectSpecificationsUIController uiController;
+    private ProjectSpecificationMenuController uiController;
     private VisualElement rootContainer;
 
     private bool isMenuOpenedEventInvoked = false;
@@ -37,16 +37,16 @@ public class ProjectSpecificationsTests
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
-        uiController = objMenu.AddComponent<ProjectSpecificationsUIController>();
+        uiController = objMenu.AddComponent<ProjectSpecificationMenuController>();
         rootContainer = uiDoc.rootVisualElement;
         uiController.gameObject.SetActive(true);
         yield return null;
 
         isMenuOpenedEventInvoked = false;
-        uiController.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+        uiController.Opened.AddListener(() => isMenuOpenedEventInvoked = true);
 
         isMenuClosedEventInvoked = false;
-        uiController.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
+        uiController.Closed.AddListener(() => isMenuClosedEventInvoked = true);
 
         isCloseButtonPressedEventInvoked = false;
         uiController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
@@ -70,7 +70,7 @@ public class ProjectSpecificationsTests
     public IEnumerator ShowMenuTest()
     {
         Assert.IsFalse(isMenuOpenedEventInvoked);
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.IsTrue(isMenuOpenedEventInvoked);
@@ -81,7 +81,7 @@ public class ProjectSpecificationsTests
     public IEnumerator CloseMenuTest()
     {
         Assert.IsFalse(isMenuClosedEventInvoked);
-        uiController.DisplayMenu(false);
+        uiController.Display(false);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
         Assert.IsTrue(isMenuClosedEventInvoked);
@@ -91,7 +91,7 @@ public class ProjectSpecificationsTests
     [Category("BuildServer")]
     public IEnumerator CloseMenuUsingCloseButtonTest()
     {
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);

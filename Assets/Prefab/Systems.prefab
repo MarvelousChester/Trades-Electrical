@@ -69,8 +69,20 @@ MonoBehaviour:
       m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls: []
-  <MenuInitialized>k__BackingField:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetProjectSpecsButtonSelected
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  Initialized:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -85,38 +97,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <CloseButtonPressed>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2090139422966157053}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ProjectSpecificationsUIController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  <MenuOpened>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  <MenuClosed>k__BackingField:
+  CloseButtonPressed:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &646388810221921245
@@ -867,7 +848,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: f28dacfd517dbd4438f7f8f25c6bd480,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 100
 --- !u!114 &2752185861811221832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -880,7 +861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b459061196b010641a4ddcdc73cc4d44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <ToolbarInitialized>k__BackingField:
+  Initialized:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -895,20 +876,19 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <ToolbarOpened>k__BackingField:
+  Shown:
     m_PersistentCalls:
       m_Calls: []
-  <ToolbarHidden>k__BackingField:
+  Hidden:
     m_PersistentCalls:
       m_Calls: []
-  <ProjectSpecsBtnPressed>k__BackingField:
+  ProjectSpecsButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2090139422966157053}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ProjectSpecificationsUIController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Toggle
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -917,7 +897,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <TaskListBtnPressed>k__BackingField:
+  TaskListButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4248921790035688669}
@@ -933,10 +913,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <InspectionResultsBtnPressed>k__BackingField:
+  InspectionResultsButtonPressed:
     m_PersistentCalls:
       m_Calls: []
-  <HelpBtnPressed>k__BackingField:
+  HelpButtonPressed:
     m_PersistentCalls:
       m_Calls: []
   SettingsButtonPressed:
@@ -1149,6 +1129,18 @@ MonoBehaviour:
           m_StringArgument: TaskList
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2090139422966157053}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: TaskList
+          m_BoolArgument: 0
+        m_CallState: 2
   Closed:
     m_PersistentCalls:
       m_Calls: []
@@ -1174,9 +1166,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetTaskListButtonSelected
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3359,10 +3351,11 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5741285352038775250}
+  - {fileID: 7196326847039350302}
   - {fileID: 3730475019833355082}
   - {fileID: 5042303370984628165}
   - {fileID: 2172485447136603253}
-  - {fileID: 5741285352038775250}
   - {fileID: 8996900935107247766}
   - {fileID: 5227234778916125879}
   - {fileID: 1127577906354322345}
@@ -3374,7 +3367,6 @@ Transform:
   - {fileID: 924558332456301107}
   - {fileID: 4312582620542745757}
   - {fileID: 5987567826585790848}
-  - {fileID: 7196326847039350302}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4064380466818369359
@@ -4444,7 +4436,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 16dba2ebf0ce5c74b9ff86ece92ccb5d,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 90
 --- !u!114 &6276197725898238161
 MonoBehaviour:
   m_ObjectHideFlags: 0

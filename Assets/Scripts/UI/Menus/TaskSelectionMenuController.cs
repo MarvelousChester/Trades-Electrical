@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.Events;
@@ -60,45 +61,14 @@ namespace VARLab.TradesElectrical
         private UnityEvent installDevicesButtonPressed = new();
         public UnityEvent InstallDevicesButtonPressed { get => installDevicesButtonPressed; }
 
-        // TODO replace with parent Opened event
-        [SerializeField]
-        private UnityEvent menuOpened = new();
-        public UnityEvent MenuOpened { get => menuOpened;  }
-
-        // TODO replace with parent Closed event
-        [SerializeField]
-        private UnityEvent menuClosed = new();
-        public UnityEvent MenuClosed { get => menuClosed; }
-
         private Button selectAndMountBoxesButton;
         private Button runSupplyCableButton;
         private Button installDevicesButton;
-        
+
 
         // Start is called in the parent class
 
-
         public override void Initialize()
-        {
-            InitUI();   // going to replace this with the actual method contents once cleaned up
-        }
-
-        // Can be replaced with SetDisplay(bool) in parent
-        public void DisplayMenu(bool display)
-        {
-            if(display)
-            {
-                MenuOpened.Invoke();
-            }
-            else
-            {
-                MenuClosed.Invoke();
-            }
-
-            Root.style.display = display ? DisplayStyle.Flex : DisplayStyle.None;
-        }
-        
-        private void InitUI()
         {
             Root = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(Root);
@@ -108,7 +78,7 @@ namespace VARLab.TradesElectrical
             closeButton.clicked += () =>
             {
                 closeButtonPressed?.Invoke();
-                DisplayMenu(false);
+                Display(false);
             };
 
             selectAndMountBoxesButton = Root.Q<Button>(SelectAndMountBoxesButtonName);
@@ -117,7 +87,7 @@ namespace VARLab.TradesElectrical
             {
                 UpdateMountingTaskBtnStatus(TaskListStatus.InProgress);
                 SelectAndMountBoxesButtonPressed.Invoke();
-                DisplayMenu(false);
+                Display(false);
             };
 
             runSupplyCableButton = Root.Q<Button>(RunSupplyCableButtonName);
@@ -128,7 +98,7 @@ namespace VARLab.TradesElectrical
             {
                 UpdateSupplyTaskBtnStatus(TaskListStatus.InProgress);
                 RunSupplyCableButtonPressed.Invoke();
-                DisplayMenu(false);
+                Display(false);
             };
 
             installDevicesButton = Root.Q<Button>(InstallDevicesButtonName);
@@ -139,13 +109,17 @@ namespace VARLab.TradesElectrical
             {
                 UpdateDeviceInstallBtnStatus(TaskListStatus.InProgress);
                 InstallDevicesButtonPressed.Invoke();
-                DisplayMenu(false);
+                Display(false);
             };
-            
         }
-        
-         // Toggle Button Methods
-         public void SetSelectAndMountBtnEnabled(bool status)
+
+
+        [Obsolete("Replace with Display() in the parent class")]
+        public void DisplayMenu(bool display) => Display(display);
+
+
+        // Toggle Button Methods
+        public void SetSelectAndMountBtnEnabled(bool status)
          {
              selectAndMountBoxesButton.SetEnabled(false);
          }

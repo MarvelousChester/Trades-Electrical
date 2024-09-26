@@ -17,11 +17,13 @@ namespace VARLab.TradesElectrical
         /// <summary> Invoked when the window is opened </summary>
         /// <remarks> Existing menu controllers may be using 'menuOpened' events</remarks>
         [FormerlySerializedAs("menuOpened")]
+        [FormerlySerializedAs("<MenuOpened>k__BackingField")]
         public UnityEvent Opened = new();
 
         /// <summary> Invoked when the window is closed </summary>
         /// <remarks> Existing menu controllers may be using 'menuClosed' events</remarks>
         [FormerlySerializedAs("menuClosed")]
+        [FormerlySerializedAs("<MenuClosed>k__BackingField")]
         public UnityEvent Closed = new();
 
         /// <summary> Indicates the current state of the menu </summary>
@@ -46,7 +48,7 @@ namespace VARLab.TradesElectrical
             Root = Document.rootVisualElement;
 
             // Set display based on initial IsOpen property
-            SetDisplay(OpenOnStart);
+            Display(OpenOnStart);
 
             Initialize();
         }
@@ -60,7 +62,7 @@ namespace VARLab.TradesElectrical
         ///     Sets the current display state according to the <paramref name="enabled"/> parameter
         /// </summary>
         /// <param name="enabled">Indicates whether or not the window should be shown</param>
-        public virtual void SetDisplay(bool enabled)
+        public virtual void Display(bool enabled)
         {
             if (enabled) { Open(); }
             else { Close(); }
@@ -69,7 +71,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         ///     Toggles the current state of display
         /// </summary>
-        public virtual void Toggle() { SetDisplay(!IsOpen); }
+        public virtual void Toggle() => Display(!IsOpen);
 
         public virtual void Open()
         {
