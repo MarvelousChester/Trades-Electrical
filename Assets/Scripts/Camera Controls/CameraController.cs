@@ -28,7 +28,9 @@ namespace VARLab.TradesElectrical
         public void PreviewedMountingLocations(BoxMountingTask boxMountingTask)
         {
             if (boxMountingTask.TaskPreviewCamera == null)
+            {
                 Debug.LogWarning($"{boxMountingTask.name} has no given location preview camera");
+            }
             SwitchCamera(boxMountingTask.TaskPreviewCamera);
         }
 
@@ -59,7 +61,6 @@ namespace VARLab.TradesElectrical
         public void PreviewedTerminateBox(WireMountingTask terminateCableTask)
         {
             SwitchCamera(terminateCableTask.TaskPreviewCamera);
-            // TODO Given transformation Might need to be adjusted
             RecenterDefaultCameraToLastTask(terminateCableTask.TaskPreviewCamera.transform.position);
         }
 
