@@ -88,6 +88,54 @@
     max-width: 440px;
 }
 
+.unity-popup-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+}
+
+.unity-base-popup-field__text {
+    font-size: 18px;
+    -unity-font-style: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.unity-base-popup-field__arrow {
+    height: 12px;
+    width: 12px;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.48);
+}
+
 .unity-toggle__input {
     justify-content: flex-end;
+}
+
+.unity-toggle__checkmark {
+    border-left-color: rgb(255, 255, 255);
+    border-right-color: rgb(255, 255, 255);
+    border-top-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(255, 255, 255);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background-color: rgba(255, 255, 255, 0);
+    height: 36px;
+    width: 36px;
+    -unity-background-image-tint-color: rgba(255, 255, 255, 0.64);
 }

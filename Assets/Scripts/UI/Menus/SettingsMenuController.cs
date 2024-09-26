@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -26,6 +27,9 @@ namespace VARLab.TradesElectrical
 
         private Button closeButton;
         private Button measurementUnitsButton;
+        private Slider mouseSensitivitySlider;
+        private DropdownField qualitySettings;
+        private Toggle shadowsToggle;
 
         public override void Initialize()
         {
@@ -36,16 +40,31 @@ namespace VARLab.TradesElectrical
             measurementUnitsButton.clicked += UpdateUnits;
             UpdateUnitsLabel();
 
-            Slider sensitivity = Root.Q<Slider>(SliderSensitivityId);
-            sensitivity.SetEnabled(false);
+            // TODO add functionality to the mouse sensitivity slider
+            mouseSensitivitySlider = Root.Q<Slider>(SliderSensitivityId);
+            mouseSensitivitySlider.SetEnabled(false);
+            
+            qualitySettings = Root.Q<DropdownField>(DropdownQualitySettingsId);
+            qualitySettings.choices = QualitySettings.names.ToList();
+            qualitySettings.RegisterValueChangedCallback(evt => UpdateQualityLevel(evt.previousValue, evt.newValue));
 
-            DropdownField qualitySettings = Root.Q<DropdownField>(DropdownQualitySettingsId);
-            qualitySettings.choices = QualitySettings.names.ToList(); // TODO add interactability to this
-            qualitySettings.index = QualitySettings.GetQualityLevel();
-            qualitySettings.SetEnabled(false);
+            // Perhaps change this to a slider for "Shadow Quality" with 
+            // options off-low-high which map to Disable, HardOnly, All
+            shadowsToggle = Root.Q<Toggle>(ToggleShadowsId);
+            shadowsToggle.RegisterValueChangedCallback(evt =>
+            {
+                QualitySettings.shadows = 
+                    evt.newValue ? ShadowQuality.All : ShadowQuality.Disable; 
+            });
+        }
 
-            Toggle shadows = Root.Q<Toggle>(ToggleShadowsId);
-            shadows.SetEnabled(false);
+        public override void Open()
+        {
+            UpdateUnitsLabel();
+            UpdateQualityLevelLabel();
+            UpdateShadowsValue();
+
+            base.Open();
         }
 
         private void UpdateUnits()
@@ -58,6 +77,34 @@ namespace VARLab.TradesElectrical
         {
             measurementUnitsButton.text = 
                 MeasurementSystem.IsImperial ? LabelImperial : LabelMetric;
+        }
+
+        /// <summary>
+        ///     Based on the selection indicated by the Quality Level dropdown,
+        ///     attempts to set the application quality level at runtime
+        /// </summary>
+        /// <param name="current">Current selection from dropdown, as a string</param>
+        /// <param name="level">New selection from dropdown, as a string</param>
+        private void UpdateQualityLevel(string current, string level)
+        {
+            if (level.Equals(current)) { return; }
+            
+            int index = Array.IndexOf(QualitySettings.names, level);
+            if (index == -1) { return; }
+
+            // Apply settings
+            QualitySettings.SetQualityLevel(index);
+            UpdateShadowsValue();
+        }
+
+        private void UpdateQualityLevelLabel()
+        {
+            qualitySettings.SetValueWithoutNotify(QualitySettings.names[QualitySettings.GetQualityLevel()]);
+        }
+
+        private void UpdateShadowsValue()
+        {
+            shadowsToggle.SetValueWithoutNotify(QualitySettings.shadows != ShadowQuality.Disable);
         }
     }
 }
