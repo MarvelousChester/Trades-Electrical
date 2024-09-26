@@ -241,6 +241,10 @@ namespace VARLab.TradesElectrical
             {
                 ShowSupplyCableSelectionMenu?.Invoke(mountingTask.TaskName);
             }
+            else if (mountingTask is WireMountingTask wireMountingTask)
+            {
+                ((WireMounter)wireMounter).ShowTerminationOptions(wireMountingTask);
+            }
         }
 
         private void MountPreview(Mounter mounter, MountingTask mountingTask)

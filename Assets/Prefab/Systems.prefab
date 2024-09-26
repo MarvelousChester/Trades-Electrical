@@ -1043,9 +1043,9 @@ MonoBehaviour:
   <ClickOnWire>k__BackingField:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: OnMountableSelected
+      - m_Target: {fileID: 9160379722658889577}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
+        m_MethodName: OnInteractableWireClick
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3462,6 +3462,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  TaskUpdated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountingTaskClick
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  MountableSelected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   Previewing:
     m_PersistentCalls:
       m_Calls:
@@ -3588,6 +3618,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  HideInteractionWidget:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8597716795494872519}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ObjectInteractionWidget,
+          VARLab.TradesElectrical
+        m_MethodName: Hide
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   AddButton:
     m_PersistentCalls:
       m_Calls:
@@ -3633,6 +3679,21 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  ReplacingWire:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableReplace
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &7617542623337552605
 GameObject:

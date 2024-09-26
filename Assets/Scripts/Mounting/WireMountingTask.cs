@@ -24,6 +24,13 @@ namespace VARLab.TradesElectrical
                 { MountableName.NeutralWire, correctOptionNeutralWire },
                 { MountableName.HotWire, correctOptionHotWire }
             };
+
+            SelectedOptionsMap = new Dictionary<MountableName, TerminationOptionType>()
+            {
+                { MountableName.BondWire, TerminationOptionType.None },
+                { MountableName.NeutralWire, TerminationOptionType.None },
+                { MountableName.HotWire, TerminationOptionType.None }
+            };
         }
     }
 }

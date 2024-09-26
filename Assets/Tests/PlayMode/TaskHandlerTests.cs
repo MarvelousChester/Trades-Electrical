@@ -426,13 +426,26 @@ public class TaskHandlerTests
         // Click on a yellow orb in the box
         wireMounter.OnTerminationOptionClick(selectedTerminationOption);
 
-        Assert.IsEmpty(wireMountingTask.SelectedOptionsMap);
+        Assert.IsTrue(AreSelectedOptionsFresh(wireMountingTask));
 
         // Click on the confirm button
         taskHandler.OnMountConfirm();
 
-        Assert.IsNotEmpty(wireMountingTask.SelectedOptionsMap);
+        Assert.IsFalse(AreSelectedOptionsFresh(wireMountingTask));
         Assert.AreEqual(selectedTerminationOption, wireMountingTask.SelectedOptionsMap[selectedMountableName]);
+    }
+
+    private bool AreSelectedOptionsFresh(WireMountingTask task)
+    {
+        foreach (TerminationOptionType option in task.SelectedOptionsMap.Values)
+        {
+            if (option != TerminationOptionType.None)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private bool AllObjectsActive(List<InteractableWire> wires)

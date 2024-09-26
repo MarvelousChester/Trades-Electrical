@@ -63,6 +63,11 @@ namespace VARLab.TradesElectrical
             WidgetClosed?.Invoke();
         }
 
+        public void Hide()
+        {
+            rootElement.style.display = DisplayStyle.None;
+        }
+
         public void AddButton(ButtonType type, Action callback)
         {
             Button button = GetButtonFromType(type);

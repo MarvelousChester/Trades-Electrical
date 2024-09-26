@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using static VARLab.TradesElectrical.ObjectInteractionWidget;
@@ -10,14 +11,18 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField]
         public UnityEvent<bool> SetEnableOtherInteractables { get; private set; }= new();
+        public UnityEvent<Task> TaskUpdated = new();
+        public UnityEvent<MountableName> MountableSelected = new();
         public UnityEvent<WireMountingTask> Previewing = new();
         public UnityEvent<ConfirmSelectionInfo> ShowConfirmationDialog = new();
         public UnityEvent<WireMountingTask> MountingFinalized = new();
         public UnityEvent<ToastMessageType, string, float> ShowFeedback = new();
         public UnityEvent ShowInteractionWidget = new();
+        public UnityEvent HideInteractionWidget = new();
         public UnityEvent<ButtonType, Action> AddButton = new();
         public UnityEvent ResetCamera = new();
         public UnityEvent EnableTaskListButton = new();
+        public UnityEvent<MountingTask> ReplacingWire = new();
 
         private static readonly MountableName[] TerminationSequence = new[]
         {
@@ -33,6 +38,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, WireMountingTask> allWireMountingTaskMap = new();
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
+        private bool wireReplacingMode;
 
         private void Start()
         {
@@ -58,32 +64,44 @@ namespace VARLab.TradesElectrical
         /// <param name="mountingTask">Relevant wire mounting task</param>
         public void PrepareToPreview(WireMountingTask mountingTask)
         {
+            previewingMountingTask = mountingTask;
             Previewing?.Invoke(mountingTask);
             // Show initial wires
             SetActiveInitialWires(mountingTask, true);
             SetEnableOtherInteractables.Invoke(false);
+
+            if (IsTerminationCompleted(mountingTask))
+            {
+                wireReplacingMode = true;
+                ShowReviewInteractionUI();
+            }
         }
 
         /// <summary>
         /// Invokes when clicking on an interactable wire
         /// </summary>
         /// <param name="mountingTask">Relevant wire mounting task</param>
+        /// <param name="replacingWire">Wires will be replaced when clicking on termination options</param>
         public void ShowTerminationOptions(WireMountingTask mountingTask)
         {
-            if (mountingTask.RequestedMountableName != TerminationSequence[currentTerminationIndex])
+            if (wireReplacingMode)
             {
-                // Abort! Provide immediate feedback
-                ShowFeedback?.Invoke(ToastMessageType.Error, WrongWireFeedback, 3f);
+                SetActiveTerminationOptions(mountingTask, true);
+                SetActiveWires(mountingTask, false);
+                return;
+            }
+
+            if (!ValidateTerminationSequence(mountingTask))
+            {
                 return;
             }
 
             currentTerminationIndex++;
-            previewingMountingTask = mountingTask;
 
             // Show termination options (small yellow orbs in the box)
             SetActiveTerminationOptions(mountingTask, true);
-            // Hide initial interactable wires
-            SetActiveInitialWires(mountingTask, false);
+            // Hide interactable wires
+            SetActiveWires(mountingTask, false);
         }
 
         /// <summary>
@@ -106,12 +124,30 @@ namespace VARLab.TradesElectrical
 
             // Mountable has interactable wires
             WireMountingTask task = allWireMountingTaskMap[fetchedWire.TerminationTask];
-            if (task.SelectedOptionsMap.Count != 0)
+            PrepareToPreview(task);
+        }
+
+        public void OnInteractableWireClick(InteractableWire interactableWire)
+        {
+            if (interactableWire.Option == TerminationOptionType.None)
             {
-                Previewing.Invoke(task);
-                SetEnableOtherInteractables?.Invoke(false);
-                ShowInitialInteractionUI();
+                MountableSelected?.Invoke(interactableWire.Name);
+                return;
             }
+
+            WireMountingTask task = allWireMountingTaskMap[interactableWire.TerminationTask];
+            if (!IsTerminationCompleted(task))
+            {
+                ValidateTerminationSequence(task);
+                return;
+            }
+
+            task.RequestedMountableName = interactableWire.Name;
+            interactableWire.gameObject.SetActive(false);
+
+            TaskUpdated?.Invoke(task.TaskName);
+            ReplacingWire?.Invoke(task);
+            HideInteractionWidget?.Invoke();
         }
 
         public override void OnMountPreview(MountingTask mountingTask)
@@ -128,6 +164,7 @@ namespace VARLab.TradesElectrical
             InteractableWire wireToPreview = FindMatchingWire(wireMountingTask);
             wireMountingTask.SelectedMountable = wireToPreview;
             wireToPreview.gameObject.SetActive(true);
+            SetWireInteractable(previewingMountingTask.SelectedMountable, false);
 
             OpenConfirmationDialog(wireMountingTask);
         }
@@ -136,9 +173,19 @@ namespace VARLab.TradesElectrical
         {
             MountableName selectedWire = previewingMountingTask.RequestedMountableName;
             TerminationOptionType selectedOption = previewingMountingTask.RequestedOptionType;
-            previewingMountingTask.SelectedOptionsMap.Add(selectedWire, selectedOption);
+            previewingMountingTask.SelectedOptionsMap[selectedWire] = selectedOption;
 
-            if (previewingMountingTask.SelectedOptionsMap.Count == previewingMountingTask.CorrectOptionsMap.Count)
+            SetActiveWires(previewingMountingTask, true);
+            SetWireInteractable(previewingMountingTask.SelectedMountable, true);
+
+            if (wireReplacingMode)
+            {
+                wireReplacingMode = false;
+                ShowInteractionWidget?.Invoke();
+                return;
+            }
+
+            if (IsTerminationCompleted(previewingMountingTask))
             {
                 // All wires in the box are terminated
                 MountingFinalized?.Invoke(previewingMountingTask);
@@ -158,20 +205,56 @@ namespace VARLab.TradesElectrical
         {
             // Hide currently previewing wire
             previewingMountingTask.SelectedMountable.gameObject.SetActive(false);
+
+            SetActiveWires(previewingMountingTask, true);
+            SetWireInteractable(previewingMountingTask.SelectedMountable, true);
             previewingMountingTask.SelectedMountable = null;
+
+            if (wireReplacingMode)
+            {
+                ShowInteractionWidget?.Invoke();
+                return;
+            }
 
             currentTerminationIndex--;
 
             SetActiveInitialWires(previewingMountingTask, true);
         }
 
-        private void ShowInitialInteractionUI()
+        private void SetWireInteractable(Mountable wire, bool interactable)
+        {
+            string layerMaskName = interactable ? "Default" : "Ignore Raycast";
+            wire.gameObject.layer = LayerMask.NameToLayer(layerMaskName);
+        }
+
+        private bool ValidateTerminationSequence(WireMountingTask task)
+        {
+            bool isValid = task.RequestedMountableName == TerminationSequence[currentTerminationIndex];
+            if (!isValid)
+            {
+                ShowFeedback?.Invoke(ToastMessageType.Error, WrongWireFeedback, 3f);
+            }
+            return isValid;
+        }
+
+        /// <summary>
+        /// Determine if all wires are terminated in a box by a given wire mounting task
+        /// </summary>
+        /// <param name="task">A wire mounting task</param>
+        /// <returns>Return true if all the wires are terminated in the relevant box</returns>
+        private bool IsTerminationCompleted(WireMountingTask task)
+        {
+            return task.SelectedOptionsMap.Values.All(option => option != TerminationOptionType.None);
+        }
+
+        private void ShowReviewInteractionUI()
         {
             AddButton?.Invoke(ButtonType.GoBack, () =>
             {
                 ResetCamera?.Invoke();
                 EnableTaskListButton?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
+                previewingMountingTask = null;
             });
             ShowInteractionWidget?.Invoke();
         }
@@ -215,11 +298,41 @@ namespace VARLab.TradesElectrical
             List<InteractableWire> interactableWires = taskWireMap[task.TaskName];
             foreach (InteractableWire wire in interactableWires)
             {
-                // Only activate wires that have not been mounted/selected
-                if (!task.SelectedOptionsMap.ContainsKey(wire.Name) &&
-                    wire.Option == TerminationOptionType.None)
+                if (!activate)
                 {
-                    wire.gameObject.SetActive(activate);
+                    if (wire.Option == TerminationOptionType.None)
+                    {
+                        wire.gameObject.SetActive(false);
+                    }
+                    continue;
+                }
+
+                // Only activate wires that have not been mounted/selected
+                if (wire.Option == TerminationOptionType.None &&
+                    task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
+                    option == TerminationOptionType.None)
+                {
+                    wire.gameObject.SetActive(true);
+                }
+            }
+        }
+
+        private void SetActiveWires(WireMountingTask task, bool activate)
+        {
+            List<InteractableWire> interactableWires = taskWireMap[task.TaskName];
+            foreach (InteractableWire wire in interactableWires)
+            {
+                if (!activate)
+                {
+                    wire.gameObject.SetActive(false);
+                    continue;
+                }
+
+                // Only activate wires that have not been mounted/selected
+                if (task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
+                    option == wire.Option)
+                {
+                    wire.gameObject.SetActive(true);
                 }
             }
         }

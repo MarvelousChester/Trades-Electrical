@@ -9,7 +9,7 @@ namespace VARLab.TradesElectrical
     {
         [field: SerializeField] public UnityEvent<MountLocation> ClickOnMountLocation { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Mountable> ClickOnMountable { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<MountableName> ClickOnWire { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<InteractableWire> ClickOnWire { get; private set; } = new();
 
         [field: SerializeField]
         public UnityEvent<TerminationOptionType> ClickOnTerminationOption { get; private set; } = new();
@@ -179,7 +179,7 @@ namespace VARLab.TradesElectrical
             else if (hit.transform.TryGetComponent(out InteractableWire wire))
             {
                 // Clicked on a wire/conductor in the scene
-                ClickOnWire?.Invoke(wire.Name);
+                ClickOnWire?.Invoke(wire);
             }
             else if (hit.transform.TryGetComponent(out Mountable mountable) &&
                      mountable == currentMountable)
