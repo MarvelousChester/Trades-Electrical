@@ -22,6 +22,8 @@ namespace VARLab.TradesElectrical
         [Description("Light Box & Gang Box")]
         ConnectLightBoxToGangBox,
         [Description("Terminate Light Box")]
-        TerminateLightBox
+        TerminateLightBox,
+        [Description("Terminate Outlet Box")]
+        TerminateOutletBox
     }
 }
