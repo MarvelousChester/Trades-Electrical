@@ -419,35 +419,53 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -0.13303716
+        z: -0.0797493
       TangentOut:
         x: 0
         y: 0
-        z: 0.059725456
+        z: 0.019879634
       Rotation:
         value:
-          x: -0.11070129
-          y: -0.021734696
-          z: 0.75659066
-          w: -0.64408344
+          x: -0.226302
+          y: -0.04919563
+          z: 0.74902844
+          w: -0.6207444
     - Position:
-        x: 3.4464002
-        y: 1.3583001
-        z: 0.3076002
+        x: 3.4601002
+        y: 1.372
+        z: 0.2119999
       TangentIn:
-        x: 0
-        y: 0
-        z: -0.0053943153
+        x: -0
+        y: -0
+        z: -0.01299843
       TangentOut:
         x: 0
         y: 0
-        z: 0.38811082
+        z: 0.013960354
       Rotation:
         value:
-          x: 0.41734037
-          y: -0.037588287
-          z: 0.12542057
-          w: 0.8992685
+          x: 0.23741491
+          y: -0.057721656
+          z: -0.38366485
+          w: 0.8905638
+    - Position:
+        x: 3.4583
+        y: 1.3668001
+        z: 0.25850105
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.0046825605
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.0046825605
+      Rotation:
+        value:
+          x: 0.05480275
+          y: -0.021471856
+          z: 0.040079217
+          w: 0.9974614
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -1525,189 +1543,252 @@ MonoBehaviour:
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.0212891
+      - Distance: 0.021490261
         T: 0.03448276
-      - Distance: 0.04334918
+      - Distance: 0.044124976
         T: 0.06896552
-      - Distance: 0.0661047
+      - Distance: 0.06778544
         T: 0.10344828
-      - Distance: 0.08948006
+      - Distance: 0.09235282
         T: 0.13793103
-      - Distance: 0.11339955
+      - Distance: 0.117708154
         T: 0.1724138
-      - Distance: 0.13778733
+      - Distance: 0.1437324
         T: 0.20689656
-      - Distance: 0.16256759
+      - Distance: 0.17030652
         T: 0.2413793
-      - Distance: 0.18766442
+      - Distance: 0.19731139
         T: 0.27586207
-      - Distance: 0.21300186
+      - Distance: 0.2246279
         T: 0.31034482
-      - Distance: 0.23850411
+      - Distance: 0.25213712
         T: 0.3448276
-      - Distance: 0.2640952
+      - Distance: 0.27971992
         T: 0.37931034
-      - Distance: 0.28969926
+      - Distance: 0.3072575
         T: 0.41379312
-      - Distance: 0.3152405
+      - Distance: 0.33463097
         T: 0.44827586
-      - Distance: 0.3406431
+      - Distance: 0.3617216
         T: 0.4827586
-      - Distance: 0.36583143
+      - Distance: 0.388411
         T: 0.51724136
-      - Distance: 0.39072987
+      - Distance: 0.4145807
         T: 0.55172414
-      - Distance: 0.41526297
+      - Distance: 0.4401128
         T: 0.5862069
-      - Distance: 0.4393554
+      - Distance: 0.4648895
         T: 0.62068963
-      - Distance: 0.46293208
+      - Distance: 0.48879367
         T: 0.6551724
-      - Distance: 0.4859181
+      - Distance: 0.5117086
         T: 0.6896552
-      - Distance: 0.50823885
+      - Distance: 0.5335185
         T: 0.7241379
-      - Distance: 0.52982026
+      - Distance: 0.55410874
         T: 0.7586207
-      - Distance: 0.55058855
+      - Distance: 0.57336617
         T: 0.79310346
-      - Distance: 0.57047063
+      - Distance: 0.59117997
         T: 0.82758623
-      - Distance: 0.5893943
+      - Distance: 0.60744274
         T: 0.86206895
-      - Distance: 0.6072884
+      - Distance: 0.62205285
         T: 0.8965517
-      - Distance: 0.6240834
+      - Distance: 0.63491744
         T: 0.9310345
-      - Distance: 0.63971186
+      - Distance: 0.6459603
         T: 0.9655172
-      - Distance: 0.6541095
+      - Distance: 0.6551368
         T: 1
     - Mode: 0
       Tension: 0.5
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.006198432
+      - Distance: 0.0020030176
         T: 0.03448276
-      - Distance: 0.012427699
+      - Distance: 0.003907339
         T: 0.06896552
-      - Distance: 0.018673653
+      - Distance: 0.00572445
         T: 0.10344828
-      - Distance: 0.024921197
+      - Distance: 0.007465512
         T: 0.13793103
-      - Distance: 0.031155031
+      - Distance: 0.0091404375
         T: 0.1724138
-      - Distance: 0.03735927
+      - Distance: 0.010758912
         T: 0.20689656
-      - Distance: 0.04351787
+      - Distance: 0.012329232
         T: 0.2413793
-      - Distance: 0.049614284
+      - Distance: 0.0138588045
         T: 0.27586207
-      - Distance: 0.05563177
+      - Distance: 0.01535344
         T: 0.31034482
-      - Distance: 0.061553214
+      - Distance: 0.016818188
         T: 0.3448276
-      - Distance: 0.06736151
+      - Distance: 0.01825756
         T: 0.37931034
-      - Distance: 0.07303914
+      - Distance: 0.019673904
         T: 0.41379312
-      - Distance: 0.07856878
+      - Distance: 0.021069337
         T: 0.44827586
-      - Distance: 0.08393235
+      - Distance: 0.022445183
         T: 0.4827586
-      - Distance: 0.08911224
+      - Distance: 0.0238019
         T: 0.51724136
-      - Distance: 0.09409039
+      - Distance: 0.025139965
         T: 0.55172414
-      - Distance: 0.09884897
+      - Distance: 0.026459621
         T: 0.5862069
-      - Distance: 0.10336951
+      - Distance: 0.0277603
         T: 0.62068963
-      - Distance: 0.10763421
+      - Distance: 0.029042328
         T: 0.6551724
-      - Distance: 0.11162449
+      - Distance: 0.030306261
         T: 0.6896552
-      - Distance: 0.1153224
+      - Distance: 0.03155368
         T: 0.7241379
-      - Distance: 0.1187095
+      - Distance: 0.032786433
         T: 0.7586207
-      - Distance: 0.12176794
+      - Distance: 0.034007944
         T: 0.79310346
-      - Distance: 0.1244794
+      - Distance: 0.03522308
         T: 0.82758623
-      - Distance: 0.12682626
+      - Distance: 0.036438588
         T: 0.86206895
-      - Distance: 0.12879142
+      - Distance: 0.03766242
         T: 0.8965517
-      - Distance: 0.13035926
+      - Distance: 0.038905136
         T: 0.9310345
-      - Distance: 0.1315175
+      - Distance: 0.040178515
         T: 0.9655172
-      - Distance: 0.1322659
+      - Distance: 0.041495938
         T: 1
-    - Mode: 3
+    - Mode: 0
+      Tension: 0.5
+      m_DistanceToInterpolation:
+      - Distance: 0
+        T: 0
+      - Distance: 0.0014837829
+        T: 0.03448276
+      - Distance: 0.003046474
+        T: 0.06896552
+      - Distance: 0.0046852706
+        T: 0.10344828
+      - Distance: 0.0063957535
+        T: 0.13793103
+      - Distance: 0.008171663
+        T: 0.1724138
+      - Distance: 0.010006284
+        T: 0.20689656
+      - Distance: 0.011891934
+        T: 0.2413793
+      - Distance: 0.013820399
+        T: 0.27586207
+      - Distance: 0.015782963
+        T: 0.31034482
+      - Distance: 0.017770674
+        T: 0.3448276
+      - Distance: 0.019774258
+        T: 0.37931034
+      - Distance: 0.02178415
+        T: 0.41379312
+      - Distance: 0.02379072
+        T: 0.44827586
+      - Distance: 0.025784096
+        T: 0.4827586
+      - Distance: 0.027754353
+        T: 0.51724136
+      - Distance: 0.029691419
+        T: 0.55172414
+      - Distance: 0.03158516
+        T: 0.5862069
+      - Distance: 0.033425372
+        T: 0.62068963
+      - Distance: 0.03520183
+        T: 0.6551724
+      - Distance: 0.036904223
+        T: 0.6896552
+      - Distance: 0.03852218
+        T: 0.7241379
+      - Distance: 0.040045347
+        T: 0.7586207
+      - Distance: 0.04146331
+        T: 0.79310346
+      - Distance: 0.04276574
+        T: 0.82758623
+      - Distance: 0.043942194
+        T: 0.86206895
+      - Distance: 0.04498233
+        T: 0.8965517
+      - Distance: 0.0458758
+        T: 0.9310345
+      - Distance: 0.046612654
+        T: 0.9655172
+      - Distance: 0.047183096
+        T: 1
+    - Mode: 0
       Tension: 0.5
       m_DistanceToInterpolation:
       - Distance: -1
         T: -1
-      - Distance: 0.03741327
+      - Distance: 0.00043637835
         T: 0.03448276
-      - Distance: 0.06954749
+      - Distance: 0.00077920815
         T: 0.06896552
-      - Distance: 0.096692115
+      - Distance: 0.0010355036
         T: 0.10344828
-      - Distance: 0.119137004
+      - Distance: 0.0012121119
         T: 0.13793103
-      - Distance: 0.13717169
+      - Distance: 0.0013159994
         T: 0.1724138
-      - Distance: 0.15108572
+      - Distance: 0.0013541178
         T: 0.20689656
-      - Distance: 0.16116886
+      - Distance: 0.0013749165
         T: 0.2413793
-      - Distance: 0.16771077
+      - Distance: 0.0014476374
         T: 0.27586207
-      - Distance: 0.1710009
+      - Distance: 0.001565359
         T: 0.31034482
-      - Distance: 0.17132905
+      - Distance: 0.0017212416
         T: 0.3448276
-      - Distance: 0.17367321
+      - Distance: 0.001908248
         T: 0.37931034
-      - Distance: 0.17840016
+      - Distance: 0.0021195132
         T: 0.41379312
-      - Distance: 0.18522021
+      - Distance: 0.0023480607
         T: 0.44827586
-      - Distance: 0.19384372
+      - Distance: 0.0025870327
         T: 0.4827586
-      - Distance: 0.20398101
+      - Distance: 0.0028294695
         T: 0.51724136
-      - Distance: 0.21534254
+      - Distance: 0.003068421
         T: 0.55172414
-      - Distance: 0.22763856
+      - Distance: 0.0032969506
         T: 0.5862069
-      - Distance: 0.24057956
+      - Distance: 0.0035082505
         T: 0.62068963
-      - Distance: 0.25387585
+      - Distance: 0.0036952537
         T: 0.6551724
-      - Distance: 0.26723763
+      - Distance: 0.0038510803
         T: 0.6896552
-      - Distance: 0.28037563
+      - Distance: 0.003968836
         T: 0.7241379
-      - Distance: 0.29299986
+      - Distance: 0.0040415535
         T: 0.7586207
-      - Distance: 0.30482087
+      - Distance: 0.004062326
         T: 0.79310346
-      - Distance: 0.31554896
+      - Distance: 0.004100372
         T: 0.82758623
-      - Distance: 0.3248943
+      - Distance: 0.0042043026
         T: 0.86206895
-      - Distance: 0.33256763
+      - Distance: 0.004380924
         T: 0.8965517
-      - Distance: 0.3382791
+      - Distance: 0.004637186
         T: 0.9310345
-      - Distance: 0.34173918
+      - Distance: 0.004980036
         T: 0.9655172
-      - Distance: 0.3426581
+      - Distance: 0.0054164142
         T: 1
     m_Closed: 0
     m_IntData:
@@ -3748,40 +3829,40 @@ MonoBehaviour:
           w: 0.78956324
     - Position:
         x: 3.4570003
-        y: 1.4000001
-        z: 0.22670174
+        y: 1.3706999
+        z: 0.19760132
       TangentIn:
         x: -0
         y: -0
-        z: -0.032721005
+        z: -0.032735176
       TangentOut:
         x: 0
         y: 0
-        z: 0.02025621
+        z: 0.0216113
       Rotation:
         value:
-          x: -0.30196008
-          y: -0.29570794
-          z: 0.6878498
-          w: -0.5901182
+          x: 0.2028953
+          y: -0.0489392
+          z: 0.054148074
+          w: 0.9764765
     - Position:
-        x: 3.4584002
-        y: 1.3494
-        z: 0.24330139
+        x: 3.4580998
+        y: 1.3680999
+        z: 0.2555008
       TangentIn:
-        x: 0
-        y: 0
-        z: -0.013135317
+        x: -0
+        y: -0
+        z: -0.0057968255
       TangentOut:
         x: 0
         y: 0
-        z: 0.3266288
+        z: 0.0057968255
       Rotation:
         value:
-          x: -0.29593033
-          y: -0.58643645
-          z: 0.62299955
-          w: -0.42472237
+          x: 0.022893792
+          y: 0.0083120875
+          z: 0.05180125
+          w: 0.9983604
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -4607,189 +4688,189 @@ MonoBehaviour:
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.0063832356
+      - Distance: 0.0062913396
         T: 0.03448276
-      - Distance: 0.012652278
+      - Distance: 0.012316622
         T: 0.06896552
-      - Distance: 0.018807977
+      - Distance: 0.018119084
         T: 0.10344828
-      - Distance: 0.024851197
+      - Distance: 0.02373843
         T: 0.13793103
-      - Distance: 0.030782906
+      - Distance: 0.029210314
         T: 0.1724138
-      - Distance: 0.03660369
+      - Distance: 0.034565352
         T: 0.20689656
-      - Distance: 0.04231451
+      - Distance: 0.039829303
         T: 0.2413793
-      - Distance: 0.047915943
+      - Distance: 0.045022387
         T: 0.27586207
-      - Distance: 0.053408608
+      - Distance: 0.05015952
         T: 0.31034482
-      - Distance: 0.05879315
+      - Distance: 0.055250615
         T: 0.3448276
-      - Distance: 0.06407019
+      - Distance: 0.060301065
         T: 0.37931034
-      - Distance: 0.069240056
+      - Distance: 0.06531201
         T: 0.41379312
-      - Distance: 0.074303344
+      - Distance: 0.070280984
         T: 0.44827586
-      - Distance: 0.079260506
+      - Distance: 0.075202495
         T: 0.4827586
-      - Distance: 0.084112115
+      - Distance: 0.0800684
         T: 0.51724136
-      - Distance: 0.088858455
+      - Distance: 0.08486877
         T: 0.55172414
-      - Distance: 0.093500085
+      - Distance: 0.08959252
         T: 0.5862069
-      - Distance: 0.09803732
+      - Distance: 0.09422692
         T: 0.62068963
-      - Distance: 0.102470614
+      - Distance: 0.09875969
         T: 0.6551724
-      - Distance: 0.106800646
+      - Distance: 0.10317851
         T: 0.6896552
-      - Distance: 0.11102763
+      - Distance: 0.10747214
         T: 0.7241379
-      - Distance: 0.11515238
+      - Distance: 0.111631475
         T: 0.7586207
-      - Distance: 0.119175404
+      - Distance: 0.11564973
         T: 0.79310346
-      - Distance: 0.12309762
+      - Distance: 0.11952461
         T: 0.82758623
-      - Distance: 0.12691942
+      - Distance: 0.123259395
         T: 0.86206895
-      - Distance: 0.1306422
+      - Distance: 0.12686473
         T: 0.8965517
-      - Distance: 0.13426663
+      - Distance: 0.13036059
         T: 0.9310345
-      - Distance: 0.13779406
+      - Distance: 0.13377818
         T: 0.9655172
-      - Distance: 0.14122605
+      - Distance: 0.13716155
         T: 1
     - Mode: 0
       Tension: 0.5
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.0020880154
+      - Distance: 0.002254192
         T: 0.03448276
-      - Distance: 0.004162733
+      - Distance: 0.00454647
         T: 0.06896552
-      - Distance: 0.0062267464
+      - Distance: 0.006876014
         T: 0.10344828
-      - Distance: 0.008281561
+      - Distance: 0.009240554
         T: 0.13793103
-      - Distance: 0.010328328
+      - Distance: 0.011636488
         T: 0.1724138
-      - Distance: 0.01236799
+      - Distance: 0.014059005
         T: 0.20689656
-      - Distance: 0.014400553
+      - Distance: 0.016502513
         T: 0.2413793
-      - Distance: 0.016426016
+      - Distance: 0.018960647
         T: 0.27586207
-      - Distance: 0.018443914
+      - Distance: 0.021426344
         T: 0.31034482
-      - Distance: 0.020453187
+      - Distance: 0.023892034
         T: 0.3448276
-      - Distance: 0.022453014
+      - Distance: 0.026349697
         T: 0.37931034
-      - Distance: 0.02444162
+      - Distance: 0.028790923
         T: 0.41379312
-      - Distance: 0.026417378
+      - Distance: 0.03120692
         T: 0.44827586
-      - Distance: 0.028378215
+      - Distance: 0.03358876
         T: 0.4827586
-      - Distance: 0.030321954
+      - Distance: 0.03592713
         T: 0.51724136
-      - Distance: 0.0322462
+      - Distance: 0.03821261
         T: 0.55172414
-      - Distance: 0.034148216
+      - Distance: 0.040435486
         T: 0.5862069
-      - Distance: 0.03602557
+      - Distance: 0.042586073
         T: 0.62068963
-      - Distance: 0.037874896
+      - Distance: 0.044654492
         T: 0.6551724
-      - Distance: 0.039693523
+      - Distance: 0.04663069
         T: 0.6896552
-      - Distance: 0.04147808
+      - Distance: 0.048504572
         T: 0.7241379
-      - Distance: 0.043225404
+      - Distance: 0.050265964
         T: 0.7586207
-      - Distance: 0.04493203
+      - Distance: 0.051904764
         T: 0.79310346
-      - Distance: 0.04659484
+      - Distance: 0.053410675
         T: 0.82758623
-      - Distance: 0.048210092
+      - Distance: 0.05477348
         T: 0.86206895
-      - Distance: 0.049774528
+      - Distance: 0.05598311
         T: 0.8965517
-      - Distance: 0.051284544
+      - Distance: 0.05702961
         T: 0.9310345
-      - Distance: 0.05273662
+      - Distance: 0.057903443
         T: 0.9655172
-      - Distance: 0.05412723
+      - Distance: 0.058595926
         T: 1
-    - Mode: 3
+    - Mode: 0
       Tension: 0.5
       m_DistanceToInterpolation:
       - Distance: -1
         T: -1
-      - Distance: 0.03145376
+      - Distance: 0.00054092513
         T: 0.03448276
-      - Distance: 0.05840415
+      - Distance: 0.000965935
         T: 0.06896552
-      - Distance: 0.081101626
+      - Distance: 0.0012836079
         T: 0.10344828
-      - Distance: 0.09979719
+      - Distance: 0.0015025489
         T: 0.13793103
-      - Distance: 0.114741504
+      - Distance: 0.001631335
         T: 0.1724138
-      - Distance: 0.12618521
+      - Distance: 0.0016786004
         T: 0.20689656
-      - Distance: 0.1343792
+      - Distance: 0.0017043817
         T: 0.2413793
-      - Distance: 0.13957435
+      - Distance: 0.0017945205
         T: 0.27586207
-      - Distance: 0.1420212
+      - Distance: 0.0019404836
         T: 0.31034482
-      - Distance: 0.14207189
+      - Distance: 0.0021336928
         T: 0.3448276
-      - Distance: 0.14436914
+      - Distance: 0.0023655181
         T: 0.37931034
-      - Distance: 0.14866251
+      - Distance: 0.0026274016
         T: 0.41379312
-      - Distance: 0.15470093
+      - Distance: 0.0029107502
         T: 0.44827586
-      - Distance: 0.16223384
+      - Distance: 0.0032069443
         T: 0.4827586
-      - Distance: 0.17101043
+      - Distance: 0.0035074602
         T: 0.51724136
-      - Distance: 0.1807799
+      - Distance: 0.0038036555
         T: 0.55172414
-      - Distance: 0.19129145
+      - Distance: 0.004087028
         T: 0.5862069
-      - Distance: 0.20229445
+      - Distance: 0.004348912
         T: 0.62068963
-      - Distance: 0.21353818
+      - Distance: 0.004580713
         T: 0.6551724
-      - Distance: 0.22477165
+      - Distance: 0.004773912
         T: 0.6896552
-      - Distance: 0.23574425
+      - Distance: 0.0049198805
         T: 0.7241379
-      - Distance: 0.24620524
+      - Distance: 0.00501002
         T: 0.7586207
-      - Distance: 0.25590387
+      - Distance: 0.0050357957
         T: 0.79310346
-      - Distance: 0.2645892
+      - Distance: 0.005083026
         T: 0.82758623
-      - Distance: 0.2720107
+      - Distance: 0.005211837
         T: 0.86206895
-      - Distance: 0.27791753
+      - Distance: 0.005430782
         T: 0.8965517
-      - Distance: 0.2820588
+      - Distance: 0.0057484605
         T: 0.9310345
-      - Distance: 0.28418413
+      - Distance: 0.0061734696
         T: 0.9655172
-      - Distance: 0.28432587
+      - Distance: 0.00671439
         T: 1
     m_Closed: 0
     m_IntData:
@@ -8972,71 +9053,53 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -0.023208566
+        z: -0.022512536
       TangentOut:
         x: 0
         y: 0
-        z: 0.0071158614
+        z: 0.008048746
       Rotation:
         value:
-          x: 0.61684346
-          y: -0.085187264
-          z: 0.13985097
-          w: 0.769863
+          x: 0.5110449
+          y: -0.06758296
+          z: 0.15635964
+          w: 0.8425066
     - Position:
-        x: 3.45922
-        y: 1.36644
-        z: 0.2194004
-      TangentIn:
-        x: -0.0000000016589183
-        y: -0.0000000073341653
-        z: -0.003941036
-      TangentOut:
-        x: 0.004565239
-        y: 0.0000042915344
-        z: 0.0032023552
-      Rotation:
-        value:
-          x: 0.23233464
-          y: -0.024425149
-          z: 0.10522612
-          w: 0.9666186
-    - Position:
-        x: 3.4591699
-        y: 1.3666899
+        x: 3.4592
+        y: 1.3699999
         z: 0.22930145
       TangentIn:
         x: -0
         y: -0
-        z: -0.0064337677
+        z: -0.008102491
       TangentOut:
         x: 0
         y: 0
-        z: 0.0064337677
+        z: 0.008102491
       Rotation:
         value:
-          x: -0.0046630907
-          y: -0.00025966455
-          z: -0.000055767465
-          w: 0.99998915
+          x: 0.124371365
+          y: -0.010589778
+          z: 0.0017715534
+          w: 0.99217767
     - Position:
-        x: 3.4592
+        x: 3.4580998
         y: 1.3668001
         z: 0.25800133
       TangentIn:
         x: -0
         y: -0
-        z: -0.0028700104
+        z: -0.0028898648
       TangentOut:
         x: 0
         y: 0
-        z: 0.0028700104
+        z: 0.0028898648
       Rotation:
         value:
-          x: -0.0019190146
-          y: 0.0005232146
-          z: -0.0000742311
-          w: 0.9999981
+          x: 0.055437844
+          y: -0.019124947
+          z: 0.0010623557
+          w: 0.9982783
     m_MetaData:
     - Mode: 0
       Tension: 0.5
@@ -9925,315 +9988,252 @@ MonoBehaviour:
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.0043639317
+      - Distance: 0.0043746545
         T: 0.03448276
-      - Distance: 0.009059612
+      - Distance: 0.009102748
         T: 0.06896552
-      - Distance: 0.014076136
+      - Distance: 0.014172735
         T: 0.10344828
-      - Distance: 0.01939638
+      - Distance: 0.019565145
         T: 0.13793103
-      - Distance: 0.024997778
+      - Distance: 0.02525519
         T: 0.1724138
-      - Distance: 0.030854112
+      - Distance: 0.031214323
         T: 0.20689656
-      - Distance: 0.03693798
+      - Distance: 0.03741196
         T: 0.2413793
-      - Distance: 0.0432184
+      - Distance: 0.04381431
         T: 0.27586207
-      - Distance: 0.049664114
+      - Distance: 0.05038723
         T: 0.31034482
-      - Distance: 0.05624269
+      - Distance: 0.0570952
         T: 0.3448276
-      - Distance: 0.062920935
+      - Distance: 0.0639021
         T: 0.37931034
-      - Distance: 0.0696648
+      - Distance: 0.07077083
         T: 0.41379312
-      - Distance: 0.07643998
+      - Distance: 0.077663995
         T: 0.44827586
-      - Distance: 0.083211854
+      - Distance: 0.08454438
         T: 0.4827586
-      - Distance: 0.0899453
+      - Distance: 0.09137397
         T: 0.51724136
-      - Distance: 0.09660514
+      - Distance: 0.09811485
         T: 0.55172414
-      - Distance: 0.10315658
+      - Distance: 0.10472928
         T: 0.5862069
-      - Distance: 0.109563984
+      - Distance: 0.11117952
         T: 0.62068963
-      - Distance: 0.11579226
+      - Distance: 0.11742796
         T: 0.6551724
-      - Distance: 0.12180588
+      - Distance: 0.12343733
         T: 0.6896552
-      - Distance: 0.12757023
+      - Distance: 0.12917107
         T: 0.7241379
-      - Distance: 0.1330505
+      - Distance: 0.13459335
         T: 0.7586207
-      - Distance: 0.13821264
+      - Distance: 0.13966957
         T: 0.79310346
-      - Distance: 0.14302333
+      - Distance: 0.1443672
         T: 0.82758623
-      - Distance: 0.14745006
+      - Distance: 0.14865635
         T: 0.86206895
-      - Distance: 0.1514628
+      - Distance: 0.15251201
         T: 0.8965517
-      - Distance: 0.15503453
+      - Distance: 0.15591696
         T: 0.9310345
-      - Distance: 0.15814333
+      - Distance: 0.15886824
         T: 0.9655172
-      - Distance: 0.16077837
+      - Distance: 0.16138896
         T: 1
     - Mode: 0
       Tension: 0.5
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.0007261574
+      - Distance: 0.0008148732
         T: 0.03448276
-      - Distance: 0.0014328681
+      - Distance: 0.0015971747
         T: 0.06896552
-      - Distance: 0.00212097
+      - Distance: 0.0023514293
         T: 0.10344828
-      - Distance: 0.002791147
+      - Distance: 0.0030815245
         T: 0.13793103
-      - Distance: 0.0034438346
+      - Distance: 0.0037917052
         T: 0.1724138
-      - Distance: 0.004079772
+      - Distance: 0.0044861124
         T: 0.20689656
-      - Distance: 0.004699828
+      - Distance: 0.005168322
         T: 0.2413793
-      - Distance: 0.005304689
+      - Distance: 0.005842101
         T: 0.27586207
-      - Distance: 0.005894797
+      - Distance: 0.006510627
         T: 0.31034482
-      - Distance: 0.0064709336
+      - Distance: 0.0071769757
         T: 0.3448276
-      - Distance: 0.007033725
+      - Distance: 0.0078435615
         T: 0.37931034
-      - Distance: 0.0075838147
+      - Distance: 0.008512748
         T: 0.41379312
-      - Distance: 0.00812181
+      - Distance: 0.009186549
         T: 0.44827586
-      - Distance: 0.008648315
+      - Distance: 0.009866438
         T: 0.4827586
-      - Distance: 0.00916393
+      - Distance: 0.010553745
         T: 0.51724136
-      - Distance: 0.009669113
+      - Distance: 0.01124944
         T: 0.55172414
-      - Distance: 0.010164498
+      - Distance: 0.0119543765
         T: 0.5862069
-      - Distance: 0.010650615
+      - Distance: 0.012669106
         T: 0.62068963
-      - Distance: 0.011127882
+      - Distance: 0.013394027
         T: 0.6551724
-      - Distance: 0.011596841
+      - Distance: 0.014129369
         T: 0.6896552
-      - Distance: 0.012057858
+      - Distance: 0.014875342
         T: 0.7241379
-      - Distance: 0.0125114145
+      - Distance: 0.01563196
         T: 0.7586207
-      - Distance: 0.012957938
+      - Distance: 0.016399356
         T: 0.79310346
-      - Distance: 0.013397675
+      - Distance: 0.017177422
         T: 0.82758623
-      - Distance: 0.01383103
+      - Distance: 0.017966252
         T: 0.86206895
-      - Distance: 0.014258202
+      - Distance: 0.018765813
         T: 0.8965517
-      - Distance: 0.014679597
+      - Distance: 0.019576214
         T: 0.9310345
-      - Distance: 0.0150952665
+      - Distance: 0.020397551
         T: 0.9655172
-      - Distance: 0.015505612
-        T: 1
-    - Mode: 4
-      Tension: 0.5
-      m_DistanceToInterpolation:
-      - Distance: 0
-        T: 0
-      - Distance: 0.0005448581
-        T: 0.03448276
-      - Distance: 0.0010295613
-        T: 0.06896552
-      - Distance: 0.0014588244
-        T: 0.10344828
-      - Distance: 0.0018386418
-        T: 0.13793103
-      - Distance: 0.0021747788
-        T: 0.1724138
-      - Distance: 0.0024748598
-        T: 0.20689656
-      - Distance: 0.0027458966
-        T: 0.2413793
-      - Distance: 0.0029961392
-        T: 0.27586207
-      - Distance: 0.0032341052
-        T: 0.31034482
-      - Distance: 0.0034678064
-        T: 0.3448276
-      - Distance: 0.0037040815
-        T: 0.37931034
-      - Distance: 0.0039484384
-        T: 0.41379312
-      - Distance: 0.0042048004
-        T: 0.44827586
-      - Distance: 0.004475816
-        T: 0.4827586
-      - Distance: 0.0047629336
-        T: 0.51724136
-      - Distance: 0.005067446
-        T: 0.55172414
-      - Distance: 0.0053903116
-        T: 0.5862069
-      - Distance: 0.0057314383
-        T: 0.62068963
-      - Distance: 0.006091892
-        T: 0.6551724
-      - Distance: 0.006472328
-        T: 0.6896552
-      - Distance: 0.0068735387
-        T: 0.7241379
-      - Distance: 0.0072969696
-        T: 0.7586207
-      - Distance: 0.0077442364
-        T: 0.79310346
-      - Distance: 0.008217247
-        T: 0.82758623
-      - Distance: 0.008718377
-        T: 0.86206895
-      - Distance: 0.009250309
-        T: 0.8965517
-      - Distance: 0.009816153
-        T: 0.9310345
-      - Distance: 0.010419213
-        T: 0.9655172
-      - Distance: 0.011063044
+      - Distance: 0.021230048
         T: 1
     - Mode: 0
       Tension: 0
       m_DistanceToInterpolation:
       - Distance: 0
         T: 0
-      - Distance: 0.00071058795
+      - Distance: 0.0008713379
         T: 0.03448276
-      - Distance: 0.0015064068
+      - Distance: 0.0018054671
         T: 0.06896552
-      - Distance: 0.0023802016
+      - Distance: 0.0027968078
         T: 0.10344828
-      - Distance: 0.0033246984
+      - Distance: 0.0038396628
         T: 0.13793103
-      - Distance: 0.004332658
+      - Distance: 0.0049281353
         T: 0.1724138
-      - Distance: 0.0053968243
+      - Distance: 0.006056273
         T: 0.20689656
-      - Distance: 0.0065099527
+      - Distance: 0.00721818
         T: 0.2413793
-      - Distance: 0.0076647596
+      - Distance: 0.00840777
         T: 0.27586207
-      - Distance: 0.008854033
+      - Distance: 0.009618961
         T: 0.31034482
-      - Distance: 0.010070469
+      - Distance: 0.010845717
         T: 0.3448276
-      - Distance: 0.011306843
+      - Distance: 0.012081923
         T: 0.37931034
-      - Distance: 0.012555912
+      - Distance: 0.013321451
         T: 0.41379312
-      - Distance: 0.013810404
+      - Distance: 0.014558172
         T: 0.44827586
-      - Distance: 0.015063062
+      - Distance: 0.015785895
         T: 0.4827586
-      - Distance: 0.016306646
+      - Distance: 0.016998496
         T: 0.51724136
-      - Distance: 0.017533898
+      - Distance: 0.018189816
         T: 0.55172414
-      - Distance: 0.0187375
+      - Distance: 0.019353636
         T: 0.5862069
-      - Distance: 0.019910287
+      - Distance: 0.020483816
         T: 0.62068963
-      - Distance: 0.021044986
+      - Distance: 0.02157419
         T: 0.6551724
-      - Distance: 0.022134326
+      - Distance: 0.022618553
         T: 0.6896552
-      - Distance: 0.023171034
+      - Distance: 0.02361069
         T: 0.7241379
-      - Distance: 0.024147898
+      - Distance: 0.024544438
         T: 0.7586207
-      - Distance: 0.025057618
+      - Distance: 0.025413632
         T: 0.79310346
-      - Distance: 0.02589298
+      - Distance: 0.02621205
         T: 0.82758623
-      - Distance: 0.026646685
+      - Distance: 0.02693349
         T: 0.86206895
-      - Distance: 0.027311519
+      - Distance: 0.027571762
         T: 0.8965517
-      - Distance: 0.02788021
+      - Distance: 0.028120693
         T: 0.9310345
-      - Distance: 0.028345486
+      - Distance: 0.02857414
         T: 0.9655172
-      - Distance: 0.028700136
+      - Distance: 0.028925924
         T: 1
     - Mode: 0
       Tension: 0.5
       m_DistanceToInterpolation:
       - Distance: -1
         T: -1
-      - Distance: 0.00027060678
+      - Distance: 0.00026709706
         T: 0.03448276
-      - Distance: 0.00048318852
+      - Distance: 0.00047696344
         T: 0.06896552
-      - Distance: 0.00064215646
+      - Distance: 0.0006338574
         T: 0.10344828
-      - Distance: 0.0007516507
+      - Distance: 0.000741986
         T: 0.13793103
-      - Distance: 0.000816055
+      - Distance: 0.0008055899
         T: 0.1724138
-      - Distance: 0.00083971955
+      - Distance: 0.0008289066
         T: 0.20689656
-      - Distance: 0.0008526245
+      - Distance: 0.00084162306
         T: 0.2413793
-      - Distance: 0.0008977162
+      - Distance: 0.00088614936
         T: 0.27586207
-      - Distance: 0.0009707323
+      - Distance: 0.0009582387
         T: 0.31034482
-      - Distance: 0.0010673819
+      - Distance: 0.0010536235
         T: 0.3448276
-      - Distance: 0.0011833447
+      - Distance: 0.0011681052
         T: 0.37931034
-      - Distance: 0.0013143568
+      - Distance: 0.0012974155
         T: 0.41379312
-      - Distance: 0.0014560982
+      - Distance: 0.0014373364
         T: 0.44827586
-      - Distance: 0.0016042767
+      - Distance: 0.0015836209
         T: 0.4827586
-      - Distance: 0.0017546006
+      - Distance: 0.0017320177
         T: 0.51724136
-      - Distance: 0.0019027789
+      - Distance: 0.0018782711
         T: 0.55172414
-      - Distance: 0.0020445199
+      - Distance: 0.002018222
         T: 0.5862069
-      - Distance: 0.0021755325
+      - Distance: 0.0021475127
         T: 0.62068963
-      - Distance: 0.0022915243
+      - Distance: 0.0022619944
         T: 0.6551724
-      - Distance: 0.0023881453
+      - Distance: 0.0023573793
         T: 0.6896552
-      - Distance: 0.0024611615
+      - Distance: 0.0024294786
         T: 0.7241379
-      - Distance: 0.0025062526
+      - Distance: 0.0024740144
         T: 0.7586207
-      - Distance: 0.002519157
+      - Distance: 0.002486719
         T: 0.79310346
-      - Distance: 0.0025427903
+      - Distance: 0.002510044
         T: 0.82758623
-      - Distance: 0.0026072233
+      - Distance: 0.0025736473
         T: 0.86206895
-      - Distance: 0.0027167478
+      - Distance: 0.0026817666
         T: 0.8965517
-      - Distance: 0.0028756855
+      - Distance: 0.0028386211
         T: 0.9310345
-      - Distance: 0.0030882666
+      - Distance: 0.0030485268
         T: 0.9655172
-      - Distance: 0.0033588742
+      - Distance: 0.0033156243
         T: 1
     m_Closed: 0
     m_IntData:

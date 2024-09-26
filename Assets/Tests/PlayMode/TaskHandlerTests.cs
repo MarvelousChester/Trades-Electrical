@@ -12,6 +12,7 @@ public class TaskHandlerTests
 {
     private TaskHandler taskHandler;
     private EquipmentFactory equipmentFactory;
+    private CableMounter cableMounter;
     private BoxMounter boxMounter;
     private WireMounter wireMounter;
 
@@ -31,6 +32,7 @@ public class TaskHandlerTests
         (_, taskHandler) = TestUtils.FindGameObject<TaskHandler>(allObjects, "Task Handler");
         (_, equipmentFactory) = TestUtils.FindGameObject<EquipmentFactory>(allObjects, "Equipment Factory");
         (_, boxMounter) = TestUtils.FindGameObject<BoxMounter>(allObjects, "Box Mounter");
+        (_, cableMounter) = TestUtils.FindGameObject<CableMounter>(allObjects, "Cable Mounter");
         (_, wireMounter) = TestUtils.FindGameObject<WireMounter>(allObjects, "Wire Mounter");
 
         SetupEvents();
@@ -324,6 +326,54 @@ public class TaskHandlerTests
         firstCableObj = GameObject.Find(firstCableName);
         Assert.IsNull(firstCableObj);
     }
+    
+    
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ReplaceCablesWithUnsheathed()
+    {
+        // Place the wires initially
+        // Call event
+        const Task selectedTask = Task.ConnectLightBoxToGangBox;
+        const MountableName selectedMountableName = MountableName.LightToGangB;
+        MountingTask expectedMountingTask =
+            GameObject.Find("Connect Light Box to Gang Task").GetComponent<CableMountingTask>();
+
+        const string firstCableName = "Light Box to Gang Box Incorrect 1";
+        yield return SelectTaskAndMountableFromMenu(selectedTask, selectedMountableName);
+        
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        GameObject sheathedCableGameObject = GameObject.Find(firstCableName);
+        Mountable savedMountable = expectedMountingTask.SelectedMountable;
+        Mountable expectedMountable = sheathedCableGameObject.GetComponent<Mountable>();
+
+        Assert.IsTrue(sheathedCableGameObject.activeSelf);
+        Assert.AreEqual(expectedMountable, savedMountable);
+                
+        // Get the unsheathed version 
+        const string firstUnsheathedCableName = "Light Box to Gang Box Incorrect 1 Secured";
+        // Mountable expectedMountable = expectedObjectToEnable.GetComponent<Mountable>();
+        
+        // now time to replace
+        cableMounter.SwapAllCablesToSecuredVersions();
+        yield return new WaitForSeconds(1f);
+        GameObject unsheathedCableGameObject = GameObject.Find(firstUnsheathedCableName);
+        
+        Assert.IsFalse(sheathedCableGameObject.activeSelf);
+        Assert.IsTrue(unsheathedCableGameObject.activeSelf);
+        savedMountable = expectedMountingTask.SelectedMountable;
+        expectedMountable = unsheathedCableGameObject.GetComponent<Mountable>();
+
+        Assert.AreEqual(expectedMountable, savedMountable);
+        
+        
+        // make comparision if unsheathed version is active
+        
+        yield return null;
+    }
+
 
     [UnityTest]
     [Category("BuildServer")]

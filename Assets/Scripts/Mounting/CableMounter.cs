@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -6,6 +8,8 @@ namespace VARLab.TradesElectrical
 {
     public class CableMounter : Mounter, IReplaceable
     {
+        public bool SecuredCablesEnabled { private get; set; }
+
         [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
         [SerializeField] private UnityEvent<Task> openCableRouteSelection = new();
         [SerializeField] private UnityEvent<MountingTask> mountingFinalized = new();
@@ -53,31 +57,50 @@ namespace VARLab.TradesElectrical
                 Debug.LogError("Trying to swap an invalid cable!");
                 return false;
             }
-
+            
             MountableName requestedMountable = mountingTask.RequestedMountableName;
             Mountable mountable = GetMountableFromMountableName(requestedMountable);
+            if (SecuredCablesEnabled)
+            {
+                currentMountingTask.PreviewingMountable = mountable;
+            }
             SwapPreviewingMountable(mountable);
-
             FinalizeMountingCable();
-
+            
             return true;
         }
-
+        
         private Mountable GetMountableFromMountableName(MountableName selectedMountable)
         {
             // Sticking to the iterative method to find the mountable instead of using a data container like
             // a HashSet because the max number of cable selection options is going to be 3.
-            foreach (Mountable mountable in currentMountingTask.MountableOptions)
+            foreach (CableMountingTask.CableMountableContainer mountable in currentMountingTask.MountableOptions)
             {
-                if (mountable.Name == selectedMountable)
+                if (mountable.UnsecureCable.Name == selectedMountable)
                 {
-                    return mountable;
+                    return SecuredCablesEnabled ? mountable.SecuredCables : mountable.UnsecureCable;                
                 }
             }
 
             return null;
         }
 
+        public void SwapAllCablesToSecuredVersions()
+        {
+            List<CableMountingTask> cableMountingTasksList = mountedCablesMap.Keys.ToList();
+            foreach (var task in cableMountingTasksList)
+            {
+                currentMountingTask = task;
+                foreach (var cable in task.MountableOptions)
+                {
+                    if (!cable.UnsecureCable.isActiveAndEnabled) continue;
+                    task.PreviewingMountable = cable.SecuredCables;
+                    SwapPreviewingMountable(cable.SecuredCables);
+                    FinalizeMountingCable();
+                }
+            }
+        }
+        
         private void SwapPreviewingMountable(Mountable newMountable)
         {
             // Hide the existing cable of the same mounting task if present

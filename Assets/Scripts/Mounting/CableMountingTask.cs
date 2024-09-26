@@ -1,10 +1,18 @@
 ﻿using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace VARLab.TradesElectrical
 {
     public class CableMountingTask : MountingTask
-    {
-        [field: SerializeField] public Mountable[] MountableOptions { get; private set; }
+    {   
+        [System.Serializable]
+        public class CableMountableContainer
+        {
+            [FormerlySerializedAs("MountableOption")] public Mountable UnsecureCable;
+            [FormerlySerializedAs("MountableUnsheathed")] public Mountable SecuredCables;
+        }
+        [field: SerializeField] public CableMountableContainer[] MountableOptions { get; private set; }
+        
         [field: SerializeField, Header("Expected Selection")] public Mountable CorrectMountable { get; private set; }
     }
 }

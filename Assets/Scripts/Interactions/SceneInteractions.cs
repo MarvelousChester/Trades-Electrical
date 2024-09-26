@@ -145,9 +145,13 @@ namespace VARLab.TradesElectrical
 
             foreach (CableMountingTask cableTask in cableMountingTasks)
             {
-                foreach (Mountable cable in cableTask.MountableOptions)
+                foreach (CableMountingTask.CableMountableContainer cable in cableTask.MountableOptions)
                 {
-                    if (cable.gameObject.TryGetComponent<MeshCollider>(out collider))
+                    if (cable.UnsecureCable.gameObject.TryGetComponent<MeshCollider>(out collider))
+                    {
+                        supplyCableColliders.Add(collider);
+                    }
+                    if (cable.SecuredCables.gameObject.TryGetComponent<MeshCollider>(out collider))
                     {
                         supplyCableColliders.Add(collider);
                     }
