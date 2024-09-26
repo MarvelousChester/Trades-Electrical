@@ -9,7 +9,8 @@ namespace VARLab.TradesElectrical
     {
         Complete,
         InProgress,
-        Unavailable
+        Unavailable,
+        Available
     }
     
     public class TaskSelectionMenuController : MenuController
@@ -18,6 +19,7 @@ namespace VARLab.TradesElectrical
         private const string StatusNotAvailable = "NOT AVAILABLE";
         private const string StatusInProgress = "IN PROGRESS";
         private const string StatusComplete = "COMPLETE";
+        private const string StatusAvailable = "AVAILABLE";
 
         // Id Labels
         private const string SelectAndMountBoxesButtonName = "BtnSelectAndMountBoxes";
@@ -113,6 +115,7 @@ namespace VARLab.TradesElectrical
 
             selectAndMountBoxesButton.clicked += () =>
             {
+                UpdateMountingTaskBtnStatus(TaskListStatus.InProgress);
                 SelectAndMountBoxesButtonPressed.Invoke();
                 DisplayMenu(false);
             };
@@ -123,6 +126,7 @@ namespace VARLab.TradesElectrical
 
             runSupplyCableButton.clicked += () =>
             {
+                UpdateSupplyTaskBtnStatus(TaskListStatus.InProgress);
                 RunSupplyCableButtonPressed.Invoke();
                 DisplayMenu(false);
             };
@@ -133,6 +137,7 @@ namespace VARLab.TradesElectrical
 
             installDevicesButton.clicked += () =>
             {
+                UpdateDeviceInstallBtnStatus(TaskListStatus.InProgress);
                 InstallDevicesButtonPressed.Invoke();
                 DisplayMenu(false);
             };
@@ -159,17 +164,17 @@ namespace VARLab.TradesElectrical
         public void UpdateMountingCompleteTasksNum(int tasksCompleted)
         {
             Label label = selectAndMountBoxesButton.Q<Label>("LabelTaskCount");
-            label.text = $"Tasks Done: {tasksCompleted}/{TotalMountingTasks}";
+            label.text = $"{tasksCompleted} of {TotalMountingTasks} complete";
         }
         public void UpdateSupplyCableCompletedTasksNum(int tasksCompleted)
         {
             Label label = runSupplyCableButton.Q<Label>("LabelTaskCount");
-            label.text = $"Tasks Done: {tasksCompleted}/{TotalSupplyCableTasks}";
+            label.text = $"{tasksCompleted} of {TotalSupplyCableTasks} complete";
         }
         public void UpdateDevicesCompletedTasksNum(int tasksCompleted)
         {
             Label label = installDevicesButton.Q<Label>("LabelTaskCount");
-            label.text = $"Tasks Done: {tasksCompleted}/{TotalDeviceButtonTasks}";
+            label.text = $"{tasksCompleted} of {TotalDeviceButtonTasks}  complete";
         }
         
         // Update Status Buttons
@@ -199,6 +204,10 @@ namespace VARLab.TradesElectrical
             {
                 LabelStatusInProgress(label);
             }
+            else if (status == TaskListStatus.Available)
+            {
+                LabelStatusAvailable(label);
+            }
             else
             {
                 LabelStatusNotAvailable(label);
@@ -222,6 +231,13 @@ namespace VARLab.TradesElectrical
             label.style.backgroundColor = green;
             label.style.unityFontStyleAndWeight = FontStyle.Normal;
             label.text = StatusComplete;
+        }
+
+        private void LabelStatusAvailable(Label label)
+        {
+            label.style.backgroundColor = gray;
+            label.style.unityFontStyleAndWeight = FontStyle.Normal;
+            label.text = StatusAvailable;
         }
     }
 }

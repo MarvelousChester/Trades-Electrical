@@ -403,7 +403,7 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.SetSelectAndMountBtnEnabled(false);
             taskSelectionUI.UpdateMountingCompleteTasksNum(TotalMountingTasks);
             taskSelectionUI.UpdateMountingTaskBtnStatus(TaskListStatus.Complete);
-            taskSelectionUI.UpdateSupplyTaskBtnStatus(TaskListStatus.InProgress);
+            taskSelectionUI.UpdateSupplyTaskBtnStatus(TaskListStatus.Available);
             taskSelectionUI.SetSupplyCableBtnEnabled(true);
         }
 

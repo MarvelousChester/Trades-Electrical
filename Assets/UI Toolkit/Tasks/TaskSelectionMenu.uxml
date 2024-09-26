@@ -18,19 +18,19 @@
                     <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnSelectAndMountBoxes" class="task-button__square item-option task-button" style="justify-content: flex-start;">
                         <ui:VisualElement name="Image" class="header-image header-image__bottom-border" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/MountBoxesThumbnail.png?fileID=2800000&amp;guid=49175c5eb9787684b88278c8a2908562&amp;type=3#MountBoxesThumbnail&apos;);" />
                         <ui:Label tabindex="-1" text="Select &amp; Mount Boxes" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="-1" text="Tasks Done: 0/4" parse-escape-sequences="true" display-tooltip-when-elided="true" enable-rich-text="false" name="LabelTaskCount" class="task-count" />
-                        <ui:Label tabindex="-1" text="IN PROGRESS" display-tooltip-when-elided="true" name="StatusLabel" class="status-label" style="background-color: rgb(255, 205, 41); -unity-font-style: normal;" />
+                        <ui:Label tabindex="-1" text="0 of 4 complete" parse-escape-sequences="true" display-tooltip-when-elided="true" enable-rich-text="false" name="LabelTaskCount" class="task-count" />
+                        <ui:Label tabindex="-1" text="AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatusLabel" class="status-label" />
                     </ui:Button>
                     <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnRunSupplyCable" class="item-option task-button__square task-button">
                         <ui:VisualElement name="Image" class="header-image header-image__bottom-border" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/RunSupplyCableThumbnail.png?fileID=2800000&amp;guid=d9d97f2d4830edb408a237d75314bec3&amp;type=3#RunSupplyCableThumbnail&apos;);" />
                         <ui:Label tabindex="-1" text="Run Supply Cable" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="-1" text="Tasks Done: 0/16" display-tooltip-when-elided="true" name="LabelTaskCount" class="task-count" />
+                        <ui:Label tabindex="-1" text="0 of 16 complete" display-tooltip-when-elided="true" name="LabelTaskCount" class="task-count" />
                         <ui:Label tabindex="-1" text="NOT AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatusLabel" class="status-label" />
                     </ui:Button>
                     <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnInstallDevices" class="item-option task-button__square task-button" style="justify-content: flex-start;">
                         <ui:VisualElement name="Image" class="header-image header-image__bottom-border" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/InstallDevicesThumbnail.png?fileID=2800000&amp;guid=9b8a8333af9d1034e8299573bdf1f227&amp;type=3#InstallDevicesThumbnail&apos;);" />
                         <ui:Label tabindex="-1" text="Install Devices" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="1" text="Tasks Done: 0/3" display-tooltip-when-elided="true" name="LabelTaskCount" class="task-count" />
+                        <ui:Label tabindex="1" text="0 of 3 complete" display-tooltip-when-elided="true" name="LabelTaskCount" class="task-count" />
                         <ui:Label tabindex="-1" text="NOT AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="StatusLabel" class="status-label" />
                     </ui:Button>
                 </ui:VisualElement>
