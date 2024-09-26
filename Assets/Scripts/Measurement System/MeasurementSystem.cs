@@ -21,6 +21,8 @@ namespace VARLab.TradesElectrical
         private Renderer objectRenderer = null;
         private Dictionary<MeasurementMarker, Vector3> currentMarkerMap = null;
 
+        public bool IsImperial => isImperial;
+
         private void Start()
         {
             lineRendererRef.startWidth = 0.005f;
