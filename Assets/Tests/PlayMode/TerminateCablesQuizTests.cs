@@ -5,11 +5,12 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using VARLab.TradesElectrical;
+
 public class TerminateCablesQuizTests
 {
     // Setup objects
     private GameObject objMenu;
-    private UnsheathQuizUIController controller;
+    private TerminateCablesQuizMenuController controller;
     private VisualElement rootContainer;
 
     // Event listeners
@@ -19,11 +20,13 @@ public class TerminateCablesQuizTests
     private bool isBackButtonPressedEventInvoked;
     private bool isCorrectAnswerEventInvoked;
     private bool isQuizFinishedEventInvoked;
-    private bool isIncorrectEventInvoked;
+    private string toastMessage;
+    private ToastMessageType toastMessageType;
+    private float toastTimeout;
 
     private VisualElement backButtonContainer;
     private VisualElement closeButtonContainer;
-    private Label InstructionsContainer;
+    private Label instructionsContainer;
 
     private Button optionAButton;
     private Button optionBButton;
@@ -39,17 +42,25 @@ public class TerminateCablesQuizTests
 
     private const string InstructionsLabelName = "LabelInstructions";
     private const string UnsheathInstructionsText = "What is the correct amount of outer sheathing to remove?";
-    private const string SecurehInstructionsText = "When securing the cable in the box, how much sheathing should be visible past the clamp?";
+    private const string SecureInstructionsText = "When securing the cable in the box, how much sheathing should be visible past the clamp?";
+    
+    private const string Cat0Feedback =
+        "Try again! CEC rule 12-3000(6) requires 150mm free conductor, measured from the face of the box.";
+    private const string Cat1ButtonAFeedback =
+        "Try again! 2\" of sheathing past the clamp will make it difficult to work with these conductors in such a small space.";
+    private const string Cat1ButtonCFeedback =
+        "Try again! CEC rules 2-026 and 2-112 require that conductors be protected by sheathing in this situation.";
+    
+    private const string Cat0ButtonAText = "Remove 2-3\" or 50-75mm of cable sheathing";
+    private const string Cat0ButtonBText = "Remove 4-6\" or 100-150mm of cable sheathing";
+    private const string Cat0ButtonCText = "Remove 8-10\" or 200-250mm of cable sheathing ";
 
-    private const string cat0ButtonAText = "Remove 2-3\" or 50-75mm of cable sheathing";
-    private const string cat0ButtonBText = "Remove 4-6\" or 100-150mm of cable sheathing";
-    private const string cat0ButtonCText = "Remove 8-10\" or 200-250mm of cable sheathing ";
+    private const string Cat1ButtonAText = "2\" or 50mm of sheathing visible";
+    private const string Cat1ButtonBText = "¼\" or 6mm of sheathing visible ";
+    private const string Cat1ButtonCText = "No sheathing visible ";
 
-    private const string cat1ButtonAText = "2\" or 50mm of sheathing visible";
-    private const string cat1ButtonBText = "¼\" or 6mm of sheathing visible ";
-    private const string cat1ButtonCText = "No sheathing visible ";
-
-    private readonly ToastMessageType toastTest = ToastMessageType.Error;
+    private const ToastMessageType ExpectedToastType = ToastMessageType.Error;
+    private const float ExpectedToastTimeout = 7f;
 
     [UnitySetUp]
     [Category("BuildServer")]
@@ -69,7 +80,7 @@ public class TerminateCablesQuizTests
         soUiDoc.ApplyModifiedProperties();
 
         //controller component
-        controller = objMenu.AddComponent<UnsheathQuizUIController>();
+        controller = objMenu.AddComponent<TerminateCablesQuizMenuController>();
         rootContainer = uiDoc.rootVisualElement;
         controller.gameObject.SetActive(true);
         yield return null;
@@ -79,7 +90,7 @@ public class TerminateCablesQuizTests
         optionCButton = rootContainer.Q<Button>(OptionCButtonName);
         backButtonContainer = rootContainer.Q<VisualElement>(BackButtonContainerName);
         closeButtonContainer = rootContainer.Q<VisualElement>(CloseButtonName);
-        InstructionsContainer = rootContainer.Q<Label>(InstructionsLabelName);
+        instructionsContainer = rootContainer.Q<Label>(InstructionsLabelName);
 
         // Event listeners
         isMenuOpenedEventInvoked = false;
@@ -100,25 +111,32 @@ public class TerminateCablesQuizTests
         isCorrectAnswerEventInvoked = false;
         controller.AnswerCorrectPressed.AddListener(() => isCorrectAnswerEventInvoked = true);
 
-        isIncorrectEventInvoked = false;
-        controller.AnswerIncorrectPressed.AddListener((type, msg, timeout) => isIncorrectEventInvoked = true);
+        toastMessage = string.Empty;
+        toastTimeout = 0.0f;
+        controller.AnswerIncorrectPressed.AddListener((type, msg, timeout) =>
+        {
+            toastMessageType = type;
+            toastMessage = msg;
+            toastTimeout = timeout;
+        });
     }
 
-    private void SetInitialValues()
+    private void AssertListeners()
     {
         Assert.IsFalse(isMenuOpenedEventInvoked);
         Assert.IsFalse(isMenuClosedEventInvoked);
         Assert.IsFalse(isBackButtonPressedEventInvoked);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
         Assert.IsFalse(isCorrectAnswerEventInvoked);
-        Assert.IsFalse(isIncorrectEventInvoked);
+        Assert.That(toastMessage == string.Empty);
+        Assert.That(toastTimeout == 0.0f);
     }
 
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator IsMenuOpenInvoked()
     {
-        SetInitialValues();
+        AssertListeners();
 
         controller.DisplayUI(true);
         yield return null;
@@ -130,7 +148,7 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator IsMenuClosedInvoked()
     {
-        SetInitialValues();
+        AssertListeners();
 
         controller.DisplayUI(false);
         yield return null;
@@ -142,7 +160,7 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator IsCorrectAnswerEventCat0Invoked()
     {
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
 
         var correctCat0Click = new NavigationSubmitEvent()
@@ -159,25 +177,39 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator IsIncorrectAnswerEventCat0Invoked()
     {
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
-
-
-        var incorrectCat0Click = new NavigationSubmitEvent()
+        
+        var optionBIncorrectClick = new NavigationSubmitEvent()
         {
             target = optionBButton
         };
-        optionBButton.SendEvent(incorrectCat0Click);
+        
+        optionBButton.SendEvent(optionBIncorrectClick);
         yield return null;
-        Assert.IsTrue(isIncorrectEventInvoked);
-
+        
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+        Assert.AreEqual(ExpectedToastType, toastMessageType);
+        Assert.AreEqual(Cat0Feedback, toastMessage);
+        
+        var optionAIncorrectClick = new NavigationSubmitEvent()
+        {
+            target = optionAButton
+        };
+        
+        optionAButton.SendEvent(optionAIncorrectClick);
+        yield return null;
+        
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+        Assert.AreEqual(ExpectedToastType, toastMessageType);
+        Assert.AreEqual(Cat0Feedback, toastMessage);
     }
 
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator IsCorrectAnswerEventCat1Invoked()
     {
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
 
         var correctCat0Click = new NavigationSubmitEvent()
@@ -201,29 +233,48 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator IsIncorrectAnswerEventCat1Invoked()
     {
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
 
-
+        // Simulate completing the first half of the quiz
         var correctCat0Click = new NavigationSubmitEvent()
         {
             target = optionCButton
         };
+        
         optionCButton.SendEvent(correctCat0Click);
-        var incorrectCat1Click = new NavigationSubmitEvent()
+        yield return null;
+        
+        var optionAIncorrectClick = new NavigationSubmitEvent()
         {
             target = optionAButton
         };
-        optionAButton.SendEvent(incorrectCat1Click);
+        
+        optionAButton.SendEvent(optionAIncorrectClick);
         yield return null;
-        Assert.IsTrue(isIncorrectEventInvoked);
+        
+        Assert.AreEqual(ExpectedToastType, toastMessageType);
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+        Assert.AreEqual(Cat1ButtonAFeedback, toastMessage);
+        
+        var optionCIncorrectClick = new NavigationSubmitEvent()
+        {
+            target = optionCButton
+        };
+        
+        optionCButton.SendEvent(optionCIncorrectClick);
+        yield return null;
+        
+        Assert.AreEqual(ExpectedToastType, toastMessageType);
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+        Assert.AreEqual(Cat1ButtonCFeedback, toastMessage);
     }
 
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator BackButtonPressedInvoked()
     {
-        SetInitialValues();
+        AssertListeners();
 
         var backButton = backButtonContainer.Q<Button>();
         var backButtonClick = new NavigationSubmitEvent()
@@ -241,7 +292,7 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator CloseButtonPressedInvoked()
     {
-        SetInitialValues();
+        AssertListeners();
 
         var closeButton = closeButtonContainer.Q<Button>();
         var closeButtonClick = new NavigationSubmitEvent()
@@ -260,7 +311,7 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator QuizCompleteEventInvoked()
     {
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
 
         var correctCat0Click = new NavigationSubmitEvent()
@@ -281,13 +332,13 @@ public class TerminateCablesQuizTests
     [Category("BuildServer")]
     public IEnumerator TextCategory0DisplayCorrect()
     {
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
         yield return null;
-        Assert.AreEqual(optionAButton.Q<Label>().text, cat0ButtonAText);
-        Assert.AreEqual(optionBButton.Q<Label>().text, cat0ButtonBText);
-        Assert.AreEqual(optionCButton.Q<Label>().text, cat0ButtonCText);
-        Assert.AreEqual(InstructionsContainer.text, UnsheathInstructionsText);
+        Assert.AreEqual(optionAButton.Q<Label>().text, Cat0ButtonAText);
+        Assert.AreEqual(optionBButton.Q<Label>().text, Cat0ButtonBText);
+        Assert.AreEqual(optionCButton.Q<Label>().text, Cat0ButtonCText);
+        Assert.AreEqual(instructionsContainer.text, UnsheathInstructionsText);
     }
 
     [UnityTest]
@@ -295,7 +346,7 @@ public class TerminateCablesQuizTests
     public IEnumerator TextCategory1DisplayCorrect()
     {
 
-        SetInitialValues();
+        AssertListeners();
         controller.DisplayUI(true);
         var correctCat0Click = new NavigationSubmitEvent()
         {
@@ -305,10 +356,10 @@ public class TerminateCablesQuizTests
         controller.DisplayUI(true);
         yield return null;
 
-        Assert.AreEqual(optionAButton.Q<Label>().text, cat1ButtonAText);
-        Assert.AreEqual(optionBButton.Q<Label>().text, cat1ButtonBText);
-        Assert.AreEqual(optionCButton.Q<Label>().text, cat1ButtonCText);
-        Assert.AreEqual(InstructionsContainer.text, SecurehInstructionsText);
+        Assert.AreEqual(optionAButton.Q<Label>().text, Cat1ButtonAText);
+        Assert.AreEqual(optionBButton.Q<Label>().text, Cat1ButtonBText);
+        Assert.AreEqual(optionCButton.Q<Label>().text, Cat1ButtonCText);
+        Assert.AreEqual(instructionsContainer.text, SecureInstructionsText);
     }
 }
 

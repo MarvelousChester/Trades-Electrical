@@ -13,6 +13,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent<ToastMessageType, string, float> OpenToast { get; private set; } = new();
+        [field: SerializeField] public UnityEvent HideToast { get; private set; } = new();
         [field: SerializeField] public UnityEvent QuizFinished { get; private set; } = new();
 
         private VisualElement rootContainer;
@@ -214,12 +215,15 @@ namespace VARLab.TradesElectrical
 
         private void HandleButtonClick(Button button)
         {
+            // Ensure that the state of the UI is set to default
+            HideToast?.Invoke();
+            ResetOptionContainerState();
+            
             if (isSelectingCableType)
             {
                 if (button == correctCableButton)
                 {
                     isSelectingCableType = false;
-                    ResetOptionContainerState();
                     OnlyEnableCurrentCategory();
                     SetCableLengthInformation();
                 }
@@ -233,7 +237,6 @@ namespace VARLab.TradesElectrical
             {
                 if (button == correctLengthButton)
                 {
-                    ResetOptionContainerState();
                     QuizFinished?.Invoke();
                     DisplayMenu(false);
                 }
@@ -270,10 +273,9 @@ namespace VARLab.TradesElectrical
                     toastText = optionCCableLengthMsg;
                 }
             }
-            ResetOptionContainerState();
+
             OpenToast?.Invoke(toastMessageType, toastText, toastTimeout);
             buttonSelected.style.backgroundColor = red;
-
         }
 
         private void SetInitialMenuInformation()

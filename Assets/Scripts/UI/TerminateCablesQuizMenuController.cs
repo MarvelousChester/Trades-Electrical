@@ -1,13 +1,13 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    public class UnsheathQuizUIController : MonoBehaviour
+    public class TerminateCablesQuizMenuController : MonoBehaviour
     {
-        //unity events
+        // Unity Events 
         [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
@@ -20,74 +20,99 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent QuizComplete { get; private set; } = new();
 
-        //private serialized sprite variables
+        // TODO: refactor to use reusable style selectors
         [SerializeField] private Sprite closeButtonBlack;
         [SerializeField] private Sprite closeButtonWhite;
         [SerializeField] private Sprite backButtonBlack;
         [SerializeField] private Sprite backButtonWhite;
-        [SerializeField] private Sprite catagory0Yellow;
-        [SerializeField] private Sprite catagory0Grey;
-        [SerializeField] private Sprite catagory1Yellow;
-        [SerializeField] private Sprite catagory1Grey;
+
+        [FormerlySerializedAs("catagory0Yellow")] [SerializeField]
+        private Sprite category0YellowBreadcrumb;
+
+        [FormerlySerializedAs("catagory0Grey")] [SerializeField]
+        private Sprite category0GreyBreadcrumb;
+
+        [FormerlySerializedAs("catagory1Yellow")] [SerializeField]
+        private Sprite category1YellowBreadcrumb;
+
+        [FormerlySerializedAs("catagory1Grey")] [SerializeField]
+        private Sprite category1GreyBreadcrumb;
+
+        // Cable Sheathing Knowledge Check Sprites
         [SerializeField] private Sprite remove3InchesSheathingImage;
         [SerializeField] private Sprite remove5InchesSheathingImage;
         [SerializeField] private Sprite remove10InchesSheathingImage;
+
+        // Secure Cables Knowledge Check Sprites
         [SerializeField] private Sprite tooLittleSecureCableImage;
         [SerializeField] private Sprite justRightSecureCableImage;
         [SerializeField] private Sprite tooMuchSecureCableImage;
 
-        //visual elements
+        // Utility UI Elements
         private VisualElement rootContainer;
         private VisualElement bodyMain;
-        private Label windowTitle;
-        private VisualElement catagory0;
-        private VisualElement catagory1;
+        private VisualElement category0Container;
+        private VisualElement category1Container;
         private VisualElement selectionArray;
-        private Label catagory0Label;
-        private Label catagory1Label;
-        private Label Instructions;
-        private VisualElement backbtnContainer;
+        private VisualElement backBtnContainer;
 
-        //visual element component names
+        private Label windowTitle;
+        private Label category0Label;
+        private Label category1Label;
+        private Label instructionsLabel;
+
+        // UI Elements Names
+        // TODO: Use common IDs from UIHelper class
+        //       This will require refactoring the UXML Template to align with past UI standardization
         private const string CloseButtonName = "BtnClose";
         private const string BackButtonName = "BackBtnContainer";
         private const string ButtonAName = "BtnOptionA";
         private const string ButtonBName = "BtnOptionB";
         private const string ButtonCName = "BtnOptionC";
-        private const string mainBodyName = "BodyMain";
-        private const string windowTitleTextName = "titleLabel";
+        private const string MainBodyName = "BodyMain";
+        private const string WindowTitleLabelName = "titleLabel";
         private const string InstructionTextName = "LabelInstructions";
-        private const string catagory0TextName = "LabelCat0";
-        private const string catagory1TextName = "LabelCat1";
-        private const string catagory0ElementName = "Category0";
-        private const string catagory1ElementName = "Category1";
+        private const string Category0TextName = "LabelCat0";
+        private const string Category1TextName = "LabelCat1";
+        private const string Category0ElementName = "Category0";
+        private const string Category1ElementName = "Category1";
         private const string OptionButtonImageName = "ImageOption";
         private const string SelectionArrayName = "SelectionArray";
 
-        //other variables for functionality
-        private bool isQuestion1Complete;
-        private const string cat0ButtonAText = "Remove 2-3\" or 50-75mm of cable sheathing";
-        private const string cat0ButtonBText = "Remove 4-6\" or 100-150mm of cable sheathing";
-        private const string cat0ButtonCText = "Remove 8-10\" or 200-250mm of cable sheathing ";
-        private const string cat1ButtonAText = "2\" or 50mm of sheathing visible";
-        private const string cat1ButtonBText = "¼\" or 6mm of sheathing visible ";
-        private const string cat1ButtonCText = "No sheathing visible ";
-        private const string windowTitleText = "Terminate Cables In Box";
-        private const string questionCat0Text = "What is the correct amount of outer sheathing to remove?";
-
-        private const string questionCat1Text =
+        // Knowledge Check Content
+        private const string Cat0Feedback =
+            "Try again! CEC rule 12-3000(6) requires 150mm free conductor, measured from the face of the box.";
+        
+        private const string Cat1ButtonAFeedback =
+            "Try again! 2\" of sheathing past the clamp will make it difficult to work with these conductors in such a small space.";
+        
+        private const string Cat1ButtonCFeedback =
+            "Try again! CEC rules 2-026 and 2-112 require that conductors be protected by sheathing in this situation.";
+        
+        private const string Cat0ButtonAText = "Remove 2-3\" or 50-75mm of cable sheathing";
+        private const string Cat0ButtonBText = "Remove 4-6\" or 100-150mm of cable sheathing";
+        private const string Cat0ButtonCText = "Remove 8-10\" or 200-250mm of cable sheathing ";
+        
+        private const string Cat1ButtonAText = "2\" or 50mm of sheathing visible";
+        private const string Cat1ButtonBText = "¼\" or 6mm of sheathing visible ";
+        private const string Cat1ButtonCText = "No sheathing visible ";
+        
+        private const string WindowTitleText = "Terminate Cables In Box";
+        private const string QuestionCat0Text = "What is the correct amount of outer sheathing to remove?";
+        private const string QuestionCat1Text =
             "When securing the cable in the box, how much sheathing should be visible past the clamp?";
 
-        private const string cat0text = "Unsheath Cables";
-        private const string cat1text = "Secure Cables";
+        private const string Category0TabText = "Unsheath Cables";
+        private const string Category1TabText = "Secure Cables";
         private const string BackButtonText = "Run Supply Cables";
-        private readonly ToastMessageType toast = ToastMessageType.Error;
-        private const int ToastTimeout = 3;
-        private const string ToastText = "Incorrect";
+        
+        private const ToastMessageType ToastType = ToastMessageType.Error;
+        private const float ToastTimeout = 7f; // TODO: discuss appropriate timing based on custom feedback
+        private string toastText;
 
-        private bool isCloseMessageCoroutineComplete;
+        private bool isQuestion1Complete;
 
-        //colors
+        // TODO: Refactor to use style selectors and common color variables in UI templates
         private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
         private readonly Color grey = new(0.70f, 0.70f, 0.70f, 1.0f);
         private readonly Color darkGrey = new(0.21f, 0.21f, 0.21f, 1.0f);
@@ -102,20 +127,21 @@ namespace VARLab.TradesElectrical
 
         private void InitUI()
         {
+            // TODO: Refactor to inherit parent functionality and properties from MenuController class
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             MenuInitialized?.Invoke(rootContainer);
-            bodyMain = rootContainer.Q<VisualElement>(mainBodyName);
-            windowTitle = rootContainer.Q<Label>(windowTitleTextName);
-            Instructions = rootContainer.Q<Label>(InstructionTextName);
-            catagory0Label = rootContainer.Q<Label>(catagory0TextName);
-            catagory1Label = rootContainer.Q<Label>(catagory1TextName);
-            catagory0 = rootContainer.Q<VisualElement>(catagory0ElementName);
-            catagory1 = rootContainer.Q<VisualElement>(catagory1ElementName);
-            backbtnContainer = rootContainer.Q<VisualElement>(BackButtonName);
+            bodyMain = rootContainer.Q<VisualElement>(MainBodyName);
+            windowTitle = rootContainer.Q<Label>(WindowTitleLabelName);
+            instructionsLabel = rootContainer.Q<Label>(InstructionTextName);
+            category0Label = rootContainer.Q<Label>(Category0TextName);
+            category1Label = rootContainer.Q<Label>(Category1TextName);
+            category0Container = rootContainer.Q<VisualElement>(Category0ElementName);
+            category1Container = rootContainer.Q<VisualElement>(Category1ElementName);
+            backBtnContainer = rootContainer.Q<VisualElement>(BackButtonName);
             selectionArray = rootContainer.Q<VisualElement>(SelectionArrayName);
             isQuestion1Complete = false;
-            catagory0Label.text = cat0text;
-            catagory1Label.text = cat1text;
+            category0Label.text = Category0TabText;
+            category1Label.text = Category1TabText;
             // Close button events
             Button closeButton = rootContainer.Q<Button>(CloseButtonName);
             closeButton.RegisterCallback<MouseOverEvent>((evt) =>
@@ -154,7 +180,7 @@ namespace VARLab.TradesElectrical
                 DisplayUI(false);
             };
 
-            backbtnContainer.Q<Label>().text = BackButtonText;
+            backBtnContainer.Q<Label>().text = BackButtonText;
 
             //option A button 
             Button OptionABtn = rootContainer.Q<Button>(ButtonAName);
@@ -165,18 +191,18 @@ namespace VARLab.TradesElectrical
             OptionABtn.clicked += () =>
             {
                 ResetOptionContainerState();
-
-                //invoke if answer is correct or not here and set is question 1 complete bool
+                
                 if (isQuestion1Complete)
                 {
-                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
-                    OptionABtn.style.backgroundColor = red;
+                    toastText = Cat1ButtonAFeedback;
                 }
                 else
                 {
-                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
-                    OptionABtn.style.backgroundColor = red;
+                    toastText = Cat0Feedback;
                 }
+                
+                AnswerIncorrectPressed?.Invoke(ToastType, toastText, ToastTimeout);
+                OptionABtn.style.backgroundColor = red;
             };
 
             //option B button 
@@ -197,7 +223,8 @@ namespace VARLab.TradesElectrical
                 }
                 else
                 {
-                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
+                    toastText = Cat0Feedback;
+                    AnswerIncorrectPressed?.Invoke(ToastType, toastText, ToastTimeout);
                     OptionBBtn.style.backgroundColor = red;
                 }
             };
@@ -215,7 +242,8 @@ namespace VARLab.TradesElectrical
                 //invoke if answer is correct or not here and set is question 1 complete bool
                 if (isQuestion1Complete)
                 {
-                    AnswerIncorrectPressed?.Invoke(ToastMessageType.Error, ToastText, ToastTimeout);
+                    toastText = Cat1ButtonCFeedback;
+                    AnswerIncorrectPressed?.Invoke(ToastType, toastText, ToastTimeout);
                     OptionCBtn.style.backgroundColor = red;
                 }
                 else
@@ -236,17 +264,17 @@ namespace VARLab.TradesElectrical
                 Button OptionCBtn = rootContainer.Q<Button>(ButtonCName);
                 Button OptionBBtn = rootContainer.Q<Button>(ButtonBName);
                 Button OptionABtn = rootContainer.Q<Button>(ButtonAName);
-                windowTitle.text = windowTitleText;
+                windowTitle.text = WindowTitleText;
                 if (isQuestion1Complete)
                 {
-                    Instructions.text = questionCat1Text;
-                    catagory0.style.backgroundImage = new StyleBackground(catagory0Grey);
-                    catagory1.style.backgroundImage = new StyleBackground(catagory1Yellow);
-                    catagory0Label.style.color = grey;
-                    catagory1Label.style.color = black;
-                    OptionABtn.Q<Label>().text = cat1ButtonAText;
-                    OptionBBtn.Q<Label>().text = cat1ButtonBText;
-                    OptionCBtn.Q<Label>().text = cat1ButtonCText;
+                    instructionsLabel.text = QuestionCat1Text;
+                    category0Container.style.backgroundImage = new StyleBackground(category0GreyBreadcrumb);
+                    category1Container.style.backgroundImage = new StyleBackground(category1YellowBreadcrumb);
+                    category0Label.style.color = grey;
+                    category1Label.style.color = black;
+                    OptionABtn.Q<Label>().text = Cat1ButtonAText;
+                    OptionBBtn.Q<Label>().text = Cat1ButtonBText;
+                    OptionCBtn.Q<Label>().text = Cat1ButtonCText;
 
                     OptionABtn.Q<VisualElement>(OptionButtonImageName).style.backgroundImage =
                         new StyleBackground(tooMuchSecureCableImage);
@@ -257,14 +285,14 @@ namespace VARLab.TradesElectrical
                 }
                 else
                 {
-                    Instructions.text = questionCat0Text;
-                    catagory0.style.backgroundImage = new StyleBackground(catagory0Yellow);
-                    catagory1.style.backgroundImage = new StyleBackground(catagory1Grey);
-                    catagory0Label.style.color = black;
-                    catagory1Label.style.color = grey;
-                    OptionABtn.Q<Label>().text = cat0ButtonAText;
-                    OptionBBtn.Q<Label>().text = cat0ButtonBText;
-                    OptionCBtn.Q<Label>().text = cat0ButtonCText;
+                    instructionsLabel.text = QuestionCat0Text;
+                    category0Container.style.backgroundImage = new StyleBackground(category0YellowBreadcrumb);
+                    category1Container.style.backgroundImage = new StyleBackground(category1GreyBreadcrumb);
+                    category0Label.style.color = black;
+                    category1Label.style.color = grey;
+                    OptionABtn.Q<Label>().text = Cat0ButtonAText;
+                    OptionBBtn.Q<Label>().text = Cat0ButtonBText;
+                    OptionCBtn.Q<Label>().text = Cat0ButtonCText;
 
                     OptionABtn.Q<VisualElement>(OptionButtonImageName).style.backgroundImage =
                         new StyleBackground(remove3InchesSheathingImage);
