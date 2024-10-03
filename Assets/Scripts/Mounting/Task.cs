@@ -27,5 +27,7 @@ namespace VARLab.TradesElectrical
         TerminateOutletBox,
         [Description("Terminate Gang Box")]
         TerminateGangBox,
+        [Description("Terminate Fan Box")]
+        TerminateFanBox,
     }
 }
