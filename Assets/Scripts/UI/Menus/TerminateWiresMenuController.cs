@@ -86,8 +86,8 @@ namespace VARLab.TradesElectrical
                 PopulateCurrentLabelsMapping(button);
                 OnlyEnableOptionButtonLabel(button, AvailableLabelName);
 
-                // To-do: Remove placeholder condition when other termination options are available
-                if (button.name != "BtnLightBox")
+                // TODO: Remove placeholder condition when other termination options are available
+                if (button.name != "BtnLightBox" && button.name != "BtnOutletBox")
                 {
                     OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
                     button.SetEnabled(false);

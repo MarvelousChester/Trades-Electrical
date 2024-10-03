@@ -255,6 +255,7 @@ namespace VARLab.TradesElectrical
                 EnableTaskListButton?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
+                wireReplacingMode = false;
             });
             ShowInteractionWidget?.Invoke();
         }

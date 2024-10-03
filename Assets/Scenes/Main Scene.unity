@@ -243,18 +243,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveHandler: {fileID: 3723237594302887349}
---- !u!114 &665399631 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7293866464283553458, guid: 389ae4d4a58e3de469590923b921219f,
-    type: 3}
-  m_PrefabInstance: {fileID: 1014221767}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &723683949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -478,26 +466,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
-        type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2364002404720806983, guid: 389ae4d4a58e3de469590923b921219f,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -1227,7 +1195,7 @@ MonoBehaviour:
   m_CameraActivatedEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 665399631}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: OnCameraActivated
         m_Mode: 0
