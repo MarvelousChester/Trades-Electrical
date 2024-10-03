@@ -41,7 +41,7 @@ public class CableQuizMenuTests
 
     private const string InstructionsLabelName = "LabelInstructions";
     private const string SupplyCableInstructionsText = "Select the appropriate supply cable for this project";
-    private const string LengthInstructionsText = "How far past the box should you cut the cable?";
+    private const string LengthInstructionsText = "Approximately how far past the box should you cut the cable?";
 
     private const string TitleLabelText = "Supply Cable to Boxes";
     private const string BackButtonLabelText = "Run Supply Cable";
@@ -52,9 +52,9 @@ public class CableQuizMenuTests
     private const string OptionBSupplyCableText = "14/3 NMD90 Electrical Cable";
     private const string OptionCSupplyCableText = "12/2 NMD90 Electrical Cable";
 
-    private const string OptionALengthText = "12\" or 305mm past box";
-    private const string OptionBLengthText = "16\" or 406mm past box";
-    private const string OptionCLengthText = "20\" or 508mm past box";
+    private const string OptionALengthText = "12\" or 300mm past box";
+    private const string OptionBLengthText = "16\" or 400mm past box";
+    private const string OptionCLengthText = "20\" or 500mm past box";
 
     [UnitySetUp]
     [Category("BuildServer")]

@@ -86,12 +86,11 @@ namespace VARLab.TradesElectrical
         private const string OptionALengthText = "12\" or 300mm past box";
         private const string OptionBLengthText = "16\" or 400mm past box";
         private const string OptionCLengthText = "20\" or 500mm past box";
-
-        private const string SupplyCableToastMessageText =
-            "Oops! The cable selected is NOT appropriate for the application";
-
-        private const string CableLengthToastMessageText =
-            "Oops! The cable length selected is NOT appropriate for the application";
+        private string optionBCableTypeMsg = "14/3 NMD90 is not appropriate because it has too many conductors and is too expensive.";
+        private string optionCCableTypeMsg = "12/2 NMD90 is not appropriate because it is used for 20A service.";
+        private string optionACableLengthMsg = "12\" or 300mm is too short, it will not allow compliance with 12-510(4) and 12-3000(6)";
+        private string optionCCableLengthMsg = "20\" or 500mm is too long, the excess cable will be wasted.";
+       
 
         private readonly Color lightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color lightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
@@ -100,12 +99,7 @@ namespace VARLab.TradesElectrical
         private readonly Color activeTextBlack = new(0.10588235f, 0.10588235f, 0.10588235f);
         private readonly Color inactiveTextGrey = new(0.70196f, 0.70196f, 0.70196f);
 
-        private const int ToastTimeout = 3;
-
         private bool isSelectingCableType = true;
-        private bool isCloseMessageCoroutineComplete;
-        private bool isFirstToastHandshakeComplete;
-
         private string toastText;
 
         private void Start()
@@ -228,15 +222,9 @@ namespace VARLab.TradesElectrical
                     ResetOptionContainerState();
                     OnlyEnableCurrentCategory();
                     SetCableLengthInformation();
-                    toastText = CableLengthToastMessageText;
                 }
                 else
                 {
-                    if (!isFirstToastHandshakeComplete)
-                    {
-                        toastText = SupplyCableToastMessageText;
-                        isFirstToastHandshakeComplete = true;
-                    }
 
                     HandleErrorSelection(button);
                 }
@@ -255,12 +243,37 @@ namespace VARLab.TradesElectrical
                 }
             }
         }
-
+       
         private void HandleErrorSelection(Button buttonSelected)
         {
+            int toastTimeout = 3;
+            if (buttonSelected == optionAButton)
+            {
+                toastTimeout = 6;
+                toastText = optionACableLengthMsg;
+            }
+            else if (buttonSelected == optionBButton)
+            {
+                toastTimeout = 6;
+                toastText = optionBCableTypeMsg;
+            }
+            else if (buttonSelected == optionCButton)
+            {
+                if(isSelectingCableType) 
+                {
+                    toastTimeout = 5;
+                    toastText = optionCCableTypeMsg;
+                }
+                else
+                {
+                     toastTimeout = 4;
+                    toastText = optionCCableLengthMsg;
+                }
+            }
             ResetOptionContainerState();
-            OpenToast?.Invoke(toastMessageType, toastText, ToastTimeout);
+            OpenToast?.Invoke(toastMessageType, toastText, toastTimeout);
             buttonSelected.style.backgroundColor = red;
+
         }
 
         private void SetInitialMenuInformation()
