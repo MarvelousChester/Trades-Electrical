@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using static VARLab.TradesElectrical.ObjectInteractionWidget;
 
 namespace VARLab.TradesElectrical
@@ -11,7 +12,7 @@ namespace VARLab.TradesElectrical
 
         [Header("Backend Events")]
         public UnityEvent<BoxMountingTask> PreviewBox = new();
-        public UnityEvent ResetCamera = new();
+        [FormerlySerializedAs("ResetCamera")] public UnityEvent ActionDiscarded = new();
         public UnityEvent HideMeasurements = new();
         public UnityEvent<bool> EnableBoxColliders = new();
 
@@ -70,7 +71,6 @@ namespace VARLab.TradesElectrical
         {
             HideInteractionWidget?.Invoke();
             HideMeasurements?.Invoke();
-            ResetCamera?.Invoke();
 
             if (!currentlyEditingTask)
             {
@@ -104,6 +104,7 @@ namespace VARLab.TradesElectrical
         {
             currentlyEditingTask = null;
             HideUIWidget();
+            ActionDiscarded?.Invoke();
         }
 
         private void SetupWidgetForEditingBoxes(BoxMountingTask task)
