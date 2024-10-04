@@ -26,6 +26,9 @@ namespace VARLab.TradesElectrical
         private VisualElement messageContainer;
         private VisualElement bodyMain;
 
+        /// <summary> Reference to the currently running hide coroutine, if it exists</summary>
+        private IEnumerator currentCoroutine;
+
         private readonly Color Red = new(0.69f, 0.0f, 0.125f, 1.0f);
         private readonly Color Green = new(0.29f, 0.75f, 0.49f, 1.0f);
         private readonly Color Blue = new(0.02f, 0.44f, 0.87f, 1.0f);
@@ -44,53 +47,61 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Display a toast message with or without a timeout
+        ///     Display a toast message with or without a timeout
         /// </summary>
         /// <param name="type">Toast message type</param>
         /// <param name="message">Message text</param>
         /// <param name="timeout">
-        /// Timeout value in seconds. Any negative value will not auto
-        /// hide the toast. <see cref="Hide"/> must be called to hide in this case.</param>
+        ///     Timeout value in seconds. Any negative value will not auto
+        ///     hide the toast. <see cref="Hide" /> must be called to hide in this case.
+        /// </param>
         public void Show(ToastMessageType type, string message, float timeout = 5f)
         {
+            StopCurrentCoroutine();
             Display(type, message, timeout);
         }
 
         /// <summary>
-        /// Hide the toast message
+        ///     Hide the toast message
         /// </summary>
         public void Hide()
         {
+            StopCurrentCoroutine();
             HideVisualComponents();
         }
 
-        //used within the class
+        /// <summary>
+        ///     Displays the toast message with the specified type and message.
+        ///     If a timeout is provided, the message will automatically hide after the specified duration.
+        ///     <param name="msgType">The type of the toast message (e.g., Error, Success, Info).</param>
+        ///     <param name="message">The message content to display.</param>
+        ///     <param name="timeout">The duration to wait before hiding the message.</param>
+        /// </summary>
         private void Display(ToastMessageType msgType, string message, float timeout)
         {
             if (timeout > 0)
             {
-                StartCoroutine(HideAfterTimeout(timeout));
+                currentCoroutine = HideAfterTimeout(timeout);
+                StartCoroutine(currentCoroutine);
             }
 
             msgLabel.text = message;
-            if (msgType == ToastMessageType.Error)
+            switch (msgType)
             {
-                bodyMain.style.backgroundColor = Red;
-                errorIcon.style.display = DisplayStyle.Flex;
-            }
-            else if (msgType == ToastMessageType.Success)
-            {
-                bodyMain.style.backgroundColor = Green;
-                successIcon.style.display = DisplayStyle.Flex;
-            }
-            else if (msgType == ToastMessageType.Info)
-            {
-                bodyMain.style.backgroundColor = Blue;
-                infoIcon.style.display = DisplayStyle.Flex;
-            }
-            else
-            {
-                return;
+                case ToastMessageType.Error:
+                    bodyMain.style.backgroundColor = Red;
+                    errorIcon.style.display = DisplayStyle.Flex;
+                    break;
+                case ToastMessageType.Success:
+                    bodyMain.style.backgroundColor = Green;
+                    successIcon.style.display = DisplayStyle.Flex;
+                    break;
+                case ToastMessageType.Info:
+                    bodyMain.style.backgroundColor = Blue;
+                    infoIcon.style.display = DisplayStyle.Flex;
+                    break;
+                default:
+                    return;
             }
 
             rootElement.style.display = DisplayStyle.Flex;
@@ -98,6 +109,9 @@ namespace VARLab.TradesElectrical
             messageContainer.style.display = DisplayStyle.Flex;
         }
 
+        /// <summary>
+        ///     Hides all visual components of the toast message
+        /// </summary>
         private void HideVisualComponents()
         {
             //set all icons to not display
@@ -112,11 +126,27 @@ namespace VARLab.TradesElectrical
             rootElement.style.display = DisplayStyle.None;
             messageContainer.style.display = DisplayStyle.None;
         }
-        
+
+        /// <summary>
+        ///     Coroutine that waits for a specified timeout then hides the toast message
+        /// </summary>
+        /// <param name="timeout">The duration to wait before hiding the toast message</param>
         private IEnumerator HideAfterTimeout(float timeout)
         {
             yield return new WaitForSeconds(timeout);
             HideVisualComponents();
+            currentCoroutine = null;
+        }
+
+        /// <summary>
+        ///     Stops the current hide coroutine if it exists
+        /// </summary>
+        private void StopCurrentCoroutine()
+        {
+            if (currentCoroutine == null) return;
+
+            StopCoroutine(currentCoroutine);
+            currentCoroutine = null;
         }
     }
 }
