@@ -822,6 +822,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4576797330283854777}
   - {fileID: 3809906978122952327}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -833,10 +834,60 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3809906978122952327}
     m_Modifications:
+    - target: {fileID: 851789578954687283, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1301894544910702466, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582165796841161698, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3452646944138201142, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4239294337097697001, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4329343080076192219, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5807129018015804796, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6026327358546653675, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7057586337616892331, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_Name
       value: FanBox_WireOptions
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219279573500017064, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521736589832946505, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
@@ -886,6 +937,16 @@ PrefabInstance:
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7806167736504546143, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8188769055290345891, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -1186,7 +1247,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe37213551a2fd46938387865735428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tooltipUI: {fileID: 0}
+  tooltipUI: {fileID: 3094572287284072095}
   tooltipType: 0
   tooltipFontSize: 24
   followCursor: 0
@@ -1194,6 +1255,97 @@ MonoBehaviour:
   tooltipHoverDelay: 0
   tooltipText: Secured to bond screw
   IsTooltipEnabled: 1
+--- !u!1001 &5787734775210919344
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5993350799265775353}
+    m_Modifications:
+    - target: {fileID: 5459982306892194325, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_Name
+      value: Tooltip
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.430009
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.492867
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.954891
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8836074582752004911, guid: f7adf71e9d333004aa0048a517ad3335,
+        type: 3}
+      propertyPath: positionOffset
+      value: 65
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f7adf71e9d333004aa0048a517ad3335, type: 3}
+--- !u!114 &3094572287284072095 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8836074582752004911, guid: f7adf71e9d333004aa0048a517ad3335,
+    type: 3}
+  m_PrefabInstance: {fileID: 5787734775210919344}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a45f7be31d823e6479bbf176a19a659d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &4576797330283854777 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8058671400998223369, guid: f7adf71e9d333004aa0048a517ad3335,
+    type: 3}
+  m_PrefabInstance: {fileID: 5787734775210919344}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6081273135747748672
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1313,7 +1465,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe37213551a2fd46938387865735428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tooltipUI: {fileID: 0}
+  tooltipUI: {fileID: 3094572287284072095}
   tooltipType: 0
   tooltipFontSize: 24
   followCursor: 0
@@ -1440,7 +1592,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebe37213551a2fd46938387865735428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  tooltipUI: {fileID: 0}
+  tooltipUI: {fileID: 3094572287284072095}
   tooltipType: 0
   tooltipFontSize: 24
   followCursor: 0

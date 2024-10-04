@@ -71,7 +71,12 @@ namespace VARLab.TradesElectrical
             for (int i = 0; i < meshFilters.Length; i++)
             {
                 combineInstances[i].mesh = meshFilters[i].sharedMesh;
-                meshFilters[i].gameObject.SetActive(false);
+
+                if (meshFilters[i].transform != transform)
+                {
+                    // Only disable child objects
+                    meshFilters[i].gameObject.SetActive(false);
+                }
             }
 
             Mesh mesh = new()
