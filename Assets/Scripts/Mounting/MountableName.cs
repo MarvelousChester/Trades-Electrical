@@ -34,29 +34,29 @@ namespace VARLab.TradesElectrical
         UtilityBox,
         [Description("4 x 1-1/2\" Octagonal Box")]
         OctagonalBracketBox,
-        [Description("FanToGangA")]
+        [Description("Fan Box from Gang Box")]
         FanToGangA = 100,
-        [Description("FanToGangB")]
+        [Description("Fan Box from Gang Box")]
         FanToGangB,
-        [Description("FanToGangC")]
+        [Description("Fan Box from Gang Box")]
         FanToGangC,
-        [Description("HomeRunToGangA")]
+        [Description("Gang Box from Panel")]
         HomeRunToGangA,
-        [Description("HomeRunToGangB")]
+        [Description("Gang Box from Panel")]
         HomeRunToGangB,
-        [Description("HomeRunToGangC")]
+        [Description("Gang Box from Panel")]
         HomeRunToGangC,
-        [Description("OutletToGangA")]
+        [Description("Outlet Box from Gang Box")]
         OutletToGangA,
-        [Description("OutletToGangB")]
+        [Description("Outlet Box from Gang Box")]
         OutletToGangB,
-        [Description("OutletToGangC")]
+        [Description("Outlet Box from Gang Box")]
         OutletToGangC,
-        [Description("LightToGangA")]
+        [Description("Light Box from Gang Box")]
         LightToGangA,
-        [Description("LightToGangB")]
+        [Description("Light Box from Gang Box")]
         LightToGangB,
-        [Description("LightToGangC")]
+        [Description("Light Box from Gang Box")]
         LightToGangC,
         [Description("FanToGangASecured")]
         FanToGangASecured,

@@ -11,7 +11,7 @@ using System.Linq;
 public class BoxMountingSelectionMenuTests
 {
     private GameObject objMenu;
-    private BoxMountingSelectionMenuController uiController;
+    private TabbedTaskMenuController uiController;
     private VisualElement rootContainer;
     private readonly List<TemplateContainer> subMenus = new();
 
@@ -54,6 +54,7 @@ public class BoxMountingSelectionMenuTests
         soUiDoc.ApplyModifiedProperties();
 
         uiController = objMenu.AddComponent<BoxMountingSelectionMenuController>();
+
         rootContainer = uiDoc.rootVisualElement;
         uiController.gameObject.SetActive(true);
         yield return null;
@@ -114,7 +115,7 @@ public class BoxMountingSelectionMenuTests
         Assert.IsFalse(isMenuClosedEventInvoked);
 
         // Show
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
         Assert.AreEqual(defaultTabOpenedOn, selectedTask);
@@ -123,7 +124,7 @@ public class BoxMountingSelectionMenuTests
         Assert.IsFalse(isMenuClosedEventInvoked);
 
         // Hide
-        uiController.DisplayMenu(false);
+        uiController.Display(false);
         yield return null;
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
         Assert.IsTrue(isMenuClosedEventInvoked);
@@ -141,7 +142,7 @@ public class BoxMountingSelectionMenuTests
         // Pre-check, menu is disabled
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
 
-        uiController.DisplayMenu(Task.MountGangBox);
+        uiController.Display(Task.MountGangBox);
         yield return null;
 
         // Menu displayed, visual style should be flex
@@ -160,7 +161,7 @@ public class BoxMountingSelectionMenuTests
 
 
         // Switch to fan box tab
-        uiController.DisplayMenu(Task.MountFanBox);
+        uiController.Display(Task.MountFanBox);
         yield return null;
 
         // Fan box contents visible, gang box contents hidden
@@ -181,7 +182,7 @@ public class BoxMountingSelectionMenuTests
         var defaultBodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
         var selectedBodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
         
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, defaultBodySubMenu.style.display);
@@ -238,7 +239,7 @@ public class BoxMountingSelectionMenuTests
 
 
         // Opens menu to GangBox tab, all others are still enabled
-        uiController.DisplayMenu(Task.MountLightBox);
+        uiController.Display(Task.MountLightBox);
         yield return null;
 
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
@@ -254,7 +255,7 @@ public class BoxMountingSelectionMenuTests
     [Category("BuildServer")]
     public IEnumerator Menu_CloseWithButton()
     {
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
@@ -293,7 +294,7 @@ public class BoxMountingSelectionMenuTests
     {
         var fanBoxContainer = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
         
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         uiController.SetTaskOptionsEnabled(disabledtask, false);
         yield return null;
         Button btn1 = fanBoxContainer.Q<Button>("BtnOctagonalBox");
@@ -316,7 +317,7 @@ public class BoxMountingSelectionMenuTests
         MountableName targetMountable = MountableName.OctagonalBox;
 
         var fanBoxContent = uiController.GetContainer(targetTask);
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
 
         var options = uiController.GetTaskOptions(targetTask);
 
@@ -337,7 +338,7 @@ public class BoxMountingSelectionMenuTests
         MountableName targetMountable = MountableName.OctagonalBox;
 
         var fanBoxContent = uiController.GetContainer(targetTask);
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
 
         var options = uiController.GetTaskOptions(targetTask);
 
@@ -361,7 +362,7 @@ public class BoxMountingSelectionMenuTests
     public IEnumerator Menu_EnableOnlySelectedOption()
     {
         var bodySubMenu = rootContainer.Q<TemplateContainer>(FanBoxesSubBodyName);
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
 
         List<VisualElement> options = uiController.GetTaskOptions(Task.MountFanBox);
@@ -394,7 +395,7 @@ public class BoxMountingSelectionMenuTests
         Task expectedTask = Task.MountFanBox;
         Task emptyTask = Task.None;
 
-        uiController.DisplayMenu(emptyTask);
+        uiController.Display(emptyTask);
         yield return null;
 
         // Expecting to open to FanBoxes if no task is specified
@@ -457,7 +458,7 @@ public class BoxMountingSelectionMenuTests
         var bodySubMenu = rootContainer.Q<TemplateContainer>(GangBoxesSubBodyName);
         Task newTask = Task.MountGangBox;
         uiController.SetDefaultTab(newTask);
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
 
         Assert.IsTrue(bodySubMenu.style.display == DisplayStyle.Flex);
@@ -465,7 +466,7 @@ public class BoxMountingSelectionMenuTests
 
     private IEnumerator OpenTabContents()
     {
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
 
         Button btnBoxes = rootContainer.Q<Button>(GangBoxesTabButtonName);
         var btnBoxesClick = new NavigationSubmitEvent() { target = btnBoxes };

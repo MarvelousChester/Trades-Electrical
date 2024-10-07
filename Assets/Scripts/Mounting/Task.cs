@@ -13,13 +13,13 @@ namespace VARLab.TradesElectrical
         MountLightBox,
         [Description("Fan Box")]
         MountFanBox,
-        [Description("Fan Box & Gang Box")]
+        [Description("Supply Cable to Fan Box from Gang Box")]
         ConnectFanBoxToGangBox,
-        [Description("Home Run & Gang Box")]
+        [Description("Supply Cable to Gang Box from Panel")]
         ConnectHomeRunToGangBox,
-        [Description("Outlet Box & Gang Box")]
+        [Description("Supply Cable to Outlet Box from Gang Box")]
         ConnectOutletBoxToGangBox,
-        [Description("Light Box & Gang Box")]
+        [Description("Supply Cable to Light Box from Gang Box")]
         ConnectLightBoxToGangBox,
         [Description("Terminate Light Box")]
         TerminateLightBox,

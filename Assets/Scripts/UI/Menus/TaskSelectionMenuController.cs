@@ -41,8 +41,6 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public int TotalSupplyCableTasks { get; private set; }
         [field: SerializeField] public int TotalDeviceButtonTasks { get; private set; }
         
-        [field: SerializeField]
-        public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
 
         // TODO filter this out into a "closeable" interface? Maybe? Is this even needed?
         [SerializeField]
@@ -71,7 +69,6 @@ namespace VARLab.TradesElectrical
         public override void Initialize()
         {
             Root = GetComponent<UIDocument>().rootVisualElement;
-            MenuInitialized?.Invoke(Root);
 
             // Configure the "Close" button
             Button closeButton = Root.Q<Button>(UIHelper.CloseButtonId);

@@ -57,7 +57,6 @@ namespace VARLab.TradesElectrical
         public const string ClassSelectedSuffix = "__selected";
 
 
-
         [Obsolete("Use style selectors instead of setting style from code!")]
         public static void UpdateBorderColor(VisualElement element, Color color)
         {
@@ -96,21 +95,6 @@ namespace VARLab.TradesElectrical
         public static VisualElement FindElementByViewData(this List<VisualElement> elements, string data)
         {
             return elements.Find(element => element.viewDataKey.Equals(data));
-        }
-
-        /// <summary>What is this doing? Can this be easily templated?</summary>
-        public static ConfirmSelectionInfo GetConfirmSelectionInfo(MountableName mountable, Task task)
-        {
-
-            string mainLabelText = $"Is this location confirmed for {mountable.ToDescription()}?";
-            string secondaryLabelText = $"Install {task.ToDescription()}";
-
-            return new ConfirmSelectionInfo()
-            {
-                MainLabelText = mainLabelText,
-                SecondaryLabelText = secondaryLabelText,
-                IsPreviewing = false
-            };
         }
     }
 }

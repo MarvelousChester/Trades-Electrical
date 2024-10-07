@@ -15,8 +15,8 @@ namespace VARLab.TradesElectrical
         public bool IsGCFeedbackInvoked { private get; set; }
 
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
-        [SerializeField] private BoxMountingSelectionMenuController itemSelectionUI;
-        [SerializeField] private SupplyCableSelectionMenuController supplyCableSelectionUI;
+        [SerializeField] private TabbedTaskMenuController itemSelectionUI;
+        [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;
         [SerializeField] private RunSupplyCableController runSupplyCableUI;
 
         [SerializeField] private Mounter boxMounter;
@@ -218,7 +218,7 @@ namespace VARLab.TradesElectrical
 
             // Given that the learner is able to move a Mounted Box through the Scene,
             // we need to keep the information in the ConfirmSelectionMenu synced
-            ConfirmSelectionInfo cfi = UIHelper.GetConfirmSelectionInfo(task.SelectedMountable.Name, task.TaskName);
+            ConfirmSelectionInfo cfi = itemSelectionUI.GenerateSelectionInfo(task.SelectedMountable.Name, task.TaskName);
             ConfirmInfoChanged?.Invoke(cfi);
 
             MoveMountable((IMovable)boxMounter, task);
@@ -262,6 +262,8 @@ namespace VARLab.TradesElectrical
             movable.OnMountableMove(mountingTask);
         }
 
+        // Both conditional blocks in this function are performing almost identical options, can
+        // likely genericize by providing a type and a list of callbacks
         private void MountingTaskCompleted(MountingTask task)
         {
             completedMountingTasks.Add(task);
@@ -285,7 +287,7 @@ namespace VARLab.TradesElectrical
             {
                 Task newDefaultUITaskTab = DetermineWhichTask(task,
                     completedMountingTasks,
-                    supplyCableSelectionUI.MountableUITabOrderLeftToRightList);
+                    supplyCableSelectionUI.TaskTabs);
                 UpdateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
 
                 int completedTaskCount = completedMountingTasks.OfType<CableMountingTask>().Count();

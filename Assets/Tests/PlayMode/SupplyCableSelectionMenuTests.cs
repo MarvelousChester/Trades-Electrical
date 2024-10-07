@@ -10,9 +10,8 @@ public class SupplyCableSelectionMenuTests
 {
     // Setup objects
     private GameObject objMenu;
-    private SupplyCableSelectionMenuController controller;
+    private TabbedTaskMenuController controller;    // Added as an instance of the SupplyCableSelectionMenuController subclass
     private VisualElement rootContainer;
-    private VisualElement cableRoutesContainer;
 
     // Event listeners
     private bool isMenuOpenedEventInvoked = false;
@@ -24,50 +23,49 @@ public class SupplyCableSelectionMenuTests
     private ConfirmSelectionInfo? currentConfirmSelectionInfo = null;
 
     // Button names
-    private const string BackButtonName = "BtnBack";
-    private const string CloseButtonName = "BtnClose";
+    private const string BackButtonName = UIHelper.BackButtonId;
+    private const string CloseButtonName = UIHelper.CloseButtonId;
     private const string BtnFanToGangAName = "BtnFanToGangA";
-    private const string BtnFanBoxToGangBoxTab = "BtnFanBoxToGangBox";
-
-    // Container names
-    private const string CableRoutesContainerName = "CableRoutesToSelect";
+    private const string BtnFanBoxToGangBoxTab = "FanBoxToGangBox";
 
     // Utility variables
-    private const string BodyCableRoutesFanBoxToGangBox = "BodyCableRoutesFanBoxToGangBox";
+    private const string BodyCableRoutesFanBoxToGangBox = "FanBoxToGangBoxRoutes";
 
     [UnitySetUp]
     [Category("BuildServer")]
     public IEnumerator Setup()
     {
         // Setup main panel and visual tree asset
-        PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
+        PanelSettings panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/Supply Cable Selection/ConnectSupplyCableMenu.uxml");
+            "Assets/UI Toolkit/Tasks/SupplyCableSelectionMenu.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         // Setup UI Doc
         objMenu = new("Supply Cable Selection Menu Tests");
         UIDocument uiDoc = objMenu.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);
-        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = pannelSettings;
+        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
         // Setup and enable controller
+        // Added as an instance of the SupplyCableSelectionMenuController subclass
         controller = objMenu.AddComponent<SupplyCableSelectionMenuController>();
         rootContainer = uiDoc.rootVisualElement;
         controller.gameObject.SetActive(true);
         yield return null;
 
-        // Fetch the main content container
-        cableRoutesContainer = rootContainer.Q<VisualElement>(CableRoutesContainerName);
-
         // Setup event listeners
         isMenuOpenedEventInvoked = false;
-        controller.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+        controller.Opened.AddListener(() => isMenuOpenedEventInvoked = true);
 
         isMenuClosedEventInvoked = false;
-        controller.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
+        controller.Closed.AddListener(() => isMenuClosedEventInvoked = true);
 
         isCloseButtonPressedEventInvoked = false;
         controller.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
@@ -79,7 +77,7 @@ public class SupplyCableSelectionMenuTests
         controller.TaskSelected.AddListener((newTask) => selectedTask = newTask);
 
         selectedRoute = MountableName.None;
-        controller.RouteSelected.AddListener((route) => selectedRoute = route);
+        controller.ItemSelected.AddListener((route) => selectedRoute = route);
 
         currentConfirmSelectionInfo = null;
         controller.ConfirmInfoChanged.AddListener((cfi) => currentConfirmSelectionInfo = cfi);
@@ -102,7 +100,6 @@ public class SupplyCableSelectionMenuTests
         objMenu = null;
         controller = null;
         rootContainer = null;
-        cableRoutesContainer = null;
     }
 
     [UnityTest]
@@ -113,7 +110,7 @@ public class SupplyCableSelectionMenuTests
         VerifyInitialValues();
 
         // Act
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Assert
@@ -133,12 +130,11 @@ public class SupplyCableSelectionMenuTests
         TemplateContainer body = rootContainer.Q<TemplateContainer>(BodyCableRoutesFanBoxToGangBox);
 
         // Act
-        controller.DisplayMenu(previousTask);
+        controller.Display(previousTask);
         yield return null;
 
         // Assert
         Assert.AreEqual(previousTask, selectedTask);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, cableRoutesContainer.style.display);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, body.style.display);
     }
 
@@ -150,7 +146,7 @@ public class SupplyCableSelectionMenuTests
         VerifyInitialValues();
 
         // Act
-        controller.DisplayMenu(false);
+        controller.Display(false);
         yield return null;
 
         // Assert
@@ -180,7 +176,7 @@ public class SupplyCableSelectionMenuTests
 
         // Assert
         Assert.AreEqual(Task.ConnectFanBoxToGangBox, selectedTask);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, cableRoutesContainer.style.display);
+
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, body.style.display);
     }
 
@@ -195,13 +191,13 @@ public class SupplyCableSelectionMenuTests
 
         ConfirmSelectionInfo expectedConfirmSelectionInfo = new()
         {
-            MainLabelText = "OPTION A",
-            SecondaryLabelText = "Preview Supply Cable ~ Fan Box & Gang Box",
-            IsPreviewing = true
+            MainLabelText = $"Confirm selection for {MountableName.FanToGangA.ToDescription()}",
+            SecondaryLabelText = Task.ConnectFanBoxToGangBox.ToDescription(),
+            IsPreviewing = false
         };
 
         // Open main menu
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Ensure root container is visible
@@ -233,7 +229,7 @@ public class SupplyCableSelectionMenuTests
         // Arrange
 
         // Open main menu
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Ensure root container is visible
@@ -262,7 +258,7 @@ public class SupplyCableSelectionMenuTests
         // Arrange
 
         // Open main menu
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Ensure root container is visible
@@ -294,6 +290,5 @@ public class SupplyCableSelectionMenuTests
 
         // Verify initial container display states
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, cableRoutesContainer.style.display);
     }
 }

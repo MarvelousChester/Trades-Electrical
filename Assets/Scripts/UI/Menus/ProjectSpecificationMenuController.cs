@@ -6,11 +6,16 @@ using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
+    /// <summary>
+    ///     Defines a controller for the ProjectSpecificationMenu
+    /// </summary>
+    /// <remarks>
+    ///     It is likely that the CloseButtonPressed event can be moved into the 
+    ///     parent MenuController class, in which case this entire class will be 
+    ///     redundant and can be replaced by the base class
+    /// </remarks>
     public class ProjectSpecificationMenuController : MenuController
     {
-
-        [FormerlySerializedAs("<MenuInitialized>k__BackingField")]
-        public UnityEvent<VisualElement> Initialized = new();
 
         [FormerlySerializedAs("<CloseButtonPressed>k__BackingField")]
         public UnityEvent CloseButtonPressed = new();
@@ -28,9 +33,6 @@ namespace VARLab.TradesElectrical
                 Debug.Log("Close button pressed");
                 Display(false);
             };
-
-            // Invoke the event to initialize the menu
-            Initialized?.Invoke(Root);
         }
 
         [Obsolete("Replace with Display() in the parent class")]

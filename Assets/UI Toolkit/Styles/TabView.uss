@@ -26,6 +26,7 @@
     border-bottom-color: rgba(255, 255, 255, 0);
     justify-content: center;
     align-items: center;
+    overflow: visible;
 }
 
 .tab-button:hover:enabled {
@@ -70,4 +71,8 @@
 }
 
 .tab-container {
+}
+
+.tab-underline {
+    margin-top: 0;
 }
