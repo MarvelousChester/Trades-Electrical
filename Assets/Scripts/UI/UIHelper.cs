@@ -50,12 +50,20 @@ namespace VARLab.TradesElectrical
         /// <summary> Class selector used to describe a status label overlay in the top-right corner of a task button </summary>
         public const string ClassStatusLabel = "status-label";
 
-        /// <summary> 
-        ///     Used as a class selector suffix to indicate elements in that 
-        ///     class should be treated as "Selected" 
+        /// <summary> Class selector used to indicate that a wrong answer is currently selected in a knowledge check quiz </summary>
+        public const string ClassTaskOptionWrong = ClassTaskOption + ClassWrongAnswerSuffix;
+
+        /// <summary>
+        ///     Used as a class selector suffix to indicate elements in that
+        ///     class should be treated as "Selected"
         /// </summary>
         public const string ClassSelectedSuffix = "__selected";
 
+        /// <summary>
+        ///     Used as a class selector suffix to indicate elements in that
+        ///     class should be treated as "Wrong Answer"
+        /// </summary>
+        public const string ClassWrongAnswerSuffix = "__wrong";
 
         [Obsolete("Use style selectors instead of setting style from code!")]
         public static void UpdateBorderColor(VisualElement element, Color color)
@@ -67,7 +75,7 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Returns the Description attribute of an enum value as string
+        ///     Returns the Description attribute of an enum value as string
         /// </summary>
         /// <typeparam name="T">Any enum type</typeparam>
         /// <param name="value">Enum value to convert</param>
@@ -86,8 +94,8 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        ///     Iterates over a list of <paramref name="elements"/> and returns the first element
-        ///     with a <see cref="VisualElement.viewDataKey"/> field matching <paramref name="data"/>
+        ///     Iterates over a list of <paramref name="elements" /> and returns the first element
+        ///     with a <see cref="VisualElement.viewDataKey" /> field matching <paramref name="data" />
         /// </summary>
         /// <param name="elements">List of elements to search</param>
         /// <param name="data">Comparison string</param>

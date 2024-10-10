@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -10,16 +11,19 @@ public class CableQuizMenuTests
 {
     // Setup objects
     private GameObject objMenu;
-    private CableQuizController controller;
+    private CableQuizMenuController menuController;
     private VisualElement rootContainer;
 
     // Event listeners
-    private bool isMenuOpenedEventInvoked;
-    private bool isMenuClosedEventInvoked;
+    private bool isOpenedEventInvoked;
+    private bool isClosedEventInvoked;
     private bool isCloseButtonPressedEventInvoked;
     private bool isBackButtonPressedEventInvoked;
     private bool isQuizFinishedEventInvoked;
-    private bool isOpenToastEventInvoked;
+    private bool isHideToastEventInvoked;
+    private ToastMessageType toastMessageType;
+    private string toastMessage;
+    private float toastTimeout;
 
     private VisualElement firstCategory;
     private VisualElement secondCategory;
@@ -29,32 +33,45 @@ public class CableQuizMenuTests
     private Button optionBButton;
     private Button optionCButton;
 
-    private const string FirstCategoryName = "Category0";
-    private const string SecondCategoryName = "Category1";
-    private const string TitleLabelName = "titleLabel";
-    private const string BackButtonContainerName = "BackBtnContainer";
-    private const string CloseButtonName = "BtnClose";
+    // Identifiers
+    private const string FirstCategoryId = "Category0";
+    private const string SecondCategoryId = "Category1";
+    private const string HeaderTextId = "HeaderText";
+    private const string InstructionsId = "Instructions";
+    private const string OptionAButtonId = "BtnOptionA";
+    private const string OptionBButtonId = "BtnOptionB";
+    private const string OptionCButtonId = "BtnOptionC";
 
-    private const string OptionAButtonName = "BtnOptionA";
-    private const string OptionBButtonName = "BtnOptionB";
-    private const string OptionCButtonName = "BtnOptionC";
-
-    private const string InstructionsLabelName = "LabelInstructions";
+    // Instructions
     private const string SupplyCableInstructionsText = "Select the appropriate supply cable for this project";
     private const string LengthInstructionsText = "Approximately how far past the box should you cut the cable?";
 
-    private const string TitleLabelText = "Supply Cable to Boxes";
-    private const string BackButtonLabelText = "Run Supply Cable";
-    private const string FirstStepText = "Select Supply Cable";
-    private const string SecondStepText = "Cut Cable";
+    // Initial menu information
+    private const string HeaderText = "Supply Cable to Boxes";
+    private const string BackButtonText = "Run Supply Cable";
+    private const string Category1Text = "Select Supply Cable";
+    private const string Category2Text = "Cut Cable";
 
+    // Selection options content
     private const string OptionASupplyCableText = "14/2 NMD90 Electrical Cable";
     private const string OptionBSupplyCableText = "14/3 NMD90 Electrical Cable";
     private const string OptionCSupplyCableText = "12/2 NMD90 Electrical Cable";
-
     private const string OptionALengthText = "12\" or 300mm past box";
     private const string OptionBLengthText = "16\" or 400mm past box";
     private const string OptionCLengthText = "20\" or 500mm past box";
+
+    // Toast feedback messages
+    private const string OptionBCableTypeMsg =
+        "14/3 NMD90 is not appropriate because it has too many conductors and is too expensive.";
+
+    private const string OptionCCableTypeMsg = "12/2 NMD90 is not appropriate because it is used for 20A service.";
+
+    private const string OptionACableLengthMsg =
+        "12\" or 300mm is too short, it will not allow compliance with 12-510(4) and 12-3000(6)";
+
+    private const string OptionCCableLengthMsg = "20\" or 500mm is too long, the excess cable will be wasted.";
+
+    private const float ExpectedToastTimeout = 7f;
 
     [UnitySetUp]
     [Category("BuildServer")]
@@ -75,58 +92,69 @@ public class CableQuizMenuTests
         soUiDoc.ApplyModifiedProperties();
 
         // Controller setup
-        controller = objMenu.AddComponent<CableQuizController>();
+        menuController = objMenu.AddComponent<CableQuizMenuController>();
         rootContainer = uiDoc.rootVisualElement;
-        controller.gameObject.SetActive(true);
+        menuController.gameObject.SetActive(true);
         yield return null;
 
-        // One-time fetch
-        optionAButton = rootContainer.Q<Button>(OptionAButtonName);
-        optionBButton = rootContainer.Q<Button>(OptionBButtonName);
-        optionCButton = rootContainer.Q<Button>(OptionCButtonName);
-        backButtonContainer = rootContainer.Q<VisualElement>(BackButtonContainerName);
-        firstCategory = rootContainer.Q<VisualElement>(FirstCategoryName);
-        secondCategory = rootContainer.Q<VisualElement>(SecondCategoryName);
+        // Fetch UI elements
+        optionAButton = rootContainer.Q<Button>(OptionAButtonId);
+        optionBButton = rootContainer.Q<Button>(OptionBButtonId);
+        optionCButton = rootContainer.Q<Button>(OptionCButtonId);
+        backButtonContainer = rootContainer.Q<VisualElement>(UIHelper.NavigationContainerId);
+        firstCategory = rootContainer.Q<VisualElement>(FirstCategoryId);
+        secondCategory = rootContainer.Q<VisualElement>(SecondCategoryId);
 
         // Event listeners
-        isMenuOpenedEventInvoked = false;
-        controller.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+        isOpenedEventInvoked = false;
+        menuController.Opened.AddListener(() => isOpenedEventInvoked = true);
 
-        isMenuClosedEventInvoked = false;
-        controller.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
+        isClosedEventInvoked = false;
+        menuController.Closed.AddListener(() => isClosedEventInvoked = true);
 
         isCloseButtonPressedEventInvoked = false;
-        controller.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
+        menuController.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
 
         isBackButtonPressedEventInvoked = false;
-        controller.BackButtonPressed.AddListener(() => isBackButtonPressedEventInvoked = true);
+        menuController.BackButtonPressed.AddListener(() => isBackButtonPressedEventInvoked = true);
 
         isQuizFinishedEventInvoked = false;
-        controller.QuizFinished.AddListener(() => isQuizFinishedEventInvoked = true);
+        menuController.QuizFinished.AddListener(() => isQuizFinishedEventInvoked = true);
 
-        isOpenToastEventInvoked = false;
-        controller.OpenToast.AddListener((_, _, _) => isOpenToastEventInvoked = true);
+        toastMessage = string.Empty;
+        toastTimeout = 0f;
+        menuController.OpenToast.AddListener((type, msg, timeout) =>
+        {
+            toastMessageType = type;
+            toastMessage = msg;
+            toastTimeout = timeout;
+        });
+
+        isHideToastEventInvoked = false;
+        menuController.HideToast.AddListener(() => isHideToastEventInvoked = true);
     }
 
     [TearDown]
     public void TearDown()
     {
-        isMenuOpenedEventInvoked = false;
-        isMenuClosedEventInvoked = false;
+        isOpenedEventInvoked = false;
+        isClosedEventInvoked = false;
         isBackButtonPressedEventInvoked = false;
         isCloseButtonPressedEventInvoked = false;
-        isOpenToastEventInvoked = false;
+        isHideToastEventInvoked = false;
         isQuizFinishedEventInvoked = false;
+        toastMessage = string.Empty;
+        toastTimeout = 0f;
 
         Object.Destroy(objMenu);
         objMenu = null;
-        controller = null;
+        menuController = null;
         rootContainer = null;
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator ShowMenuCheckForInitialValuesTest()
+    public IEnumerator Display_InitialValuesSet()
     {
         // Pre-arrange check
         VerifyInitialValues();
@@ -135,23 +163,23 @@ public class CableQuizMenuTests
         var optionALabel = optionAButton.Q<Label>();
         var optionBLabel = optionBButton.Q<Label>();
         var optionCLabel = optionCButton.Q<Label>();
-        var titleLabel = rootContainer.Q<Label>(TitleLabelName);
+        var titleLabel = rootContainer.Q<Label>(HeaderTextId);
         var backButtonLabel = backButtonContainer.Q<Label>();
-        var instructionsLabel = rootContainer.Q<Label>(InstructionsLabelName);
+        var instructionsLabel = rootContainer.Q<Label>(InstructionsId);
         var firstCategoryLabel = firstCategory.Q<Label>();
         var secondCategoryLabel = secondCategory.Q<Label>();
 
         // Act
-        controller.DisplayMenu(true);
+        menuController.Display(true);
         yield return null;
 
         // Assert
         Assert.IsTrue(firstCategory.enabledInHierarchy);
         Assert.IsFalse(secondCategory.enabledInHierarchy);
-        Assert.AreEqual(FirstStepText, firstCategoryLabel.text);
-        Assert.AreEqual(SecondStepText, secondCategoryLabel.text);
-        Assert.AreEqual(TitleLabelText, titleLabel.text);
-        Assert.AreEqual(BackButtonLabelText, backButtonLabel.text);
+        Assert.AreEqual(Category1Text, firstCategoryLabel.text);
+        Assert.AreEqual(Category2Text, secondCategoryLabel.text);
+        Assert.AreEqual(HeaderText, titleLabel.text);
+        Assert.AreEqual(BackButtonText, backButtonLabel.text);
         Assert.AreEqual(SupplyCableInstructionsText, instructionsLabel.text);
         Assert.AreEqual(OptionASupplyCableText, optionALabel.text);
         Assert.AreEqual(OptionBSupplyCableText, optionBLabel.text);
@@ -160,63 +188,121 @@ public class CableQuizMenuTests
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator ShowMenuTest()
+    public IEnumerator Display_ShouldEnable_MenuOpened()
     {
         // Pre-arrange check
         VerifyInitialValues();
 
         // Act
-        controller.DisplayMenu(true);
+        menuController.Display(true);
         yield return null;
 
         // Assert
-        Assert.IsTrue(isMenuOpenedEventInvoked);
+        Assert.That(isOpenedEventInvoked);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator HideMenuTest()
+    public IEnumerator Display_DontEnable_MenuClosed()
     {
         // Pre-arrange check
         VerifyInitialValues();
 
         // Act
-        controller.DisplayMenu(false);
+        menuController.Display(false);
         yield return null;
 
         // Assert
-        Assert.IsTrue(isMenuClosedEventInvoked);
+        Assert.That(isClosedEventInvoked);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator SelectWrongCableOptionTest()
+    public IEnumerator SelectQuizOptions_WrongAnswers_ToastInformationSet()
     {
         // Pre-arrange check
         VerifyInitialValues();
 
         // Arrange
-        controller.DisplayMenu(true);
+        menuController.Display(true);
         yield return null;
 
-        var wrongButtonClick = new NavigationSubmitEvent()
+        var optionBClickEvent = new NavigationSubmitEvent()
         {
             target = optionBButton
         };
 
-        // Act
-        optionBButton.SendEvent(wrongButtonClick);
+        var optionCClickEvent = new NavigationSubmitEvent()
+        {
+            target = optionCButton
+        };
+
+        var optionAClickEvent = new NavigationSubmitEvent()
+        {
+            target = optionAButton
+        };
+
+        // Act Option B Category 1
+        optionBButton.SendEvent(optionBClickEvent);
         yield return null;
 
-        // Assert
-        Assert.IsTrue(isOpenToastEventInvoked);
+        // Assert Option B Category 1
+        Assert.AreEqual(ToastMessageType.Error, toastMessageType);
+        Assert.AreEqual(OptionBCableTypeMsg, toastMessage);
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+
+        // Act Option C Category 1
+        optionCButton.SendEvent(optionCClickEvent);
+        yield return null;
+
+        // Assert Option C Category 1
+        Assert.AreEqual(ToastMessageType.Error, toastMessageType);
+        Assert.AreEqual(OptionCCableTypeMsg, toastMessage);
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+
+        // Act Option A Category 1 (Move to the next quiz)
+        optionAButton.SendEvent(optionAClickEvent);
+        yield return null;
+
+        // Assert Option A Category 1 (Simple check to ensure next quiz is visible)
+        Assert.IsFalse(firstCategory.enabledInHierarchy);
+        Assert.IsTrue(secondCategory.enabledInHierarchy);
+
+        // Arrange Category 2 (NavigationSubmitEvents can only be dispatched once)
+        var optionCClickEvent2 = new NavigationSubmitEvent()
+        {
+            target = optionCButton
+        };
+
+        var optionAClickEvent2 = new NavigationSubmitEvent()
+        {
+            target = optionAButton
+        };
+
+        // Act Option A Category 2
+        optionAButton.SendEvent(optionAClickEvent2);
+        yield return null;
+
+        // Assert Option A Category 2
+        Assert.AreEqual(ToastMessageType.Error, toastMessageType);
+        Assert.AreEqual(OptionACableLengthMsg, toastMessage);
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
+
+        // Act Option C Category 2
+        optionCButton.SendEvent(optionCClickEvent2);
+        yield return null;
+
+        // Assert Option C Category 2
+        Assert.AreEqual(ToastMessageType.Error, toastMessageType);
+        Assert.AreEqual(OptionCCableLengthMsg, toastMessage);
+        Assert.AreEqual(ExpectedToastTimeout, toastTimeout);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator SelectCorrectCableOptionTest()
+    public IEnumerator SelectQuizOption_CorrectSupplyCable_NewQuizShown()
     {
         // Pre-arrange check
         VerifyInitialValues();
@@ -225,9 +311,9 @@ public class CableQuizMenuTests
         var optionALabel = optionAButton.Q<Label>();
         var optionBLabel = optionBButton.Q<Label>();
         var optionCLabel = optionCButton.Q<Label>();
-        var instructionsLabel = rootContainer.Q<Label>(InstructionsLabelName);
+        var instructionsLabel = rootContainer.Q<Label>(InstructionsId);
 
-        controller.DisplayMenu(true);
+        menuController.Display(true);
         yield return null;
 
         var correctButtonClick = new NavigationSubmitEvent()
@@ -250,7 +336,7 @@ public class CableQuizMenuTests
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator BackButtonTest()
+    public IEnumerator Navigation_BackButton_EventsInvoked()
     {
         // Pre-arrange check
         VerifyInitialValues();
@@ -267,19 +353,20 @@ public class CableQuizMenuTests
         yield return null;
 
         // Assert
+        VerifyStateReset();
         Assert.IsTrue(isBackButtonPressedEventInvoked);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }
 
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator CloseButtonTest()
+    public IEnumerator Navigation_CloseButton_EventsInvoked()
     {
         // Pre-arrange check
         VerifyInitialValues();
 
         // Arrange
-        var closeButton = rootContainer.Q<Button>(CloseButtonName);
+        var closeButton = rootContainer.Q<Button>(UIHelper.CloseButtonId);
         var closeButtonClick = new NavigationSubmitEvent()
         {
             target = closeButton
@@ -290,52 +377,20 @@ public class CableQuizMenuTests
         yield return null;
 
         // Assert
+        VerifyStateReset();
         Assert.IsTrue(isCloseButtonPressedEventInvoked);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }
 
-
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator SelectWrongLengthOptionTest()
+    public IEnumerator SelectQuizOptions_CorrectCableLength_QuizFinished()
     {
         // Pre-arrange check
         VerifyInitialValues();
 
         // Arrange
-        controller.DisplayMenu(true);
-        yield return null;
-
-        var correctCableButtonClick = new NavigationSubmitEvent()
-        {
-            target = optionAButton
-        };
-
-        optionAButton.SendEvent(correctCableButtonClick);
-        yield return null;
-
-        var wrongLengthButtonClick = new NavigationSubmitEvent()
-        {
-            target = optionAButton
-        };
-
-        // Act
-        optionAButton.SendEvent(wrongLengthButtonClick);
-        yield return null;
-
-        // Assert
-        Assert.IsTrue(isOpenToastEventInvoked);
-    }
-
-    [UnityTest]
-    [Category("BuildServer")]
-    public IEnumerator SelectCorrectLengthOptionTest()
-    {
-        // Pre-arrange check
-        VerifyInitialValues();
-
-        // Arrange
-        controller.DisplayMenu(true);
+        menuController.Display(true);
         yield return null;
 
         var correctCableButtonClick = new NavigationSubmitEvent()
@@ -360,13 +415,74 @@ public class CableQuizMenuTests
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }
 
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ButtonClick__UIStateIsExpected()
+    {
+        // Pre-arrange check
+        VerifyInitialValues();
+
+        // Arrange
+        menuController.Display(true);
+        yield return null;
+
+        var optionBClickEvent = new NavigationSubmitEvent()
+        {
+            target = optionBButton
+        };
+
+        var optionCClickEvent = new NavigationSubmitEvent()
+        {
+            target = optionCButton
+        };
+
+        var optionAClickEvent = new NavigationSubmitEvent()
+        {
+            target = optionAButton
+        };
+
+        // Act Button B (Incorrect Answer)
+        optionBButton.SendEvent(optionBClickEvent);
+
+        // Assert Button B
+        Assert.That(isHideToastEventInvoked);
+        Assert.That(optionBButton.ClassListContains(UIHelper.ClassTaskOptionWrong));
+
+        // Act Button C (Incorrect Answer)
+        optionCButton.SendEvent(optionCClickEvent);
+
+        // Assert Button C
+        Assert.That(isHideToastEventInvoked);
+        Assert.That(optionCButton.ClassListContains(UIHelper.ClassTaskOptionWrong));
+        Assert.IsFalse(optionBButton.ClassListContains(UIHelper.ClassTaskOptionWrong));
+
+        // Act Button A (Correct Answer)
+        optionAButton.SendEvent(optionAClickEvent);
+
+        // Assert Button A
+        VerifyStateReset();
+    }
+
+    private void VerifyStateReset()
+    {
+        Assert.That(isHideToastEventInvoked);
+
+        List<Button> selectionButtons = menuController.GetSelectionButtons();
+        foreach (var button in selectionButtons)
+        {
+            Assert.IsFalse(button.ClassListContains(UIHelper.ClassTaskOptionWrong));
+        }
+    }
+
     private void VerifyInitialValues()
     {
-        Assert.IsFalse(isMenuOpenedEventInvoked);
-        Assert.IsFalse(isMenuClosedEventInvoked);
+        Assert.IsFalse(isOpenedEventInvoked);
+        Assert.IsFalse(isClosedEventInvoked);
         Assert.IsFalse(isBackButtonPressedEventInvoked);
         Assert.IsFalse(isCloseButtonPressedEventInvoked);
-        Assert.IsFalse(isOpenToastEventInvoked);
+        Assert.IsFalse(isHideToastEventInvoked);
+        Assert.That(string.IsNullOrEmpty(toastMessage));
+        Assert.That(toastTimeout == 0f);
 
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }

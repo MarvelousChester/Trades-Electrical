@@ -754,8 +754,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 829013936062888545}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CableQuizController, VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -769,9 +769,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 218515719278017073}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UnsheathQuizUIController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayUI
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2547,7 +2546,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c585a04fea5bfc42b2ebfb6618672ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MenuInitialized>k__BackingField:
+  Document: {fileID: 6421575365525319962}
+  OpenOnStart: 0
+  Initialized:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -2562,7 +2563,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <MenuOpened>k__BackingField:
+  Opened:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -2577,7 +2578,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <MenuClosed>k__BackingField:
+  Closed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -2592,11 +2593,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <CloseButtonPressed>k__BackingField:
+  CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
         m_MethodName: ResetFocus
         m_Mode: 1
         m_Arguments:
@@ -2608,7 +2609,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
         m_MethodName: ResetSelectedButton
         m_Mode: 1
         m_Arguments:
@@ -2619,22 +2620,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <BackButtonPressed>k__BackingField:
+  BackButtonPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 218515719278017073}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UnsheathQuizUIController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayUI
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 6498591267463313089}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
           VARLab.TradesElectrical
@@ -2648,35 +2636,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <AnswerCorrectPressed>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3141767512208520746}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
-        m_MethodName: Hide
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 218515719278017073}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateCablesQuizMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayUI
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  <AnswerIncorrectPressed>k__BackingField:
+  OpenToast:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
@@ -2691,13 +2651,28 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <QuizComplete>k__BackingField:
+  HideToast:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1367820929890431733}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateWiresMenuController,
+      - m_Target: {fileID: 3141767512208520746}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToastMessageUI, VARLab.TradesElectrical
+        m_MethodName: Hide
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  QuizFinished:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
           VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
+        m_MethodName: set_IsTerminateQuizCompleted
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2707,23 +2682,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 218515719278017073}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UnsheathQuizUIController,
+      - m_Target: {fileID: 1367820929890431733}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateWiresMenuController,
           VARLab.TradesElectrical
-        m_MethodName: DisplayUI
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6498591267463313089}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
-          VARLab.TradesElectrical
-        m_MethodName: set_IsTerminateQuizCompleted
+        m_MethodName: DisplayMenu
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2757,30 +2719,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
-  backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
-  backButtonWhite: {fileID: 21300000, guid: fc3ee8c164da4e040913c2b8cdba0cdd, type: 3}
-  category0YellowBreadcrumb: {fileID: 21300000, guid: 26b827d4b40495b478826cf81c521d3f,
-    type: 3}
-  category0GreyBreadcrumb: {fileID: 21300000, guid: d4132602e0177074490b6b12034b86ba,
-    type: 3}
-  category1YellowBreadcrumb: {fileID: 21300000, guid: 3dce5408bec180149a3496a68f1fe97f,
-    type: 3}
-  category1GreyBreadcrumb: {fileID: 21300000, guid: 252527dde208a744abd09d516b606cbe,
-    type: 3}
-  remove3InchesSheathingImage: {fileID: 21300000, guid: 719c7d51cd87e6b4783d0c7d0de043f4,
-    type: 3}
-  remove5InchesSheathingImage: {fileID: 21300000, guid: 8d5418bb135908647a2fb16e91c69fc5,
-    type: 3}
-  remove10InchesSheathingImage: {fileID: 21300000, guid: 1c514cc154b56234192481bdc3b3aa64,
-    type: 3}
-  tooLittleSecureCableImage: {fileID: 21300000, guid: 5ffb5eaaa782deb469a6193e8ba6e0d7,
-    type: 3}
-  justRightSecureCableImage: {fileID: 21300000, guid: dd7c21a0104a5b4439a50e96f79af915,
-    type: 3}
-  tooMuchSecureCableImage: {fileID: 21300000, guid: ba71910c548dc0544be540e2d676dbe7,
-    type: 3}
+  Category1OptionA: {fileID: 21300000, guid: 719c7d51cd87e6b4783d0c7d0de043f4, type: 3}
+  Category1OptionB: {fileID: 21300000, guid: 8d5418bb135908647a2fb16e91c69fc5, type: 3}
+  Category1OptionC: {fileID: 21300000, guid: 1c514cc154b56234192481bdc3b3aa64, type: 3}
+  Category2OptionA: {fileID: 21300000, guid: ba71910c548dc0544be540e2d676dbe7, type: 3}
+  Category2OptionB: {fileID: 21300000, guid: dd7c21a0104a5b4439a50e96f79af915, type: 3}
+  Category2OptionC: {fileID: 21300000, guid: 5ffb5eaaa782deb469a6193e8ba6e0d7, type: 3}
 --- !u!1 &5171153297160861286
 GameObject:
   m_ObjectHideFlags: 0
@@ -2913,7 +2857,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 65fc4174c97af7548b80b5d9c26d18fa,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 1
 --- !u!114 &3141767512208520746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3926,7 +3870,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e447b9ea17734c42b045d665a7ee2345, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MenuInitialized>k__BackingField:
+  Document: {fileID: 1737771971451285752}
+  OpenOnStart: 0
+  Initialized:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -3941,7 +3887,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <MenuOpened>k__BackingField:
+  Opened:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -3956,7 +3902,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <MenuClosed>k__BackingField:
+  Closed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -3971,11 +3917,11 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <CloseButtonPressed>k__BackingField:
+  CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
         m_MethodName: ResetFocus
         m_Mode: 1
         m_Arguments:
@@ -3987,7 +3933,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
         m_MethodName: ResetSelectedButton
         m_Mode: 1
         m_Arguments:
@@ -3998,7 +3944,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <BackButtonPressed>k__BackingField:
+  BackButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6498591267463313089}
@@ -4014,7 +3960,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <OpenToast>k__BackingField:
+  OpenToast:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
@@ -4027,9 +3973,9 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
-  <HideToast>k__BackingField:
+  HideToast:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3141767512208520746}
@@ -4044,7 +3990,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <QuizFinished>k__BackingField:
+  QuizFinished:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6498591267463313089}
@@ -4073,21 +4019,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  closeButtonBlack: {fileID: 21300000, guid: cd56dacc87737504ba1594fa63f11300, type: 3}
-  closeButtonWhite: {fileID: 21300000, guid: 31cfe22527446e64ebc15c5929fbe720, type: 3}
-  backButtonBlack: {fileID: 21300000, guid: cae0c995430513843bc40f517c4b6da7, type: 3}
-  backButtonWhite: {fileID: 21300000, guid: fc3ee8c164da4e040913c2b8cdba0cdd, type: 3}
-  defaultOptionImage: {fileID: 21300000, guid: f72c0ecdd188ee24c9ccff233e5f0102, type: 3}
-  optionARomexImage: {fileID: 21300000, guid: 35376f7b3dc0f294c8be594bafa869b5, type: 3}
-  optionBRomexImage: {fileID: 21300000, guid: c63dc69960fd21e4c9db4ec2eb904d21, type: 3}
-  optionCsimImage: {fileID: 21300000, guid: b550b4957bee2ab4d9b8573c72f8d129, type: 3}
-  optionACutLength12: {fileID: 21300000, guid: e98cd42596021c34d8dd7aa2cef74160, type: 3}
-  optionBCutLength16: {fileID: 21300000, guid: 5c71048fefa609d42a104eafea03b0c8, type: 3}
-  optionCCutLength20: {fileID: 21300000, guid: 4beebeab0dfd25846a77c26f6701052e, type: 3}
-  firstStepActive: {fileID: 21300000, guid: 26b827d4b40495b478826cf81c521d3f, type: 3}
-  secondStepActive: {fileID: 21300000, guid: 3dce5408bec180149a3496a68f1fe97f, type: 3}
-  firstStepInactive: {fileID: 21300000, guid: d4132602e0177074490b6b12034b86ba, type: 3}
-  secondStepInactive: {fileID: 21300000, guid: 252527dde208a744abd09d516b606cbe, type: 3}
+  Category1OptionA: {fileID: 21300000, guid: 35376f7b3dc0f294c8be594bafa869b5, type: 3}
+  Category1OptionB: {fileID: 21300000, guid: c63dc69960fd21e4c9db4ec2eb904d21, type: 3}
+  Category1OptionC: {fileID: 21300000, guid: b550b4957bee2ab4d9b8573c72f8d129, type: 3}
+  Category2OptionA: {fileID: 21300000, guid: e98cd42596021c34d8dd7aa2cef74160, type: 3}
+  Category2OptionB: {fileID: 21300000, guid: 5c71048fefa609d42a104eafea03b0c8, type: 3}
+  Category2OptionC: {fileID: 21300000, guid: 4beebeab0dfd25846a77c26f6701052e, type: 3}
 --- !u!1 &8117630007420416846
 GameObject:
   m_ObjectHideFlags: 0

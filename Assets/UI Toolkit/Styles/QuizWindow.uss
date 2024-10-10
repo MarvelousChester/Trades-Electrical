@@ -1,0 +1,73 @@
+.categories-container {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    height: 50px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.category {
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+}
+
+.category:enabled .category-label {
+    color: rgb(0, 0, 0);
+}
+
+.category__first:disabled {
+    background-image: url('project://database/Assets/Art/Sprites/UI/step1-inactive.png?fileID=2800000&guid=d4132602e0177074490b6b12034b86ba&type=3#step1-inactive');
+}
+
+.category__first:enabled {
+    background-image: url('project://database/Assets/Art/Sprites/UI/step1-active.png?fileID=2800000&guid=26b827d4b40495b478826cf81c521d3f&type=3#step1-active');
+}
+
+.category__second:disabled {
+    background-image: url('project://database/Assets/Art/Sprites/UI/step2-inactive.png?fileID=2800000&guid=252527dde208a744abd09d516b606cbe&type=3#step2-inactive');
+}
+
+.category__second:enabled {
+    background-image: url('project://database/Assets/Art/Sprites/UI/step2-active.png?fileID=2800000&guid=3dce5408bec180149a3496a68f1fe97f&type=3#step2-active');
+}
+
+.category-label {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    -unity-font-style: bold;
+    left: 32px;
+}
+
+.task-button__wrong {
+    background-color: rgb(176, 0, 32);
+}
+
+.selection-image {
+    width: 450px;
+    height: 450px;
+    background-image: url('project://database/Assets/Art/Sprites/UI/Thumbnails/Unsheath%20Quiz%20Options/WTL-03.png?fileID=2800000&guid=719c7d51cd87e6b4783d0c7d0de043f4&type=3#WTL-03');
+    margin-bottom: 16px;
+    -unity-background-scale-mode: scale-to-fit;
+    align-self: center;
+}
+
+.selection-text {
+    font-size: 24px;
+    padding: 4px 24px 40px;
+    -unity-text-align: upper-left;
+    margin-left: 8px;
+    margin-right: 8px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    padding-left: 8px;
+    padding-right: 0;
+    padding-top: 8px;
+    padding-bottom: 0;
+}
