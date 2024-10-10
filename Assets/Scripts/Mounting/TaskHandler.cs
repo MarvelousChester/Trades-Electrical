@@ -39,7 +39,9 @@ namespace VARLab.TradesElectrical
 
         [field: FormerlySerializedAs("allSupplyCableTasksCompleted")][field: SerializeField]
         public UnityEvent AllSupplyCableTasksCompleted { get; private set; } = new();
-
+        
+        [field: SerializeField] public UnityEvent AllBoxMountingTasksCorrect { get; private set; } = new();
+        
         [field: FormerlySerializedAs("updateNewDefaultItemSelectionTab")][field: SerializeField]
         public UnityEvent<Task> UpdateNewDefaultItemSelectionTab { get; private set; } = new();
 
@@ -51,6 +53,8 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent<int> MountedCableCountUpdated { get; private set; } = new();
 
+        [field: SerializeField] public UnityEvent<bool> DisableContractorFeedback { get; private set; } = new();
+        
         private MountingTask currentMountingTask;
         private Mounter currentMounter;
         private readonly Dictionary<Task, List<MountableName>> disableableItemOptionsDict = new();
@@ -59,9 +63,16 @@ namespace VARLab.TradesElectrical
         private readonly HashSet<MountingTask> completedMountingTasks = new();
         private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
         private const int TotalMountingTasks = 4;
+        private bool boxMountingTaskCorrectlyCompleted = false;
         // This flag will set when moving/replacing a mountable by clicking on it in the scene
         private bool isEditingViaScene;
-
+        
+        
+        public int GetCompletedTasksNum()
+        {
+            return completedMountingTasks.Count;
+        }
+        
         private void Awake()
         {
             MountingTask[] mountingTasks =
@@ -247,6 +258,7 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        
         private void MountPreview(Mounter mounter, MountingTask mountingTask)
         {
             mounter.OnMountPreview(mountingTask);
@@ -260,6 +272,12 @@ namespace VARLab.TradesElectrical
         private void MoveMountable(IMovable movable, MountingTask mountingTask)
         {
             movable.OnMountableMove(mountingTask);
+        }
+
+        private void PlaceMountableAutomatic(IAutomaticPlaceable placeable, MountingTask mountingTask)
+        {
+            placeable.AutomaticMountablePlace(mountingTask);
+            MountingTaskCompleted(mountingTask);
         }
 
         // Both conditional blocks in this function are performing almost identical options, can
@@ -390,6 +408,7 @@ namespace VARLab.TradesElectrical
 
             if (tasksCorrect == TotalMountingTasks)
             {
+                boxMountingTaskCorrectlyCompleted = true;
                 SetupCableTask();
             }
             else
@@ -411,6 +430,7 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.UpdateMountingTaskBtnStatus(TaskListStatus.Complete);
             taskSelectionUI.UpdateSupplyTaskBtnStatus(TaskListStatus.Available);
             taskSelectionUI.SetSupplyCableBtnEnabled(true);
+            AllBoxMountingTasksCorrect?.Invoke();
         }
 
         private Task DetermineWhichTask(MountingTask taskToDefault, HashSet<MountingTask> completedTasks,
@@ -480,5 +500,43 @@ namespace VARLab.TradesElectrical
                 }
             }
         }
+        
+        /// <summary>
+        /// Method that skips box mounting task by simulating the workflow of mounting the correct boxes and correct
+        /// locations for completing the task.
+        /// </summary>
+        public void SkipBoxMountingTask()
+        {
+            if (boxMountingTaskCorrectlyCompleted)
+            {
+                Debug.Log("Already finished task");
+                return;
+            } 
+            // Loop through Total Mounting Tasks Number
+            currentMounter = boxMounter;
+            foreach (BoxMountingTask boxMountingTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
+            {
+                // Setup the Mounting Task
+                currentMountingTask = boxMountingTask;
+                boxMountingTask.SelectedLocation = boxMountingTask.CorrectLocation;
+                boxMountingTask.RequestedMountableName = boxMountingTask.CorrectMountable;
+                
+                PlaceMountableAutomatic((IAutomaticPlaceable)boxMounter, boxMountingTask);
+            }
+            SupervisorFeedbackHandler();
+            CompleteAndDisplayFeedback();
+            DisableContractorFeedback?.Invoke(false);
+        }
+
+        private void SkipCableMountingSubTask()
+        {
+            // TODO skip the cable mounting task + Quizzes, this requires getting the selected name of the cable   
+        }
+
+        private void SkipCableTerminationSubTask()
+        {
+            // TODO skip termination quiz + termination of wires
+        }
+
     }
 }

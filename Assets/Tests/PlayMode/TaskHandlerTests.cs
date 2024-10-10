@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 using VARLab.TradesElectrical;
 
 public class TaskHandlerTests
@@ -15,6 +16,13 @@ public class TaskHandlerTests
     private CableMounter cableMounter;
     private BoxMounter boxMounter;
     private WireMounter wireMounter;
+    
+    // TODO Remove the uncessary finding of these tasks throughout tests, it only will increase the time it takes to run these tests.
+    // Since these values are always reset on each test, it doesn't really matter if we modify them. Though Ask for sure.
+    private BoxMountingTask lightBoxMountingTask;
+    private BoxMountingTask fanBoxMountingTask;
+    private BoxMountingTask outletBoxMountingTask;
+    private BoxMountingTask gangBoxMountingTask; 
 
     private bool showEquipmentSelectionMenuInvoked;
     private bool showSupplyCableSelectionMenuInvoked;
@@ -34,7 +42,12 @@ public class TaskHandlerTests
         (_, boxMounter) = TestUtils.FindGameObject<BoxMounter>(allObjects, "Box Mounter");
         (_, cableMounter) = TestUtils.FindGameObject<CableMounter>(allObjects, "Cable Mounter");
         (_, wireMounter) = TestUtils.FindGameObject<WireMounter>(allObjects, "Wire Mounter");
-
+        
+        lightBoxMountingTask = GameObject.Find("Mount Light Box Task").GetComponent<BoxMountingTask>();
+        fanBoxMountingTask = GameObject.Find("Mount Fan Box Task").GetComponent<BoxMountingTask>();
+        outletBoxMountingTask = GameObject.Find("Mount Outlet Box Task").GetComponent<BoxMountingTask>();
+        gangBoxMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
+        
         SetupEvents();
 
         yield return null;
@@ -433,6 +446,93 @@ public class TaskHandlerTests
 
         Assert.IsFalse(AreSelectedOptionsFresh(wireMountingTask));
         Assert.AreEqual(selectedTerminationOption, wireMountingTask.SelectedOptionsMap[selectedMountableName]);
+    }
+
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator SkipBoxMountingTasks()
+    {
+        yield return new WaitForSeconds(1f);
+        
+        taskHandler.SkipBoxMountingTask();
+
+        yield return new WaitForSeconds(1f);;
+        
+        Task[] boxMountedTasks = {Task.MountFanBox, Task.MountLightBox, Task.MountGangBox, Task.MountOutletBox};
+        
+        const MountableName firstMountableSelection = MountableName.DeviceBox;
+
+        // Select a random location option
+        MountLocation fanBoxCorrectLocation = fanBoxMountingTask.CorrectLocation;
+        MountLocation lightBoxCorrectLocation = lightBoxMountingTask.CorrectLocation;
+        MountLocation outletBoxCorrectLocation = outletBoxMountingTask.CorrectLocation;
+        MountLocation gangBoxCorrectLocation = gangBoxMountingTask.CorrectLocation;
+        
+        string expectedFanBoxObjectName = $"{fanBoxMountingTask.CorrectMountable.ToString()} - {fanBoxCorrectLocation.name}";
+        string expectedLightBoxObjectName = $"{lightBoxMountingTask.CorrectMountable.ToString()} - {lightBoxCorrectLocation.name}";
+        string expectedOutletBoxObjectName = $"{outletBoxMountingTask.CorrectMountable.ToString()} - {outletBoxCorrectLocation.name}";
+        string expectedGangBoxObjectName = $"{gangBoxMountingTask.CorrectMountable.ToString()} - {gangBoxCorrectLocation.name}";
+        
+        GameObject fanBoxObject = GameObject.Find(expectedFanBoxObjectName);
+        GameObject lightBoxObject = GameObject.Find(expectedLightBoxObjectName);
+        GameObject outletBoxObject = GameObject.Find(expectedOutletBoxObjectName);
+        GameObject gangBoxObject = GameObject.Find(expectedGangBoxObjectName);
+        
+        // Check Objects Spawned
+        Assert.IsNotNull(fanBoxObject);
+        Assert.IsNotNull(lightBoxObject);
+        Assert.IsNotNull(outletBoxObject);
+        Assert.IsNotNull(gangBoxObject);
+
+        // Check Locations Are Expected
+        Assert.AreEqual(fanBoxCorrectLocation, fanBoxMountingTask.SelectedLocation);
+        Assert.AreEqual(lightBoxCorrectLocation, lightBoxMountingTask.SelectedLocation);
+        Assert.AreEqual(outletBoxCorrectLocation, outletBoxMountingTask.SelectedLocation);
+        Assert.AreEqual(gangBoxCorrectLocation, gangBoxMountingTask.SelectedLocation);
+        
+        
+        // Check if spawned mountables same as selected
+        Assert.AreEqual(fanBoxObject.GetComponentInChildren<Mountable>(), fanBoxMountingTask.SelectedMountable);
+        Assert.AreEqual(lightBoxObject.GetComponentInChildren<Mountable>(), lightBoxMountingTask.SelectedMountable);
+        Assert.AreEqual(outletBoxObject.GetComponentInChildren<Mountable>(), outletBoxMountingTask.SelectedMountable);
+        Assert.AreEqual(gangBoxObject.GetComponentInChildren<Mountable>(), gangBoxMountingTask.SelectedMountable);
+
+        // Check the Tasks Completed
+        int expectedCompletedTasksNumber = 4;
+        Assert.AreEqual(expectedCompletedTasksNumber, taskHandler.GetCompletedTasksNum());
+        Assert.AreEqual(expectedCompletedTasksNumber, taskHandler.MountedObjectMap.Count);
+        
+        // Check UI        
+        var generalContractorFeedbackNotificationController =
+            GameObject.FindObjectOfType<ContractorFeedbackNotificationController>();
+        UIDocument uiDocumentGeneralContractorFeedback = generalContractorFeedbackNotificationController.GetComponent<UIDocument>();
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, 
+            uiDocumentGeneralContractorFeedback.rootVisualElement.style.display);        
+        
+        var taskSelectionMenuController =
+            GameObject.FindObjectOfType<TaskSelectionMenuController>();
+        Assert.AreEqual(expectedCompletedTasksNumber,taskSelectionMenuController.TotalMountingTasks);
+        Assert.IsFalse(taskSelectionMenuController.IsSelectAndMountBoxesBtnEnabled());
+        Assert.IsTrue(taskSelectionMenuController.IsSupplyCableBtnEnabledd());
+        
+        var notificationController = GameObject.FindObjectOfType<GeneralContractorFeedbackController>();
+        UIDocument uiDocumentNotificationController = notificationController.GetComponent<UIDocument>();
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, 
+            uiDocumentNotificationController.rootVisualElement.style.display);        
+        
+        // Check the Scene Interaction
+        var sceneInteraction = GameObject.FindObjectOfType<SceneInteractions>();
+        
+        Assert.IsTrue(sceneInteraction.boxColliders.Contains(fanBoxMountingTask.SelectedMountable.GetComponent<BoxCollider>()));
+        Assert.IsTrue(sceneInteraction.boxColliders.Contains(lightBoxMountingTask.SelectedMountable.GetComponent<BoxCollider>()));
+        Assert.IsTrue(sceneInteraction.boxColliders.Contains(outletBoxMountingTask.SelectedMountable.GetComponent<BoxCollider>()));
+        Assert.IsTrue(sceneInteraction.boxColliders.Contains(gangBoxMountingTask.SelectedMountable.GetComponent<BoxCollider>()));
+        
+        // Check the Edit Script for the bool to turn off editing for mountables
+        var editMount = GameObject.FindObjectOfType<EditMountedObject>();
+        Assert.IsTrue(editMount.isAllBoxMountingTasksCorrect);
+
     }
 
     private bool AreSelectedOptionsFresh(WireMountingTask task)

@@ -16,8 +16,8 @@ namespace VARLab.TradesElectrical
         public Collider LocationCollider { get; private set; } = null;
         public MeasurementMarkers Measurements { get; private set; } = null;
         public GameObject MarkerObj { get; private set; } = null;
+
         
-         
         private void Awake()
         {
             LocationCollider = GetComponent<BoxCollider>();

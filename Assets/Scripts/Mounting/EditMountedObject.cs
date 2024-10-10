@@ -28,7 +28,7 @@ namespace VARLab.TradesElectrical
         // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
         private Mountable currentMountable;
         private MountingTask currentlyEditingTask;
-        private bool isAllBoxMountingTasksCorrect;
+        public bool isAllBoxMountingTasksCorrect { get; private set; }
 
         public void OnMountableClick(Mountable clickedMountable)
         {

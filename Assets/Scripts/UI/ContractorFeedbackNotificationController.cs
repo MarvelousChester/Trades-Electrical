@@ -12,7 +12,6 @@ namespace VARLab.TradesElectrical
 
         // UI Toolkit Elements to be queried
         private VisualElement rootContainer;
-
         private const string ConfirmButtonName = "BtnConfirm";
 
         private void Start()
@@ -36,7 +35,7 @@ namespace VARLab.TradesElectrical
                 rootContainer.style.display = DisplayStyle.None;
             }
         }
-
+        
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;

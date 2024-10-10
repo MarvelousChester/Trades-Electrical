@@ -22,7 +22,6 @@ namespace VARLab.TradesElectrical
         public UnityEvent MenuClosed { get; private set; } = new();
 
         [field: SerializeField] public UnityEvent ShowFeedbackButton { get; private set; } = new();
-        [field: SerializeField] public UnityEvent AllBoxMountingTasksCorrect { get; private set; } = new();
         [field: SerializeField] public UnityEvent ClickedOutside { get; private set; } = new();
 
         private VisualElement rootContainer;
@@ -35,7 +34,7 @@ namespace VARLab.TradesElectrical
             InitUI();
             rootContainer.style.display = DisplayStyle.None;
         }
-
+        
         private void Update()
         {
             const int leftMouseButton = 0;
@@ -76,11 +75,7 @@ namespace VARLab.TradesElectrical
                 MenuClosed.Invoke();
                 rootContainer.style.display = DisplayStyle.None;
 
-                if (AllTasksCorrect())
-                {
-                    AllBoxMountingTasksCorrect?.Invoke();
-                }
-                else
+                if (!AllTasksCorrect())
                 {
                     ShowFeedbackButton?.Invoke();
                 }

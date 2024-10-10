@@ -129,7 +129,14 @@ namespace VARLab.TradesElectrical
             installDevicesButton.Q<Button>().SetEnabled(false);
         }
 
-
+        public bool IsSelectAndMountBoxesBtnEnabled()
+        {
+            return selectAndMountBoxesButton.enabledSelf;
+        }        
+        public bool IsSupplyCableBtnEnabledd()
+        {
+            return runSupplyCableButton.enabledSelf;
+        }
         
         // Update Task Completion Numbers
         public void UpdateMountingCompleteTasksNum(int tasksCompleted)

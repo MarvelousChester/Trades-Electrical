@@ -24,7 +24,7 @@ namespace VARLab.TradesElectrical
         // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
         private Mountable currentMountable;
 
-        private HashSet<Collider> boxColliders = new HashSet<Collider>();
+        public HashSet<Collider> boxColliders { get; private set; }= new HashSet<Collider>();
         private List<Collider> supplyCableColliders = new List<Collider>();
 
         private void Start()

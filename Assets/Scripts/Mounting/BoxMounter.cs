@@ -6,7 +6,7 @@ using Random = System.Random;
 
 namespace VARLab.TradesElectrical
 {
-    public class BoxMounter : Mounter, IReplaceable, IMovable
+    public class BoxMounter : Mounter, IReplaceable, IMovable, IAutomaticPlaceable
     {
         [SerializeField] private GameObject locationMarker;
         [SerializeField] private EquipmentFactory factory;
@@ -289,19 +289,29 @@ namespace VARLab.TradesElectrical
                                      task.SelectedMountable.GetComponent<Collider>());
         }
         
-    #if UNITY_EDITOR
         /// <summary>
-        /// Used for debugging purposes to place mountable
+        /// Automatically places mountable without any user input
         /// Invoked by <see cref="TaskSkipper.placeMountables"/>
         /// </summary>
         /// <param name="objName"></param>
         /// <param name="location"></param>
-        public void DebugPlaceMountableWithoutConfirmation(MountableName objName, MountLocation location)
+        public void AutomaticMountablePlace(MountingTask mountingTask)
         {
-            PlaceMountable(objName, location);
-            mountLoc = location;
+            BoxMountingTask task = (BoxMountingTask)mountingTask;
+            if (task.SelectedMountable != null)
+            {
+                Destroy(task.SelectedMountable.gameObject);
+            }
+            mountLoc = task.SelectedLocation;
+            mountLoc.Enable(true);
+            mountLoc.SpawnOptionMarker(locationMarker, task.CorrectMountable);
+            PlaceMountable(task.RequestedMountableName, task.SelectedLocation);
+
             mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
+            task.SelectedMountable = mountedObj.GetComponentInChildren<Mountable>();
+            mountLoc.DestroyMarker();
+            BoxMounted?.Invoke(task.SelectedMountable);
         }
-    #endif   
+      
     }
 }
