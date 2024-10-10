@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 8488742383563136111}
   - component: {fileID: 8787044369218800757}
   m_Layer: 0
-  m_Name: Bond_Initial
+  m_Name: Wire_Device_Bond_Initial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -408,7 +408,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2160028355289444983}
-  m_Mesh: {fileID: 4300000, guid: 7c42b70bee045db4b9e01cc5d8adf39e, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 80bed640749253e4d860d78d667972e0, type: 2}
 --- !u!23 &7331179010228474986
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -508,7 +508,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 7c42b70bee045db4b9e01cc5d8adf39e, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 80bed640749253e4d860d78d667972e0, type: 2}
 --- !u!1 &2183832619977788810
 GameObject:
   m_ObjectHideFlags: 0
@@ -730,7 +730,7 @@ GameObject:
   - component: {fileID: 4655110826602670826}
   - component: {fileID: 6818168509294714436}
   m_Layer: 0
-  m_Name: Hot_Initial
+  m_Name: Wire_Device_Hot_Initial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1122,7 +1122,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5117835370051286056}
-  m_Mesh: {fileID: 4300000, guid: bb9aa9e1cba6547419a1c6aac05ed928, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 5269ee3051935fc46b3ba261d1e945ea, type: 2}
 --- !u!23 &1177517738441551302
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1222,7 +1222,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: bb9aa9e1cba6547419a1c6aac05ed928, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 5269ee3051935fc46b3ba261d1e945ea, type: 2}
 --- !u!1 &5927205576968759430
 GameObject:
   m_ObjectHideFlags: 0
@@ -1306,7 +1306,7 @@ GameObject:
   - component: {fileID: 8246304671580085538}
   - component: {fileID: 5109176047590556607}
   m_Layer: 0
-  m_Name: Neutral_Initial
+  m_Name: Wire_Device_Neutral_Initial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1698,7 +1698,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9219681947048678850}
-  m_Mesh: {fileID: 4300000, guid: 870b3da1f20cf144584cdcea1575baff, type: 2}
+  m_Mesh: {fileID: 4300000, guid: ab8ffc1abdaafba40932ec1d992c4558, type: 2}
 --- !u!23 &5713007987690245192
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1798,7 +1798,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 870b3da1f20cf144584cdcea1575baff, type: 2}
+  m_Mesh: {fileID: 4300000, guid: ab8ffc1abdaafba40932ec1d992c4558, type: 2}
 --- !u!1001 &51564557460981306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3227,10 +3227,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
   overriddenMeshes:
   - {fileID: 4876101163208855117}
   - {fileID: 5892184066659203861}
-  materialOverride: {fileID: 0}
 --- !u!1 &1881641916646003129 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3957569986074073854, guid: 03f16543acb48fe4a94d22847796b850,
@@ -3336,10 +3336,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
   overriddenMeshes:
   - {fileID: 6823004771837589360}
   - {fileID: 305423456473494100}
-  materialOverride: {fileID: 0}
 --- !u!1 &2216745011260330187 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3617382683124980620, guid: 03f16543acb48fe4a94d22847796b850,
@@ -3445,10 +3445,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
   overriddenMeshes:
   - {fileID: 5282900645610929236}
   - {fileID: 6574965430523054348}
-  materialOverride: {fileID: 0}
 --- !u!33 &2921559722182452150 stripped
 MeshFilter:
   m_CorrespondingSourceObject: {fileID: 322997634629167345, guid: 03f16543acb48fe4a94d22847796b850,
@@ -3566,10 +3566,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
   overriddenMeshes:
   - {fileID: 8524362409967596498}
   - {fileID: 3225041060779505398}
-  materialOverride: {fileID: 0}
 --- !u!33 &3838190922910610211 stripped
 MeshFilter:
   m_CorrespondingSourceObject: {fileID: 1851839242153359460, guid: 03f16543acb48fe4a94d22847796b850,
@@ -3766,10 +3766,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
   overriddenMeshes:
   - {fileID: 4243847745029854958}
   - {fileID: 2921559722182452150}
-  materialOverride: {fileID: 0}
 --- !u!33 &8056594470998062599 stripped
 MeshFilter:
   m_CorrespondingSourceObject: {fileID: 4845369940195016000, guid: 03f16543acb48fe4a94d22847796b850,
@@ -3881,10 +3881,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
   overriddenMeshes:
   - {fileID: 3838190922910610211}
   - {fileID: 8056594470998062599}
-  materialOverride: {fileID: 0}
 --- !u!33 &8524362409967596498 stripped
 MeshFilter:
   m_CorrespondingSourceObject: {fileID: 6538221460959623317, guid: 03f16543acb48fe4a94d22847796b850,

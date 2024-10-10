@@ -263,6 +263,12 @@ namespace VARLab.TradesElectrical
             {
                 mountedObj.transform.Rotate(0f, 0f, 180f);
             }
+
+            // Merge meshes if applicable
+            foreach (MeshMerger merger in mountedObj.GetComponentsInChildren<MeshMerger>(true))
+            {
+                merger.MergeMeshes();
+            }
         }
 
         /// <summary>

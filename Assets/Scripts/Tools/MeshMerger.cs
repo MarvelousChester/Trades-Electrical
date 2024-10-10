@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -8,14 +9,20 @@ namespace VARLab.TradesElectrical
     public class MeshMerger : MonoBehaviour
     {
         [SerializeField]
-        [Tooltip("Override meshes to merge. If this is empty, all the child meshes will be merged.")]
-        private MeshFilter[] overriddenMeshes;
-
-        [SerializeField]
-        [Tooltip("Override resulting material. If this is empty, material of a given mesh will be selected.")]
+        [Tooltip("Override resulting material. If this is empty, material of a given mesh will be selected. " +
+                 "\nNote that merged meshes can only have one material. It's recommended to override a desired" +
+                 " material if meshes to merge have different materials.")]
         private Material materialOverride;
 
-        private void Start()
+        [SerializeField]
+        [Tooltip("Override meshes to merge. If this is empty, all the child meshes, including the mesh in the " +
+                 "current object will be merged.")]
+        private MeshFilter[] overriddenMeshes;
+
+        /// <summary>
+        /// Merge given meshes
+        /// </summary>
+        public void MergeMeshes()
         {
             MeshFilter[] meshesToMerge = overriddenMeshes.Length > 0 ? overriddenMeshes : GetMeshFiltersInChildren();
             if (meshesToMerge.Length == 0)
@@ -42,17 +49,31 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Get MeshFilter components of children. Not using GetComponentsInChildren because it returns current
-        /// transform's component as well.
+        /// Get MeshFilter components of children including the current transform. If the current
+        /// transform doesn't have a mesh, this will only get valid MeshFilters of children.
         /// </summary>
         /// <returns>MeshFilter components of child GameObjects</returns>
         private MeshFilter[] GetMeshFiltersInChildren()
         {
-            MeshFilter[] meshFilters = new MeshFilter[transform.childCount];
+            MeshFilter[] meshFilters;
 
-            for (int i = 0; i < transform.childCount; i++)
+            // Parent have empty mesh in the MeshFilter. Therefore, only return child MeshFilters.
+            if (!transform.GetComponent<MeshFilter>().sharedMesh)
             {
-                meshFilters[i] = transform.GetChild(i).GetComponent<MeshFilter>();
+                List<MeshFilter> tempFilters = new();
+                for (int i = 0; i < transform.childCount; i++)
+                {
+                    if (!transform.GetChild(i).TryGetComponent(out MeshFilter meshFilter)) { continue; }
+                    if (!meshFilter.sharedMesh) { continue; }
+
+                    tempFilters.Add(meshFilter);
+                }
+
+                meshFilters = tempFilters.ToArray();
+            }
+            else // Return child MeshFilters along with parent's MeshFilter
+            {
+                meshFilters = GetComponentsInChildren<MeshFilter>(includeInactive: false);
             }
 
             return meshFilters;
