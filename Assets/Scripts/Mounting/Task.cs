@@ -16,7 +16,7 @@ namespace VARLab.TradesElectrical
         [Description("Supply Cable to Fan Box from Gang Box")]
         ConnectFanBoxToGangBox,
         [Description("Supply Cable to Gang Box from Panel")]
-        ConnectHomeRunToGangBox,
+        ConnectGangBoxToPanel,
         [Description("Supply Cable to Outlet Box from Gang Box")]
         ConnectOutletBoxToGangBox,
         [Description("Supply Cable to Light Box from Gang Box")]

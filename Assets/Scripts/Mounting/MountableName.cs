@@ -12,6 +12,7 @@ namespace VARLab.TradesElectrical
     public enum MountableName
     {
         None = -1,
+
         [Description("3x2x3\" Device Box")]
         DeviceBox = 0,
         [Description("2-1/2\" 2-Gang Box")]
@@ -34,6 +35,7 @@ namespace VARLab.TradesElectrical
         UtilityBox,
         [Description("4 x 1-1/2\" Octagonal Box")]
         OctagonalBracketBox,
+
         [Description("Fan Box from Gang Box")]
         FanToGangA = 100,
         [Description("Fan Box from Gang Box")]
@@ -41,11 +43,11 @@ namespace VARLab.TradesElectrical
         [Description("Fan Box from Gang Box")]
         FanToGangC,
         [Description("Gang Box from Panel")]
-        HomeRunToGangA,
+        GangToPanelA,
         [Description("Gang Box from Panel")]
-        HomeRunToGangB,
+        GangToPanelB,
         [Description("Gang Box from Panel")]
-        HomeRunToGangC,
+        GangToPanelC,
         [Description("Outlet Box from Gang Box")]
         OutletToGangA,
         [Description("Outlet Box from Gang Box")]
@@ -58,18 +60,20 @@ namespace VARLab.TradesElectrical
         LightToGangB,
         [Description("Light Box from Gang Box")]
         LightToGangC,
+
+        // The "descriptions" below will likely need to be updated at a later date for use in UI
         [Description("FanToGangASecured")]
         FanToGangASecured,
         [Description("FanToGangBSecured")]
         FanToGangBSecured,
         [Description("FanToGangCSecured")]
         FanToGangCSecured,
-        [Description("HomeRunToGangASecured")]
-        HomeRunToGangASecured,
-        [Description("HomeRunToGangBSecured")]
-        HomeRunToGangBSecured,
-        [Description("HomeRunToGangCSecured")]
-        HomeRunToGangCSecured,
+        [Description("GangToPanelASecured")]
+        GangToPanelASecured,
+        [Description("GangToPanelBSecured")]
+        GangToPanelBSecured,
+        [Description("GangToPanelCSecured")]
+        GangToPanelCSecured,
         [Description("OutletToGangASecured")]
         OutletToGangASecured,
         [Description("OutletToGangBSecured")]
@@ -82,6 +86,7 @@ namespace VARLab.TradesElectrical
         LightToGangBSecured,
         [Description("LightToGangCSecured")]
         LightToGangCSecured,
+
         [Description("Bond Wire")]
         BondWire = 200,
         [Description("Neutral Wire")]
