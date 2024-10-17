@@ -140,8 +140,9 @@
     -unity-font-style: bold;
     height: 35px;
     display: flex;
-    position: absolute;
-    bottom: 18px;
+    position: relative;
+    bottom: auto;
+    margin-bottom: 18px;
 }
 
 .task-status__available {

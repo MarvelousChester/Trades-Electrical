@@ -29,5 +29,12 @@ namespace VARLab.TradesElectrical
         TerminateGangBox,
         [Description("Terminate Fan Box")]
         TerminateFanBox,
+        [Description("Terminate Gang Bonds")]
+        TerminateGangBonds,
+        [Description("Terminate Gang Neutrals")]
+        TerminateGangNeutrals,
+        [Description("Terminate Gang Hots")]
+        TerminateGangHots,
+
     }
 }

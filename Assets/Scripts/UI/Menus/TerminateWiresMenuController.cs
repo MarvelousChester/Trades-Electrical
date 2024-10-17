@@ -26,6 +26,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Task> TerminateTaskSelected { get; private set; } = new();
+        
+        [field: SerializeField] public UnityEvent<Task> TerminateGangBoxSubTaskSelected { get; private set; } = new();
 
         private readonly Color lightOrange = new(1.0f, 0.753f, 0.035f);
         private readonly Color lightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
@@ -86,20 +88,24 @@ namespace VARLab.TradesElectrical
                 PopulateCurrentLabelsMapping(button);
                 OnlyEnableOptionButtonLabel(button, AvailableLabelName);
 
-                // TODO: Remove placeholder condition when other termination options are available
-                if (button.name != "BtnLightBox" && button.name != "BtnOutletBox" && button.name != "BtnFanBox")
+                if (button.name == "BtnGangBox")
                 {
-                    OnlyEnableOptionButtonLabel(button, NotAvailableLabelName);
-                    button.SetEnabled(false);
-                    return;
+                    button.clicked += () =>
+                    {
+                        currentTask = itemOptionToTaskMap[button.name];
+                        TerminateGangBoxSubTaskSelected?.Invoke(currentTask);
+                        DisplayMenu(false);
+                    };
                 }
-
-                button.clicked += () =>
+                else
                 {
-                    currentTask = itemOptionToTaskMap[button.name];
-                    TerminateTaskSelected?.Invoke(currentTask);
-                    DisplayMenu(false);
-                };
+                    button.clicked += () =>
+                    {
+                        currentTask = itemOptionToTaskMap[button.name];
+                        TerminateTaskSelected?.Invoke(currentTask);
+                        DisplayMenu(false);
+                    };
+                }
             });
         }
 
@@ -203,7 +209,8 @@ namespace VARLab.TradesElectrical
 
                 // Ignore any tasks that are not terminate-related
                 if (!taskName.StartsWith("Terminate")) continue;
-
+                if(!taskName.EndsWith("Box")) continue;
+                
                 // Translate a terminate task to a button name and add it to the itemOptionMap
                 var btnName = taskName.Replace("Terminate", "Btn");
                 itemOptionToTaskMap.Add(btnName, task);
