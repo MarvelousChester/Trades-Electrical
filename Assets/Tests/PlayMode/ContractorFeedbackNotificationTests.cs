@@ -43,9 +43,6 @@ public class ContractorFeedbackNotificationTests
 
         isConfirmButtonPressedEventInvoked = false;
         cfnController.ConfirmButtonPressed.AddListener(() => isConfirmButtonPressedEventInvoked = true);
-
-        isMenuInitializedEventInvoked = false;
-        cfnController.MenuInitialized.AddListener((rootContainer) => isMenuInitializedEventInvoked = true);
     }
 
     [TearDown]

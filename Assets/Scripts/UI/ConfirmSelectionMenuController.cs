@@ -7,9 +7,6 @@ namespace VARLab.TradesElectrical
 {
     public class ConfirmSelectionMenuController : MonoBehaviour
     {
-        [field: SerializeField]
-        public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
-
         [SerializeField]
         private UnityEvent installConfirmButtonPressed = new();
         public UnityEvent InstallConfirmButtonPressed { get => installConfirmButtonPressed; }
@@ -87,7 +84,6 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            MenuInitialized?.Invoke(rootContainer);
             bodyMain = rootContainer.Q<VisualElement>("BodyMain");
 
             Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);

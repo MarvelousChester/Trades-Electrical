@@ -6,7 +6,6 @@ namespace VARLab.TradesElectrical
 {
     public class ContractorFeedbackNotificationController : MonoBehaviour
     {
-        [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent ConfirmButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent IconButtonPressed { get; private set; } = new();
 
@@ -39,10 +38,7 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-
-            // Invoke the event to initialize the menu
-            MenuInitialized?.Invoke(rootContainer);
-
+            
             // Confirm button events
             Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
 

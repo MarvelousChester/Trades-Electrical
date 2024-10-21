@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -18,16 +20,30 @@ namespace VARLab.TradesElectrical
             Blocker.UiHandler = this;
         }
 
+        private void Start()
+        {
+            // Removes need of using intialized menu for all UI elements 
+            InitializeMenusWithUIBlocker();
+        }
+
         public void EnableSceneInteraction(bool enable)
         {
             cameraController.cameraPOVHandler.EnableCameraPanAndZoom(enable);
         }
 
         /// <summary>
-        /// Invoked by <see cref="ContractorFeedbackNotificationController.MenuInitialized"/>
+        /// Creates Mount Enter and Leave Callbacks to block click through the UI and Panning through them
         /// </summary>
-        /// <param name="element">the root visual element of the menu initialized</param>
-        public void OnMenuInitialize(VisualElement element)
+        private void InitializeMenusWithUIBlocker()
+        {
+            UIDocument[] uiDocuments =  this.GetComponentsInChildren<UIDocument>();
+            foreach (var document in uiDocuments)
+            {
+                SetUpBlockerForUI(document.rootVisualElement);
+            }
+        }
+
+        public void SetUpBlockerForUI(VisualElement element)
         {
             Blocker.RegisterMouseEnterCallback(element);
             Blocker.RegisterMouseLeaveCallback(element);

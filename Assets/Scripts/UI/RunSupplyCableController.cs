@@ -11,8 +11,6 @@ namespace VARLab.TradesElectrical
     /// </summary>
     public class RunSupplyCableController : MonoBehaviour
     {
-        // Serialized Unity Events:
-        [field: SerializeField] public UnityEvent<VisualElement> MenuInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
         [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
@@ -175,7 +173,6 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            MenuInitialized?.Invoke(rootContainer);
 
             // Close button events
             Button closeButton = rootContainer.Q<Button>(CloseButtonName);

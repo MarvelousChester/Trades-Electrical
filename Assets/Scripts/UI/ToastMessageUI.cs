@@ -15,8 +15,6 @@ namespace VARLab.TradesElectrical
     [RequireComponent(typeof(UIDocument))]
     public class ToastMessageUI : MonoBehaviour
     {
-        [field: SerializeField] public UnityEvent<VisualElement> ToastInitialized { get; private set; } = new();
-
         private Label msgLabel;
         private VisualElement rootElement;
 
@@ -36,7 +34,6 @@ namespace VARLab.TradesElectrical
         private void Start()
         {
             rootElement = GetComponent<UIDocument>().rootVisualElement;
-            ToastInitialized?.Invoke(rootElement);
             msgLabel = rootElement.Q<Label>("Message");
             infoIcon = rootElement.Q<VisualElement>("InfoIcon");
             errorIcon = rootElement.Q<VisualElement>("ErrorIcon");

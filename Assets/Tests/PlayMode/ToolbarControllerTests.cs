@@ -46,7 +46,6 @@ public class ToolbarControllerTests
         uiController.gameObject.SetActive(true);
         yield return null;
 
-        uiController.Initialized.AddListener((root) => isToolbarInitializedEventInvoked = true);
         uiController.Shown.AddListener(() => isToolbarOpenedEventInvoked = true);
         uiController.Hidden.AddListener(() => isToolbarHiddenEventInvoked = true);
         uiController.ProjectSpecsButtonPressed.AddListener(() => isProjectSpecsBtnPressedEventInvoked = true);

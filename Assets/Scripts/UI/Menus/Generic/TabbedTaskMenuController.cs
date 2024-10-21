@@ -64,9 +64,7 @@ namespace VARLab.TradesElectrical
         public override void Initialize()
         {
             backButtonContainer = Root.Q<VisualElement>(UIHelper.NavigationContainerId);
-
-            Initialized?.Invoke(Root);
-
+            
             // Navigation buttons setup
             ConfigureCloseNavigation();
             ConfigureBackNavigation();

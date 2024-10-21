@@ -14,13 +14,7 @@ namespace VARLab.TradesElectrical
         public bool OpenOnStart = false;
 
         [Header("Menu Events")]
-
-        /// <summary> 
-        ///     Invoked after the Initialize() function is executed, which is likely 
-        ///     during the Start() callback 
-        /// </summary>
-        [FormerlySerializedAs("<MenuInitialized>k__BackingField")]
-        public UnityEvent<VisualElement> Initialized = new();
+        
 
         /// <summary> Invoked when the window is opened </summary>
         /// <remarks> Existing menu controllers may be using 'menuOpened' events</remarks>
@@ -59,7 +53,6 @@ namespace VARLab.TradesElectrical
             Display(OpenOnStart);
 
             Initialize();
-            Initialized?.Invoke(Root);
         }
 
         /// <summary>

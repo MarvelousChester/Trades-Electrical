@@ -14,7 +14,6 @@ namespace VARLab.TradesElectrical
     public class ObjectInteractionWidget : MonoBehaviour
     {
         // Serialized Unity Events
-        [field: SerializeField] public UnityEvent<VisualElement> DialogInitialized { get; private set; } = new();
         [field: SerializeField] public UnityEvent WidgetOpened { get; private set; } = new();
         [field: SerializeField] public UnityEvent WidgetClosed { get; private set; } = new();
 
@@ -138,7 +137,6 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootElement = GetComponent<UIDocument>().rootVisualElement;
-            DialogInitialized?.Invoke(rootElement);
 
             btnMove = rootElement.Q<Button>(MoveButtonName);
             SetupButton(btnMove);

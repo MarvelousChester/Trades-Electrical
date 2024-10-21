@@ -7,9 +7,6 @@ namespace VARLab.TradesElectrical
 {
     public class GeneralContractorFeedbackController : MonoBehaviour
     {
-        [field: SerializeField]
-        public UnityEvent<VisualElement> MenuInitialized { get; set; } = new();
-
         [SerializeField]
         private Texture feedbackIconCorrect;
         [SerializeField]
@@ -85,7 +82,6 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            MenuInitialized?.Invoke(rootContainer);
             Color black = new(0.106f, 0.106f, 0.106f);
             Color blue = new(0.302f, 0.322f, 1);
 

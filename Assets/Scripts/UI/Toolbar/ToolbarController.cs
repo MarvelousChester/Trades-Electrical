@@ -37,8 +37,6 @@ namespace VARLab.TradesElectrical
 
 
         [Header("Events")]
-        public UnityEvent<VisualElement> Initialized = new();
-
         public UnityEvent Shown = new();
 
         public UnityEvent Hidden = new();
@@ -115,8 +113,6 @@ namespace VARLab.TradesElectrical
             helpBtn = toolbar.Q<Button>(HelpButtonId);
             helpBtn.clicked += () => HelpButtonPressed?.Invoke();
             helpBtn.SetEnabled(false);
-            
-            Initialized?.Invoke(root);
         }
 
         /// <summary>

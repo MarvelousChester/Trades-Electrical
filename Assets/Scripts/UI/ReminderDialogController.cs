@@ -9,9 +9,6 @@ namespace VARLab.TradesElectrical
     public class ReminderDialogController : MonoBehaviour
     {
         [field: SerializeField]
-        public UnityEvent<VisualElement> DialogInitialized { get; private set; } = new();
-
-        [field: SerializeField]
         public UnityEvent CloseButtonPressed { get; private set; } = new();
 
         [field: SerializeField]
@@ -53,7 +50,6 @@ namespace VARLab.TradesElectrical
         private void InitUI()
         {
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            DialogInitialized?.Invoke(rootContainer);
             bodyMain = rootContainer.Q<VisualElement>("BodyMain");
             Color yellow = new(1, 0.8f, 0.2f, 1);
             Color darkYellow = new(0.408f, 0.325f, 0.071f, 1);
