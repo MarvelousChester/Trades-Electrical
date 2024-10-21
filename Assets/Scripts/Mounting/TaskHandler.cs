@@ -236,7 +236,11 @@ namespace VARLab.TradesElectrical
             // we need to keep the information in the ConfirmSelectionMenu synced
             ConfirmSelectionInfo cfi = itemSelectionUI.GenerateSelectionInfo(task.SelectedMountable.Name, task.TaskName);
             ConfirmInfoChanged?.Invoke(cfi);
-
+            if(IsGCFeedbackInvoked && task.HasBeenInteractedWith == false)
+            {
+                ((BoxMounter)currentMounter).HideRandomLocationOption(task);
+                task.HasBeenInteractedWith = true;
+            }
             MoveMountable((IMovable)boxMounter, task);
         }
 
@@ -507,7 +511,6 @@ namespace VARLab.TradesElectrical
                     // Sets all options disabled except for the selected element
                     itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name, true);
                     mountTask.Action = MountableAction.Move;
-                    ((BoxMounter)boxMounter).HideRandomLocationOption(mountTask);
                 }
                 else if (mountIncorrectAndLocationCorrect)
                 {
@@ -518,8 +521,9 @@ namespace VARLab.TradesElectrical
                 {
                     mountTask.Action = MountableAction.Move | MountableAction.Replace;
                     LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
-                    ((BoxMounter)boxMounter).HideRandomLocationOption(mountTask);
+                   
                 }
+                mountTask.HasBeenInteractedWith = false;
             }
         }
         
