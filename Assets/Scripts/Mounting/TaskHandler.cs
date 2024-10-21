@@ -17,7 +17,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
         [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;
-        [SerializeField] private RunSupplyCableController runSupplyCableUI;
+        [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
 
         [SerializeField] private Mounter boxMounter;
         [SerializeField] private Mounter cableMounter;
@@ -38,7 +38,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent AllBoxMountingTasksCompleted { get; private set; } = new();
 
         [field: FormerlySerializedAs("allSupplyCableTasksCompleted")][field: SerializeField]
-        public UnityEvent AllSupplyCableTasksCompleted { get; private set; } = new();
+        public UnityEvent<WorkflowStatus> AllSupplyCableTasksCompleted { get; private set; } = new();
         
         [field: SerializeField] public UnityEvent AllBoxMountingTasksCorrect { get; private set; } = new();
         
@@ -63,9 +63,14 @@ namespace VARLab.TradesElectrical
         private readonly HashSet<MountingTask> completedMountingTasks = new();
         private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
         private const int TotalMountingTasks = 4;
+        
         private bool boxMountingTaskCorrectlyCompleted = false;
+        
         // This flag will set when moving/replacing a mountable by clicking on it in the scene
         private bool isEditingViaScene;
+        
+        // This flag will be set when a mountable is being mounted for the first time
+        private bool isMountingFirstTime;
         
         
         public int GetCompletedTasksNum()
@@ -132,10 +137,10 @@ namespace VARLab.TradesElectrical
         {
             currentMountingTask.RequestedMountableName = selectedMountable;
 
-            bool firstTime = !completedMountingTasks.Contains(currentMountingTask);
+            isMountingFirstTime = !completedMountingTasks.Contains(currentMountingTask);
             if (currentMountingTask is BoxMountingTask boxMountingTask)
             {
-                if (firstTime)
+                if (isMountingFirstTime)
                 {
                     ((BoxMounter)boxMounter).PreviewMountLocations(boxMountingTask);
                 }
@@ -160,7 +165,7 @@ namespace VARLab.TradesElectrical
             }
             else if (currentMountingTask is CableMountingTask cableMountingTask)
             {
-                if (firstTime)
+                if (isMountingFirstTime)
                 {
                     cableMountingTask.RequestedMountableName = selectedMountable;
                     MountPreview(cableMounter, cableMountingTask);
@@ -294,7 +299,7 @@ namespace VARLab.TradesElectrical
                 UpdateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
 
                 int completedTaskCount = completedMountingTasks.OfType<BoxMountingTask>().Count();
-                taskSelectionUI.UpdateMountingCompleteTasksNum(completedTaskCount);
+                taskSelectionUI.SetMountingCompleteTasksNum(completedTaskCount);
 
                 if (HasAllBoxMountingTasksCompleted())
                 {
@@ -309,12 +314,16 @@ namespace VARLab.TradesElectrical
                 UpdateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
 
                 int completedTaskCount = completedMountingTasks.OfType<CableMountingTask>().Count();
-                taskSelectionUI.UpdateSupplyCableCompletedTasksNum(completedTaskCount);
+                taskSelectionUI.SetSupplyCableCompletedTasksNum(completedTaskCount);
                 runSupplyCableUI.UpdateSupplyToBoxesCompleteTasksNum(completedTaskCount);
 
-                if (HasAllSupplyCableTasksCompleted())
+                // Given that we are able to edit supply cable tasks when terminating wires,
+                // we only need to update the status of the next workflow when we are mounting the last
+                // supply cable task for the first time
+                if (HasAllSupplyCableTasksCompleted() && isMountingFirstTime)
                 {
-                    AllSupplyCableTasksCompleted?.Invoke();
+                    // Indicates the status of the next workflow
+                    AllSupplyCableTasksCompleted?.Invoke(WorkflowStatus.Available);
                 }
             }
             else if (task is WireMountingTask)
@@ -325,7 +334,7 @@ namespace VARLab.TradesElectrical
                 int completedWireMountingTasks = completedMountingTasks.OfType<WireMountingTask>().Count() * offset;
 
                 int completedCableMountingTasks = completedMountingTasks.OfType<CableMountingTask>().Count();
-                taskSelectionUI.UpdateSupplyCableCompletedTasksNum(completedCableMountingTasks +
+                taskSelectionUI.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
                                                                    completedWireMountingTasks);
                 runSupplyCableUI.UpdateTerminateCompleteTasksNum(completedWireMountingTasks);
             }
@@ -359,6 +368,7 @@ namespace VARLab.TradesElectrical
                 DisableTaskOption(task, randomMountToDisable);
             }
         }
+        
 
         /// <summary>
         /// Checks if all box mounting tasks have been completed
@@ -426,7 +436,7 @@ namespace VARLab.TradesElectrical
             else
             {
                 int completionCount = completedMountingTasks.OfType<BoxMountingTask>().Count();
-                taskSelectionUI.UpdateMountingCompleteTasksNum(completionCount);
+                taskSelectionUI.SetMountingCompleteTasksNum(completionCount);
             }
         }
 
@@ -437,11 +447,11 @@ namespace VARLab.TradesElectrical
 
         private void SetupCableTask()
         {
-            taskSelectionUI.SetSelectAndMountBtnEnabled(false);
-            taskSelectionUI.UpdateMountingCompleteTasksNum(TotalMountingTasks);
-            taskSelectionUI.UpdateMountingTaskBtnStatus(TaskListStatus.Complete);
-            taskSelectionUI.UpdateSupplyTaskBtnStatus(TaskListStatus.Available);
-            taskSelectionUI.SetSupplyCableBtnEnabled(true);
+            taskSelectionUI.SetSelectAndMountBtnState(false);
+            taskSelectionUI.SetMountingCompleteTasksNum(TotalMountingTasks);
+            taskSelectionUI.SetMountingTaskBtnStatus(WorkflowStatus.Complete);
+            taskSelectionUI.SetSupplyTaskBtnStatus(WorkflowStatus.Available);
+            taskSelectionUI.SetRunSupplyCableBtnState(true);
             AllBoxMountingTasksCorrect?.Invoke();
         }
 

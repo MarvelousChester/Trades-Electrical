@@ -1,221 +1,135 @@
-using System;
 using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    public enum TaskListStatus
+    public class TaskSelectionMenuController : WorkflowSelectionMenuController
     {
-        Complete,
-        InProgress,
-        Unavailable,
-        Available
-    }
-    
-    public class TaskSelectionMenuController : MenuController
-    {
-        // TODO move these strings to UIHelper since they will be used in multiple elements
-        private const string StatusNotAvailable = "NOT AVAILABLE";
-        private const string StatusInProgress = "IN PROGRESS";
-        private const string StatusComplete = "COMPLETE";
-        private const string StatusAvailable = "AVAILABLE";
+        // Identifiers
+        private const string SelectAndMountBoxesButtonId = "BtnSelectAndMountBoxes";
+        private const string RunSupplyCableButtonId = "BtnRunSupplyCable";
+        private const string InstallDevicesButtonId = "BtnInstallDevices";
 
-        // Id Labels
-        private const string SelectAndMountBoxesButtonName = "BtnSelectAndMountBoxes";
-        private const string RunSupplyCableButtonName = "BtnRunSupplyCable";
-        private const string InstallDevicesButtonName = "BtnInstallDevices";
-        private const string statusLabel = "StatusLabel";
-
-        // These colours can ALL be applied to the relevant elements as class identifiers
-        private readonly Color amber = new(1.0f, 0.753f, 0.035f, 1.0f);
-        private readonly Color green = new(0.29f, 0.75f, 0.49f, 1.0f);
-        private readonly Color gray = new(0.85f, 0.85f, 0.85f, 1.0f);
-
-
-        // Do these need to be exposed as serialized fields? Can they be injected from another controller?
-        [Description("NOTE: This is information only used during updating not initialization")]
-        [field: Header("Total Tasks Numbers")]
-        [field: SerializeField] public int TotalMountingTasks { get; private set; }
-        [field: SerializeField] public int TotalSupplyCableTasks { get; private set; }
-        [field: SerializeField] public int TotalDeviceButtonTasks { get; private set; }
-        
-
-        // TODO filter this out into a "closeable" interface? Maybe? Is this even needed?
-        [SerializeField]
-        private UnityEvent closeButtonPressed = new();
-        public UnityEvent CloseButtonPressed { get => closeButtonPressed; }
-
-        [SerializeField]
-        private UnityEvent selectAndMountBoxesButtonPressed = new();
-        public UnityEvent SelectAndMountBoxesButtonPressed { get => selectAndMountBoxesButtonPressed; }
-
-        [SerializeField]
-        private UnityEvent runSupplyCableButtonPressed = new();
-        public UnityEvent RunSupplyCableButtonPressed { get => runSupplyCableButtonPressed; }
-
-        [SerializeField]
-        private UnityEvent installDevicesButtonPressed = new();
-        public UnityEvent InstallDevicesButtonPressed { get => installDevicesButtonPressed; }
-
+        // UI Elements
         private Button selectAndMountBoxesButton;
         private Button runSupplyCableButton;
         private Button installDevicesButton;
 
+        // Do these need to be exposed as serialized fields? Can they be injected from another controller?
+        [Description("NOTE: This is information only used during updating not initialization")]
+        [Header("Total Tasks Numbers")]
+        public int TotalMountingTasks;
+
+        public int TotalSupplyCableTasks;
+        public int TotalDeviceButtonTasks;
+
+
+        // Context-specific Events
+
+        [Header("Task Selection Menu Events")] [FormerlySerializedAs("selectAndMountBoxesButtonPressed")]
+        public UnityEvent SelectAndMountBoxesButtonPressed = new();
+
+        [FormerlySerializedAs("runSupplyCableButtonPressed")]
+        public UnityEvent RunSupplyCableButtonPressed = new();
+
+        [FormerlySerializedAs("installDevicesButtonPressed")]
+        public UnityEvent InstallDevicesButtonPressed = new();
 
         // Start is called in the parent class
 
-        public override void Initialize()
+        protected override void ConfigureWorkflowButtons()
         {
-            Root = GetComponent<UIDocument>().rootVisualElement;
-
-            // Configure the "Close" button
-            Button closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-            closeButton.clicked += () =>
-            {
-                closeButtonPressed?.Invoke();
-                Display(false);
-            };
-
-            selectAndMountBoxesButton = Root.Q<Button>(SelectAndMountBoxesButtonName);
-
+            selectAndMountBoxesButton = Root.Q<Button>(SelectAndMountBoxesButtonId);
             selectAndMountBoxesButton.clicked += () =>
             {
-                UpdateMountingTaskBtnStatus(TaskListStatus.InProgress);
-                SelectAndMountBoxesButtonPressed.Invoke();
-                Display(false);
+                HandleWorkflowButtonClick(selectAndMountBoxesButton, SelectAndMountBoxesButtonPressed);
             };
+            SetSelectAndMountBtnState(true);
 
-            runSupplyCableButton = Root.Q<Button>(RunSupplyCableButtonName);
-            // TODO: Enable when integrating this task
-            runSupplyCableButton.Q<Button>().SetEnabled(false);
-
+            runSupplyCableButton = Root.Q<Button>(RunSupplyCableButtonId);
             runSupplyCableButton.clicked += () =>
             {
-                UpdateSupplyTaskBtnStatus(TaskListStatus.InProgress);
-                RunSupplyCableButtonPressed.Invoke();
-                Display(false);
+                HandleWorkflowButtonClick(runSupplyCableButton, RunSupplyCableButtonPressed);
             };
+            SetRunSupplyCableBtnState(false);
 
-            installDevicesButton = Root.Q<Button>(InstallDevicesButtonName);
-            // TODO: Enable when integrating this task
-            installDevicesButton.Q<Button>().SetEnabled(false);
-
+            installDevicesButton = Root.Q<Button>(InstallDevicesButtonId);
             installDevicesButton.clicked += () =>
             {
-                UpdateDeviceInstallBtnStatus(TaskListStatus.InProgress);
-                InstallDevicesButtonPressed.Invoke();
-                Display(false);
+                HandleWorkflowButtonClick(installDevicesButton, InstallDevicesButtonPressed);
             };
+            SetInstallDevicesBtnState(false);
         }
 
 
-        [Obsolete("Replace with Display() in the parent class")]
-        public void DisplayMenu(bool display) => Display(display);
+        // Set Button States
 
-
-        // Toggle Button Methods
-        public void SetSelectAndMountBtnEnabled(bool status)
-         {
-             selectAndMountBoxesButton.SetEnabled(false);
-         }
-        public void SetSupplyCableBtnEnabled(bool status)
+        public void SetSelectAndMountBtnState(bool state)
         {
-            runSupplyCableButton.Q<Button>().SetEnabled(true);
+            selectAndMountBoxesButton.SetEnabled(state);
         }
-        public void SetDeviceBoxBtnEnabled(bool status)
+
+        public void SetRunSupplyCableBtnState(bool state)
         {
-            installDevicesButton.Q<Button>().SetEnabled(false);
+            runSupplyCableButton.SetEnabled(state);
         }
+
+        public void SetInstallDevicesBtnState(bool state)
+        {
+            installDevicesButton.SetEnabled(state);
+        }
+
+        // Button Status Checks
 
         public bool IsSelectAndMountBoxesBtnEnabled()
         {
             return selectAndMountBoxesButton.enabledSelf;
-        }        
-        public bool IsSupplyCableBtnEnabledd()
+        }
+
+        public bool IsSupplyCableBtnEnabled()
         {
             return runSupplyCableButton.enabledSelf;
         }
-        
-        // Update Task Completion Numbers
-        public void UpdateMountingCompleteTasksNum(int tasksCompleted)
+
+        public bool IsInstallDevicesBtnEnabled()
         {
-            Label label = selectAndMountBoxesButton.Q<Label>("LabelTaskCount");
-            label.text = $"{tasksCompleted} of {TotalMountingTasks} complete";
-        }
-        public void UpdateSupplyCableCompletedTasksNum(int tasksCompleted)
-        {
-            Label label = runSupplyCableButton.Q<Label>("LabelTaskCount");
-            label.text = $"{tasksCompleted} of {TotalSupplyCableTasks} complete";
-        }
-        public void UpdateDevicesCompletedTasksNum(int tasksCompleted)
-        {
-            Label label = installDevicesButton.Q<Label>("LabelTaskCount");
-            label.text = $"{tasksCompleted} of {TotalDeviceButtonTasks}  complete";
-        }
-        
-        // Update Status Buttons
-        public void UpdateMountingTaskBtnStatus(TaskListStatus status)
-        { 
-            Label label = selectAndMountBoxesButton.Q<Label>(statusLabel);
-            UpdateLabelStatus(label, status);
-        }
-        public void UpdateSupplyTaskBtnStatus(TaskListStatus status)
-        {            
-            Label label = runSupplyCableButton.Q<Label>(statusLabel);
-            UpdateLabelStatus(label, status);
-        }
-        public void UpdateDeviceInstallBtnStatus(TaskListStatus status)
-        {
-            Label label = installDevicesButton.Q<Label>(statusLabel);
-            UpdateLabelStatus(label, status);
-        }
-        
-        private void UpdateLabelStatus(Label label, TaskListStatus status)
-        {
-            if (status == TaskListStatus.Complete)
-            {
-                LabelStatusComplete(label);
-            }
-            else if (status == TaskListStatus.InProgress)
-            {
-                LabelStatusInProgress(label);
-            }
-            else if (status == TaskListStatus.Available)
-            {
-                LabelStatusAvailable(label);
-            }
-            else
-            {
-                LabelStatusNotAvailable(label);
-            }
+            return installDevicesButton.enabledSelf;
         }
 
-        private void LabelStatusNotAvailable(Label label)
+        // Update Task Count Labels
+        public void SetMountingCompleteTasksNum(int tasksCompleted)
         {
-            label.style.backgroundColor = gray;
-            label.style.unityFontStyleAndWeight = FontStyle.Bold;
-            label.text = StatusNotAvailable;
-        }
-        private void LabelStatusInProgress(Label label)
-        {
-            label.style.backgroundColor = amber;
-            label.style.unityFontStyleAndWeight = FontStyle.Normal;
-            label.text = StatusInProgress;
-        }
-        private void LabelStatusComplete(Label label)
-        {
-            label.style.backgroundColor = green;
-            label.style.unityFontStyleAndWeight = FontStyle.Normal;
-            label.text = StatusComplete;
+            SetButtonCompletedTaskCount(selectAndMountBoxesButton, tasksCompleted, TotalMountingTasks);
         }
 
-        private void LabelStatusAvailable(Label label)
+        public void SetSupplyCableCompletedTasksNum(int tasksCompleted)
         {
-            label.style.backgroundColor = gray;
-            label.style.unityFontStyleAndWeight = FontStyle.Normal;
-            label.text = StatusAvailable;
+            SetButtonCompletedTaskCount(runSupplyCableButton, tasksCompleted, TotalSupplyCableTasks);
+        }
+
+        public void SetDevicesCompletedTasksNum(int tasksCompleted)
+        {
+            SetButtonCompletedTaskCount(installDevicesButton, tasksCompleted, TotalDeviceButtonTasks);
+        }
+
+        // Update Button Status
+
+        public void SetMountingTaskBtnStatus(WorkflowStatus status)
+        {
+            SetButtonStatus(selectAndMountBoxesButton, status);
+        }
+
+        public void SetSupplyTaskBtnStatus(WorkflowStatus status)
+        {
+            SetButtonStatus(runSupplyCableButton, status);
+        }
+
+        public void SetDeviceInstallBtnStatus(WorkflowStatus status)
+        {
+            SetButtonStatus(installDevicesButton, status);
         }
     }
 }

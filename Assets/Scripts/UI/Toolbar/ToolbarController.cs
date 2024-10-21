@@ -227,7 +227,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Invoked by <see cref="BoxMounter.OnMountConfirm"/>
         ///            <see cref="TaskSelectionMenuController.CloseButtonPressed"/>
-        ///            <see cref="RunSupplyCableController.CloseButtonPressed"/=>
+        ///            <see cref="RunSupplyCableMenuController.CloseButtonPressed"/=>
         ///            <see cref="SupplyCableSelectionMenuController.RouteSelected"/> 
         ///            <see cref="SupplyCableSelectionMenuController.CloseButtonPressed"/>
         /// </summary>

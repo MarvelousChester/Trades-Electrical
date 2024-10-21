@@ -26,6 +26,12 @@ namespace VARLab.TradesElectrical
         /// <summary> Windows should use this label to identify the container holding navigation buttons </summary>
         public const string NavigationContainerId = "BackBtnContainer";
 
+        // Status Labels for Task Management
+
+        public const string StatusNotAvailable = "NOT AVAILABLE";
+        public const string StatusInProgress = "IN PROGRESS";
+        public const string StatusComplete = "COMPLETE";
+        public const string StatusAvailable = "AVAILABLE";
 
         // Class Selector State Modifiers
 
@@ -41,17 +47,35 @@ namespace VARLab.TradesElectrical
         /// <summary> Selector used to identify the checkmark next to the tab button label </summary>
         public const string ClassTabCheckmark = "tab-checkmark";
 
-        /// <summary> Class selector used to idenfity individual task elements within the tab view </summary>
+        /// <summary> Class selector used to identify individual task elements within the tab view </summary>
         public const string ClassTaskOption = "task-button";
 
         /// <summary> Class selector used to indicate that a task option is currently mounted </summary>
         public const string ClassTaskOptionSelected = ClassTaskOption + ClassSelectedSuffix;
+
+        /// <summary> Class selector used to indicate that a task is available to be started </summary>
+        public const string ClassTaskStatusAvailable = ClassTaskStatusPrefix + ClassAvailableSuffix;
+
+        /// <summary> Class selector used to indicate that a task is not available yet </summary>
+        public const string ClassTaskStatusUnavailable = ClassTaskStatusPrefix + ClassUnavailableSuffix;
+
+        /// <summary> Class selector used to indicate that a task is currently in progress</summary>
+        public const string ClassTaskStatusInProgress = ClassTaskStatusPrefix + ClassInProgressSuffix;
+
+        /// <summary> Class selector used to indicate that a task has been completed</summary>
+        public const string ClassTaskStatusComplete = ClassTaskStatusPrefix + ClassCompleteSuffix;
 
         /// <summary> Class selector used to describe a status label overlay in the top-right corner of a task button </summary>
         public const string ClassStatusLabel = "status-label";
 
         /// <summary> Class selector used to indicate that a wrong answer is currently selected in a knowledge check quiz </summary>
         public const string ClassTaskOptionWrong = ClassTaskOption + ClassWrongAnswerSuffix;
+
+        /// <summary>
+        ///     Used as a prefix to concatenate with another suffix to indicate
+        ///     the current status of a task
+        /// </summary>
+        public const string ClassTaskStatusPrefix = "task-status";
 
         /// <summary>
         ///     Used as a class selector suffix to indicate elements in that
@@ -64,6 +88,30 @@ namespace VARLab.TradesElectrical
         ///     class should be treated as "Wrong Answer"
         /// </summary>
         public const string ClassWrongAnswerSuffix = "__wrong";
+
+        /// <summary>
+        ///     Used as class selectors to indicate elements in that class
+        ///     have a status of "Available"
+        /// </summary>
+        private const string ClassAvailableSuffix = "__available";
+
+        /// <summary>
+        ///     Used as class selectors to indicate elements in that class
+        ///     have a status of "Unavailable"
+        /// </summary>
+        private const string ClassUnavailableSuffix = "__unavailable";
+
+        /// <summary>
+        ///     Used as class selectors to indicate elements in that class
+        ///     have a status of "In Progress"
+        /// </summary>
+        private const string ClassInProgressSuffix = "__in-progress";
+
+        /// <summary>
+        ///     Used as class selectors to indicate elements in that class
+        ///     have a status of "Complete"
+        /// </summary>
+        private const string ClassCompleteSuffix = "__complete";
 
         [Obsolete("Use style selectors instead of setting style from code!")]
         public static void UpdateBorderColor(VisualElement element, Color color)

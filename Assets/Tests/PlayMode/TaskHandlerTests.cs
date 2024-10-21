@@ -514,7 +514,7 @@ public class TaskHandlerTests
             GameObject.FindObjectOfType<TaskSelectionMenuController>();
         Assert.AreEqual(expectedCompletedTasksNumber,taskSelectionMenuController.TotalMountingTasks);
         Assert.IsFalse(taskSelectionMenuController.IsSelectAndMountBoxesBtnEnabled());
-        Assert.IsTrue(taskSelectionMenuController.IsSupplyCableBtnEnabledd());
+        Assert.IsTrue(taskSelectionMenuController.IsSupplyCableBtnEnabled());
         
         var notificationController = GameObject.FindObjectOfType<GeneralContractorFeedbackController>();
         UIDocument uiDocumentNotificationController = notificationController.GetComponent<UIDocument>();
