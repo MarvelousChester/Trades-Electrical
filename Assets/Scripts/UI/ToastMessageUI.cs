@@ -15,6 +15,9 @@ namespace VARLab.TradesElectrical
     [RequireComponent(typeof(UIDocument))]
     public class ToastMessageUI : MonoBehaviour
     {
+        /// <summary> Used as a flag to indicate that a toast message will never time out </summary>
+        public static readonly int NoTimeout = -1;
+
         private Label msgLabel;
         private VisualElement rootElement;
 

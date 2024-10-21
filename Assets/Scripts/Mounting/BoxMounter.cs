@@ -25,7 +25,7 @@ namespace VARLab.TradesElectrical
 
         public UnityEvent AskForConfirmation = new();
 
-        private const string LocationSelectionToastText = "Select a location to preview";
+        private const string LocationSelectionToastPrefix = "Select a location to preview the ";
 
         [Header("Events")]
         [SerializeField] private UnityEvent<BoxMountingTask> previewMounting = new();
@@ -49,7 +49,12 @@ namespace VARLab.TradesElectrical
 
         public void PreviewMountLocations(MountingTask mountingTask)
         {
-            BoxMountingTask boxMountingTask = mountingTask as BoxMountingTask;
+            if (mountingTask is not BoxMountingTask boxMountingTask)
+            {
+                Debug.LogError($"Trying to preview the mount locations for an invalid task");
+                return;
+            }
+
             previewingMountingTask = boxMountingTask;
             foreach (MountLocation location in boxMountingTask.LocationOptions)
             {
@@ -68,7 +73,8 @@ namespace VARLab.TradesElectrical
             }
 
             PreviewingMountLocations?.Invoke(boxMountingTask);
-            OpenToastMessage?.Invoke(ToastMessageType.Info, LocationSelectionToastText, -1);
+            OpenToastMessage?.Invoke(ToastMessageType.Info,
+                LocationSelectionToastPrefix + boxMountingTask.TaskName.ToDescription(), ToastMessageUI.NoTimeout);
         }
 
         /// <summary>
