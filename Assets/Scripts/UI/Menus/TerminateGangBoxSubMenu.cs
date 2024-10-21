@@ -65,15 +65,10 @@ namespace VARLab.TradesElectrical
             {
                 PopulateCurrentLabelsMapping(button);
                 OnlyEnableOptionButtonLabel(button, AvailableLabelName);
-                
-                // TODO Enable when wires added
-                button.SetEnabled(false);
-                OnlyEnableOptionButtonLabel(button, AvailableLabelName);
-                
-                
+
                 button.clicked += () =>
                 {
-                    currentSubTask = itemOptionToTaskMap[button.name];
+                    currentSubTask = Enum.Parse<Task>(button.viewDataKey);
                     TerminateTaskSelected?.Invoke(currentSubTask);
                     Display(false);
                 };
@@ -156,10 +151,10 @@ namespace VARLab.TradesElectrical
             {
                 var taskName = task.ToString();
 
-                if (!taskName.StartsWith("TerminateGang") && taskName.EndsWith("Box")) continue;
+                if (task == Task.TerminateGangBox) continue;
 
                 // Translate a terminate task to a button name and add it to the itemOptionMap
-                var btnName = taskName.Replace("TerminateGang", "Btn");
+                var btnName = taskName.Replace("TerminateGangBox", "Btn");
                 itemOptionToTaskMap.Add(btnName, task);
             }
         }

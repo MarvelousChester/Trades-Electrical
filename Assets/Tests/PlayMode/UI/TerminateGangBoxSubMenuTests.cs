@@ -106,7 +106,7 @@ public class TerminateGangBoxSubMenuTests
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, availableLabel.style.display);
         
         // Act
-        controller.HandleAllWiresTerminated(Task.TerminateGangBonds);
+        controller.HandleAllWiresTerminated(Task.TerminateGangBoxBonds);
         yield return null;
 
         // Last Assert
@@ -158,7 +158,7 @@ public class TerminateGangBoxSubMenuTests
 
         // Assert
         Assert.IsTrue(isMenuClosedEventInvoked);
-        Assert.AreEqual(Task.TerminateGangBonds, currentTask);
+        Assert.AreEqual(Task.TerminateGangBoxBonds, currentTask);
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootContainer.style.display);
     }
 

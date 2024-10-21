@@ -25,16 +25,15 @@ namespace VARLab.TradesElectrical
         TerminateLightBox,
         [Description("Terminate Outlet Box")]
         TerminateOutletBox,
-        [Description("Terminate Gang Box")]
-        TerminateGangBox,
         [Description("Terminate Fan Box")]
         TerminateFanBox,
-        [Description("Terminate Gang Bonds")]
-        TerminateGangBonds,
-        [Description("Terminate Gang Neutrals")]
-        TerminateGangNeutrals,
-        [Description("Terminate Gang Hots")]
-        TerminateGangHots,
-
+        [Description("Terminate Gang Box")]
+        TerminateGangBox,
+        [Description("Terminate Bonds in Gang Box")]
+        TerminateGangBoxBonds,
+        [Description("Terminate Neutrals in Gang Box")]
+        TerminateGangBoxNeutrals,
+        [Description("Terminate Hots in Gang Box")]
+        TerminateGangBoxHots,
     }
 }

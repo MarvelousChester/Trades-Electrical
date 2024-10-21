@@ -4,13 +4,14 @@ namespace VARLab.TradesElectrical
 {
     public enum TerminationOptionType
     {
+        // Common for all boxes
         None,
         BentOut,
         TuckedNeat,
         TiedToBond,
-        TwoHotInOne,
-        FourInOneHot,
-        FourInOneNeutral,
+        // Options specific for Gang Box
+        TiedToWireNutAlone = 20,
+        TiedToWireNutWithOthers,
     }
 
     public class WireTerminationOption : MonoBehaviour
