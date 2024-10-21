@@ -7,45 +7,45 @@
             <ui:VisualElement name="Header" class="header">
                 <ui:VisualElement name="Trim" class="header-trim" />
                 <ui:VisualElement name="HeaderBackground" class="header-background">
-                    <ui:Label tabindex="-1" text="Terminate Cables in Boxes" parse-escape-sequences="true" display-tooltip-when-elided="true" name="HeaderText" class="header-text h1" />
+                    <ui:Label text="Terminate Cables in Boxes" name="HeaderText" class="header-text h1" />
                 </ui:VisualElement>
-                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnClose" class="small-button small-button__close" />
+                <ui:Button name="BtnClose" class="small-button small-button__close" />
             </ui:VisualElement>
             <ui:VisualElement name="Content" class="content">
                 <ui:VisualElement name="BackBtnLabel" class="nav-container">
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnBack" class="small-button small-button__back" />
-                    <ui:Label tabindex="-1" text="Run Supply Cable" parse-escape-sequences="true" display-tooltip-when-elided="true" enable-rich-text="true" name="NavLabelRunSupplyCable" class="nav-label" />
+                    <ui:Button name="BtnBack" class="small-button small-button__back" />
+                    <ui:Label text="Run Supply Cable" name="NavLabelRunSupplyCable" class="nav-label" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Underline" class="underline" />
-                <ui:Label tabindex="-1" text="Select a box to terminate the wires&#10;" parse-escape-sequences="true" display-tooltip-when-elided="true" name="SelectBoxLabel" class="content-text" />
+                <ui:Label text="Select a box to terminate the conductors" name="SelectBoxLabel" class="instructions-text" />
                 <ui:VisualElement name="SelectionContainer" class="container" style="flex-shrink: 0;">
-                    <ui:Button display-tooltip-when-elided="true" name="BtnFanBox" class="item-option task-button__square task-button">
+                    <ui:Button name="BtnFanBox" class="item-option task-button__square task-button">
                         <ui:VisualElement name="BoxImage" class="thumbnail-image" />
-                        <ui:Label tabindex="-1" text="Fan Box" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="-1" text="Available" display-tooltip-when-elided="true" name="LabelStatusAvailable" class="task-status" />
-                        <ui:Label tabindex="-1" text="NOT AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusNotAvailable" class="task-status" style="display: none;" />
-                        <ui:Label tabindex="-1" text="Complete" display-tooltip-when-elided="true" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
+                        <ui:Label text="Fan Box" name="LabelTitle" class="task-title" />
+                        <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status" />
+                        <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status" style="display: none;" />
+                        <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnLightBox" class="item-option task-button__square task-button">
+                    <ui:Button name="BtnLightBox" class="item-option task-button__square task-button">
                         <ui:VisualElement name="BoxImage" class="thumbnail-image" />
-                        <ui:Label tabindex="-1" text="Light Box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="-1" text="Available" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusAvailable" class="task-status task-status__available" />
-                        <ui:Label tabindex="-1" text="NOT AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
-                        <ui:Label tabindex="-1" text="Complete" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
+                        <ui:Label text="Light Box" name="LabelTitle" class="task-title" />
+                        <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status task-status__available" />
+                        <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
+                        <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnOutletBox" class="item-option task-button task-button__square">
+                    <ui:Button name="BtnOutletBox" class="item-option task-button task-button__square">
                         <ui:VisualElement name="BoxImage" class="thumbnail-image" />
-                        <ui:Label tabindex="-1" text="Outlet Box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="-1" text="Available" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusAvailable" class="task-status task-status__available" />
-                        <ui:Label tabindex="-1" text="NOT AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
-                        <ui:Label tabindex="-1" text="Complete" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
+                        <ui:Label text="Outlet Box" name="LabelTitle" class="task-title" />
+                        <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status task-status__available" />
+                        <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
+                        <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnGangBox" class="item-option task-button task-button__square">
+                    <ui:Button name="BtnGangBox" class="item-option task-button task-button__square">
                         <ui:VisualElement name="BoxImage" class="thumbnail-image" />
-                        <ui:Label tabindex="-1" text="Gang Box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelTitle" class="task-title" />
-                        <ui:Label tabindex="-1" text="Available" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusAvailable" class="task-status task-status__available" />
-                        <ui:Label tabindex="-1" text="NOT AVAILABLE" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
-                        <ui:Label tabindex="-1" text="Complete" parse-escape-sequences="true" display-tooltip-when-elided="true" name="LabelStatusComplete" enable-rich-text="true" class="task-status task-status__complete" style="display: none;" />
+                        <ui:Label text="Gang Box" name="LabelTitle" class="task-title" />
+                        <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status task-status__available" />
+                        <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
+                        <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>

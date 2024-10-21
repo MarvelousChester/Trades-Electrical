@@ -317,6 +317,18 @@ namespace VARLab.TradesElectrical
                     AllSupplyCableTasksCompleted?.Invoke();
                 }
             }
+            else if (task is WireMountingTask)
+            {
+                // We complete all terminations (3 wires) at once, not one at a time, so we need to take that
+                // missing offset into account
+                const int offset = 3;
+                int completedWireMountingTasks = completedMountingTasks.OfType<WireMountingTask>().Count() * offset;
+
+                int completedCableMountingTasks = completedMountingTasks.OfType<CableMountingTask>().Count();
+                taskSelectionUI.UpdateSupplyCableCompletedTasksNum(completedCableMountingTasks +
+                                                                   completedWireMountingTasks);
+                runSupplyCableUI.UpdateTerminateCompleteTasksNum(completedWireMountingTasks);
+            }
 
             MountedObjectMap[task.SelectedMountable] = task;
             isEditingViaScene = false;
