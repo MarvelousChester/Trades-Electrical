@@ -6,7 +6,7 @@ using VARLab.CORECinema;
 
 namespace VARLab.TradesElectrical
 {
-    public class CameraPOVHandler : MonoBehaviour
+    public class CameraPovHandler : MonoBehaviour
     {
         [field: SerializeField] public CinemachineVirtualCamera DefaultCamera { get; private set; }
 

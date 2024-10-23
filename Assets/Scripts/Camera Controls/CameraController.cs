@@ -1,3 +1,4 @@
+using System.Collections;
 using Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
@@ -7,23 +8,22 @@ namespace VARLab.TradesElectrical
 {
     public class CameraController : MonoBehaviour
     {
-
         [field: SerializeField] public CinemachineVirtualCamera DefaultCamera { get; private set; }
 
         [field: SerializeField] public UnityEvent PreviewingMountable { get; private set; } = new();
 
-        public CameraPOVHandler cameraPOVHandler { get; private set; }
-
         private CinemachineCameraPriorityManager camPriorityManager;
+
+        public CameraPovHandler CameraPovHandler { get; private set; }
 
         private void Awake()
         {
             camPriorityManager = Camera.main.GetComponent<CinemachineCameraPriorityManager>();
-            cameraPOVHandler = gameObject.GetComponent<CameraPOVHandler>();
+            CameraPovHandler = gameObject.GetComponent<CameraPovHandler>();
         }
-        
+
         /// <summary>
-        /// Invoked by <see cref="WireMounter.Previewing"/>
+        ///     Invoked by <see cref="WireMounter.Previewing" />
         /// </summary>
         public void PreviewedMountingLocations(BoxMountingTask boxMountingTask)
         {
@@ -31,6 +31,7 @@ namespace VARLab.TradesElectrical
             {
                 Debug.LogWarning($"{boxMountingTask.name} has no given location preview camera");
             }
+
             SwitchCamera(boxMountingTask.TaskPreviewCamera);
         }
 
@@ -39,14 +40,15 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void PreviewedMounting(BoxMountingTask boxMountingTask)
         {
-            var mountLocation = boxMountingTask.SelectedLocation;
+            MountLocation mountLocation = boxMountingTask.SelectedLocation;
             if (mountLocation.CameraPosition == null)
             {
                 Debug.LogWarning($"{mountLocation.name} location has no given preview camera");
             }
+
             SwitchCamera(mountLocation.CameraPosition);
 
-            RecenterDefaultCameraToLastTask(mountLocation.transform.position);
+            LookAtWithLock(mountLocation.transform);
         }
 
         /// <summary>
@@ -55,19 +57,22 @@ namespace VARLab.TradesElectrical
         public void PreviewedCable(CableMountingTask mountingTask)
         {
             SwitchCamera(mountingTask.TaskPreviewCamera);
-            RecenterDefaultCameraToLastTask(mountingTask.PreviewingMountable.gameObject.transform.position);
+            LookAtWithLock(mountingTask.PreviewingMountable.gameObject.transform);
         }
 
         public void PreviewedTerminateBox(WireMountingTask terminateCableTask)
         {
             SwitchCamera(terminateCableTask.TaskPreviewCamera);
-            RecenterDefaultCameraToLastTask(terminateCableTask.TaskPreviewCamera.transform.position);
+            LookAtWithLock(terminateCableTask.TaskPreviewCamera.transform);
         }
 
-        private void RecenterDefaultCameraToLastTask(Vector3 lastTaskPosition)
+        /// <summary>
+        ///     Invoked by <see cref="BoxMounter.LookAtMountedObject" />
+        /// </summary>
+        public void LookAtWithoutLock(Transform target)
         {
-            cameraPOVHandler.SetPovCamRecenterVector(lastTaskPosition, DefaultCamera.transform.position);
-            cameraPOVHandler.EnableRecenterCamera(true);
+            LookAtWithLock(target);
+            StartCoroutine(nameof(WaitUntilRecenterFinalizes));
         }
 
         public void SwitchCamera(CinemachineVirtualCamera camera)
@@ -77,8 +82,41 @@ namespace VARLab.TradesElectrical
 
         public void SwitchDefaultCamera()
         {
-            cameraPOVHandler.EnableRecenterCamera(false);
+            CameraPovHandler.EnableRecenterCamera(false);
             SwitchCamera(DefaultCamera);
+        }
+
+        private void LookAtWithLock(Transform target)
+        {
+            CameraPovHandler.SetPovCamRecenterVector(target.position, DefaultCamera.transform.position);
+            CameraPovHandler.EnableRecenterCamera(true);
+        }
+
+        /// <summary>
+        ///     Coroutine that waits until the camera's rotation closely matches the follow target's rotation
+        ///     (until recentering finalizes)
+        /// </summary>
+        /// <returns>An IEnumerator for coroutine control</returns>
+        private IEnumerator WaitUntilRecenterFinalizes()
+        {
+            // Define a threshold angle to determine when the camera's rotation is sufficiently aligned
+            const float threshold = 1.0f;
+
+            // Wait until the camera's rotation closely matches the follow target's rotation
+            yield return new WaitUntil(() =>
+            {
+                Quaternion followTargetRotation = DefaultCamera.Follow.transform.rotation;
+                Quaternion mainCameraRotation = Camera.main.transform.rotation;
+
+                // Calculate the angle difference to assess alignment
+                float angle = Quaternion.Angle(followTargetRotation, mainCameraRotation);
+
+                // Check if the angle difference is within an acceptable range, indicating stability
+                return angle < threshold;
+            });
+
+            // Once aligned, disable the camera recentering to allow free look
+            CameraPovHandler.EnableRecenterCamera(false);
         }
     }
 }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using Random = System.Random;
 
 namespace VARLab.TradesElectrical
@@ -23,6 +24,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] 
         public UnityEvent<Mountable> BoxDestroyed { get; private set; } = new();
 
+        [field: SerializeField] public UnityEvent<Transform> LookAtMountedObject = new();
+        
         public UnityEvent AskForConfirmation = new();
 
         private const string LocationSelectionToastPrefix = "Select a location to preview the ";
@@ -141,11 +144,18 @@ namespace VARLab.TradesElectrical
                 return false;
             }
 
-            DestroyMountableInTask(task);
             if (mountingTask.RequestedMountableName != MountableName.None)
             {
                 AutomaticMountablePlace(task);
                 mountingFinalized?.Invoke(task);
+                playMountingAnimation?.Invoke(task.SelectedLocation);
+
+                // When editing in the scene, the camera is already looking at the
+                // previously mounted object, so there's no need to redirect the camera view.
+                if (!IsEditingViaScene)
+                {
+                    LookAtMountedObject?.Invoke(task.SelectedMountable.gameObject.transform);
+                }
             }
 
             return true;

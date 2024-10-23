@@ -578,7 +578,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1460a11db06b3d4b8dbca89f82ced39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <MenuOpened>k__BackingField:
+  Document: {fileID: 4598679184158267606}
+  OpenOnStart: 0
+  Opened:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4064380466818369359}
@@ -1246,6 +1248,21 @@ MonoBehaviour:
       - m_Target: {fileID: 2522133799167614212}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
         m_MethodName: RemoveBoxMountableCollider
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  LookAtMountedObject:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4421733709319788933}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
+        m_MethodName: LookAtWithoutLock
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

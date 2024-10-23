@@ -137,6 +137,7 @@ namespace VARLab.TradesElectrical
         {
             currentMountingTask.RequestedMountableName = selectedMountable;
 
+            currentMounter.IsEditingViaScene = isEditingViaScene;
             isMountingFirstTime = !completedMountingTasks.Contains(currentMountingTask);
             if (currentMountingTask is BoxMountingTask boxMountingTask)
             {

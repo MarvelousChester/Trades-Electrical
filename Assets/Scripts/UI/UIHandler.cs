@@ -28,7 +28,7 @@ namespace VARLab.TradesElectrical
 
         public void EnableSceneInteraction(bool enable)
         {
-            cameraController.cameraPOVHandler.EnableCameraPanAndZoom(enable);
+            cameraController.CameraPovHandler.EnableCameraPanAndZoom(enable);
         }
 
         /// <summary>
