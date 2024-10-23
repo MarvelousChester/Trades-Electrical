@@ -48,7 +48,7 @@ public class TerminateCablesQuizTests
         "When securing the cable in the box, how much sheathing should be visible past the clamp?";
 
     // Initial menu information
-    private const string WindowTitleText = "Terminate Cables In Box";
+    private const string WindowTitleText = "Terminate Cables In Boxes";
     private const string Category0TabText = "Unsheath Cables";
     private const string Category1TabText = "Secure Cables";
     private const string BackButtonText = "Run Supply Cables";
@@ -58,7 +58,7 @@ public class TerminateCablesQuizTests
     private const string Cat0ButtonBText = "Remove 4-6\" or 100-150mm of cable sheathing";
     private const string Cat0ButtonCText = "Remove 8-10\" or 200-250mm of cable sheathing ";
     private const string Cat1ButtonAText = "2\" or 50mm of sheathing visible";
-    private const string Cat1ButtonBText = "¼\" or 6mm of sheathing visible ";
+    private const string Cat1ButtonBText = "1/4\" or 6mm of sheathing visible ";
     private const string Cat1ButtonCText = "No sheathing visible ";
 
     // Toast feedback messages
