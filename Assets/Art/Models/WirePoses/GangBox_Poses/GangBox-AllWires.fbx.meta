@@ -9,6 +9,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: CopperWire
     second: {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NeutralWire
+    second: {fileID: 2100000, guid: 8c5866a779bb98943bbe2ff50ae37cdf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PowerWire
+    second: {fileID: 2100000, guid: eb084b2733daf6c4aaa9472b0af637d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WireNut
+    second: {fileID: 2100000, guid: e4d6de1d3a53879479f23e26bd2663aa, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
