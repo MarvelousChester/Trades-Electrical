@@ -140,34 +140,17 @@ namespace VARLab.TradesElectrical
                 Debug.LogError("Trying to swap an invalid box!");
                 return false;
             }
-            
-            Mountable oldMountable = task.SelectedMountable;
-            BoxDestroyed?.Invoke(oldMountable);
-            
-            Transform oldMountableTransform = oldMountable.transform.parent;
-            Destroy(oldMountableTransform.gameObject);
 
-            MountableName requestedMountable = mountingTask.RequestedMountableName;
-            if (requestedMountable != MountableName.None)
+            DestroyMountableInTask(task);
+            if (mountingTask.RequestedMountableName != MountableName.None)
             {
-                GameObject newObj = factory.Spawn(requestedMountable);
-                newObj.transform.SetPositionAndRotation(oldMountableTransform.position, oldMountableTransform.rotation);
-                newObj.name = $"{requestedMountable} - {task.SelectedLocation.name}";
-                newObj.SetActive(true);
-                
-                Mountable mountedItem = newObj.GetComponentInChildren<Mountable>();
-                BoxMounted?.Invoke(mountedItem);
-                task.SelectedLocation.MountedItem = mountedItem;
-                
+                AutomaticMountablePlace(task);
                 mountingFinalized?.Invoke(task);
-                playMountingAnimation?.Invoke(task.SelectedLocation);
-
-                task.SelectedMountable = task.SelectedLocation.MountedItem;
             }
 
             return true;
         }
-
+        
         public void OnMountableMove(MountingTask mountingTask)
         {
             Mountable currentItem = mountingTask.SelectedMountable;
@@ -276,7 +259,19 @@ namespace VARLab.TradesElectrical
                 merger.MergeMeshes();
             }
         }
-
+        
+        private void DestroyMountableInTask(BoxMountingTask mountingTask)
+        {
+            Mountable oldMountable = mountingTask.SelectedMountable;
+            BoxDestroyed?.Invoke(oldMountable);
+            
+            Transform oldMountableTransform = oldMountable.transform.parent; 
+            Destroy(oldMountableTransform.gameObject);
+            mountingTask.SelectedLocation.MountedItem = null;
+            mountingTask.SelectedMountable = null;
+           
+        }
+        
         /// <summary>
         /// Measurement system is using mounted object's collider bounds to draw measurement lines.
         /// To get bounds, the collider should be active and enabled. However, colliders are not
@@ -306,11 +301,11 @@ namespace VARLab.TradesElectrical
             BoxMountingTask task = (BoxMountingTask)mountingTask;
             if (task.SelectedMountable != null)
             {
-                Destroy(task.SelectedMountable.gameObject);
+                DestroyMountableInTask(task);
             }
             mountLoc = task.SelectedLocation;
             mountLoc.Enable(true);
-            mountLoc.SpawnOptionMarker(locationMarker, task.CorrectMountable);
+            mountLoc.SpawnOptionMarker(locationMarker, task.RequestedMountableName);
             PlaceMountable(task.RequestedMountableName, task.SelectedLocation);
 
             mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
@@ -318,6 +313,7 @@ namespace VARLab.TradesElectrical
             mountLoc.DestroyMarker();
             BoxMounted?.Invoke(task.SelectedMountable);
         }
+        
       
     }
 }
