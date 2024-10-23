@@ -20,28 +20,28 @@
                 <ui:Label text="Select a box to terminate the conductors" name="SelectBoxLabel" class="instructions-text" />
                 <ui:VisualElement name="SelectionContainer" class="container" style="flex-shrink: 0;">
                     <ui:Button name="BtnFanBox" class="item-option task-button__square task-button">
-                        <ui:VisualElement name="BoxImage" class="thumbnail-image" />
+                        <ui:VisualElement name="BoxImage" class="thumbnail-image" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/FanBox.png?fileID=2800000&amp;guid=140352f49e01acf4da68f678664126a7&amp;type=3#FanBox&apos;);" />
                         <ui:Label text="Fan Box" name="LabelTitle" class="task-title" />
                         <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status" />
                         <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status" style="display: none;" />
                         <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
                     <ui:Button name="BtnLightBox" class="item-option task-button__square task-button">
-                        <ui:VisualElement name="BoxImage" class="thumbnail-image" />
+                        <ui:VisualElement name="BoxImage" class="thumbnail-image" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/LightBoxWithBracket.png?fileID=2800000&amp;guid=bea43e5d1339f8449926268b7a8fd3ab&amp;type=3#LightBoxWithBracket&apos;);" />
                         <ui:Label text="Light Box" name="LabelTitle" class="task-title" />
                         <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status task-status__available" />
                         <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
                         <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
                     <ui:Button name="BtnOutletBox" class="item-option task-button task-button__square">
-                        <ui:VisualElement name="BoxImage" class="thumbnail-image" />
+                        <ui:VisualElement name="BoxImage" class="thumbnail-image" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/DeviceBox.png?fileID=2800000&amp;guid=7f083116d991cf1468c91c217b8f64f1&amp;type=3#DeviceBox&apos;);" />
                         <ui:Label text="Outlet Box" name="LabelTitle" class="task-title" />
                         <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status task-status__available" />
                         <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
                         <ui:Label text="COMPLETE" name="LabelStatusComplete" class="task-status task-status__complete" style="display: none;" />
                     </ui:Button>
                     <ui:Button name="BtnGangBox" class="item-option task-button task-button__square">
-                        <ui:VisualElement name="BoxImage" class="thumbnail-image" />
+                        <ui:VisualElement name="BoxImage" class="thumbnail-image" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/TwoGangBox.png?fileID=2800000&amp;guid=9c29b08b76e24b14a8fe8c6c5e70b270&amp;type=3#TwoGangBox&apos;);" />
                         <ui:Label text="Gang Box" name="LabelTitle" class="task-title" />
                         <ui:Label text="AVAILABLE" name="LabelStatusAvailable" class="task-status task-status__available" />
                         <ui:Label text="NOT AVAILABLE" name="LabelStatusNotAvailable" class="task-status task-status__not-available" style="display: none;" />
