@@ -66,6 +66,9 @@ namespace VARLab.TradesElectrical
                 PopulateCurrentLabelsMapping(button);
                 OnlyEnableOptionButtonLabel(button, AvailableLabelName);
 
+                // TODO Enable when wires added
+                button.SetEnabled(false);
+
                 button.clicked += () =>
                 {
                     currentSubTask = Enum.Parse<Task>(button.viewDataKey);
