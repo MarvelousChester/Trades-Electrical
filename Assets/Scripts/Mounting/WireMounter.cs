@@ -39,6 +39,8 @@ namespace VARLab.TradesElectrical
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
         private bool wireReplacingMode;
+        private InteractableWire currentWire;
+        private WireTerminationOption currentOption;
 
         private void Start()
         {
@@ -91,9 +93,12 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            if (!ValidateTerminationSequence(mountingTask))
+            if (currentWire is not GangBoxConductor)
             {
-                return;
+                if (!ValidateTerminationSequence(mountingTask))
+                {
+                    return;
+                }
             }
 
             currentTerminationIndex++;
@@ -108,9 +113,10 @@ namespace VARLab.TradesElectrical
         /// Invoked when clicking on a termination option in a box (small yellow orb)
         /// </summary>
         /// <param name="clickedOption">Selected termination option</param>
-        public void OnTerminationOptionClick(TerminationOptionType clickedOption)
+        public void OnTerminationOptionClick(WireTerminationOption clickedOption)
         {
-            previewingMountingTask.RequestedOptionType = clickedOption;
+            currentOption = clickedOption;
+            previewingMountingTask.RequestedOptionType = clickedOption.Option;
             OnMountPreview(previewingMountingTask);
         }
 
@@ -129,6 +135,8 @@ namespace VARLab.TradesElectrical
 
         public void OnInteractableWireClick(InteractableWire interactableWire)
         {
+            currentWire = interactableWire;
+
             if (interactableWire.Option == TerminationOptionType.None)
             {
                 MountableSelected?.Invoke(interactableWire.Name);
@@ -136,7 +144,7 @@ namespace VARLab.TradesElectrical
             }
 
             WireMountingTask task = allWireMountingTaskMap[interactableWire.TerminationTask];
-            if (!IsTerminationCompleted(task))
+            if (!IsTerminationCompleted(task) && currentWire is not GangBoxConductor)
             {
                 ValidateTerminationSequence(task);
                 return;
@@ -164,6 +172,12 @@ namespace VARLab.TradesElectrical
             InteractableWire wireToPreview = FindMatchingWire(wireMountingTask);
             wireMountingTask.SelectedMountable = wireToPreview;
             wireToPreview.gameObject.SetActive(true);
+
+            if (wireToPreview is GangBoxConductor gangBoxConductor)
+            {
+                EnableCompatibleWireNut(gangBoxConductor);
+            }
+
             SetWireInteractable(previewingMountingTask.SelectedMountable, false);
 
             OpenConfirmationDialog(wireMountingTask);
@@ -173,7 +187,16 @@ namespace VARLab.TradesElectrical
         {
             MountableName selectedWire = previewingMountingTask.RequestedMountableName;
             TerminationOptionType selectedOption = previewingMountingTask.RequestedOptionType;
-            previewingMountingTask.SelectedOptionsMap[selectedWire] = selectedOption;
+
+            if (previewingMountingTask is GangBoxWireMountingTask gangBoxWireTask)
+            {
+                gangBoxWireTask.GangBoxSelectedOptionsMap[((GangBoxConductor)currentWire).ConnectedBox] =
+                    new GangBoxWireMountingTask.ConductorSelection(selectedWire, selectedOption);
+            }
+            else
+            {
+                previewingMountingTask.SelectedOptionsMap[selectedWire] = selectedOption;
+            }
 
             SetActiveWires(previewingMountingTask, true);
             SetWireInteractable(previewingMountingTask.SelectedMountable, true);
@@ -193,6 +216,8 @@ namespace VARLab.TradesElectrical
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
                 currentTerminationIndex = 0;
+                currentWire = null;
+                currentOption = null;
             }
             else
             {
@@ -244,7 +269,19 @@ namespace VARLab.TradesElectrical
         /// <returns>Return true if all the wires are terminated in the relevant box</returns>
         private bool IsTerminationCompleted(WireMountingTask task)
         {
-            return task.SelectedOptionsMap.Values.All(option => option != TerminationOptionType.None);
+            bool ret;
+
+            if (task is GangBoxWireMountingTask gangBoxWireTask)
+            {
+                ret = gangBoxWireTask.GangBoxSelectedOptionsMap.Values.All(
+                    conductor => conductor.TerminationOption != TerminationOptionType.None);
+            }
+            else
+            {
+                ret = task.SelectedOptionsMap.Values.All(option => option != TerminationOptionType.None);
+            }
+
+            return ret;
         }
 
         private void ShowReviewInteractionUI()
@@ -256,6 +293,8 @@ namespace VARLab.TradesElectrical
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
                 wireReplacingMode = false;
+                currentWire = null;
+                currentOption = null;
             });
             ShowInteractionWidget?.Invoke();
         }
@@ -275,8 +314,20 @@ namespace VARLab.TradesElectrical
             List<InteractableWire> interactableWires = taskWireMap[task.TaskName];
             foreach (InteractableWire wire in interactableWires)
             {
-                if (wire.Option == task.RequestedOptionType &&
-                    wire.Name == task.RequestedMountableName)
+                if (currentWire is GangBoxConductor)
+                {
+                    if (wire is GangBoxConductor conductor)
+                    {
+                        if (conductor.ConnectedBox == ((GangBoxTerminationOption)currentOption).ConnectedBox &&
+                            wire.Name == task.RequestedMountableName &&
+                            wire.Option == task.RequestedOptionType)
+                        {
+                            return wire;
+                        }
+                    }
+                }
+                else if (wire.Option == task.RequestedOptionType &&
+                         wire.Name == task.RequestedMountableName)
                 {
                     return wire;
                 }
@@ -290,6 +341,13 @@ namespace VARLab.TradesElectrical
             List<WireTerminationOption> terminationOptions = taskOptionMap[task.TaskName];
             foreach (var option in terminationOptions)
             {
+                if (option is GangBoxTerminationOption gangBoxTerminationOption)
+                {
+                    if (((GangBoxConductor)currentWire).ConnectedBox != gangBoxTerminationOption.ConnectedBox)
+                    {
+                        continue;
+                    }
+                }
                 option.gameObject.SetActive(activate);
             }
         }
@@ -308,6 +366,19 @@ namespace VARLab.TradesElectrical
                     continue;
                 }
 
+                if (wire is GangBoxConductor gangBoxConductor)
+                {
+                    if (wire.Option == TerminationOptionType.None &&
+                        task is GangBoxWireMountingTask gangBoxWireTask &&
+                    gangBoxWireTask.GangBoxSelectedOptionsMap.TryGetValue(
+                        gangBoxConductor.ConnectedBox, out GangBoxWireMountingTask.ConductorSelection selection) &&
+                        selection.TerminationOption == TerminationOptionType.None)
+                    {
+                        wire.gameObject.SetActive(true);
+                    }
+                    continue;
+                }
+
                 // Only activate wires that have not been mounted/selected
                 if (wire.Option == TerminationOptionType.None &&
                     task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
@@ -320,6 +391,18 @@ namespace VARLab.TradesElectrical
 
         private void SetActiveWires(WireMountingTask task, bool activate)
         {
+            if (!activate)
+            {
+                WireNut[] wireNuts = FindObjectsByType<WireNut>(FindObjectsInactive.Include,
+                                    FindObjectsSortMode.None);
+                foreach (var wireNut in wireNuts)
+                {
+                    if (wireNut.TerminationTask != task.TaskName) { continue; }
+
+                    wireNut.gameObject.SetActive(false);
+                }
+            }
+
             List<InteractableWire> interactableWires = taskWireMap[task.TaskName];
             foreach (InteractableWire wire in interactableWires)
             {
@@ -329,11 +412,48 @@ namespace VARLab.TradesElectrical
                     continue;
                 }
 
+                if (task is GangBoxWireMountingTask gangBoxWireTask)
+                {
+                    if (wire is not GangBoxConductor gangBoxConductor) { continue; }
+                    
+                    foreach (var kvp in gangBoxWireTask.GangBoxSelectedOptionsMap)
+                    {
+                        MountableName connectedBox = kvp.Key;
+                        GangBoxWireMountingTask.ConductorSelection conductor = kvp.Value;
+
+                        // Only activate wires that have not been mounted/selected
+                        if (gangBoxConductor.ConnectedBox == connectedBox &&
+                            gangBoxConductor.Option == conductor.TerminationOption)
+                        {
+                            wire.gameObject.SetActive(true);
+                            EnableCompatibleWireNut(gangBoxConductor);
+                        }
+                    }
+                }
                 // Only activate wires that have not been mounted/selected
-                if (task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
+                else if (task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
                     option == wire.Option)
                 {
                     wire.gameObject.SetActive(true);
+                }
+            }
+        }
+
+        private void EnableCompatibleWireNut(GangBoxConductor gangBoxConductor)
+        {
+            if (gangBoxConductor.Option == TerminationOptionType.TiedToWireNutWithOthers)
+            {
+                WireNut[] wireNuts = FindObjectsByType<WireNut>(FindObjectsInactive.Include,
+                    FindObjectsSortMode.None);
+                foreach (WireNut wireNut in wireNuts)
+                {
+                    foreach (var compatibleConductor in wireNut.CompatibleConductors)
+                    {
+                        if (compatibleConductor == gangBoxConductor)
+                        {
+                            wireNut.gameObject.SetActive(true);
+                        }
+                    }
                 }
             }
         }

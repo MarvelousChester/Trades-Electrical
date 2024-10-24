@@ -28,7 +28,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 96009983652164369}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.26075536, y: -0.67243177, z: -0.27596954, w: 0.63536054}
+  m_LocalRotation: {x: -0.26247108, y: -0.67185014, z: -0.27796605, w: 0.6343984}
   m_LocalPosition: {x: -3.027, y: 2.381, z: 0.7959995}
   m_LocalScale: {x: 0.2999999, y: 0.94259286, z: 0.35740742}
   m_ConstrainProportionsScale: 0
@@ -1089,6 +1089,67 @@ MonoBehaviour:
   - {fileID: 1480958370607734826}
   <CorrectMountable>k__BackingField: 0
   <CorrectLocation>k__BackingField: {fileID: 8407333933610992936}
+--- !u!1 &1134372124202239552
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2115366303606828337}
+  - component: {fileID: 5565102907078676400}
+  m_Layer: 0
+  m_Name: Terminate Gang Box Hots Task
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2115366303606828337
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134372124202239552}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8336221079067327581}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5565102907078676400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1134372124202239552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b854b12eab51cae498ac4ecdef2ab2cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 14
+  <TaskPreviewCamera>k__BackingField: {fileID: 8128458104399782884}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
+  outletCorrect:
+    Conductor: 202
+    TerminationOption: 0
+  fanCorrect:
+    Conductor: 202
+    TerminationOption: 0
+  lightCorrect:
+    Conductor: 202
+    TerminationOption: 0
+  panelCorrect:
+    Conductor: 202
+    TerminationOption: 0
 --- !u!1 &1326266576247637527
 GameObject:
   m_ObjectHideFlags: 0
@@ -1504,6 +1565,9 @@ Transform:
   - {fileID: 4344504764639168336}
   - {fileID: 1328485237301277435}
   - {fileID: 2364683301933617757}
+  - {fileID: 5980536782387677632}
+  - {fileID: 1345789592125905691}
+  - {fileID: 2115366303606828337}
   m_Father: {fileID: 4389336295918852387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1725686857351411515
@@ -3660,6 +3724,67 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &4075311071144990987
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1345789592125905691}
+  - component: {fileID: 1062930317537994983}
+  m_Layer: 0
+  m_Name: Terminate Gang Box Neutrals Task
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1345789592125905691
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4075311071144990987}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8336221079067327581}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1062930317537994983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4075311071144990987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b854b12eab51cae498ac4ecdef2ab2cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 13
+  <TaskPreviewCamera>k__BackingField: {fileID: 8128458104399782884}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
+  outletCorrect:
+    Conductor: 201
+    TerminationOption: 0
+  fanCorrect:
+    Conductor: 201
+    TerminationOption: 0
+  lightCorrect:
+    Conductor: 201
+    TerminationOption: 0
+  panelCorrect:
+    Conductor: 201
+    TerminationOption: 0
 --- !u!1 &4097178410612529830
 GameObject:
   m_ObjectHideFlags: 0
@@ -4830,6 +4955,67 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &6023113650130048846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5980536782387677632}
+  - component: {fileID: 8739572990753420906}
+  m_Layer: 0
+  m_Name: Terminate Gang Box Bonds Task
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5980536782387677632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6023113650130048846}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8336221079067327581}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8739572990753420906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6023113650130048846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b854b12eab51cae498ac4ecdef2ab2cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 12
+  <TaskPreviewCamera>k__BackingField: {fileID: 8128458104399782884}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
+  outletCorrect:
+    Conductor: 200
+    TerminationOption: 0
+  fanCorrect:
+    Conductor: 200
+    TerminationOption: 0
+  lightCorrect:
+    Conductor: 200
+    TerminationOption: 0
+  panelCorrect:
+    Conductor: 200
+    TerminationOption: 0
 --- !u!1 &6043618785748988044
 GameObject:
   m_ObjectHideFlags: 0

@@ -12,7 +12,7 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent<InteractableWire> ClickOnWire { get; private set; } = new();
 
         [field: SerializeField]
-        public UnityEvent<TerminationOptionType> ClickOnTerminationOption { get; private set; } = new();
+        public UnityEvent<WireTerminationOption> ClickOnTerminationOption { get; private set; } = new();
 
         private const int LeftMouseButton = 0;
 
@@ -190,7 +190,7 @@ namespace VARLab.TradesElectrical
             else if (hit.transform.TryGetComponent(out WireTerminationOption terminationOption))
             {
                 // Clicked on a wire termination option in a box (small yellow orb)
-                ClickOnTerminationOption?.Invoke(terminationOption.Option);
+                ClickOnTerminationOption?.Invoke(terminationOption);
             }
         }
     }

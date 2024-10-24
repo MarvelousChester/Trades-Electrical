@@ -35,6 +35,7 @@ namespace VARLab.TradesElectrical
         UtilityBox,
         [Description("4 x 1-1/2\" Octagonal Box")]
         OctagonalBracketBox,
+        Panel,
 
         [Description("Fan Box from Gang Box")]
         FanToGangA = 100,

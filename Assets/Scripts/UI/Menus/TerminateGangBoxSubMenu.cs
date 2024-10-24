@@ -12,10 +12,18 @@ namespace VARLab.TradesElectrical
         private const string AvailableLabelName = "LabelStatusAvailable";
         private const string NotAvailableLabelName = "LabelStatusNotAvailable";
         private const string CompleteLabelName = "LabelStatusComplete";
-        
+        private const string WrongWireFeedback = "Try again. Wires must be terminated in correct order.";
+
+        private static readonly Task[] TaskSequence = new[] {
+            Task.TerminateGangBoxBonds,
+            Task.TerminateGangBoxNeutrals,
+            Task.TerminateGangBoxHots,
+        };
+
         public UnityEvent CloseButtonPressed = new();
         public UnityEvent BackButtonPressed = new();
         public UnityEvent<Task> TerminateTaskSelected = new();
+        public UnityEvent<ToastMessageType, string, float> ShowFeedback = new();
         
         private VisualElement rootContainer;
         private VisualElement backButtonContainer;
@@ -66,12 +74,41 @@ namespace VARLab.TradesElectrical
                 PopulateCurrentLabelsMapping(button);
                 OnlyEnableOptionButtonLabel(button, AvailableLabelName);
 
-                // TODO Enable when wires added
-                button.SetEnabled(false);
-
                 button.clicked += () =>
                 {
                     currentSubTask = Enum.Parse<Task>(button.viewDataKey);
+
+                    int taskIndex = 0;
+                    foreach (var task in TaskSequence)
+                    {
+                        if (task == currentSubTask)
+                        {
+                            break;
+                        }
+                        taskIndex++;
+                    }
+
+                    if (currentSubTask != TaskSequence[0])
+                    {
+                        var gangBoxWireTasks =
+                            FindObjectsByType<GangBoxWireMountingTask>(FindObjectsInactive.Exclude,
+                                FindObjectsSortMode.None);
+                        foreach (var gangBoxWireTask in gangBoxWireTasks)
+                        {
+                            if (gangBoxWireTask.TaskName != TaskSequence[taskIndex - 1])
+                            {
+                                continue;
+                            }
+
+                            if (gangBoxWireTask.GangBoxSelectedOptionsMap.Values.All(
+                                    conductor => conductor.TerminationOption == TerminationOptionType.None))
+                            {
+                                ShowFeedback?.Invoke(ToastMessageType.Error, WrongWireFeedback, 3f);
+                                return;
+                            }
+                        }
+                    }
+
                     TerminateTaskSelected?.Invoke(currentSubTask);
                     Display(false);
                 };

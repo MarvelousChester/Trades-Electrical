@@ -417,7 +417,6 @@ public class TaskHandlerTests
     {
         const Task selectedTask = Task.TerminateLightBox;
         const MountableName selectedMountableName = MountableName.BondWire;
-        const TerminationOptionType selectedTerminationOption = TerminationOptionType.TuckedNeat;
         WireMountingTask wireMountingTask =
             GameObject.Find("Terminate Light Box Task").GetComponent<WireMountingTask>();
 
@@ -436,6 +435,9 @@ public class TaskHandlerTests
         taskHandler.OnMountableSelected(selectedMountableName);
         yield return null;
 
+        WireTerminationOption selectedTerminationOption =
+            GameObject.Find("Marker SmallVariant - Tucked Neat").GetComponent<WireTerminationOption>();
+
         // Click on a yellow orb in the box
         wireMounter.OnTerminationOptionClick(selectedTerminationOption);
 
@@ -445,7 +447,7 @@ public class TaskHandlerTests
         taskHandler.OnMountConfirm();
 
         Assert.IsFalse(AreSelectedOptionsFresh(wireMountingTask));
-        Assert.AreEqual(selectedTerminationOption, wireMountingTask.SelectedOptionsMap[selectedMountableName]);
+        Assert.AreEqual(selectedTerminationOption.Option, wireMountingTask.SelectedOptionsMap[selectedMountableName]);
     }
 
 
