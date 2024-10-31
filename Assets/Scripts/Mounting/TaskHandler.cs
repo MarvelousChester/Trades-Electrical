@@ -333,11 +333,7 @@ namespace VARLab.TradesElectrical
             }
             else if (task is WireMountingTask)
             {
-                // We complete all terminations (3 wires) at once, not one at a time, so we need to take that
-                // missing offset into account
-                const int offset = 3;
-                int completedWireMountingTasks = completedMountingTasks.OfType<WireMountingTask>().Count() * offset;
-
+                int completedWireMountingTasks = completedMountingTasks.OfType<WireMountingTask>().Count();
                 int completedCableMountingTasks = completedMountingTasks.OfType<CableMountingTask>().Count();
                 taskSelectionUI.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
                                                                    completedWireMountingTasks);
