@@ -175,7 +175,8 @@ namespace VARLab.TradesElectrical
 
             if (wireToPreview is GangBoxConductor gangBoxConductor)
             {
-                EnableCompatibleWireNut(gangBoxConductor);
+                ((GangBoxWireMountingTask)wireMountingTask).PreviewingWireNut =
+                    EnableCompatibleWireNut(gangBoxConductor);
             }
 
             SetWireInteractable(previewingMountingTask.SelectedMountable, false);
@@ -192,6 +193,8 @@ namespace VARLab.TradesElectrical
             {
                 gangBoxWireTask.GangBoxSelectedOptionsMap[((GangBoxConductor)currentWire).ConnectedBox] =
                     new GangBoxWireMountingTask.ConductorSelection(selectedWire, selectedOption);
+
+                gangBoxWireTask.PreviewingWireNut = null;
             }
             else
             {
@@ -230,6 +233,15 @@ namespace VARLab.TradesElectrical
         {
             // Hide currently previewing wire
             previewingMountingTask.SelectedMountable.gameObject.SetActive(false);
+
+            if (previewingMountingTask is GangBoxWireMountingTask gangBoxWireTask)
+            {
+                if (gangBoxWireTask.PreviewingWireNut)
+                {
+                    gangBoxWireTask.PreviewingWireNut.gameObject.SetActive(false);
+                    gangBoxWireTask.PreviewingWireNut = null;
+                }
+            }
 
             SetActiveWires(previewingMountingTask, true);
             SetWireInteractable(previewingMountingTask.SelectedMountable, true);
@@ -439,7 +451,7 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void EnableCompatibleWireNut(GangBoxConductor gangBoxConductor)
+        private WireNut EnableCompatibleWireNut(GangBoxConductor gangBoxConductor)
         {
             if (gangBoxConductor.Option == TerminationOptionType.TiedToWireNutWithOthers)
             {
@@ -452,10 +464,13 @@ namespace VARLab.TradesElectrical
                         if (compatibleConductor == gangBoxConductor)
                         {
                             wireNut.gameObject.SetActive(true);
+                            return wireNut;
                         }
                     }
                 }
             }
+
+            return null;
         }
 
         private void FetchTerminationOptions()

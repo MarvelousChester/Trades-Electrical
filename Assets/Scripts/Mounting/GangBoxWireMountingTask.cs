@@ -37,6 +37,8 @@ namespace VARLab.TradesElectrical
         // Key = Connected box, Value = Conductors and selected options
         public Dictionary<MountableName, ConductorSelection> GangBoxSelectedOptionsMap { get; private set; }
 
+        public WireNut PreviewingWireNut;
+
         [Header("Expected Selections for Gang Box")] 
         [SerializeField] private ConductorSelection outletCorrect;
         [SerializeField] private ConductorSelection fanCorrect;
