@@ -31,7 +31,7 @@ namespace VARLab.TradesElectrical
             MountableName.HotWire
         };
 
-        private const string WrongWireFeedback = "Try again. Wires must be terminated in correct order.";
+        private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
 
         private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();

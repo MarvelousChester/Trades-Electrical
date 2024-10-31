@@ -12,7 +12,7 @@ namespace VARLab.TradesElectrical
         private const string AvailableLabelName = "LabelStatusAvailable";
         private const string NotAvailableLabelName = "LabelStatusNotAvailable";
         private const string CompleteLabelName = "LabelStatusComplete";
-        private const string WrongWireFeedback = "Try again. Wires must be terminated in correct order.";
+        private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
 
         private static readonly Task[] TaskSequence = new[]
         {
