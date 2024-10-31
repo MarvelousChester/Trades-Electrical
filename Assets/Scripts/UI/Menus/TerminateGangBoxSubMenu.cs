@@ -14,7 +14,8 @@ namespace VARLab.TradesElectrical
         private const string CompleteLabelName = "LabelStatusComplete";
         private const string WrongWireFeedback = "Try again. Wires must be terminated in correct order.";
 
-        private static readonly Task[] TaskSequence = new[] {
+        private static readonly Task[] TaskSequence = new[]
+        {
             Task.TerminateGangBoxBonds,
             Task.TerminateGangBoxNeutrals,
             Task.TerminateGangBoxHots,
@@ -24,12 +25,13 @@ namespace VARLab.TradesElectrical
         public UnityEvent BackButtonPressed = new();
         public UnityEvent<Task> TerminateTaskSelected = new();
         public UnityEvent<ToastMessageType, string, float> ShowFeedback = new();
-        
+        public UnityEvent<Task> LastSubTaskCompleted = new();
+
         private VisualElement rootContainer;
         private VisualElement backButtonContainer;
 
-        private readonly Dictionary<string, Task> itemOptionToTaskMap = new();
-        private readonly Dictionary<Button, Dictionary<string, Label>> optionButtonToLabelsMap = new();
+        private readonly Dictionary<string, Task> ItemOptionToTaskMap = new();
+        private readonly Dictionary<Button, Dictionary<string, Label>> OptionButtonToLabelsMap = new();
 
         private Task currentSubTask;
 
@@ -54,7 +56,7 @@ namespace VARLab.TradesElectrical
                 Closed.Invoke();
                 Display(false);
             };
-            
+
             // Back button events
             backButtonContainer = rootContainer.Q<VisualElement>(UIHelper.BackButtonId);
             var backButton = backButtonContainer.Q<Button>();
@@ -85,6 +87,7 @@ namespace VARLab.TradesElectrical
                         {
                             break;
                         }
+
                         taskIndex++;
                     }
 
@@ -110,30 +113,37 @@ namespace VARLab.TradesElectrical
                     }
 
                     TerminateTaskSelected?.Invoke(currentSubTask);
+                    HandleAllWiresTerminated(currentSubTask);
                     Display(false);
                 };
             });
         }
 
-        
+
         /// <summary>
         ///     Handles the event when all wires in a box are terminated
         /// </summary>
-        /// <param name="mountingTask">The mounting task that is being processed</param>
+        /// <param name="task">The mounting task that is being processed</param>
         public void HandleAllWiresTerminated(Task task)
         {
             if (task == Task.None) return;
             currentSubTask = task;
 
+            // Check if the task is the last one in the sequence
+            if (currentSubTask == Task.TerminateGangBoxHots)
+            {
+                LastSubTaskCompleted?.Invoke(currentSubTask);
+            }
+
             // Fetch the current button mapping the task name to its associated button
-            var buttonName = Array.Find(itemOptionToTaskMap.Keys.ToArray(),
-                button => itemOptionToTaskMap[button] == currentSubTask);
+            var buttonName = Array.Find(ItemOptionToTaskMap.Keys.ToArray(),
+                button => ItemOptionToTaskMap[button] == currentSubTask);
             var button = rootContainer.Q<Button>(className: "item-option", name: buttonName);
 
             // Mark mounting task as completed
             OnlyEnableOptionButtonLabel(button, CompleteLabelName);
         }
-        
+
         /// <summary>
         ///     Displays specified label on the given button by hiding all other labels and displaying the target.
         /// </summary>
@@ -142,7 +152,7 @@ namespace VARLab.TradesElectrical
         private void OnlyEnableOptionButtonLabel(Button button, string labelName)
         {
             HideAllCurrentOptionLabels(button);
-            optionButtonToLabelsMap[button][labelName].style.display = DisplayStyle.Flex;
+            OptionButtonToLabelsMap[button][labelName].style.display = DisplayStyle.Flex;
         }
 
         /// <summary>
@@ -152,7 +162,7 @@ namespace VARLab.TradesElectrical
         /// <param name="button">The button whose option labels need to be hidden.</param>
         private void HideAllCurrentOptionLabels(Button button)
         {
-            foreach (var label in optionButtonToLabelsMap[button].Select(kvp => kvp.Value))
+            foreach (var label in OptionButtonToLabelsMap[button].Select(kvp => kvp.Value))
             {
                 label.style.display = DisplayStyle.None;
             }
@@ -177,12 +187,12 @@ namespace VARLab.TradesElectrical
                 { CompleteLabelName, completeLabel }
             };
 
-            optionButtonToLabelsMap.Add(button, currentLabelsMap);
+            OptionButtonToLabelsMap.Add(button, currentLabelsMap);
         }
-        
+
 
         /// <summary>
-        ///     Populates the itemOptionToTaskMap with button name to terminate task
+        ///     Populates the ItemOptionToTaskMap with button name to terminate task
         ///     mappings
         /// </summary>
         private void PopulateItemOptionToTaskMap()
@@ -195,7 +205,7 @@ namespace VARLab.TradesElectrical
 
                 // Translate a terminate task to a button name and add it to the itemOptionMap
                 var btnName = taskName.Replace("TerminateGangBox", "Btn");
-                itemOptionToTaskMap.Add(btnName, task);
+                ItemOptionToTaskMap.Add(btnName, task);
             }
         }
     }

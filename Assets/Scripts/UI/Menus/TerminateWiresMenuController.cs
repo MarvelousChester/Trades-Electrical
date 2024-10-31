@@ -25,21 +25,18 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
         [field: SerializeField] public UnityEvent<Task> TerminateTaskSelected { get; private set; } = new();
-        
-        [field: SerializeField] public UnityEvent<Task> TerminateGangBoxSubTaskSelected { get; private set; } = new();
 
-        private readonly Color lightOrange = new(1.0f, 0.753f, 0.035f);
-        private readonly Color lightGrey = new(0.4150943f, 0.4150943f, 0.4150943f);
-        private readonly Color darkGrey = new(0.1764706f, 0.1764706f, 0.1764706f);
-        private readonly Color textGrey = new(0.70196f, 0.70196f, 0.70196f);
+        [field: SerializeField] public UnityEvent<Task> TerminateGangBoxSubTaskSelected { get; private set; } = new();
 
         private VisualElement rootContainer;
         private VisualElement backButtonContainer;
 
-        private readonly Dictionary<string, Task> itemOptionToTaskMap = new();
-        private readonly Dictionary<Button, Dictionary<string, Label>> optionButtonToLabelsMap = new();
+        private readonly Dictionary<string, Task> ItemOptionToTaskMap = new();
+        private readonly Dictionary<Button, Dictionary<string, Label>> OptionButtonToLabelsMap = new();
+        private readonly List<Task> GangBoxSubTasks = new();
 
         private Task currentTask;
+        private const Task FallbackGangBoxTask = Task.TerminateGangBox;
 
         /// <summary>
         ///     Handles the MonoBehavior.Start Event to initialize UI elements
@@ -90,7 +87,7 @@ namespace VARLab.TradesElectrical
                 {
                     button.clicked += () =>
                     {
-                        currentTask = itemOptionToTaskMap[button.name];
+                        currentTask = ItemOptionToTaskMap[button.name];
                         TerminateGangBoxSubTaskSelected?.Invoke(currentTask);
                         DisplayMenu(false);
                     };
@@ -99,7 +96,7 @@ namespace VARLab.TradesElectrical
                 {
                     button.clicked += () =>
                     {
-                        currentTask = itemOptionToTaskMap[button.name];
+                        currentTask = ItemOptionToTaskMap[button.name];
                         TerminateTaskSelected?.Invoke(currentTask);
                         DisplayMenu(false);
                     };
@@ -132,21 +129,48 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        ///     Handles the event when all wires in a box are terminated
+        ///     Handles the event when all wires in a box are terminated (excluding Gang Box)
         /// </summary>
         /// <param name="mountingTask">The mounting task that is being processed</param>
         public void HandleAllWiresTerminated(WireMountingTask mountingTask)
         {
             if (mountingTask.TaskName == Task.None) return;
-            currentTask = mountingTask.TaskName;
+            if (GangBoxSubTasks.Contains(mountingTask.TaskName)) return;
 
-            // Fetch the current button mapping the task name to its associated button
-            var buttonName = Array.Find(itemOptionToTaskMap.Keys.ToArray(),
-                button => itemOptionToTaskMap[button] == currentTask);
-            var button = rootContainer.Q<Button>(className: "item-option", name: buttonName);
+            currentTask = mountingTask.TaskName;
+            Button button = GetButtonFromValidTask(currentTask);
 
             // Mark mounting task as completed
             OnlyEnableOptionButtonLabel(button, CompleteLabelName);
+        }
+
+        /// <summary>
+        ///     Handles the event when all wires in the gang box have been terminated
+        /// </summary>
+        /// <param name="subTask">The subtask that invoked the functionality</param>
+        public void HandleAllGangBoxWiresTerminated(Task subTask)
+        {
+            if (subTask == Task.None) return;
+            if (!GangBoxSubTasks.Contains(subTask)) return;
+
+            currentTask = FallbackGangBoxTask;
+            Button button = GetButtonFromValidTask(currentTask);
+
+            // Mark gang box task as completed
+            OnlyEnableOptionButtonLabel(button, CompleteLabelName);
+        }
+
+        /// <summary>
+        ///     Retrieves the current button mapping the task name to its associated button
+        /// </summary>
+        /// <param name="task">The task associated with the button to retrieve</param>
+        /// <returns>A button object representing the option button</returns>
+        private Button GetButtonFromValidTask(Task task)
+        {
+            var buttonName = Array.Find(ItemOptionToTaskMap.Keys.ToArray(),
+                button => ItemOptionToTaskMap[button] == task);
+
+            return rootContainer.Q<Button>(name: buttonName);
         }
 
         /// <summary>
@@ -157,7 +181,7 @@ namespace VARLab.TradesElectrical
         private void OnlyEnableOptionButtonLabel(Button button, string labelName)
         {
             HideAllCurrentOptionLabels(button);
-            optionButtonToLabelsMap[button][labelName].style.display = DisplayStyle.Flex;
+            OptionButtonToLabelsMap[button][labelName].style.display = DisplayStyle.Flex;
         }
 
         /// <summary>
@@ -167,7 +191,7 @@ namespace VARLab.TradesElectrical
         /// <param name="button">The button whose option labels need to be hidden.</param>
         private void HideAllCurrentOptionLabels(Button button)
         {
-            foreach (var label in optionButtonToLabelsMap[button].Select(kvp => kvp.Value))
+            foreach (var label in OptionButtonToLabelsMap[button].Select(kvp => kvp.Value))
             {
                 label.style.display = DisplayStyle.None;
             }
@@ -192,11 +216,11 @@ namespace VARLab.TradesElectrical
                 { CompleteLabelName, completeLabel }
             };
 
-            optionButtonToLabelsMap.Add(button, currentLabelsMap);
+            OptionButtonToLabelsMap.Add(button, currentLabelsMap);
         }
 
         /// <summary>
-        ///     Populates the itemOptionToTaskMap with button name to terminate task
+        ///     Populates the ItemOptionToTaskMap with button name to terminate task
         ///     mappings
         /// </summary>
         private void PopulateItemOptionToTaskMap()
@@ -207,11 +231,15 @@ namespace VARLab.TradesElectrical
 
                 // Ignore any tasks that are not terminate-related
                 if (!taskName.StartsWith("Terminate")) continue;
-                if(!taskName.EndsWith("Box")) continue;
-                
+                if (!taskName.EndsWith("Box"))
+                {
+                    GangBoxSubTasks.Add(task);
+                    continue;
+                }
+
                 // Translate a terminate task to a button name and add it to the itemOptionMap
                 var btnName = taskName.Replace("Terminate", "Btn");
-                itemOptionToTaskMap.Add(btnName, task);
+                ItemOptionToTaskMap.Add(btnName, task);
             }
         }
     }
