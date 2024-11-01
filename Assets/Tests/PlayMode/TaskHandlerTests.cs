@@ -447,7 +447,7 @@ public class TaskHandlerTests
         taskHandler.OnMountConfirm();
 
         Assert.IsFalse(AreSelectedOptionsFresh(wireMountingTask));
-        Assert.AreEqual(selectedTerminationOption.Option, wireMountingTask.SelectedOptionsMap[selectedMountableName]);
+        Assert.AreEqual(selectedTerminationOption.Option, wireMountingTask.SelectedOptionsMap[selectedMountableName].Option);
     }
 
 
@@ -539,9 +539,9 @@ public class TaskHandlerTests
 
     private bool AreSelectedOptionsFresh(WireMountingTask task)
     {
-        foreach (TerminationOptionType option in task.SelectedOptionsMap.Values)
+        foreach (InteractableWire wire in task.SelectedOptionsMap.Values)
         {
-            if (option != TerminationOptionType.None)
+            if (wire != null)
             {
                 return false;
             }

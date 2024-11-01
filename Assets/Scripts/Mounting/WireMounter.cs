@@ -168,7 +168,7 @@ namespace VARLab.TradesElectrical
 
             // Hide termination options (yellow orbs)
             SetActiveTerminationOptions(wireMountingTask, false);
-
+            
             InteractableWire wireToPreview = FindMatchingWire(wireMountingTask);
             wireMountingTask.SelectedMountable = wireToPreview;
             wireToPreview.gameObject.SetActive(true);
@@ -198,9 +198,9 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                previewingMountingTask.SelectedOptionsMap[selectedWire] = selectedOption;
+                previewingMountingTask.SelectedOptionsMap[selectedWire] = (InteractableWire)previewingMountingTask.SelectedMountable;
             }
-
+            
             SetActiveWires(previewingMountingTask, true);
             SetWireInteractable(previewingMountingTask.SelectedMountable, true);
 
@@ -282,7 +282,7 @@ namespace VARLab.TradesElectrical
         private bool IsTerminationCompleted(WireMountingTask task)
         {
             bool ret;
-
+            
             if (task is GangBoxWireMountingTask gangBoxWireTask)
             {
                 ret = gangBoxWireTask.GangBoxSelectedOptionsMap.Values.All(
@@ -290,9 +290,8 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                ret = task.SelectedOptionsMap.Values.All(option => option != TerminationOptionType.None);
+                ret = task.SelectedOptionsMap.Values.All(option => option != null);
             }
-
             return ret;
         }
 
@@ -393,8 +392,7 @@ namespace VARLab.TradesElectrical
 
                 // Only activate wires that have not been mounted/selected
                 if (wire.Option == TerminationOptionType.None &&
-                    task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
-                    option == TerminationOptionType.None)
+                    task.SelectedOptionsMap.TryGetValue(wire.Name, out InteractableWire option) && option == null)
                 {
                     wire.gameObject.SetActive(true);
                 }
@@ -443,8 +441,9 @@ namespace VARLab.TradesElectrical
                     }
                 }
                 // Only activate wires that have not been mounted/selected
-                else if (task.SelectedOptionsMap.TryGetValue(wire.Name, out TerminationOptionType option) &&
-                    option == wire.Option)
+                else if (task.SelectedOptionsMap.TryGetValue(wire.Name, out InteractableWire selected) && 
+                         selected != null &&
+                         selected.Option == wire.Option)
                 {
                     wire.gameObject.SetActive(true);
                 }

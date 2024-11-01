@@ -18,6 +18,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
         [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;
         [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
+        [SerializeField] private FeedbackHandler feedbackHandler;
 
         [SerializeField] private Mounter boxMounter;
         [SerializeField] private Mounter cableMounter;
@@ -311,7 +312,7 @@ namespace VARLab.TradesElectrical
                     AllBoxMountingTasksCompleted?.Invoke();
                 }
             }
-            else if (task is CableMountingTask)
+            else if (task is CableMountingTask cableMountingTask)
             {
                 Task newDefaultUITaskTab = DetermineWhichTask(task,
                     completedMountingTasks,
@@ -321,7 +322,8 @@ namespace VARLab.TradesElectrical
                 int completedTaskCount = completedMountingTasks.OfType<CableMountingTask>().Count();
                 taskSelectionUI.SetSupplyCableCompletedTasksNum(completedTaskCount);
                 runSupplyCableUI.UpdateSupplyToBoxesCompleteTasksNum(completedTaskCount);
-
+                feedbackHandler.CheckRunSupplyCableTaskForFeedback(cableMountingTask);
+                
                 // Given that we are able to edit supply cable tasks when terminating wires,
                 // we only need to update the status of the next workflow when we are mounting the last
                 // supply cable task for the first time
@@ -330,16 +332,20 @@ namespace VARLab.TradesElectrical
                     // Indicates the status of the next workflow
                     AllSupplyCableTasksCompleted?.Invoke(WorkflowStatus.Available);
                 }
+
             }
-            else if (task is WireMountingTask)
+            else if (task is WireMountingTask wireMountingTask)
             {
                 int completedWireMountingTasks = completedMountingTasks.OfType<WireMountingTask>().Count();
                 int completedCableMountingTasks = completedMountingTasks.OfType<CableMountingTask>().Count();
                 taskSelectionUI.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
                                                                    completedWireMountingTasks);
                 runSupplyCableUI.UpdateTerminateCompleteTasksNum(completedWireMountingTasks);
+                
+                // Call event to invoke the feedback
+                feedbackHandler.ProcessTerminationWireForFeedback(wireMountingTask);
             }
-
+            
             MountedObjectMap[task.SelectedMountable] = task;
             isEditingViaScene = false;
             currentMountingTask = null;
@@ -523,6 +529,7 @@ namespace VARLab.TradesElectrical
                 mountTask.HasBeenInteractedWith = false;
             }
         }
+        
         
         /// <summary>
         /// Method that skips box mounting task by simulating the workflow of mounting the correct boxes and correct

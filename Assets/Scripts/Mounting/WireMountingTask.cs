@@ -8,8 +8,8 @@ namespace VARLab.TradesElectrical
         public TerminationOptionType RequestedOptionType { get; set; }
 
         public Dictionary<MountableName, TerminationOptionType> CorrectOptionsMap { get; private set; }
-        public Dictionary<MountableName, TerminationOptionType> SelectedOptionsMap { get; private set; }
-
+        public Dictionary<MountableName, InteractableWire> SelectedOptionsMap { get; private set; }
+        
         [Header("Expected Selections")] 
         [SerializeField] private TerminationOptionType correctOptionBondWire;
         [SerializeField] private TerminationOptionType correctOptionNeutralWire;
@@ -23,12 +23,12 @@ namespace VARLab.TradesElectrical
                 { MountableName.NeutralWire, correctOptionNeutralWire },
                 { MountableName.HotWire, correctOptionHotWire }
             };
-
-            SelectedOptionsMap = new Dictionary<MountableName, TerminationOptionType>()
+            
+            SelectedOptionsMap = new Dictionary<MountableName, InteractableWire>()
             {
-                { MountableName.BondWire, TerminationOptionType.None },
-                { MountableName.NeutralWire, TerminationOptionType.None },
-                { MountableName.HotWire, TerminationOptionType.None }
+                { MountableName.BondWire, null},
+                { MountableName.NeutralWire, null},
+                { MountableName.HotWire, null}
             };
         }
     }
