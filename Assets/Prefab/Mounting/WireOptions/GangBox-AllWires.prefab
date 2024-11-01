@@ -95,8 +95,10 @@ GameObject:
   - component: {fileID: 334112166613668693}
   - component: {fileID: 7319877906394414715}
   - component: {fileID: 1670690511751899263}
+  - component: {fileID: 1479594930614916598}
+  - component: {fileID: 4341384441616903732}
   m_Layer: 0
-  m_Name: poly_HotWire02_TuckedNeat (1)
+  m_Name: poly_HotWire02_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -115,7 +117,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6022467778641103654}
   - {fileID: 8960275953495692414}
   - {fileID: 3975349204548045864}
   m_Father: {fileID: 7501275906179529397}
@@ -186,6 +187,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &1479594930614916598
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201507456809078768}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6011358276792584859, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &4341384441616903732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 201507456809078768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 334112166613668693}
+  - {fileID: 10603294755888835}
 --- !u!1 &275298120955732157
 GameObject:
   m_ObjectHideFlags: 0
@@ -198,6 +237,8 @@ GameObject:
   - component: {fileID: 7170913206211188296}
   - component: {fileID: 4260064406460508255}
   - component: {fileID: 4447797643671318801}
+  - component: {fileID: 7309863335811818230}
+  - component: {fileID: 8612556436160633336}
   m_Layer: 0
   m_Name: poly_HotWire01_BentOut
   m_TagString: Untagged
@@ -288,6 +329,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &7309863335811818230
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275298120955732157}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2062084709064984307, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &8612556436160633336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275298120955732157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 7170913206211188296}
+  - {fileID: 2955110447188208206}
 --- !u!1 &291564600615471419
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,8 +379,10 @@ GameObject:
   - component: {fileID: 5696638894413988975}
   - component: {fileID: 7759198805503047983}
   - component: {fileID: 8734473770101912537}
+  - component: {fileID: 1724092402786749266}
+  - component: {fileID: 4757972701085425697}
   m_Layer: 0
-  m_Name: poly_HotWire04_TuckedNeat (1)
+  m_Name: poly_HotWire04_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -320,7 +401,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1083640579937280018}
   - {fileID: 4310738145307868062}
   - {fileID: 2200168951163977517}
   m_Father: {fileID: 7501275906179529397}
@@ -391,6 +471,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &1724092402786749266
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291564600615471419}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2634123131630109387, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &4757972701085425697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291564600615471419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5696638894413988975}
+  - {fileID: 788540797157287108}
 --- !u!1 &337433381778327769
 GameObject:
   m_ObjectHideFlags: 0
@@ -403,6 +521,7 @@ GameObject:
   - component: {fileID: 6640549971954955363}
   - component: {fileID: 7812788814567492143}
   - component: {fileID: 7514696188412594589}
+  - component: {fileID: 2846325513674482255}
   m_Layer: 0
   m_Name: poly_CopperWire01_TuckedNeat
   m_TagString: Untagged
@@ -491,6 +610,28 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &2846325513674482255
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337433381778327769}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -922264714407036688, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &385452411420417313
 GameObject:
   m_ObjectHideFlags: 0
@@ -1179,6 +1320,8 @@ GameObject:
   - component: {fileID: 2919335341680784985}
   - component: {fileID: 7902184972436199890}
   - component: {fileID: 470087075269135938}
+  - component: {fileID: 7615695972097866675}
+  - component: {fileID: 5463424530957380962}
   m_Layer: 0
   m_Name: poly_NeutralWire02_BentOut
   m_TagString: Untagged
@@ -1269,6 +1412,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &7615695972097866675
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531159642124835148}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2933183779793901999, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &5463424530957380962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531159642124835148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 2919335341680784985}
+  - {fileID: 6796885981012669910}
 --- !u!1 &698711684240528295
 GameObject:
   m_ObjectHideFlags: 0
@@ -1281,6 +1462,7 @@ GameObject:
   - component: {fileID: 8438443920420280944}
   - component: {fileID: 7030875704992915547}
   - component: {fileID: 5495123146250319869}
+  - component: {fileID: 8362850850680195057}
   m_Layer: 0
   m_Name: poly_CopperWire02_TuckedNeat
   m_TagString: Untagged
@@ -1369,6 +1551,28 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &8362850850680195057
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698711684240528295}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3754168536537253730, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &797996226412479139
 GameObject:
   m_ObjectHideFlags: 0
@@ -1466,6 +1670,8 @@ GameObject:
   - component: {fileID: 6137616906214754344}
   - component: {fileID: 7609341201123025760}
   - component: {fileID: 4844238215115300890}
+  - component: {fileID: 1293465214730474442}
+  - component: {fileID: 220128753995660992}
   m_Layer: 0
   m_Name: poly_NeutralWire02_4InOne
   m_TagString: Untagged
@@ -1556,6 +1762,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &1293465214730474442
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850862671833657656}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5568332346536337928, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &220128753995660992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850862671833657656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 6137616906214754344}
+  - {fileID: 5789058306776122929}
 --- !u!1 &1159924930043794614
 GameObject:
   m_ObjectHideFlags: 0
@@ -2007,7 +2251,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6003107378334843873
 Transform:
   m_ObjectHideFlags: 0
@@ -2251,8 +2495,10 @@ GameObject:
   - component: {fileID: 6229370676326278269}
   - component: {fileID: 7359466012139817750}
   - component: {fileID: 4660288655767875272}
+  - component: {fileID: 5079758808987341501}
+  - component: {fileID: 1634463629793734355}
   m_Layer: 0
-  m_Name: poly_NeutralWire01_TuckedNeat (1)
+  m_Name: poly_NeutralWire01_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2271,7 +2517,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6552525663996375087}
   - {fileID: 4008070874751473928}
   - {fileID: 3201578882294351379}
   m_Father: {fileID: 7501275906179529397}
@@ -2342,6 +2587,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &5079758808987341501
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437596004208732586}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2852884174258712008, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &1634463629793734355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437596004208732586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 6229370676326278269}
+  - {fileID: 3016838958691813890}
 --- !u!1 &1542025105926716158
 GameObject:
   m_ObjectHideFlags: 0
@@ -2520,8 +2803,10 @@ GameObject:
   - component: {fileID: 5670546693695662589}
   - component: {fileID: 7005871131251089249}
   - component: {fileID: 2793405428772619160}
+  - component: {fileID: 1911611480528013278}
+  - component: {fileID: 8914824317211615564}
   m_Layer: 0
-  m_Name: poly_NeutralWire04_TuckedNeat (1)
+  m_Name: poly_NeutralWire04_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2540,7 +2825,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5708533555356622359}
   - {fileID: 1301231222045800182}
   - {fileID: 4411427416405991532}
   m_Father: {fileID: 7501275906179529397}
@@ -2611,6 +2895,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &1911611480528013278
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595554035654152893}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3185471473641978265, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &8914824317211615564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595554035654152893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5670546693695662589}
+  - {fileID: 8351815310543200538}
 --- !u!1 &1657557912798199370
 GameObject:
   m_ObjectHideFlags: 0
@@ -2728,89 +3050,6 @@ Transform:
   - {fileID: 4734653011664855939}
   m_Father: {fileID: 1787718993258922096}
   m_LocalEulerAnglesHint: {x: 0, y: -6.781, z: 0}
---- !u!1 &1779521041022554911
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5708533555356622359}
-  - component: {fileID: 743625033604037177}
-  - component: {fileID: 4573393358416185752}
-  m_Layer: 0
-  m_Name: poly_NeutralWire04_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5708533555356622359
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779521041022554911}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5707225821458506561}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &743625033604037177
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779521041022554911}
-  m_Mesh: {fileID: 3315220233809455422, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &4573393358416185752
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1779521041022554911}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1881477299663027815
 GameObject:
   m_ObjectHideFlags: 0
@@ -2906,6 +3145,7 @@ GameObject:
   - component: {fileID: 7671577030837324082}
   - component: {fileID: 3580530450161765992}
   - component: {fileID: 5625290573012618930}
+  - component: {fileID: 2192754895030294005}
   m_Layer: 0
   m_Name: poly_CopperWire04_BentOut
   m_TagString: Untagged
@@ -2994,6 +3234,28 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &2192754895030294005
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1924729266521368982}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 739685157744213157, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &2067665312329897204
 GameObject:
   m_ObjectHideFlags: 0
@@ -3516,6 +3778,7 @@ GameObject:
   - component: {fileID: 2921865089392274787}
   - component: {fileID: 6891297295508701637}
   - component: {fileID: 8369197563883924904}
+  - component: {fileID: 6687642314066627710}
   m_Layer: 0
   m_Name: poly_CopperWire03_TuckedNeat
   m_TagString: Untagged
@@ -3604,6 +3867,28 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &6687642314066627710
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079143683884127653}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2284723719977844148, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &2126140279318609233
 GameObject:
   m_ObjectHideFlags: 0
@@ -3616,6 +3901,7 @@ GameObject:
   - component: {fileID: 8394029447908804948}
   - component: {fileID: 8840017868137351995}
   - component: {fileID: 849373393734733781}
+  - component: {fileID: 1925577133489410077}
   m_Layer: 0
   m_Name: poly_CopperWire01_TiedToBond
   m_TagString: Untagged
@@ -3704,6 +3990,28 @@ MonoBehaviour:
   <Option>k__BackingField: 3
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &1925577133489410077
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2126140279318609233}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2650445915281254875, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &2225843722732848534
 GameObject:
   m_ObjectHideFlags: 0
@@ -3882,8 +4190,10 @@ GameObject:
   - component: {fileID: 6765824396879025317}
   - component: {fileID: 5024879457467498156}
   - component: {fileID: 5054402306563971014}
+  - component: {fileID: 3207695215089217808}
+  - component: {fileID: 1499359297491695221}
   m_Layer: 0
-  m_Name: poly_NeutralWire02_TuckedNeat (1)
+  m_Name: poly_NeutralWire02_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3902,7 +4212,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3770834288056098166}
   - {fileID: 7783658983329605579}
   - {fileID: 6447273302573533405}
   m_Father: {fileID: 7501275906179529397}
@@ -3973,6 +4282,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &3207695215089217808
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2333607444016078607}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8190160555107439427, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &1499359297491695221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2333607444016078607}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 6765824396879025317}
+  - {fileID: 6209277774646858279}
 --- !u!1 &2364571805417975199
 GameObject:
   m_ObjectHideFlags: 0
@@ -3985,6 +4332,8 @@ GameObject:
   - component: {fileID: 2254640652704578990}
   - component: {fileID: 2204887272695799061}
   - component: {fileID: 4666430005385340701}
+  - component: {fileID: 7399310506177751210}
+  - component: {fileID: 6741413965324741439}
   m_Layer: 0
   m_Name: poly_HotWire01_TwoHotInOne
   m_TagString: Untagged
@@ -4075,6 +4424,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &7399310506177751210
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364571805417975199}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4818444279876251866, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &6741413965324741439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2364571805417975199}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 2254640652704578990}
+  - {fileID: 8835581155702082171}
 --- !u!1 &2365250653134411856
 GameObject:
   m_ObjectHideFlags: 0
@@ -4421,6 +4808,8 @@ GameObject:
   - component: {fileID: 6935974705498660970}
   - component: {fileID: 4629228761265906526}
   - component: {fileID: 6591069061003998999}
+  - component: {fileID: 339622641970796538}
+  - component: {fileID: 1209387840039892982}
   m_Layer: 0
   m_Name: poly_HotWire01_TuckedNeat
   m_TagString: Untagged
@@ -4511,6 +4900,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &339622641970796538
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2463524315671617492}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6981892874012319971, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &1209387840039892982
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2463524315671617492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 6935974705498660970}
+  - {fileID: 2530190352618127515}
 --- !u!1 &2560851623970974467
 GameObject:
   m_ObjectHideFlags: 0
@@ -4573,89 +5000,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: eb084b2733daf6c4aaa9472b0af637d6, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &2604881142646330958
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1083640579937280018}
-  - component: {fileID: 2360327990841740733}
-  - component: {fileID: 1633207033167654739}
-  m_Layer: 0
-  m_Name: poly_HotWire03_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1083640579937280018
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2604881142646330958}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8654795118284127298}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &2360327990841740733
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2604881142646330958}
-  m_Mesh: {fileID: -3435437727665452675, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &1633207033167654739
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2604881142646330958}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4772,6 +5116,7 @@ GameObject:
   - component: {fileID: 6380463044993709273}
   - component: {fileID: 2678041356184301466}
   - component: {fileID: 1775634723035896969}
+  - component: {fileID: 6841902392941875183}
   m_Layer: 0
   m_Name: poly_CopperWire04_TuckedNeat
   m_TagString: Untagged
@@ -4860,6 +5205,28 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &6841902392941875183
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2684236606254818115}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6868652114869745882, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &2743359358247245139
 GameObject:
   m_ObjectHideFlags: 0
@@ -4872,6 +5239,8 @@ GameObject:
   - component: {fileID: 4957787484221747093}
   - component: {fileID: 9118143179101096333}
   - component: {fileID: 1486271320979524563}
+  - component: {fileID: 4813649893979906772}
+  - component: {fileID: 2556469665618194988}
   m_Layer: 0
   m_Name: poly_NeutralWire01_TuckedNeat
   m_TagString: Untagged
@@ -4962,6 +5331,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &4813649893979906772
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2743359358247245139}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2852884174258712008, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &2556469665618194988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2743359358247245139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 4957787484221747093}
+  - {fileID: 2511528379709564951}
 --- !u!1 &2759065993596925798
 GameObject:
   m_ObjectHideFlags: 0
@@ -5057,8 +5464,10 @@ GameObject:
   - component: {fileID: 1229953383760013424}
   - component: {fileID: 8207801590015944674}
   - component: {fileID: 3426387120787701689}
+  - component: {fileID: 6255299007213530686}
+  - component: {fileID: 6372627816322967363}
   m_Layer: 0
-  m_Name: poly_NeutralWire03_TuckedNeat (1)
+  m_Name: poly_NeutralWire03_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5077,7 +5486,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 950263137362416506}
   - {fileID: 2776051009088703548}
   - {fileID: 1708807771170149435}
   m_Father: {fileID: 7501275906179529397}
@@ -5148,89 +5556,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 10
---- !u!1 &2907877217346036542
-GameObject:
+--- !u!64 &6255299007213530686
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3770834288056098166}
-  - component: {fileID: 1729776905677136771}
-  - component: {fileID: 4811096733807877694}
-  m_Layer: 0
-  m_Name: poly_NeutralWire02_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3770834288056098166
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2907877217346036542}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 319108360226869652}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1729776905677136771
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2907877217346036542}
-  m_Mesh: {fileID: 1694207910803812046, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &4811096733807877694
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2907877217346036542}
+  m_GameObject: {fileID: 2796809081732968733}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4598467721535043743, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &6372627816322967363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2796809081732968733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 1229953383760013424}
+  - {fileID: 921545022560133473}
 --- !u!1 &2968670921362333909
 GameObject:
   m_ObjectHideFlags: 0
@@ -5243,6 +5606,7 @@ GameObject:
   - component: {fileID: 6009028137816465450}
   - component: {fileID: 8141448931346236957}
   - component: {fileID: 9200813063100148849}
+  - component: {fileID: 1885095837660127670}
   m_Layer: 0
   m_Name: poly_CopperWire03_BentOut
   m_TagString: Untagged
@@ -5331,6 +5695,28 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &1885095837660127670
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2968670921362333909}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4445415373089348113, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &2977003045142130486
 GameObject:
   m_ObjectHideFlags: 0
@@ -6697,6 +7083,8 @@ GameObject:
   - component: {fileID: 5788599684299607419}
   - component: {fileID: 5555587234321244129}
   - component: {fileID: 8449479360025443068}
+  - component: {fileID: 2878285152479024085}
+  - component: {fileID: 7617430263452977655}
   m_Layer: 0
   m_Name: poly_NeutralWire03_BentOut
   m_TagString: Untagged
@@ -6787,6 +7175,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &2878285152479024085
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151856037964182059}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3781477211602834985, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &7617430263452977655
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151856037964182059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5788599684299607419}
+  - {fileID: 7923049182738402621}
 --- !u!1 &3185821243288140243
 GameObject:
   m_ObjectHideFlags: 0
@@ -6970,7 +7396,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5442908317956375578
 Transform:
   m_ObjectHideFlags: 0
@@ -7214,6 +7640,8 @@ GameObject:
   - component: {fileID: 1561693427373683324}
   - component: {fileID: 6809155759063737029}
   - component: {fileID: 366323548594480333}
+  - component: {fileID: 2565438010229299175}
+  - component: {fileID: 2575247725075684166}
   m_Layer: 0
   m_Name: poly_NeutralWire04_4InOne
   m_TagString: Untagged
@@ -7304,6 +7732,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &2565438010229299175
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3352107160900368225}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8324330625394852132, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &2575247725075684166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3352107160900368225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 1561693427373683324}
+  - {fileID: 4986008369292415221}
 --- !u!1 &3430519778714096418
 GameObject:
   m_ObjectHideFlags: 0
@@ -7316,6 +7782,7 @@ GameObject:
   - component: {fileID: 5602087000304490351}
   - component: {fileID: 4784578733497989709}
   - component: {fileID: 3491848598583738768}
+  - component: {fileID: 8540661185368072732}
   m_Layer: 0
   m_Name: poly_CopperWire02_TiedToBond
   m_TagString: Untagged
@@ -7404,6 +7871,28 @@ MonoBehaviour:
   <Option>k__BackingField: 3
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &8540661185368072732
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3430519778714096418}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -1761561779872370186, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &3460455509053173159
 GameObject:
   m_ObjectHideFlags: 0
@@ -7904,89 +8393,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &3721115758942071997
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 950263137362416506}
-  - component: {fileID: 8821942370730717804}
-  - component: {fileID: 8752849116150376691}
-  m_Layer: 0
-  m_Name: poly_NeutralWire03_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &950263137362416506
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3721115758942071997}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5464961876326445472}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8821942370730717804
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3721115758942071997}
-  m_Mesh: {fileID: 1959705575859677919, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &8752849116150376691
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3721115758942071997}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3806848750083692119
 GameObject:
   m_ObjectHideFlags: 0
@@ -7999,6 +8405,8 @@ GameObject:
   - component: {fileID: 6285501516888210371}
   - component: {fileID: 6047070045849399586}
   - component: {fileID: 5969086936141390565}
+  - component: {fileID: 4686229560721602245}
+  - component: {fileID: 9111552274606958543}
   m_Layer: 0
   m_Name: poly_NeutralWire04_BentOut
   m_TagString: Untagged
@@ -8089,6 +8497,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &4686229560721602245
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3806848750083692119}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6562616471652872603, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &9111552274606958543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3806848750083692119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 6285501516888210371}
+  - {fileID: 4141335826152133379}
 --- !u!1 &3818615444383501036
 GameObject:
   m_ObjectHideFlags: 0
@@ -8267,6 +8713,7 @@ GameObject:
   - component: {fileID: 8826009658227699032}
   - component: {fileID: 5190609763962710890}
   - component: {fileID: 9121634855759789995}
+  - component: {fileID: 3716654185255894202}
   m_Layer: 0
   m_Name: poly_CopperWire04_TiedToBond
   m_TagString: Untagged
@@ -8355,6 +8802,28 @@ MonoBehaviour:
   <Option>k__BackingField: 3
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &3716654185255894202
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3966226603168617452}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2010531441684146098, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &4013128637471681102
 GameObject:
   m_ObjectHideFlags: 0
@@ -8450,6 +8919,8 @@ GameObject:
   - component: {fileID: 5482074892428763058}
   - component: {fileID: 4057121341889529752}
   - component: {fileID: 1964219542654147854}
+  - component: {fileID: 3246985138955008647}
+  - component: {fileID: 2317668902197088806}
   m_Layer: 0
   m_Name: poly_NeutralWire01_4InOne
   m_TagString: Untagged
@@ -8540,6 +9011,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &3246985138955008647
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013435121506664493}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -8272332810478291478, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &2317668902197088806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013435121506664493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5482074892428763058}
+  - {fileID: 515544868859163505}
 --- !u!1 &4091745023953859109
 GameObject:
   m_ObjectHideFlags: 0
@@ -8718,6 +9227,7 @@ GameObject:
   - component: {fileID: 806010311587246985}
   - component: {fileID: 2587878793991218581}
   - component: {fileID: 6067555111143785315}
+  - component: {fileID: 4028742909838726668}
   m_Layer: 0
   m_Name: poly_CopperWire02_BentOut
   m_TagString: Untagged
@@ -8806,6 +9316,28 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &4028742909838726668
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4163212210513298762}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3433093493598659272, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &4225372282429595748
 GameObject:
   m_ObjectHideFlags: 0
@@ -8937,6 +9469,8 @@ GameObject:
   - component: {fileID: 8610936018558283496}
   - component: {fileID: 8367270135317562201}
   - component: {fileID: 8733016725449647438}
+  - component: {fileID: 6574000350455233840}
+  - component: {fileID: 8422903503846324037}
   m_Layer: 0
   m_Name: poly_HotWire02_BentOut
   m_TagString: Untagged
@@ -9027,6 +9561,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &6574000350455233840
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4400015425135766563}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3765120917535033235, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &8422903503846324037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4400015425135766563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 8610936018558283496}
+  - {fileID: 3137902485105898465}
 --- !u!1 &4537601342807987629
 GameObject:
   m_ObjectHideFlags: 0
@@ -9110,89 +9682,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4545451316674698575
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1251515100692232530}
-  - component: {fileID: 8484193456686584674}
-  - component: {fileID: 319937272310401588}
-  m_Layer: 0
-  m_Name: poly_HotWire01_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1251515100692232530
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4545451316674698575}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5578840792130770347}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &8484193456686584674
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4545451316674698575}
-  m_Mesh: {fileID: -849583050585023507, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &319937272310401588
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4545451316674698575}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4580418154338920455
 GameObject:
   m_ObjectHideFlags: 0
@@ -9205,6 +9694,8 @@ GameObject:
   - component: {fileID: 2287261320091363059}
   - component: {fileID: 4453091610018512317}
   - component: {fileID: 493126619384908548}
+  - component: {fileID: 4486346878781444521}
+  - component: {fileID: 8529793782345957300}
   m_Layer: 0
   m_Name: poly_HotWire03_TuckedNeat
   m_TagString: Untagged
@@ -9295,6 +9786,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &4486346878781444521
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4580418154338920455}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6084619902282388426, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &8529793782345957300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4580418154338920455}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 2287261320091363059}
+  - {fileID: 6055169342290996557}
 --- !u!1 &4609071091583445241
 GameObject:
   m_ObjectHideFlags: 0
@@ -9378,89 +9907,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &4703622068332216640
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6552525663996375087}
-  - component: {fileID: 2119935546223914889}
-  - component: {fileID: 1752087710556230224}
-  m_Layer: 0
-  m_Name: poly_NeutralWire01_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6552525663996375087
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4703622068332216640}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1890261485635432803}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &2119935546223914889
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4703622068332216640}
-  m_Mesh: {fileID: -599112445095354928, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &1752087710556230224
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4703622068332216640}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4755455284047937545
 GameObject:
   m_ObjectHideFlags: 0
@@ -9473,6 +9919,8 @@ GameObject:
   - component: {fileID: 2827735880440227067}
   - component: {fileID: 7468832812243721271}
   - component: {fileID: 1805184080579615201}
+  - component: {fileID: 8160889200128547316}
+  - component: {fileID: 18491944533767152}
   m_Layer: 0
   m_Name: poly_HotWire02_TuckedNeat
   m_TagString: Untagged
@@ -9563,6 +10011,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &8160889200128547316
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4755455284047937545}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6011358276792584859, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &18491944533767152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4755455284047937545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 2827735880440227067}
+  - {fileID: 6947476071246633056}
 --- !u!1 &4761422931442296395
 GameObject:
   m_ObjectHideFlags: 0
@@ -9575,6 +10061,8 @@ GameObject:
   - component: {fileID: 1479094334151220737}
   - component: {fileID: 2918020538615043009}
   - component: {fileID: 3906963086375527800}
+  - component: {fileID: 4776075722926312720}
+  - component: {fileID: 5125704582871478476}
   m_Layer: 0
   m_Name: poly_HotWire04_TuckedNeat
   m_TagString: Untagged
@@ -9665,6 +10153,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &4776075722926312720
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4761422931442296395}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2634123131630109387, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &5125704582871478476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4761422931442296395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 1479094334151220737}
+  - {fileID: 8574670101085330219}
 --- !u!1 &4790838166341643344
 GameObject:
   m_ObjectHideFlags: 0
@@ -9682,7 +10208,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7319596053009194592
 Transform:
   m_ObjectHideFlags: 0
@@ -10995,7 +11521,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &275107163237807189
 Transform:
   m_ObjectHideFlags: 0
@@ -11239,6 +11765,8 @@ GameObject:
   - component: {fileID: 2792840216724703628}
   - component: {fileID: 5615536363622890351}
   - component: {fileID: 5959322987099818775}
+  - component: {fileID: 1596116705984300542}
+  - component: {fileID: 4452371404559363865}
   m_Layer: 0
   m_Name: poly_HotWire03_FourInOne
   m_TagString: Untagged
@@ -11329,6 +11857,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &1596116705984300542
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5650446968358234269}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 1786015920811622007, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &4452371404559363865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5650446968358234269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 2792840216724703628}
+  - {fileID: 2409033280865809826}
 --- !u!1 &5658511615720166502
 GameObject:
   m_ObjectHideFlags: 0
@@ -13203,6 +13769,8 @@ GameObject:
   - component: {fileID: 4905890097195422503}
   - component: {fileID: 6305877876368938691}
   - component: {fileID: 6684505933222598664}
+  - component: {fileID: 7999907712756658583}
+  - component: {fileID: 4850791277074728531}
   m_Layer: 0
   m_Name: poly_NeutralWire02_TuckedNeat
   m_TagString: Untagged
@@ -13293,6 +13861,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &7999907712756658583
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6082548843640322117}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8190160555107439427, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &4850791277074728531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6082548843640322117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 4905890097195422503}
+  - {fileID: 7900606073948441830}
 --- !u!1 &6174462032932519282
 GameObject:
   m_ObjectHideFlags: 0
@@ -13305,8 +13911,10 @@ GameObject:
   - component: {fileID: 8835682304226028466}
   - component: {fileID: 4404644201173935611}
   - component: {fileID: 9070301502977916081}
+  - component: {fileID: 3764993286132017451}
+  - component: {fileID: 277244778968945554}
   m_Layer: 0
-  m_Name: poly_HotWire03_TuckedNeat (1)
+  m_Name: poly_HotWire03_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13325,7 +13933,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1823926121396111051}
   - {fileID: 2417370315372235388}
   - {fileID: 6669118678420308711}
   m_Father: {fileID: 7501275906179529397}
@@ -13396,6 +14003,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &3764993286132017451
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6174462032932519282}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6084619902282388426, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &277244778968945554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6174462032932519282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 8835682304226028466}
+  - {fileID: 7584023848350629218}
 --- !u!1 &6183650773100758326
 GameObject:
   m_ObjectHideFlags: 0
@@ -13408,6 +14053,8 @@ GameObject:
   - component: {fileID: 3050653442248666995}
   - component: {fileID: 7887902791045760745}
   - component: {fileID: 7638984276390265515}
+  - component: {fileID: 33854165462690022}
+  - component: {fileID: 1665069696756475422}
   m_Layer: 0
   m_Name: poly_HotWire02_FourInOne
   m_TagString: Untagged
@@ -13498,6 +14145,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 7
+--- !u!64 &33854165462690022
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183650773100758326}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4848738121668591426, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &1665069696756475422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6183650773100758326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 3050653442248666995}
+  - {fileID: 1599672820590314661}
 --- !u!1 &6250410669792818242
 GameObject:
   m_ObjectHideFlags: 0
@@ -14352,6 +15037,7 @@ GameObject:
   - component: {fileID: 3764105379006278553}
   - component: {fileID: 683445970606916593}
   - component: {fileID: 4342678417201748423}
+  - component: {fileID: 4126613189667362371}
   m_Layer: 0
   m_Name: poly_CopperWire03_TiedToBond
   m_TagString: Untagged
@@ -14440,6 +15126,28 @@ MonoBehaviour:
   <Option>k__BackingField: 3
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &4126613189667362371
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6393427537144218381}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7335278727876789780, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &6416789756094463447
 GameObject:
   m_ObjectHideFlags: 0
@@ -15460,8 +16168,10 @@ GameObject:
   - component: {fileID: 2321944400514922168}
   - component: {fileID: 6995854004771426594}
   - component: {fileID: 2665206794150955842}
+  - component: {fileID: 1666068689657274137}
+  - component: {fileID: 1545119320073905446}
   m_Layer: 0
-  m_Name: poly_HotWire01_TuckedNeat (1)
+  m_Name: poly_HotWire01_SelfWireNut
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15480,7 +16190,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1251515100692232530}
   - {fileID: 917224652749222143}
   - {fileID: 2125846508261314181}
   m_Father: {fileID: 7501275906179529397}
@@ -15551,6 +16260,44 @@ MonoBehaviour:
   <Option>k__BackingField: 20
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &1666068689657274137
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7113268211253968315}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6981892874012319971, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &1545119320073905446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7113268211253968315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 2321944400514922168}
+  - {fileID: 1232418261557661584}
 --- !u!1 &7124534749353019936
 GameObject:
   m_ObjectHideFlags: 0
@@ -15718,89 +16465,6 @@ Transform:
   - {fileID: 5702413391582087353}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &7157364458138215342
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1823926121396111051}
-  - component: {fileID: 1243197955230539937}
-  - component: {fileID: 9021473279368597013}
-  m_Layer: 0
-  m_Name: poly_HotWire03_TuckedNeat_Copper.001
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1823926121396111051
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7157364458138215342}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8784550126594017096}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1243197955230539937
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7157364458138215342}
-  m_Mesh: {fileID: -8764440076908030682, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &9021473279368597013
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7157364458138215342}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &7169404320293905156
 GameObject:
   m_ObjectHideFlags: 0
@@ -15813,6 +16477,8 @@ GameObject:
   - component: {fileID: 1208774674865952472}
   - component: {fileID: 8709764115622486403}
   - component: {fileID: 468689648840937325}
+  - component: {fileID: 1614539900394618923}
+  - component: {fileID: 1320805496217728778}
   m_Layer: 0
   m_Name: poly_NeutralWire01_BentOut
   m_TagString: Untagged
@@ -15903,6 +16569,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &1614539900394618923
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7169404320293905156}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4830649679990414151, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &1320805496217728778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7169404320293905156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 1208774674865952472}
+  - {fileID: 8884583757056291007}
 --- !u!1 &7360687179939744936
 GameObject:
   m_ObjectHideFlags: 0
@@ -15915,6 +16619,8 @@ GameObject:
   - component: {fileID: 3675979457650226804}
   - component: {fileID: 4357925324076268312}
   - component: {fileID: 3424212204516690491}
+  - component: {fileID: 1787490785491224635}
+  - component: {fileID: 3911071481434785086}
   m_Layer: 0
   m_Name: poly_NeutralWire03_4InOne
   m_TagString: Untagged
@@ -16005,6 +16711,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &1787490785491224635
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7360687179939744936}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8860063014770170565, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &3911071481434785086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7360687179939744936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 3675979457650226804}
+  - {fileID: 1170582995684589570}
 --- !u!1 &7370234102553279093
 GameObject:
   m_ObjectHideFlags: 0
@@ -16219,6 +16963,8 @@ GameObject:
   - component: {fileID: 5746248794719911139}
   - component: {fileID: 6064757975647322204}
   - component: {fileID: 7618456870495861430}
+  - component: {fileID: 2097986159321396408}
+  - component: {fileID: 3859916729337146990}
   m_Layer: 0
   m_Name: poly_NeutralWire03_TuckedNeat
   m_TagString: Untagged
@@ -16309,6 +17055,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &2097986159321396408
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7444808773924350995}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -4598467721535043743, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &3859916729337146990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7444808773924350995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5746248794719911139}
+  - {fileID: 7560594218090763443}
 --- !u!1 &7622523128252945907
 GameObject:
   m_ObjectHideFlags: 0
@@ -16404,6 +17188,7 @@ GameObject:
   - component: {fileID: 6792544830657246550}
   - component: {fileID: 944819347954136681}
   - component: {fileID: 8920259369875229743}
+  - component: {fileID: 4242122289928164349}
   m_Layer: 0
   m_Name: poly_CopperWire01_BentOut
   m_TagString: Untagged
@@ -16492,6 +17277,28 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 12
   <ConnectedBox>k__BackingField: 0
+--- !u!64 &4242122289928164349
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7695738264607911282}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7302665866817095380, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
 --- !u!1 &7789269229457707810
 GameObject:
   m_ObjectHideFlags: 0
@@ -16753,6 +17560,8 @@ GameObject:
   - component: {fileID: 3493037544865148078}
   - component: {fileID: 2427647907781102053}
   - component: {fileID: 3042467135060714087}
+  - component: {fileID: 8098201301608616052}
+  - component: {fileID: 739201438058611491}
   m_Layer: 0
   m_Name: poly_HotWire04_TwoHotInOne
   m_TagString: Untagged
@@ -16843,6 +17652,44 @@ MonoBehaviour:
   <Option>k__BackingField: 21
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &8098201301608616052
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7964763068540721215}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2814989272035229122, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &739201438058611491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7964763068540721215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 3493037544865148078}
+  - {fileID: 7546401016277494295}
 --- !u!1 &8034520666339595864
 GameObject:
   m_ObjectHideFlags: 0
@@ -16938,6 +17785,8 @@ GameObject:
   - component: {fileID: 5274310733713625464}
   - component: {fileID: 1689722544418301119}
   - component: {fileID: 8075129623296655000}
+  - component: {fileID: 8628649678516677240}
+  - component: {fileID: 5535492890443780650}
   m_Layer: 0
   m_Name: poly_NeutralWire04_TuckedNeat
   m_TagString: Untagged
@@ -17028,6 +17877,44 @@ MonoBehaviour:
   <Option>k__BackingField: 2
   <TerminationTask>k__BackingField: 13
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &8628649678516677240
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8134127342074951265}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3185471473641978265, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &5535492890443780650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8134127342074951265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5274310733713625464}
+  - {fileID: 5612795394702113216}
 --- !u!1 &8143603737752907681
 GameObject:
   m_ObjectHideFlags: 0
@@ -17206,6 +18093,8 @@ GameObject:
   - component: {fileID: 8773227267543356306}
   - component: {fileID: 3648285624676904601}
   - component: {fileID: 4684479064387434867}
+  - component: {fileID: 1258982173652745686}
+  - component: {fileID: 5805259557721256280}
   m_Layer: 0
   m_Name: poly_HotWire03_BentOut
   m_TagString: Untagged
@@ -17296,6 +18185,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 10
+--- !u!64 &1258982173652745686
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8285775188693034714}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 5191823084626071828, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &5805259557721256280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8285775188693034714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 8773227267543356306}
+  - {fileID: 7411548253842443211}
 --- !u!1 &8374556886496483691
 GameObject:
   m_ObjectHideFlags: 0
@@ -17901,6 +18828,8 @@ GameObject:
   - component: {fileID: 5257024628001014209}
   - component: {fileID: 7903680743759120880}
   - component: {fileID: 3125068761877292351}
+  - component: {fileID: 5832694934156924656}
+  - component: {fileID: 7668792978156964283}
   m_Layer: 0
   m_Name: poly_HotWire04_BentOut
   m_TagString: Untagged
@@ -17991,6 +18920,44 @@ MonoBehaviour:
   <Option>k__BackingField: 1
   <TerminationTask>k__BackingField: 14
   <ConnectedBox>k__BackingField: 11
+--- !u!64 &5832694934156924656
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8385313148964789198}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7249618372568793511, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
+--- !u!114 &7668792978156964283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8385313148964789198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a295ec670c601484cbb6e737c71b4ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  materialOverride: {fileID: 0}
+  overriddenMeshes:
+  - {fileID: 5257024628001014209}
+  - {fileID: 141075213382757091}
 --- !u!1 &8407464333199943615
 GameObject:
   m_ObjectHideFlags: 0
@@ -18039,89 +19006,6 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8407464333199943615}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!1 &8496085292178928412
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6022467778641103654}
-  - component: {fileID: 9023945766421877877}
-  - component: {fileID: 7261003610453674325}
-  m_Layer: 0
-  m_Name: poly_HotWire02_TuckedNeat_Copper
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6022467778641103654
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496085292178928412}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 9091261333258283966}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &9023945766421877877
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496085292178928412}
-  m_Mesh: {fileID: 208181741600394445, guid: b45afbbca40069f4da87019e4df90cbd, type: 3}
---- !u!23 &7261003610453674325
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8496085292178928412}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
