@@ -22,6 +22,9 @@ namespace VARLab.TradesElectrical
 
         /// <summary> Windows should use this label to identify the "Back" button in their navigation area </summary>
         public const string BackButtonId = "BtnBack";
+        
+        /// <summary> Windows should use this label to identify the "Confirm" button in their dialogs </summary>
+        public const string ConfirmButtonId = "BtnConfirm";
 
         /// <summary> Windows should use this label to identify the container holding navigation buttons </summary>
         public const string NavigationContainerId = "BackBtnContainer";
@@ -151,6 +154,25 @@ namespace VARLab.TradesElectrical
         public static VisualElement FindElementByViewData(this List<VisualElement> elements, string data)
         {
             return elements.Find(element => element.viewDataKey.Equals(data));
+        }
+
+        /// <summary>
+        ///     Swaps the functionality of the specified button by replacing the old functionality with the new one using
+        ///     delegates.
+        /// </summary>
+        /// <param name="root">The root element of the container to fetch the button</param>
+        /// <param name="buttonName">The name of the button</param>
+        /// <param name="previous">The old functionality to be removed from the button's click event.</param>
+        /// <param name="current">The new functionality to be added to the button's click event.</param>
+        public static void SwapButtonFunctionality(VisualElement root, string buttonName, Action previous, Action current)
+        {
+            Button button = root.Q<Button>(buttonName);
+
+            // Given that the "clicked" Action works with delegates, we need to remove the reference to the old 
+            // functionality and add a reference to the new one
+            button.clicked -= current; // Ensure that there is no duplicate functionality
+            button.clicked -= previous;
+            button.clicked += current;
         }
     }
 }

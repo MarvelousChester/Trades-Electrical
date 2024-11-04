@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -13,19 +12,17 @@ public class ReminderDialogTests
     private ReminderDialogController uiController;
     private VisualElement rootContainer;
 
-    private bool isDialogOpenedEventInvoked = false;
-    private bool isDialogClosedEventInvoked = false;
-    private bool isConfirmButtonPressedEventInvoked = false;
-
-    private const string ConfirmButtonName = "BtnConfirm";
+    private bool isOpenedEventInvoked = false;
+    private bool isClosedEventInvoked = false;
+    private bool isConfirmButtonPressInvoked = false;
 
     [UnitySetUp]
     public IEnumerator Setup()
     {
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
-        "Assets/UI Toolkit/Panel Settings.asset");
+            "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-        "Assets/UI Toolkit/Reminder Dialog/ReminderDialog.uxml");
+            "Assets/UI Toolkit/Reminder Dialog/ReminderDialog.uxml");
         objDialog = new("Reminder Dialog Test");
         UIDocument uiDoc = objDialog.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);
@@ -38,22 +35,23 @@ public class ReminderDialogTests
         uiController.gameObject.SetActive(true);
         yield return null;
 
-        isDialogOpenedEventInvoked = false;
-        uiController.DialogOpened.AddListener(() => isDialogOpenedEventInvoked = true);
+        isOpenedEventInvoked = false;
+        uiController.Opened.AddListener(() => isOpenedEventInvoked = true);
 
-        isDialogClosedEventInvoked = false;
-        uiController.DialogClosed.AddListener(() => isDialogClosedEventInvoked = true);
+        isClosedEventInvoked = false;
+        uiController.Closed.AddListener(() => isClosedEventInvoked = true);
 
-        isConfirmButtonPressedEventInvoked = false;
-        uiController.ConfirmButtonPressed.AddListener(() => isConfirmButtonPressedEventInvoked = true);
+        isConfirmButtonPressInvoked = false;
+        uiController.ConfirmButtonPressed.AddListener(() =>
+            isConfirmButtonPressInvoked = true);
     }
 
     [TearDown]
     public void TearDown()
     {
-        isDialogOpenedEventInvoked = false;
-        isDialogClosedEventInvoked = false;
-        isConfirmButtonPressedEventInvoked = false;
+        isOpenedEventInvoked = false;
+        isClosedEventInvoked = false;
+        isConfirmButtonPressInvoked = false;
 
         Object.Destroy(objDialog);
         objDialog = null;
@@ -65,38 +63,39 @@ public class ReminderDialogTests
     [Category("BuildServer")]
     public IEnumerator ShowAndHideDialogTest()
     {
-        Assert.IsFalse(isDialogOpenedEventInvoked);
-        Assert.IsFalse(isDialogClosedEventInvoked);
+        Assert.IsFalse(isOpenedEventInvoked);
+        Assert.IsFalse(isClosedEventInvoked);
 
         //Show
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootContainer.style.display);
-        Assert.IsTrue(isDialogOpenedEventInvoked);
-        Assert.IsFalse(isDialogClosedEventInvoked);
+        Assert.IsTrue(isOpenedEventInvoked);
+        Assert.IsFalse(isClosedEventInvoked);
 
         //Hide
-        uiController.DisplayMenu(false);
+        uiController.Display(false);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.IsTrue(isDialogClosedEventInvoked);
+        Assert.IsTrue(isClosedEventInvoked);
     }
 
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator ButtonTest()
     {
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-        Assert.IsFalse(isConfirmButtonPressedEventInvoked);
+        Assert.IsFalse(isConfirmButtonPressInvoked);
 
-        Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
+        Button btnConfirm = rootContainer.Q<Button>(UIHelper.ConfirmButtonId);
 
-        var btnConfirmClick = new NavigationSubmitEvent() { target = btnConfirm };
+        var boxMountingConfirmClick = new NavigationSubmitEvent() { target = btnConfirm };
 
-        btnConfirm.SendEvent(btnConfirmClick);
+        btnConfirm.SendEvent(boxMountingConfirmClick);
         yield return null;
-        Assert.IsTrue(isConfirmButtonPressedEventInvoked);
+
+        Assert.IsTrue(isConfirmButtonPressInvoked);
     }
 }

@@ -34,14 +34,6 @@ namespace VARLab.TradesElectrical
 
         [field: FormerlySerializedAs("displaySelectionFeedback")][field: SerializeField]
         public UnityEvent<Task, bool, bool> DisplaySelectionFeedback { get; private set; } = new();
-
-        [field: FormerlySerializedAs("allBoxMountingTasksCompleted")][field: SerializeField]
-        public UnityEvent AllBoxMountingTasksCompleted { get; private set; } = new();
-
-        [field: FormerlySerializedAs("allSupplyCableTasksCompleted")][field: SerializeField]
-        public UnityEvent<WorkflowStatus> AllSupplyCableTasksCompleted { get; private set; } = new();
-        
-        [field: SerializeField] public UnityEvent AllBoxMountingTasksCorrect { get; private set; } = new();
         
         [field: FormerlySerializedAs("updateNewDefaultItemSelectionTab")][field: SerializeField]
         public UnityEvent<Task> UpdateNewDefaultItemSelectionTab { get; private set; } = new();
@@ -55,7 +47,33 @@ namespace VARLab.TradesElectrical
         [field: SerializeField] public UnityEvent<int> MountedCableCountUpdated { get; private set; } = new();
 
         [field: SerializeField] public UnityEvent<bool> DisableContractorFeedback { get; private set; } = new();
-        
+
+
+        //
+        [Header("Task Completion Events")]
+
+        [FormerlySerializedAs("AllBoxMountingTasksCompleted")]
+        public UnityEvent BoxMountingTasksCompleted = new();
+
+        public UnityEvent BoxMountingTasksCorrect = new();
+
+        [FormerlySerializedAs("AllSupplyCableTasksCompleted")]
+        public UnityEvent SupplyCableTasksCompleted = new();
+
+        public UnityEvent SupplyCableTasksCorrect = new();
+
+        [FormerlySerializedAs("WireMountingTasksCompleted")]
+        public UnityEvent TerminateCableTasksCompleted = new();
+
+        public UnityEvent TerminateCableTasksCorrect = new();
+
+        // Unused events until "Final" steps are implemented
+        public UnityEvent DeviceInstallTasksCompleted = new();
+
+        public UnityEvent DeviceInstallTasksCorrect = new();
+
+
+        // Private fields
         private MountingTask currentMountingTask;
         private Mounter currentMounter;
         private readonly Dictionary<Task, List<MountableName>> disableableItemOptionsDict = new();
@@ -309,7 +327,7 @@ namespace VARLab.TradesElectrical
 
                 if (HasAllBoxMountingTasksCompleted())
                 {
-                    AllBoxMountingTasksCompleted?.Invoke();
+                    BoxMountingTasksCompleted?.Invoke();
                 }
             }
             else if (task is CableMountingTask cableMountingTask)
@@ -330,7 +348,7 @@ namespace VARLab.TradesElectrical
                 if (HasAllSupplyCableTasksCompleted() && isMountingFirstTime)
                 {
                     // Indicates the status of the next workflow
-                    AllSupplyCableTasksCompleted?.Invoke(WorkflowStatus.Available);
+                    SupplyCableTasksCompleted?.Invoke();
                 }
 
             }
@@ -344,6 +362,11 @@ namespace VARLab.TradesElectrical
                 
                 // Call event to invoke the feedback
                 feedbackHandler.ProcessTerminationWireForFeedback(wireMountingTask);
+
+                if (HasAllWireMountingTasksCompleted())
+                {
+                    TerminateCableTasksCompleted?.Invoke();
+                }
             }
             
             MountedObjectMap[task.SelectedMountable] = task;
@@ -397,6 +420,16 @@ namespace VARLab.TradesElectrical
             return completionCount == allMountingTasksMap.Values.OfType<CableMountingTask>().Count();
         }
         
+        /// <summary>
+        /// Checks if all wire mounting tasks have been completed
+        /// </summary>
+        /// <returns>True if the count of completed tasks equals the total number of tasks, false otherwise.</returns>
+        private bool HasAllWireMountingTasksCompleted()
+        {
+            int completionCount = completedMountingTasks.OfType<WireMountingTask>().Count();
+            return completionCount == allMountingTasksMap.Values.OfType<WireMountingTask>().Count();
+        }
+        
         private void FillListWithDisabableMountTaskOptions()
         {
             foreach (BoxMountingTask mountTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
@@ -419,6 +452,9 @@ namespace VARLab.TradesElectrical
             disabledTaskOption[task].Add(mountableName);
         }
 
+
+        // This function seems to only refer to Box Mounting tasks.
+        // Needs to either specifically reference BoxMounting or be made generic for all task feedback
         public void CompleteAndDisplayFeedback()
         {
             int tasksCorrect = 0;
@@ -438,6 +474,7 @@ namespace VARLab.TradesElectrical
             if (tasksCorrect == TotalMountingTasks)
             {
                 boxMountingTaskCorrectlyCompleted = true;
+                BoxMountingTasksCorrect?.Invoke();
                 SetupCableTask();
             }
             else
@@ -447,11 +484,6 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        public void SetMountableButtonTextMap(Dictionary<MountableName, string> incomingButtonTextMap)
-        {
-            mountableButtonTextMap = incomingButtonTextMap;
-        }
-
         private void SetupCableTask()
         {
             taskSelectionUI.SetSelectAndMountBtnState(false);
@@ -459,7 +491,6 @@ namespace VARLab.TradesElectrical
             taskSelectionUI.SetMountingTaskBtnStatus(WorkflowStatus.Complete);
             taskSelectionUI.SetSupplyTaskBtnStatus(WorkflowStatus.Available);
             taskSelectionUI.SetRunSupplyCableBtnState(true);
-            AllBoxMountingTasksCorrect?.Invoke();
         }
 
         private Task DetermineWhichTask(MountingTask taskToDefault, HashSet<MountingTask> completedTasks,

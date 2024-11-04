@@ -34,9 +34,9 @@ namespace VARLab.TradesElectrical
             {
                 if (value)
                 {
-                    SwapButtonFunctionality(buttonName: ConnectCablesToBoxName,
-                        oldFunctionality: HandleShowCableQuizEvent,
-                        newFunctionality: HandleConnectCableButtonPressedEvent);
+                    UIHelper.SwapButtonFunctionality(root: Root, buttonName: ConnectCablesToBoxName,
+                        previous: HandleShowCableQuizEvent,
+                        current: HandleConnectCableButtonPressedEvent);
                 }
             }
         }
@@ -51,9 +51,9 @@ namespace VARLab.TradesElectrical
             {
                 if (value)
                 {
-                    SwapButtonFunctionality(buttonName: TerminateCablesInBoxName,
-                        oldFunctionality: HandleShowTerminateQuizEvent,
-                        newFunctionality: HandleTerminateCablesButtonPressedEvent);
+                    UIHelper.SwapButtonFunctionality(root: Root, buttonName: TerminateCablesInBoxName,
+                        previous: HandleShowTerminateQuizEvent,
+                        current: HandleTerminateCablesButtonPressedEvent);
                 }
             }
         }
@@ -95,6 +95,22 @@ namespace VARLab.TradesElectrical
         {
             SetButtonCompletedTaskCount(terminateCablesBtn, tasksCompleted, TerminateCableTotalTasks);
         }
+
+        // Workflow Setup
+
+        public void EnableConnectCablesWorkflow()
+        {
+            SetConnectCablesBtnState(true);
+            SetConnectCablesBtnStatus(WorkflowStatus.Available);
+        }
+
+
+        public void EnableTerminateCablesWorkflow()
+        {
+            SetTerminateCablesBtnState(true);
+            SetTerminateCablesBtnStatus(WorkflowStatus.Available);
+        }
+
 
         // Set Button States
 
@@ -150,24 +166,6 @@ namespace VARLab.TradesElectrical
         private void HandleTerminateCablesButtonPressedEvent()
         {
             HandleWorkflowButtonClick(terminateCablesBtn, TerminateCablesButtonPressed);
-        }
-
-        /// <summary>
-        ///     Swaps the functionality of the specified button by replacing the old functionality with the new one using
-        ///     delegates.
-        /// </summary>
-        /// <param name="buttonName">The name of the button</param>
-        /// <param name="oldFunctionality">The old functionality to be removed from the button's click event.</param>
-        /// <param name="newFunctionality">The new functionality to be added to the button's click event.</param>
-        private void SwapButtonFunctionality(string buttonName, Action oldFunctionality, Action newFunctionality)
-        {
-            Button button = Root.Q<Button>(buttonName);
-
-            // Given that the `clicked` Action works with delegates, we need to remove the reference to the old 
-            // functionality and add a reference to the new one
-            button.clicked -= newFunctionality; // Ensure that there is no duplicate functionality
-            button.clicked -= oldFunctionality;
-            button.clicked += newFunctionality;
         }
     }
 }

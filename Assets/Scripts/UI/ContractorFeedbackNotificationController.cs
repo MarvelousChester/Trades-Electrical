@@ -6,21 +6,35 @@ namespace VARLab.TradesElectrical
 {
     public class ContractorFeedbackNotificationController : MonoBehaviour
     {
-        [field: SerializeField] public UnityEvent ConfirmButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent IconButtonPressed { get; private set; } = new();
+        // Events
+        public UnityEvent ConfirmButtonPressed = new();
 
-        // UI Toolkit Elements to be queried
+        // UI Elements
         private VisualElement rootContainer;
-        private const string ConfirmButtonName = "BtnConfirm";
 
         private void Start()
         {
-            InitUI();
+            Initialize();
             DisplayMenu(false);
         }
 
+        private void Initialize()
+        {
+            rootContainer = GetComponent<UIDocument>().rootVisualElement;
+
+            // Confirm button events
+            Button btnConfirm = rootContainer.Q<Button>(UIHelper.ConfirmButtonId);
+
+            btnConfirm.clicked += () =>
+            {
+                // Invoke the ConfirmButtonPressed event
+                ConfirmButtonPressed?.Invoke();
+                DisplayMenu(false);
+            };
+        }
+
         /// <summary>
-        /// Invoked by <see cref="TaskHandler.allMountingTasksCompleted"/>
+        ///     Invoked by <see cref="TaskHandler.allMountingTasksCompleted" />
         /// </summary>
         /// <param name="display">flag to determine whether the menu should be displayed</param>
         public void DisplayMenu(bool display)
@@ -33,21 +47,6 @@ namespace VARLab.TradesElectrical
             {
                 rootContainer.style.display = DisplayStyle.None;
             }
-        }
-        
-        private void InitUI()
-        {
-            rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            
-            // Confirm button events
-            Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
-
-            btnConfirm.clicked += () =>
-            {
-                // Invoke the ConfirmButtonPressed event
-                ConfirmButtonPressed?.Invoke();
-                DisplayMenu(false);
-            };
         }
     }
 }
