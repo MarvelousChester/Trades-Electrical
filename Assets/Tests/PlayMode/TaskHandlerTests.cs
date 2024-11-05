@@ -526,7 +526,7 @@ public class TaskHandlerTests
         Assert.IsFalse(taskSelectionMenuController.IsSelectAndMountBoxesBtnEnabled());
         Assert.IsTrue(taskSelectionMenuController.IsSupplyCableBtnEnabled());
         
-        var notificationController = GameObject.FindObjectOfType<GeneralContractorFeedbackController>();
+        var notificationController = GameObject.FindObjectOfType<SupervisorFeedbackMenuController>();
         UIDocument uiDocumentNotificationController = notificationController.GetComponent<UIDocument>();
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, 
             uiDocumentNotificationController.rootVisualElement.style.display);        

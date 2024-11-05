@@ -24,15 +24,19 @@ public class ContractorFeedbackNotificationTests
     [Category("BuildServer")]
     public IEnumerator Setup()
     {
-        PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
-"Assets/UI Toolkit/Panel Settings.asset");
+        PanelSettings panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
+            "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/Feedback Button/FeedbackButton.uxml");
+            "Assets/UI Toolkit/Feedback/FeedbackButton.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         menuObject = new("Contractor Feedback Notification Menu Test");
         UIDocument uiDoc = menuObject.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);
-        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = pannelSettings;
+        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
