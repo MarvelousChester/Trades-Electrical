@@ -273,15 +273,23 @@ public class TaskHandlerTests
             // Location markers (orbs) are not present
             Assert.IsNull(markerCollider);
         }
-        
+
         // Click on Move option of edit mounted object dialog
         taskHandler.OnMountableMove(expectedMountingTask);
         yield return null;
-        
+
         foreach (MountLocation location in expectedMountingTask.LocationOptions)
         {
             // Mount locations are disabled
-            Assert.IsTrue(location.isActiveAndEnabled);
+            if(location == firstLocationSelection)
+            {
+                Assert.IsTrue(location.isActiveAndEnabled);
+            }
+            else
+            {
+                Assert.IsTrue(location.isActiveAndEnabled);
+            } 
+            
 
             var markerCollider = location.GetComponentInChildren<SphereCollider>();
             // Location markers (orbs) are not present

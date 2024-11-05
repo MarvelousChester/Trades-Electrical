@@ -4,7 +4,6 @@ namespace VARLab.TradesElectrical
 {
     public class BoxMountingTask : MountingTask
     {
-        public bool HasBeenInteractedWith { get; set; }
         [field: SerializeField] public MountableName[] MountableOptions { get; private set; }
         [field: SerializeField] public MountLocation[] LocationOptions { get; private set; }
 

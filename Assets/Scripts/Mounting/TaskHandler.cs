@@ -12,7 +12,7 @@ namespace VARLab.TradesElectrical
         // Even though MountingTask also has a reference to the mounted Mountable, this
         // dictionary is defined for faster access to mounting tasks via Mountable references
         public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
-        public bool IsGCFeedbackInvoked { private get; set; }
+        public bool IsGCFeedbackInvoked { get; set; }
 
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
@@ -90,8 +90,7 @@ namespace VARLab.TradesElectrical
         
         // This flag will be set when a mountable is being mounted for the first time
         private bool isMountingFirstTime;
-        
-        
+
         public int GetCompletedTasksNum()
         {
             return completedMountingTasks.Count;
@@ -181,7 +180,9 @@ namespace VARLab.TradesElectrical
                     {
                         MoveMountable((IMovable)boxMounter, boxMountingTask);
                     }
+                    
                 }
+                
             }
             else if (currentMountingTask is CableMountingTask cableMountingTask)
             {
@@ -256,11 +257,6 @@ namespace VARLab.TradesElectrical
             // we need to keep the information in the ConfirmSelectionMenu synced
             ConfirmSelectionInfo cfi = itemSelectionUI.GenerateSelectionInfo(task.SelectedMountable.Name, task.TaskName);
             ConfirmInfoChanged?.Invoke(cfi);
-            if(IsGCFeedbackInvoked && task.HasBeenInteractedWith == false)
-            {
-                ((BoxMounter)currentMounter).HideRandomLocationOption(task);
-                task.HasBeenInteractedWith = true;
-            }
             MoveMountable((IMovable)boxMounter, task);
         }
 
@@ -374,32 +370,7 @@ namespace VARLab.TradesElectrical
             currentMountingTask = null;
             currentMounter = null;
         }
-
-        /// <summary>
-        /// Limit box options from the Task List menu
-        /// </summary>
-        /// <param name="task">Relevant task</param>
-        /// <param name="currentSelected">Currently selected mountable type</param>
-        private void LimitBoxOptions(Task task, MountableName currentSelected)
-        {
-            bool mountableChanged = !disabledTaskOption[task].Contains(currentSelected);
-
-            if (mountableChanged || disabledTaskOption[task].Count == 0)
-            {
-                DisableTaskOption(task, currentSelected);
-                int maxDisabableNum = disableableItemOptionsDict[task].Count;
-                if (maxDisabableNum == 0)
-                {
-                    return;
-                }
-
-                int randomNumber = new Random().Next(0, maxDisabableNum);
-                MountableName randomMountToDisable = disableableItemOptionsDict[task][randomNumber];
-                DisableTaskOption(task, randomMountToDisable);
-            }
-        }
-        
-
+      
         /// <summary>
         /// Checks if all box mounting tasks have been completed
         /// </summary>
@@ -447,8 +418,15 @@ namespace VARLab.TradesElectrical
 
         private void DisableTaskOption(Task task, MountableName mountableName)
         {
+            if(disabledTaskOption[task].Count() != 0)
+            {
+                MountableName previousMountable = disabledTaskOption[task].First();
+                itemSelectionUI.SetTaskOptionEnabled(task, previousMountable, true);
+                disabledTaskOption[task].Remove(previousMountable);
+            }
+            
             disableableItemOptionsDict[task].Remove(mountableName);
-            itemSelectionUI.SetTaskOptionEnabled(task, mountableName, false);
+            itemSelectionUI.SetTaskOptionEnabled(task, mountableName, false); 
             disabledTaskOption[task].Add(mountableName);
         }
 
@@ -548,16 +526,16 @@ namespace VARLab.TradesElectrical
                 }
                 else if (mountIncorrectAndLocationCorrect)
                 {
-                    LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
+                    DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name);
                     mountTask.Action = MountableAction.Replace;
                 }
                 else if (mountAndLocationIncorrect)
                 {
                     mountTask.Action = MountableAction.Move | MountableAction.Replace;
-                    LimitBoxOptions(mountTask.TaskName, mountTask.SelectedMountable.Name);
-                   
+                    DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name);
+
                 }
-                mountTask.HasBeenInteractedWith = false;
+                
             }
         }
         

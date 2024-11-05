@@ -41,7 +41,7 @@ namespace VARLab.TradesElectrical
         private GameObject mountedObj;
         private MountLocation mountLoc;
         private BoxMountingTask previewingMountingTask;
-        private readonly HashSet<MountLocation> hiddenLocationSet = new();
+        public TaskHandler TaskHandler;
 
         private void Awake()
         {
@@ -61,20 +61,22 @@ namespace VARLab.TradesElectrical
             previewingMountingTask = boxMountingTask;
             foreach (MountLocation location in boxMountingTask.LocationOptions)
             {
-                // Do not show locations marked to hide (after GC feedback)
-                if (hiddenLocationSet.Contains(location))
+                if(!TaskHandler.IsGCFeedbackInvoked)
                 {
-                    continue;
+                    location.Enable(true);
+                }
+                else
+                {
+                    location.Enable(location != boxMountingTask.SelectedLocation);
                 }
 
-                location.Enable(true);
                 MountableName requestedMountable = boxMountingTask.RequestedMountableName;
                 if (boxMountingTask.RequestedMountableName != MountableName.None && !location.MarkerObj)
                 {
                     location.SpawnOptionMarker(locationMarker, requestedMountable);
                 }
             }
-
+            
             PreviewingMountLocations?.Invoke(boxMountingTask);
             OpenToastMessage?.Invoke(ToastMessageType.Info,
                 LocationSelectionToastPrefix + boxMountingTask.TaskName.ToDescription(), ToastMessageUI.NoTimeout);
@@ -178,44 +180,6 @@ namespace VARLab.TradesElectrical
         {
             previewingMountingTask.SelectedLocation = clickedLocation;
             OnMountPreview(previewingMountingTask);
-        }
-
-        /// <summary>
-        /// Add a random location to the hide set EXCEPT the one already selected
-        /// and the correct location.
-        /// </summary>
-        /// <param name="mountingTask">Current mounting task</param>
-        public void HideRandomLocationOption(BoxMountingTask mountingTask)
-        {
-            List<MountLocation> hideableLocations = new();
-
-            foreach (MountLocation location in mountingTask.LocationOptions)
-            {
-                if (mountingTask.CorrectLocation == location)
-                {
-                    continue;
-                }
-
-                if (hiddenLocationSet.Contains(location))
-                {
-                    continue;
-                }
-
-                if (mountingTask.SelectedLocation == location)
-                {
-                    hiddenLocationSet.Add(location);
-                    continue;
-                }
-
-                hideableLocations.Add(location);
-            }
-
-            // Generate a random number from the range of 0 to hideableLocations.Count
-            int randomIndex = new Random().Next(hideableLocations.Count);
-            if (hideableLocations.Count > 0)
-            {
-                hiddenLocationSet.Add(hideableLocations[randomIndex]);
-            }
         }
 
         private void PreviewMountedObject(BoxMountingTask boxMountingTask)
