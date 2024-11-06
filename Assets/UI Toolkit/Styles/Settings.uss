@@ -7,7 +7,7 @@
     padding-right: 0;
     padding-top: 0;
     padding-bottom: 0;
-    min-width: 200px;
+    min-width: 140px;
     border-left-color: rgb(255, 255, 255);
     border-right-color: rgb(255, 255, 255);
     border-top-color: rgb(255, 255, 255);
@@ -32,6 +32,12 @@
 .settings-button:active:enabled {
     background-color: rgba(255, 255, 255, 0.5);
     scale: 0.96 0.96;
+}
+
+.settings-button__selected {
+    background-color: rgb(229, 229, 229);
+    scale: 0.96 0.96;
+    color: rgb(0, 0, 0);
 }
 
 .settings-section {
@@ -66,6 +72,7 @@
     padding-bottom: 2px;
     align-self: center;
     -unity-font-style: bold;
+    width: 50%;
 }
 
 .unity-base-field__label {
@@ -138,4 +145,37 @@
     height: 36px;
     width: 36px;
     -unity-background-image-tint-color: rgba(255, 255, 255, 0.64);
+}
+
+.unity-base-slider__label {
+    width: 50%;
+}
+
+.unity-base-slider__tracker {
+    background-color: rgb(154, 154, 154);
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+    height: 8px;
+    margin-top: -4px;
+}
+
+.unity-base-slider__dragger {
+    background-color: rgb(255, 255, 255);
+    height: 28px;
+    margin-top: -14px;
+    width: 12px;
+    border-left-width: 0;
+    border-right-width: 0;
+    border-top-width: 0;
+    border-bottom-width: 0;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
 }

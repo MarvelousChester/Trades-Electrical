@@ -16,15 +16,21 @@
                 <ui:VisualElement name="SimulationOptions" class="settings-section">
                     <ui:VisualElement name="MeasurementUnitsOption" class="settings-element">
                         <ui:Label tabindex="-1" text="Units of Measure" parse-escape-sequences="true" display-tooltip-when-elided="true" class="settings-element__label" />
-                        <ui:Button text="Imperial (inches)" parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnMeasurementUnits" class="settings-button" style="width: 240px;" />
+                        <ui:Button text="Imperial (inches)" parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnMeasurementUnits" class="settings-button" style="width: 50%;" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Slider picking-mode="Ignore" label="Mouse Sensitivity" value="42" high-value="100" name="SliderMouseSensitivity" class="settings-element" />
                 <ui:VisualElement name="Underline" class="underline" />
                 <ui:Label text="Graphics" name="GraphicsSectionHeader" display-tooltip-when-elided="true" class="h2" />
                 <ui:VisualElement name="GraphicsOptions" class="settings-section">
-                    <ui:DropdownField label="Quality" index="-1" choices="System.Collections.Generic.List`1[System.String]" name="DropdownQualitySettings" class="settings-element" />
-                    <ui:Toggle label="Shadows" name="ToggleShadows" class="settings-element" />
+                    <ui:VisualElement name="QualityOption" class="settings-element">
+                        <ui:Label tabindex="-1" text="Quality" parse-escape-sequences="true" display-tooltip-when-elided="true" class="settings-element__label" />
+                        <ui:VisualElement style="flex-direction: row; flex-grow: 1; align-items: stretch; justify-content: space-between; width: 50%;">
+                            <ui:Button text="Low" parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnQualityLow" class="settings-button" />
+                            <ui:Button text="High" parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnQualityHigh" class="settings-button" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Slider label="Brightness" name="SliderBrightness" picking-mode="Ignore" class="settings-element" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
