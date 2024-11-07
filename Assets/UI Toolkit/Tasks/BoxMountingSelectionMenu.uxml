@@ -19,7 +19,7 @@
             <ui:VisualElement name="Content" class="body-container main content">
                 <ui:VisualElement name="BackBtnContainer" class="nav-container">
                     <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnBack" class="small-button small-button__back" />
-                    <ui:Label tabindex="-1" text="Select Tasks" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NavLabelSelectTasks" class="nav-label" />
+                    <ui:Label tabindex="-1" text="My Tasks" parse-escape-sequences="true" display-tooltip-when-elided="true" name="NavLabelSelectTasks" class="nav-label" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Tabs" class="tab-bar">
                     <ui:Button name="MountFanBox" view-data-key="MountFanBox" class="tab-button">

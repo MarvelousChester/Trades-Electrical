@@ -14,7 +14,7 @@
             <ui:VisualElement name="Content" class="content">
                 <ui:VisualElement name="BackBtnContainer" class="nav-container">
                     <ui:Button name="BtnBack" class="small-button small-button__back" />
-                    <ui:Label text="Select Tasks" name="SelectTaskNavLabel" class="nav-label" />
+                    <ui:Label text="My Tasks" name="SelectTaskNavLabel" class="nav-label" />
                 </ui:VisualElement>
                 <ui:VisualElement name="SelectionContainer" class="container">
                     <ui:Button name="BtnConnectCablesToBoxes" class="item-option task-button task-button__wide">
