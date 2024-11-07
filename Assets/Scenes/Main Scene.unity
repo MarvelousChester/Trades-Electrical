@@ -599,7 +599,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1378546781}
   - component: {fileID: 1378546783}
-  - component: {fileID: 1378546782}
   m_Layer: 0
   m_Name: SCORM
   m_TagString: Untagged
@@ -622,34 +621,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2112753839}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1378546782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1378546780}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba715e2f5e5a7bd4fb6f033255b37011, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ScormManager: {fileID: 1378546783}
-  OnInitialize:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3723237594302887349}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CloudSaveAdapter, VARLab.TradesElectrical
-        m_MethodName: UpdateFileName
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &1378546783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -662,7 +633,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c05af5011be344a21aaa4ec69676ef3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  InitializeOnStart: 1
+  InitializeOnStart: 0
   m_ScormMessageReceived:
     m_PersistentCalls:
       m_Calls: []
@@ -783,6 +754,71 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0a554739559a505468a449d3b4bc8b67, type: 3}
+--- !u!1 &1883281592
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1883281593}
+  - component: {fileID: 1883281595}
+  - component: {fileID: 1883281594}
+  m_Layer: 0
+  m_Name: Analytics Service
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1883281593
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883281592}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2112753839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1883281594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883281592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fb6b6f3c6b2c2b4986e400ef34fe312, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OnNetworkAvailable:
+    m_PersistentCalls:
+      m_Calls: []
+  OnNetworkInformation:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1883281595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1883281592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fb9974d726b2c94bb5a145010c0b27b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  analyticsConfiguration: {fileID: 11400000, guid: 67db53351b47f354fa1cc5ab25752965,
+    type: 2}
 --- !u!114 &1924177304 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8710167803637243707, guid: 389ae4d4a58e3de469590923b921219f,
@@ -804,8 +840,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2112753839}
+  - component: {fileID: 2112753840}
   m_Layer: 0
-  m_Name: Learner Session Handler
+  m_Name: Learner Session
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -826,8 +863,41 @@ Transform:
   m_Children:
   - {fileID: 1378546781}
   - {fileID: 5370369272250933564}
+  - {fileID: 1883281593}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2112753840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2112753838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47c932173e5426446b219fde129079c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LearnerId: Development
+  DisplayName: Development
+  SessionStarted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3723237594302887349}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CloudSaveAdapter, VARLab.TradesElectrical
+        m_MethodName: UpdateFileName
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  AnalyticsConnected:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &2129693323
 GameObject:
   m_ObjectHideFlags: 0
