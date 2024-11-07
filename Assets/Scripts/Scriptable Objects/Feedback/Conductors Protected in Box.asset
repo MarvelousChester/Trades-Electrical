@@ -10,9 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68470965ba04b344e9b65c312db3d044, type: 3}
-  m_Name: GF_TerminateBond
+  m_Name: Conductors Protected in Box
   m_EditorClassIdentifier: 
-  Correct: 0
   CodeViolation: 
-  FeedbackDescription: Inappropriate. Only the bond wire should be secured to the
-    bond screw.
+  FeedbackDescription: Conductors must be protected in box

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -37,13 +38,14 @@ namespace VARLab.TradesElectrical
 
 
 
-        private const int SupplyCablesContainerIndex = 1000;
-        private const int TerminateCablesContainerIndex = 1001;
+        private int treeViewIdCounter;
 
         private const int PrimaryMouseButton = 0;
+        private const int TreeViewIdStartIndex = 1000;
 
         public enum FeedbackState
         {
+            None,
             BoxMounting,
             RoughIn,
             Final
@@ -56,9 +58,8 @@ namespace VARLab.TradesElectrical
         public UnityEvent ClickedOutside = new();
 
 
-        [Header("Fields")]
-
-        public FeedbackState State = FeedbackState.BoxMounting;
+        [Header("Fields")] 
+        public FeedbackState State = FeedbackState.None;
 
         [Range(250, 2000)]
         [Tooltip("Defines scroll speed when using the mouse wheel, though value seems relatively arbitrary. Changes during PlayMode are not reflected")]
@@ -66,6 +67,8 @@ namespace VARLab.TradesElectrical
 
 
         public List<BoxMountingFeedback> BoxMountingFeedbackCollection = new();
+        
+        private Dictionary<Task, List<RoughInFeedbackInformation>> roughInFeedbackCollection = new();
 
         private VisualElement boxMountingFeedbackContainer;
 
@@ -77,8 +80,13 @@ namespace VARLab.TradesElectrical
         /// <summary> Holds the feedback status message to display when all answers are correct </summary>
         private VisualElement feedbackCorrectContainer;
 
-        public bool IsMouseOver { get; protected set; }
+        private TreeView treeView;
 
+        public bool IsMouseOver { get; protected set; }
+        
+        public bool IsAllBoxMountingTasksCorrect { get; set; }
+        
+        public bool IsAllRoughInTasksCorrect { get; set; }
 
         public override void Open()
         {
@@ -93,7 +101,11 @@ namespace VARLab.TradesElectrical
 
             // This UI should not be responsible for showing/changing the state of the feedback button.
             // Should likely be TaskHandler's responsibility instead
-            if (!AllBoxMountingTasksCorrect())
+            if (State == FeedbackState.BoxMounting && !IsAllBoxMountingTasksCorrect)
+            {
+                ShowFeedbackButton?.Invoke();
+            }
+            else if (State == FeedbackState.RoughIn && !IsAllRoughInTasksCorrect)
             {
                 ShowFeedbackButton?.Invoke();
             }
@@ -107,7 +119,7 @@ namespace VARLab.TradesElectrical
         public override void Initialize()
         {
             Root = GetComponent<UIDocument>().rootVisualElement;
-
+            
             // Sets up the click target for closing the window when clicking outside the screen
             Root.RegisterCallback<MouseOverEvent>(data => { IsMouseOver = true; }, TrickleDown.TrickleDown);
             Root.RegisterCallback<MouseOutEvent>(data => { IsMouseOver = false; }, TrickleDown.TrickleDown);
@@ -118,6 +130,7 @@ namespace VARLab.TradesElectrical
 
             boxMountingFeedbackContainer = Root.Q<VisualElement>(BoxMountingFeedbackContainerId);
             roughInFeedbackContainer = Root.Q<VisualElement>(RoughInFeedbackContainerId);
+            treeView = roughInFeedbackContainer.Q<TreeView>();
 
             // Box Mounting feedback setup
             BoxMountingFeedbackCollection.Add(new(Root.Q<VisualElement>(FanBoxContainerId), Task.MountFanBox));
@@ -132,7 +145,7 @@ namespace VARLab.TradesElectrical
             }
 
             // Rough-In Feedback setup
-            ConfigureTreeView(roughInFeedbackContainer.Q<TreeView>());
+            ConfigureTreeView(treeView);
 
             // Sets the initial Feedback status based on the serialized State value
             SetFeedbackStatus();
@@ -151,68 +164,46 @@ namespace VARLab.TradesElectrical
                 ClickedOutside?.Invoke();
             }
         }
-
-
-        private List<TreeViewItemData<string>> GetTaskItemContainers()
+        
+        private TreeViewItemData<string> GetTaskWithViolations(Task task, List<RoughInFeedbackInformation> violations)
         {
-            return new List<TreeViewItemData<string>>
-            {
-                new(SupplyCablesContainerIndex, "Supply Cables to Boxes", GetSupplyCableTasks()),
-                new(TerminateCablesContainerIndex, "Terminate Cables in Boxes", GetTerminationTasks())
-            };
+            return new((int)task, task.ToDescription(), GetViolations(violations));
         }
 
-        private List<TreeViewItemData<string>> GetSupplyCableTasks()
+        private List<TreeViewItemData<string>> GetViolations(List<RoughInFeedbackInformation> violations)
         {
-            return new List<TreeViewItemData<string>>()
+            var data = new List<TreeViewItemData<string>>();
+
+            foreach (var violation in violations)
             {
-                GetTaskWithViolations(Task.ConnectFanBoxToGangBox),
-                GetTaskWithViolations(Task.ConnectGangBoxToPanel)
-            };
-        }
-
-        private List<TreeViewItemData<string>> GetTerminationTasks()
-        {
-            return new List<TreeViewItemData<string>>()
-            {
-                GetTaskWithViolations(Task.TerminateFanBox),
-                GetTaskWithViolations(Task.TerminateLightBox),
-                GetTaskWithViolations(Task.TerminateGangBox)
-            };
-        }
-
-        private TreeViewItemData<string> GetTaskWithViolations(Task task)
-        {
-            return new((int)task, task.ToDescription(), GetViolations(task));
-        }
-
-        private List<TreeViewItemData<string>> GetViolations(Task task)
-        {
-            var violations = new List<TreeViewItemData<string>>();
-
-            switch (task)
-            {
-                default:
-                    //   case Task.ConnectFanBoxToGangBox:
-                    // TODO use real id values instead of random numbers
-                    violations.Add(new(UnityEngine.Random.Range(10000, 100000), "<b>Bond:</b> Violation: 12-510(4)"));
-                    violations.Add(new(UnityEngine.Random.Range(10000, 100000), "<b>Bond:</b> Cable routing will interfere with drywall installation. Route is wasteful and expensive."));
-                    break;
-                    //case Task.ConnectGangBoxToPanel:
-                    //    violations.Add(new(UnityEngine.Random.Range(0, 10000), "<b>Bond:</b> Violation: AB-CDE(F)"));
-                    //    break;
-                    //case Task.TerminateFanBox:
-                    //    break;
+                if (!string.IsNullOrEmpty(violation.CodeViolation))
+                {
+                    data.Add(new(treeViewIdCounter++, violation.CodeViolation));
+                }
+                
+                if (!string.IsNullOrEmpty(violation.FeedbackDescription))
+                {
+                    data.Add(new(treeViewIdCounter++, violation.FeedbackDescription));
+                }
             }
-            return violations;
+            
+            return data;
         }
 
         private void ConfigureTreeView(TreeView treeView)
         {
-            // The tree view will currently contain the dummy data from the designs provided in Figma
-
-            var items = GetTaskItemContainers();
-
+            var items = new List<TreeViewItemData<string>>();
+                
+            treeViewIdCounter = TreeViewIdStartIndex;
+            
+            foreach (var kvp in roughInFeedbackCollection)
+            {
+                if (kvp.Value != null && kvp.Value.Count > 0)
+                {
+                    items.Add(GetTaskWithViolations(kvp.Key, kvp.Value));
+                }
+            }
+            
             treeView.SetRootItems(items);
 
             // The "makeItem" function will be called as needed when the TreeView needs more items to render
@@ -229,7 +220,7 @@ namespace VARLab.TradesElectrical
 
             treeView.selectionType = SelectionType.None;
             treeView.Rebuild();
-
+            
             // Top-level items for Run Supply Cable and Terminate Cable in Boxes will start in the open position
             treeView.ExpandAll();
             // A note for the .UXML document - the ".unity-tree-view__item-toggle" selector has been set
@@ -247,6 +238,11 @@ namespace VARLab.TradesElectrical
         public void SetFeedback(Task task, bool box, bool location)
         {
             BoxMountingFeedbackCollection.Find((element) => element.Task == task)?.Update(box, location);
+        }
+
+        public void SetFeedback(Dictionary<Task, List<RoughInFeedbackInformation>> taskFeedbackMap)
+        {
+            roughInFeedbackCollection = taskFeedbackMap;
         }
 
         public void EnableBoxMountingFeedback()
@@ -285,6 +281,7 @@ namespace VARLab.TradesElectrical
                     break;
                 case FeedbackState.RoughIn:
                     roughInFeedbackContainer.style.display = DisplayStyle.Flex;
+                    ConfigureTreeView(treeView);
                     break;
                 case FeedbackState.Final:
                     Debug.LogWarning("'Final' feedback not yet defined");
@@ -294,7 +291,7 @@ namespace VARLab.TradesElectrical
 
 
             // These same status containers can be used for all feedback states 
-            if (AllBoxMountingTasksCorrect())
+            if (IsAllBoxMountingTasksCorrect)
             {
                 feedbackErrorContainer.style.display = DisplayStyle.None;
                 feedbackCorrectContainer.style.display = DisplayStyle.Flex;
@@ -304,20 +301,6 @@ namespace VARLab.TradesElectrical
                 feedbackErrorContainer.style.display = DisplayStyle.Flex;
                 feedbackCorrectContainer.style.display = DisplayStyle.None;
             }
-        }
-
-        // Should not be tracking "correctness" from in the UI
-        private bool AllBoxMountingTasksCorrect()
-        {
-            foreach (var feedback in BoxMountingFeedbackCollection)
-            {
-                if (!feedback.BoxCorrect || !feedback.LocationCorrect)
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
     }
 }

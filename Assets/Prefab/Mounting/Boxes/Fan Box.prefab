@@ -835,11 +835,55 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3809906978122952327}
     m_Modifications:
+    - target: {fileID: 561676949643089471, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 561676949643089471, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 57e9c7e47bc0e1449b743a23c9b6c6f0,
+        type: 2}
+    - target: {fileID: 5337531073717562933, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5337531073717562933, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 57e9c7e47bc0e1449b743a23c9b6c6f0,
+        type: 2}
+    - target: {fileID: 6251885762748417190, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6251885762748417190, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 8392cf3d572807a4d88a92824bd63c92,
+        type: 2}
     - target: {fileID: 7057586337616892331, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_Name
       value: FanBox_WireOptions
       objectReference: {fileID: 0}
+    - target: {fileID: 7585647519191533286, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585647519191533286, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 79f2228acbbf4d647aeaaecf374be482,
+        type: 2}
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -890,6 +934,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7797923790665730120, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797923790665730120, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 79f2228acbbf4d647aeaaecf374be482,
+        type: 2}
+    - target: {fileID: 9016804307866806490, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9016804307866806490, guid: dfb942a1d1ec5ab479a63fb037302688,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 8392cf3d572807a4d88a92824bd63c92,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
