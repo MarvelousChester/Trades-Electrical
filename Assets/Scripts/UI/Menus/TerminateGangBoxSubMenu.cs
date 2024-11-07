@@ -14,7 +14,7 @@ namespace VARLab.TradesElectrical
         private const string CompleteLabelName = "LabelStatusComplete";
         private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
 
-        private static readonly Task[] TaskSequence = new[]
+        public static readonly Task[] TaskSequence = new[]
         {
             Task.TerminateGangBoxBonds,
             Task.TerminateGangBoxNeutrals,

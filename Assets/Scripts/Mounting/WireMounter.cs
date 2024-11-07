@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using static VARLab.TradesElectrical.ObjectInteractionWidget;
+using Object = UnityEngine.Object;
 
 namespace VARLab.TradesElectrical
 {
@@ -23,6 +24,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent ResetCamera = new();
         public UnityEvent EnableTaskListButton = new();
         public UnityEvent<MountingTask> ReplacingWire = new();
+        public UnityEvent UpdatingGangBoxConductors = new();
 
         private static readonly MountableName[] TerminationSequence = new[]
         {
@@ -33,8 +35,9 @@ namespace VARLab.TradesElectrical
 
         private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
 
-        private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
-        private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
+        private Dictionary<Task, List<WireTerminationOption>> taskOptionMap;
+        private Dictionary<Task, List<InteractableWire>> taskWireMap;
+        private Dictionary<Task, List<WireNut>> taskWireNutMap;
         private readonly Dictionary<Task, WireMountingTask> allWireMountingTaskMap = new();
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
@@ -55,8 +58,9 @@ namespace VARLab.TradesElectrical
 
         public void Init()
         {
-            FetchTerminationOptions();
-            FetchInteractableWires();
+            FetchComponents(out taskOptionMap);
+            FetchComponents(out taskWireMap);
+            FetchComponents(out taskWireNutMap);
         }
 
         /// <summary>
@@ -75,6 +79,7 @@ namespace VARLab.TradesElectrical
             if (IsTerminationCompleted(mountingTask))
             {
                 wireReplacingMode = true;
+                SetActiveWires(mountingTask, true);
                 ShowReviewInteractionUI();
             }
         }
@@ -122,6 +127,31 @@ namespace VARLab.TradesElectrical
 
         public void OnHostBoxClick(Mountable mountable)
         {
+            // Clicked on the Gang Box to update conductors
+            if (mountable.Name == MountableName.TwoGangBox)
+            {
+                bool gangBoxTerminationStarted = false;
+                foreach (WireMountingTask wireMountingTask in allWireMountingTaskMap.Values)
+                {
+                    if (wireMountingTask is not GangBoxWireMountingTask) { continue; }
+
+                    if (IsTerminationCompleted(wireMountingTask))
+                    {
+                        gangBoxTerminationStarted = true;
+                        break;
+                    }
+                }
+
+                // Only respond to the click on the box once gang box termination has been started. This is to
+                // keep the workflow consistent with other boxes. Other boxes can only be clicked in the scene
+                // once they terminated via the menu for the first time.
+                if (gangBoxTerminationStarted)
+                {
+                    UpdatingGangBoxConductors?.Invoke();
+                    return;
+                }
+            }
+
             InteractableWire fetchedWire = mountable.GetComponentInChildren<InteractableWire>();
             if (!fetchedWire)
             {
@@ -200,7 +230,7 @@ namespace VARLab.TradesElectrical
             {
                 previewingMountingTask.SelectedOptionsMap[selectedWire] = (InteractableWire)previewingMountingTask.SelectedMountable;
             }
-            
+
             SetActiveWires(previewingMountingTask, true);
             SetWireInteractable(previewingMountingTask.SelectedMountable, true);
 
@@ -213,6 +243,8 @@ namespace VARLab.TradesElectrical
 
             if (IsTerminationCompleted(previewingMountingTask))
             {
+                ShowAllTerminatedGangBoxConductors();
+
                 // All wires in the box are terminated
                 MountingFinalized?.Invoke(previewingMountingTask);
                 ResetCamera?.Invoke();
@@ -282,7 +314,7 @@ namespace VARLab.TradesElectrical
         private bool IsTerminationCompleted(WireMountingTask task)
         {
             bool ret;
-            
+
             if (task is GangBoxWireMountingTask gangBoxWireTask)
             {
                 ret = gangBoxWireTask.GangBoxSelectedOptionsMap.Values.All(
@@ -292,6 +324,7 @@ namespace VARLab.TradesElectrical
             {
                 ret = task.SelectedOptionsMap.Values.All(option => option != null);
             }
+
             return ret;
         }
 
@@ -299,6 +332,11 @@ namespace VARLab.TradesElectrical
         {
             AddButton?.Invoke(ButtonType.GoBack, () =>
             {
+                if (previewingMountingTask is GangBoxWireMountingTask)
+                {
+                    ShowAllTerminatedGangBoxConductors();
+                }
+
                 ResetCamera?.Invoke();
                 EnableTaskListButton?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
@@ -365,6 +403,8 @@ namespace VARLab.TradesElectrical
 
         private void SetActiveInitialWires(WireMountingTask task, bool activate)
         {
+            HideWiresOfOtherGangBoxTasks(task);
+
             List<InteractableWire> interactableWires = taskWireMap[task.TaskName];
             foreach (InteractableWire wire in interactableWires)
             {
@@ -399,18 +439,22 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void SetActiveWires(WireMountingTask task, bool activate)
+        private void SetActiveWires(WireMountingTask task, bool activate, bool excludeOtherGangBoxTasks = true)
         {
             if (!activate)
             {
-                WireNut[] wireNuts = FindObjectsByType<WireNut>(FindObjectsInactive.Include,
-                                    FindObjectsSortMode.None);
-                foreach (var wireNut in wireNuts)
+                if (taskWireNutMap.TryGetValue(task.TaskName, out List<WireNut> wireNuts))
                 {
-                    if (wireNut.TerminationTask != task.TaskName) { continue; }
-
-                    wireNut.gameObject.SetActive(false);
+                    foreach (WireNut wireNut in wireNuts)
+                    {
+                        wireNut.gameObject.SetActive(false);
+                    }
                 }
+            }
+
+            if (excludeOtherGangBoxTasks)
+            {
+                HideWiresOfOtherGangBoxTasks(task);
             }
 
             List<InteractableWire> interactableWires = taskWireMap[task.TaskName];
@@ -450,13 +494,62 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        /// <summary>
+        /// Hide conductors and wire nuts of Gang Box termination tasks except the given task.
+        /// </summary>
+        /// <param name="task">Only leave conductors visible of this task</param>
+        private void HideWiresOfOtherGangBoxTasks(WireMountingTask task)
+        {
+            foreach (var kvp in taskWireMap)
+            {
+                Task taskToHide = kvp.Key;
+
+                if (!TerminateGangBoxSubMenu.TaskSequence.Contains(taskToHide))
+                {
+                    // Continue if the task is not a Gang Box termination task
+                    continue;
+                }
+
+                if (taskToHide == task.TaskName)
+                {
+                    continue;
+                }
+
+                foreach (InteractableWire wire in kvp.Value)
+                {
+                    wire.gameObject.SetActive(false);
+                }
+
+                if (taskWireNutMap.TryGetValue(taskToHide, out List<WireNut> wireNuts))
+                {
+                    foreach (WireNut wireNut in wireNuts)
+                    {
+                        wireNut.gameObject.SetActive(false);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Set active terminated Gang Box conductors
+        /// </summary>
+        private void ShowAllTerminatedGangBoxConductors()
+        {
+            foreach (WireMountingTask wireMountingTask in allWireMountingTaskMap.Values)
+            {
+                if (wireMountingTask is not GangBoxWireMountingTask) { continue; }
+                if (!IsTerminationCompleted(wireMountingTask)) { continue; }
+
+                // Show previously hidden conductors of other Gang Box termination tasks
+                SetActiveWires(wireMountingTask, true, false);
+            }
+        }
+
         private WireNut EnableCompatibleWireNut(GangBoxConductor gangBoxConductor)
         {
             if (gangBoxConductor.Option == TerminationOptionType.TiedToWireNutWithOthers)
             {
-                WireNut[] wireNuts = FindObjectsByType<WireNut>(FindObjectsInactive.Include,
-                    FindObjectsSortMode.None);
-                foreach (WireNut wireNut in wireNuts)
+                foreach (WireNut wireNut in taskWireNutMap[gangBoxConductor.TerminationTask])
                 {
                     foreach (var compatibleConductor in wireNut.CompatibleConductors)
                     {
@@ -472,38 +565,35 @@ namespace VARLab.TradesElectrical
             return null;
         }
 
-        private void FetchTerminationOptions()
+        /// <summary>
+        /// This method will fill dictionaries that has a type of key = Task, value = T by finding
+        /// relevant type of objects in the scene
+        /// </summary>
+        /// <param name="taskComponentMap">Dictionary to fill</param>
+        /// <typeparam name="T">Component type to search in the scene</typeparam>
+        private void FetchComponents<T>(out Dictionary<Task, List<T>> taskComponentMap) where T : Object
         {
-            WireTerminationOption[] terminationOptions =
-                FindObjectsByType<WireTerminationOption>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            taskComponentMap = new Dictionary<Task, List<T>>();
 
-            foreach (WireTerminationOption option in terminationOptions)
+            T[] components = FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+            foreach (T component in components)
             {
-                if (!taskOptionMap.TryGetValue(option.TerminationTask, out List<WireTerminationOption> optionsList))
+                Task key = component switch
                 {
-                    taskOptionMap[option.TerminationTask] = new List<WireTerminationOption>() {option};
+                    WireTerminationOption terminationOption => terminationOption.TerminationTask,
+                    InteractableWire interactableWire => interactableWire.TerminationTask,
+                    WireNut wireNut => wireNut.TerminationTask,
+                    _ => Task.None
+                };
+
+                if (!taskComponentMap.TryGetValue(key, out var componentList))
+                {
+                    taskComponentMap[key] = new List<T> { component };
                 }
                 else
                 {
-                    optionsList.Add(option);
-                }
-            }
-        }
-
-        private void FetchInteractableWires()
-        {
-            InteractableWire[] interactableWires =
-                FindObjectsByType<InteractableWire>(FindObjectsInactive.Include, FindObjectsSortMode.None);
- 
-            foreach (InteractableWire wire in interactableWires)
-            {
-                if (!taskWireMap.TryGetValue(wire.TerminationTask, out List<InteractableWire> wireList))
-                {
-                    taskWireMap[wire.TerminationTask] = new List<InteractableWire> {wire};
-                }
-                else
-                {
-                    wireList.Add(wire);
+                    componentList.Add(component);
                 }
             }
         }
