@@ -414,19 +414,31 @@ namespace VARLab.TradesElectrical
                 taskDisablableOptions.Remove(mountTask.CorrectMountable);
                 disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
             }
+
+            foreach(CableMountingTask mountTask in allMountingTasksMap.Values.OfType<CableMountingTask>())
+            {
+                List<MountableName> taskDisablableOptions = new();
+                foreach (var mountOption in mountTask.MountableOptions)
+                {
+                    taskDisablableOptions.Add(mountOption.SecuredCables.Name);
+                }
+
+                taskDisablableOptions.Remove(mountTask.CorrectMountable.Name);
+                disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
+            }
         }
 
-        private void DisableTaskOption(Task task, MountableName mountableName)
+        private void DisableTaskOption(Task task, MountableName mountableName, TabbedTaskMenuController taskMenuController)
         {
             if(disabledTaskOption[task].Count() != 0)
             {
                 MountableName previousMountable = disabledTaskOption[task].First();
-                itemSelectionUI.SetTaskOptionEnabled(task, previousMountable, true);
+                taskMenuController.SetTaskOptionEnabled(task, previousMountable, true);
                 disabledTaskOption[task].Remove(previousMountable);
             }
             
             disableableItemOptionsDict[task].Remove(mountableName);
-            itemSelectionUI.SetTaskOptionEnabled(task, mountableName, false); 
+            taskMenuController.SetTaskOptionEnabled(task, mountableName, false); 
             disabledTaskOption[task].Add(mountableName);
         }
 
@@ -499,44 +511,67 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void SupervisorFeedbackHandler()
         {
-            foreach (BoxMountingTask mountTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
+            if(!boxMountingTaskCorrectlyCompleted)
             {
-                bool mountAndLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation &&
-                                               mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
-                bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                                                 mountTask.CorrectLocation != mountTask.SelectedLocation;
+                foreach (BoxMountingTask mountTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
+                {
+                    bool mountAndLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation &&
+                                                   mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
+                    bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
+                                                     mountTask.CorrectLocation != mountTask.SelectedLocation;
 
-                bool mountCorrectAndLocationIncorrect =
-                    mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
-                    mountTask.CorrectLocation != mountTask.SelectedLocation;
-                bool mountIncorrectAndLocationCorrect =
-                    mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                    mountTask.CorrectLocation == mountTask.SelectedLocation;
+                    bool mountCorrectAndLocationIncorrect =
+                        mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
+                        mountTask.CorrectLocation != mountTask.SelectedLocation;
+                    bool mountIncorrectAndLocationCorrect =
+                        mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
+                        mountTask.CorrectLocation == mountTask.SelectedLocation;
+                    Debug.Log("current selected cable" + mountTask.SelectedMountable.Name);
+                    Debug.Log("current mountable to check cable" + mountTask.TaskName);
+                    if (mountAndLocationCorrect)
+                    {
+                        itemSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
+                        mountTask.Action = MountableAction.None;
+                    }
+                    else if (mountCorrectAndLocationIncorrect)
+                    {
+                        // Sets all options disabled except for the selected element
+                        itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name, true);
+                        mountTask.Action = MountableAction.Move;
+                    }
+                    else if (mountIncorrectAndLocationCorrect)
+                    {
+                        DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, itemSelectionUI);
+                        mountTask.Action = MountableAction.Replace;
+                    }
+                    else if (mountAndLocationIncorrect)
+                    {
+                        mountTask.Action = MountableAction.Move | MountableAction.Replace;
+                        DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, itemSelectionUI);
 
-                if (mountAndLocationCorrect)
-                {
-                    itemSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
-                    mountTask.Action = MountableAction.None;
-                }
-                else if (mountCorrectAndLocationIncorrect)
-                {
-                    // Sets all options disabled except for the selected element
-                    itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name, true);
-                    mountTask.Action = MountableAction.Move;
-                }
-                else if (mountIncorrectAndLocationCorrect)
-                {
-                    DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name);
-                    mountTask.Action = MountableAction.Replace;
-                }
-                else if (mountAndLocationIncorrect)
-                {
-                    mountTask.Action = MountableAction.Move | MountableAction.Replace;
-                    DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name);
+                    }
 
                 }
-                
             }
+            else if(HasAllSupplyCableTasksCompleted())
+            {
+                foreach (CableMountingTask mountTask in allMountingTasksMap.Values.OfType<CableMountingTask>())
+                {
+                    var cableMountCorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable.Name;
+                    Debug.Log("current selected cable" + mountTask.SelectedMountable.Name);
+                    Debug.Log("current mountable to check cable" + mountTask.TaskName);
+                    if (cableMountCorrect)
+                    {
+                        supplyCableSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
+                    }
+                    else
+                    {
+                        DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, supplyCableSelectionUI);
+                    }
+
+                }
+            }
+           
         }
         
         

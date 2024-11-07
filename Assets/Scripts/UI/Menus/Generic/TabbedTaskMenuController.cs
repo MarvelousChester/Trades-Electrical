@@ -149,7 +149,8 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void SetTaskOptionEnabled(Task task, MountableName name, bool value)
         {
-            GetTaskOptions(task).FindElementByViewData(name.ToString()).SetEnabled(value);
+            List<VisualElement> taskBtnList = GetTaskOptions(task); 
+            taskBtnList.FindElementByViewData(name.ToString()).SetEnabled(value);
         }
 
         /// <summary>
