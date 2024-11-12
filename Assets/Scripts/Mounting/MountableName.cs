@@ -94,5 +94,29 @@ namespace VARLab.TradesElectrical
         NeutralWire,
         [Description("Hot Wire")]
         HotWire,
+
+        ExhaustFan14In = 250,
+        VentilationFan20In,
+        VentilationFan6In,
+
+        PotLight = 260,
+        Floodlight,
+        WallSconce,
+        FlushMountLED,
+
+        ReceptacleGFCI = 270,
+        Receptacle20A,
+        ReceptacleTR,
+        ReceptacleAFCI,
+
+        SwitchSinglePole = 280,
+        Switch3Way,
+        Switch4Way,
+        Timer60Minute,
+
+        Breaker15A120V = 290,
+        Breaker20A120V,
+        BreakerAFCI15A120V,
+        Breaker30A240V,
     }
 }

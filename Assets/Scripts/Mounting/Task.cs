@@ -5,6 +5,7 @@ namespace VARLab.TradesElectrical
     public enum Task
     {
         None = -1,
+
         [Description("Outlet Box")]
         MountOutletBox,
         [Description("Gang Box")]
@@ -13,6 +14,7 @@ namespace VARLab.TradesElectrical
         MountLightBox,
         [Description("Fan Box")]
         MountFanBox,
+
         [Description("Supply Cable to Fan Box from Gang Box")]
         ConnectFanBoxToGangBox,
         [Description("Supply Cable to Gang Box from Panel")]
@@ -21,6 +23,7 @@ namespace VARLab.TradesElectrical
         ConnectOutletBoxToGangBox,
         [Description("Supply Cable to Light Box from Gang Box")]
         ConnectLightBoxToGangBox,
+
         [Description("Terminate Light Box")]
         TerminateLightBox,
         [Description("Terminate Outlet Box")]
@@ -35,5 +38,12 @@ namespace VARLab.TradesElectrical
         TerminateGangBoxNeutrals,
         [Description("Terminate Hots in Gang Box")]
         TerminateGangBoxHots,
+
+        InstallFan = 150,
+        InstallLight,
+        InstallOutlet,
+        InstallLightSwitch,
+        InstallFanSwitch,
+        InstallBreaker,
     }
 }
