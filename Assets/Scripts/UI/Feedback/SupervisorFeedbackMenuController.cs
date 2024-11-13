@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -35,11 +34,6 @@ namespace VARLab.TradesElectrical
         public const string OutletBoxContainerId = "OutletBoxContainer";
         public const string GangBoxContainerId = "GangBoxContainer";
 
-
-
-
-        private int treeViewIdCounter;
-
         private const int PrimaryMouseButton = 0;
         private const int TreeViewIdStartIndex = 1000;
 
@@ -58,17 +52,22 @@ namespace VARLab.TradesElectrical
         public UnityEvent ClickedOutside = new();
 
 
-        [Header("Fields")] 
+        [Header("Fields")]
         public FeedbackState State = FeedbackState.None;
 
         [Range(250, 2000)]
         [Tooltip("Defines scroll speed when using the mouse wheel, though value seems relatively arbitrary. Changes during PlayMode are not reflected")]
         public int ScrollWheelSensitivity = 500;
 
+        private int treeViewIdCounter;
+
 
         public List<BoxMountingFeedback> BoxMountingFeedbackCollection = new();
-        
+
         private Dictionary<Task, List<RoughInFeedbackInformation>> roughInFeedbackCollection = new();
+
+
+        // Visual Elements
 
         private VisualElement boxMountingFeedbackContainer;
 
@@ -82,11 +81,28 @@ namespace VARLab.TradesElectrical
 
         private TreeView treeView;
 
+
+        // Properties
+
         public bool IsMouseOver { get; protected set; }
+
+        public bool IsBoxMountingCorrect { get; set; }
+
+        public bool IsRoughInCorrect { get; set; }
+
         
-        public bool IsAllBoxMountingTasksCorrect { get; set; }
-        
-        public bool IsAllRoughInTasksCorrect { get; set; }
+        /// <summary>
+        ///     This property considers the current state when indicating whether all tasks 
+        ///     that the learner has access to are correct
+        /// </summary>
+        /// <remarks>
+        ///     The associated boolean properties are set by the <see cref="TaskHandler"/>
+        ///     as tasks are updated
+        /// </remarks>
+        public bool IsCurrentTaskCorrect =>
+            State == FeedbackState.None ||
+            (State == FeedbackState.BoxMounting && IsBoxMountingCorrect) ||
+            (State == FeedbackState.RoughIn && IsRoughInCorrect);
 
         public override void Open()
         {
@@ -99,14 +115,8 @@ namespace VARLab.TradesElectrical
         {
             base.Close();
 
-            // This UI should not be responsible for showing/changing the state of the feedback button.
-            // Should likely be TaskHandler's responsibility instead
-            if (State == FeedbackState.BoxMounting && !IsAllBoxMountingTasksCorrect)
-            {
-                ShowFeedbackButton?.Invoke();
-            }
-            else if (State == FeedbackState.RoughIn && !IsAllRoughInTasksCorrect)
-            {
+            if (!IsCurrentTaskCorrect) 
+            { 
                 ShowFeedbackButton?.Invoke();
             }
         }
@@ -119,7 +129,7 @@ namespace VARLab.TradesElectrical
         public override void Initialize()
         {
             Root = GetComponent<UIDocument>().rootVisualElement;
-            
+
             // Sets up the click target for closing the window when clicking outside the screen
             Root.RegisterCallback<MouseOverEvent>(data => { IsMouseOver = true; }, TrickleDown.TrickleDown);
             Root.RegisterCallback<MouseOutEvent>(data => { IsMouseOver = false; }, TrickleDown.TrickleDown);
@@ -164,7 +174,7 @@ namespace VARLab.TradesElectrical
                 ClickedOutside?.Invoke();
             }
         }
-        
+
         private TreeViewItemData<string> GetTaskWithViolations(Task task, List<RoughInFeedbackInformation> violations)
         {
             return new((int)task, task.ToDescription(), GetViolations(violations));
@@ -180,22 +190,22 @@ namespace VARLab.TradesElectrical
                 {
                     data.Add(new(treeViewIdCounter++, violation.CodeViolation));
                 }
-                
+
                 if (!string.IsNullOrEmpty(violation.FeedbackDescription))
                 {
                     data.Add(new(treeViewIdCounter++, violation.FeedbackDescription));
                 }
             }
-            
+
             return data;
         }
 
         private void ConfigureTreeView(TreeView treeView)
         {
             var items = new List<TreeViewItemData<string>>();
-                
+
             treeViewIdCounter = TreeViewIdStartIndex;
-            
+
             foreach (var kvp in roughInFeedbackCollection)
             {
                 if (kvp.Value != null && kvp.Value.Count > 0)
@@ -203,7 +213,7 @@ namespace VARLab.TradesElectrical
                     items.Add(GetTaskWithViolations(kvp.Key, kvp.Value));
                 }
             }
-            
+
             treeView.SetRootItems(items);
 
             // The "makeItem" function will be called as needed when the TreeView needs more items to render
@@ -220,7 +230,7 @@ namespace VARLab.TradesElectrical
 
             treeView.selectionType = SelectionType.None;
             treeView.Rebuild();
-            
+
             // Top-level items for Run Supply Cable and Terminate Cable in Boxes will start in the open position
             treeView.ExpandAll();
             // A note for the .UXML document - the ".unity-tree-view__item-toggle" selector has been set
@@ -267,7 +277,7 @@ namespace VARLab.TradesElectrical
         {
             if (feedbackCorrectContainer == null) { return; }
             if (feedbackErrorContainer == null) { return; }
-            
+
             if (boxMountingFeedbackContainer == null) { return; }
             if (roughInFeedbackContainer == null) { return; }
 
@@ -288,10 +298,8 @@ namespace VARLab.TradesElectrical
                     break;
             }
 
-
-
             // These same status containers can be used for all feedback states 
-            if (IsAllBoxMountingTasksCorrect)
+            if (IsCurrentTaskCorrect)
             {
                 feedbackErrorContainer.style.display = DisplayStyle.None;
                 feedbackCorrectContainer.style.display = DisplayStyle.Flex;
