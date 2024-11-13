@@ -31,20 +31,19 @@ namespace VARLab.TradesElectrical
                 return false;
             }
 
-            // is there ever a case where a single mountable has more than one feedback attached to it?
             foreach (var fb in feedbacks)
             {
                 Task task = mountingTask.TaskName;
                 string violationCode = fb.CodeViolation;
                 string description = fb.FeedbackDescription;
 
-                RoughInFeedbackInformation feedback = new ()
+                RoughInFeedbackInformation feedback = new()
                 {
                     Task = task,
                     CodeViolation = violationCode,
                     FeedbackDescription = description
                 };
-                
+
                 feedbackList.Add(feedback);
             }
 

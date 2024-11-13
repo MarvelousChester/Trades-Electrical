@@ -13,7 +13,7 @@ namespace VARLab.TradesElectrical
         }
         [field: SerializeField] public CableMountableContainer[] MountableOptions { get; private set; }
         
-        [field: SerializeField, Header("Expected Selection")] public Mountable CorrectMountable { get; private set; }
+        [field: SerializeField, Header("Expected Selection")] public Mountable CorrectMountable { get; set; }
 
         public MountableAction Action { get; set; } = MountableAction.Replace;
     }

@@ -94,7 +94,13 @@ namespace VARLab.TradesElectrical
                 foreach (var cable in task.MountableOptions)
                 {
                     if (!cable.UnsecureCable.isActiveAndEnabled) continue;
-                    task.PreviewingMountable = cable.SecuredCables;
+                    currentMountingTask.PreviewingMountable = cable.SecuredCables;
+                    
+                    if (cable.UnsecureCable == currentMountingTask.CorrectMountable)
+                    {
+                        currentMountingTask.CorrectMountable = cable.SecuredCables;
+                    }
+                    
                     SwapPreviewingMountable(cable.SecuredCables);
                     FinalizeMountingCable();
                 }
