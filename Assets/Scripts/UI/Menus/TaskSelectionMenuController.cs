@@ -61,7 +61,12 @@ namespace VARLab.TradesElectrical
             {
                 HandleWorkflowButtonClick(installDevicesButton, InstallDevicesButtonPressed);
             };
-            SetInstallDevicesBtnState(false);
+            
+            // This is only to test the connection between the Task Selection Menu and the
+            // new Device Selection Menu.
+            // TODO:
+            // Revert to false when done testing. 
+            SetInstallDevicesBtnState(true);
         }
 
 

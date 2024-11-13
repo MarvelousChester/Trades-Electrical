@@ -1113,7 +1113,20 @@ MonoBehaviour:
         m_CallState: 2
   InstallDevicesButtonPressed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3035539219881353143}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &3439346169982379536
 GameObject:
   m_ObjectHideFlags: 0
@@ -2700,6 +2713,154 @@ MonoBehaviour:
   <WidgetClosed>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &5294316885048640685
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7111764500860009262}
+  - component: {fileID: 4579876635270008568}
+  - component: {fileID: 3035539219881353143}
+  m_Layer: 0
+  m_Name: Device Selection Menu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7111764500860009262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5294316885048640685}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4579876635270008568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5294316885048640685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 4315864f7b28b364b992e7f93572912a,
+    type: 3}
+  m_SortingOrder: 0
+--- !u!114 &3035539219881353143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5294316885048640685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5527c0c7c34516f468ee9e9f0253422c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 4579876635270008568}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4064380466818369359}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
+        m_MethodName: EnableSceneInteraction
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  Closed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4064380466818369359}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
+        m_MethodName: EnableSceneInteraction
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
+  BackButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4248921790035688669}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: ResetSelectedButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: ResetFocus
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  TaskSelected:
+    m_PersistentCalls:
+      m_Calls: []
+  ItemSelected:
+    m_PersistentCalls:
+      m_Calls: []
+  ConfirmInfoChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5377630126310944832
 GameObject:
   m_ObjectHideFlags: 0
@@ -3066,6 +3227,7 @@ Transform:
   - {fileID: 4312582620542745757}
   - {fileID: 1530786362932777419}
   - {fileID: 5987567826585790848}
+  - {fileID: 7111764500860009262}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4064380466818369359

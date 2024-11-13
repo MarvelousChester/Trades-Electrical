@@ -104,10 +104,10 @@ namespace VARLab.TradesElectrical
         WallSconce,
         FlushMountLED,
 
-        ReceptacleGFCI = 270,
-        Receptacle20A,
-        ReceptacleTR,
-        ReceptacleAFCI,
+        OutletGFCI = 270,
+        Outlet20A,
+        OutletTR,
+        OutletAFCI,
 
         SwitchSinglePole = 280,
         Switch3Way,

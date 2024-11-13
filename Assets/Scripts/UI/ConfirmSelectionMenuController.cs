@@ -5,6 +5,11 @@ using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
+    // TODO:
+    // - Remove redundant fields/events/functionality from the generic MenuController
+    // - Refactor to allow for a proper relationship with the third workflow that is in development (Install Devices)
+    // - Use style selectors instead of in-line styling
+    // - Reuse functionality/fields from the UIHelper
     public class ConfirmSelectionMenuController : MonoBehaviour
     {
         [SerializeField]
@@ -86,6 +91,8 @@ namespace VARLab.TradesElectrical
             rootContainer = GetComponent<UIDocument>().rootVisualElement;
             bodyMain = rootContainer.Q<VisualElement>("BodyMain");
 
+            // TODO:
+            // Use style selectors
             Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);
             confirmButton.RegisterCallback<MouseOverEvent>((evt) =>
             {
@@ -176,6 +183,8 @@ namespace VARLab.TradesElectrical
                 ChangeButtonLabel(redoButton, RedoInstallLabel);
             }
         }
+        
+        // TODO: Reuse SwapButtonFunctionality from UIHelper
         private void HandleFunctionalityOnButtonClick(Button button, Action oldFunctionality, Action newFunctionality)
         {
             // Given that the `clicked` Action works with delegates (add/remove) we need to remove the old functionality,
