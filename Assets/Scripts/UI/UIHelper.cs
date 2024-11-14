@@ -47,9 +47,6 @@ namespace VARLab.TradesElectrical
         /// <summary> Class selector used to identify the tab container contents, related to a specific Tab Button</summary>
         public const string ClassTabContainer = "tab-container";
 
-        /// <summary> Selector used to identify the checkmark next to the tab button label </summary>
-        public const string ClassTabCheckmark = "tab-checkmark";
-
         /// <summary> Class selector used to identify individual task elements within the tab view </summary>
         public const string ClassTaskOption = "task-button";
 

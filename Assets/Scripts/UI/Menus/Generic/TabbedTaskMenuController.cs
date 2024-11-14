@@ -50,12 +50,12 @@ namespace VARLab.TradesElectrical
         public virtual Task FallbackTab { get; set; } = Task.None;
 
         /// <summary> Indicates if the DefaultTab should be shown when opening the menu </summary>
-        protected bool showDefaultTab = true;
+        protected bool ShowDefaultTab = true;
 
         /// <summary> Indicates if the menu has been opened in "focus" mode, where only the initial tab is available </summary>
-        protected bool focusMode = false;
+        protected bool FocusMode = false;
 
-        protected VisualElement backButtonContainer;
+        protected VisualElement BackButtonContainer;
 
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public override void Initialize()
         {
-            backButtonContainer = Root.Q<VisualElement>(UIHelper.NavigationContainerId);
+            BackButtonContainer = Root.Q<VisualElement>(UIHelper.NavigationContainerId);
             
             // Navigation buttons setup
             ConfigureCloseNavigation();
@@ -84,7 +84,7 @@ namespace VARLab.TradesElectrical
 
             SetNavigationActive(true);
 
-            if (showDefaultTab)
+            if (ShowDefaultTab)
             {
                 SetActiveTab(DefaultTab);
             }
@@ -100,7 +100,7 @@ namespace VARLab.TradesElectrical
 
         public override void Display(bool enabled)
         {
-            focusMode = false;
+            FocusMode = false;
             base.Display(enabled);
         }
 
@@ -117,16 +117,16 @@ namespace VARLab.TradesElectrical
                 task = FallbackTab;
             }
 
-            showDefaultTab = false;
+            ShowDefaultTab = false;
             Display(true);
             SetNavigationActive(false);
 
             // Ensure only the tab associated with this task is enabled
-            focusMode = true;
+            FocusMode = true;
             SetFocusedTab(task);
 
             // Reset ShowDefaultTab behaviour
-            showDefaultTab = true;
+            ShowDefaultTab = true;
         }
 
         // Task Option States
@@ -193,8 +193,7 @@ namespace VARLab.TradesElectrical
 
             // Item/equipment option button clicked
             ItemSelected?.Invoke(item);
-
-            SetTabChecked(TabButtons.FindElementByViewData(container.viewDataKey), true);
+            
 
             // Get all sibling task options, set them to default style
             container.Query<VisualElement>(className: UIHelper.ClassTaskOption).ForEach(button =>
@@ -240,7 +239,7 @@ namespace VARLab.TradesElectrical
 
                 button.clicked += () =>
                 {
-                    if (!focusMode) { SetActiveTab(button, task); }
+                    if (!FocusMode) { SetActiveTab(button, task); }
                 };
             });
 
@@ -261,9 +260,6 @@ namespace VARLab.TradesElectrical
                 });
 
             });
-
-            // Disables all check boxes on start
-            Root.Query<VisualElement>(className: UIHelper.ClassTabCheckmark).ForEach(element => element.style.display = DisplayStyle.None);
 
             // Disables all "Installed" status labels on start
             Root.Query<VisualElement>(className: UIHelper.ClassStatusLabel).ForEach(element => element.style.display = DisplayStyle.None);
@@ -303,8 +299,8 @@ namespace VARLab.TradesElectrical
 
         protected void SetNavigationActive(bool active)
         {
-            if (backButtonContainer == null) { return; }
-            backButtonContainer.style.display = active ? DisplayStyle.Flex : DisplayStyle.None;
+            if (BackButtonContainer == null) { return; }
+            BackButtonContainer.style.display = active ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
 
@@ -391,11 +387,6 @@ namespace VARLab.TradesElectrical
                 bool enabled = element.viewDataKey.Equals(task.ToString());
                 element.SetEnabled(enabled);
             });
-        }
-
-        protected void SetTabChecked(VisualElement tab, bool enabled)
-        {
-            tab.Q<VisualElement>(className: UIHelper.ClassTabCheckmark).style.display = enabled ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
 

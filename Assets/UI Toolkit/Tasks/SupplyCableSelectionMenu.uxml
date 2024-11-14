@@ -12,39 +12,31 @@
             <ui:VisualElement name="Header" class="header">
                 <ui:VisualElement name="Trim" class="header-trim" />
                 <ui:VisualElement name="HeaderBackground" class="header-background">
-                    <ui:Label tabindex="-1" text="Supply Cable to Boxes" parse-escape-sequences="true" display-tooltip-when-elided="true" class="header-text h1" />
+                    <ui:Label text="Supply Cable to Boxes" class="header-text h1" />
                 </ui:VisualElement>
-                <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnClose" class="small-button small-button__close" />
+                <ui:Button name="BtnClose" class="small-button small-button__close" />
             </ui:VisualElement>
             <ui:VisualElement name="Content" class="content">
                 <ui:VisualElement name="BackBtnContainer" class="nav-container">
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnBack" class="small-button small-button__back" />
-                    <ui:Label tabindex="-1" text="Run Supply Cable" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" enable-rich-text="false" class="nav-label" />
+                    <ui:Button name="BtnBack" class="small-button small-button__back" />
+                    <ui:Label text="Run Supply Cable" name="Label" class="nav-label" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Tabs" class="tab-bar">
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="OutletBoxToGangBox" view-data-key="ConnectOutletBoxToGangBox" class="tab-button">
-                        <ui:Label tabindex="-1" text="Outlet Box from Gang Box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" class="tab-title" style="width: 312px;">
-                            <ui:VisualElement name="Checkmark" class="tab-checkmark" />
-                        </ui:Label>
+                    <ui:Button name="OutletBoxToGangBox" view-data-key="ConnectOutletBoxToGangBox" class="tab-button">
+                        <ui:Label text="Outlet Box from Gang Box" name="Label" class="tab-title" />
                     </ui:Button>
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="LightBoxToGangBox" view-data-key="ConnectLightBoxToGangBox" class="tab-button">
-                        <ui:Label tabindex="-1" text="Light Box from Gang Box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" class="tab-title" style="width: 292px;">
-                            <ui:VisualElement name="Checkmark" class="tab-checkmark" />
-                        </ui:Label>
+                    <ui:Button name="LightBoxToGangBox" view-data-key="ConnectLightBoxToGangBox" class="tab-button">
+                        <ui:Label text="Light Box from Gang Box" name="Label" class="tab-title" />
                     </ui:Button>
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="FanBoxToGangBox" view-data-key="ConnectFanBoxToGangBox" class="tab-button">
-                        <ui:Label tabindex="-1" text="Fan Box from Gang Box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" class="tab-title" style="width: 280px;">
-                            <ui:VisualElement name="Checkmark" class="tab-checkmark" />
-                        </ui:Label>
+                    <ui:Button name="FanBoxToGangBox" view-data-key="ConnectFanBoxToGangBox" class="tab-button">
+                        <ui:Label text="Fan Box from Gang Box" name="Label" class="tab-title" />
                     </ui:Button>
-                    <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="GangBoxToPanel" view-data-key="ConnectGangBoxToPanel" class="tab-button">
-                        <ui:Label tabindex="-1" text="Gang Box from Panel" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" class="tab-title" style="width: 250px;">
-                            <ui:VisualElement name="Checkmark" class="tab-checkmark" />
-                        </ui:Label>
+                    <ui:Button name="GangBoxToPanel" view-data-key="ConnectGangBoxToPanel" class="tab-button">
+                        <ui:Label text="Gang Box from Panel" name="Label" class="tab-title" />
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="Underline" class="underline tab-underline" />
-                <ui:Label tabindex="-1" text="Choose any option to preview" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Instructions" style="padding-left: 12px; padding-right: 12px; padding-top: 12px; padding-bottom: 12px; margin-left: 0; margin-right: 0; margin-top: 0; margin-bottom: 0; font-size: 24px; align-self: stretch; -unity-text-align: upper-center;" />
+                <ui:Label text="Choose any option to preview" name="Instructions" class="instructions-text" />
                 <ui:VisualElement name="TabContainers">
                     <ui:Instance template="OutletBoxToGangBoxRoutes" name="OutletBoxToGangBoxRoutes" view-data-key="ConnectOutletBoxToGangBox" class="tab-container container" />
                     <ui:Instance template="LightBoxToGangBoxRoutes" name="LightBoxToGangBoxRoutes" view-data-key="ConnectLightBoxToGangBox" class="container tab-container" />
