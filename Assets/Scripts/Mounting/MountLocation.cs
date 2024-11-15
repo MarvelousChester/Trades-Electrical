@@ -12,20 +12,20 @@ namespace VARLab.TradesElectrical
         [field:SerializeField] public CinemachineVirtualCamera CameraPosition { get; private set; }    
 
         public Mountable MountedItem { get; set; } = null;
-        public Dictionary<MountableName, MountingSide> OverriddenSides { get; private set; } = new();
-        public Collider LocationCollider { get; private set; } = null;
         public MeasurementMarkers Measurements { get; private set; } = null;
         public GameObject MarkerObj { get; private set; } = null;
 
-        
+        private readonly Dictionary<MountableName, MountingSide> overriddenSides = new();
+        private Collider locationCollider;
+
         private void Awake()
         {
-            LocationCollider = GetComponent<BoxCollider>();
+            locationCollider = GetComponent<BoxCollider>();
             Measurements = GetComponent<MeasurementMarkers>();
 
             foreach (MountingSetting setting in mountingSideOverrides)
             {
-                OverriddenSides.Add(setting.mountable, setting.side);
+                overriddenSides.Add(setting.mountable, setting.side);
             }
         }
 
@@ -42,6 +42,34 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        public void PlaceMountable(Transform mountTransform, MountableName mountableName)
+        {
+            if (MountedItem) { return; }
+
+            Vector3 colliderHalfSize = locationCollider.bounds.size / 2;
+            Vector3 offsetSide = Vector3.Scale(colliderHalfSize, transform.right);
+            Vector3 offsetFront = Vector3.Scale(colliderHalfSize, transform.forward);
+
+            MountingSide mountingSide = overriddenSides.ContainsKey(mountableName) ?
+                overriddenSides[mountableName] : DefaultMountingSide;
+            if (mountingSide == MountingSide.Left)
+            {
+                offsetSide *= -1;
+            }
+            else if (mountingSide == MountingSide.Front)
+            {
+                offsetSide = Vector3.zero;
+            }
+
+            mountTransform.position = transform.position + offsetSide + offsetFront;
+            mountTransform.forward = transform.forward;
+
+            if (mountingSide == MountingSide.Left)
+            {
+                mountTransform.Rotate(0f, 0f, 180f);
+            }
+        }
+
         public void SpawnOptionMarker(GameObject markerRef, MountableName mountableName)
         {
             const float OffsetBoost = 0.08f;
@@ -51,8 +79,8 @@ namespace VARLab.TradesElectrical
 
             Vector3 offsetSide = Vector3.zero;
             Vector3 offsetFront = Vector3.Scale(colliderHalfSize, transform.forward);
-            MountingSide mountingSide = OverriddenSides.ContainsKey(mountableName) ?
-                OverriddenSides[mountableName] : DefaultMountingSide;
+            MountingSide mountingSide = overriddenSides.ContainsKey(mountableName) ?
+                overriddenSides[mountableName] : DefaultMountingSide;
 
             switch (mountingSide)
             {

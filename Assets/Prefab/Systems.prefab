@@ -330,6 +330,51 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &1711037547751238179
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8458952939279420890}
+  - component: {fileID: 2070630652528065117}
+  m_Layer: 0
+  m_Name: Device Mounter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8458952939279420890
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1711037547751238179}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2251746509566919953}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2070630652528065117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1711037547751238179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975417073a8cb9c4b835f39399732a6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  factory: {fileID: 4787327372102875374}
 --- !u!1 &2123811870762375338
 GameObject:
   m_ObjectHideFlags: 0
@@ -2020,6 +2065,7 @@ MonoBehaviour:
   - {fileID: 7840697949097544201, guid: 1f29ece5a16375540a3964c27f9923f0, type: 3}
   - {fileID: 6471045092152742654, guid: d6da3a27623ba964b877a4ca7596ed34, type: 3}
   - {fileID: 8558920044381356951, guid: 3979ccdb34024374d828d56cc59c616c, type: 3}
+  - {fileID: 977836853057224329, guid: 946c6f70e7ffa8e4aa303f9a2462c9f8, type: 3}
 --- !u!1 &4024026670258384032
 GameObject:
   m_ObjectHideFlags: 0
@@ -2416,6 +2462,7 @@ Transform:
   - {fileID: 269007557556789185}
   - {fileID: 5128095944692762078}
   - {fileID: 1672963905444764305}
+  - {fileID: 8458952939279420890}
   - {fileID: 6729373528677694120}
   - {fileID: 7325670181564035683}
   m_Father: {fileID: 4459144410179286737}
@@ -4325,6 +4372,7 @@ MonoBehaviour:
   boxMounter: {fileID: 5146219402385849464}
   cableMounter: {fileID: 7852304801406507619}
   wireMounter: {fileID: 9160379722658889577}
+  deviceMounter: {fileID: 2070630652528065117}
   <ShowEquipmentSelectionMenu>k__BackingField:
     m_PersistentCalls:
       m_Calls:

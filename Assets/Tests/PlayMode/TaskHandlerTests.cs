@@ -458,6 +458,26 @@ public class TaskHandlerTests
         Assert.AreEqual(selectedTerminationOption.Option, wireMountingTask.SelectedOptionsMap[selectedMountableName].Option);
     }
 
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator InstallDevice()
+    {
+        const Task selectedTask = Task.InstallFan;
+        const MountableName selectedMountableName = MountableName.VentilationFan6In;
+        DeviceMountingTask deviceMountingTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
+        const string fanLocationName = "Fan Location";
+
+        // Simulate selecting the task tab in the Select & Install Devices menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+
+        // Select a device
+        taskHandler.OnMountableSelected(selectedMountableName);
+        yield return new WaitForSeconds(0.1f);
+
+        string expectedDeviceName = $"{selectedMountableName.ToString()} - {fanLocationName}";
+        GameObject spawnedObject = GameObject.Find(expectedDeviceName);
+        Assert.IsNotNull(spawnedObject);
+    }
 
     [UnityTest]
     [Category("BuildServer")]

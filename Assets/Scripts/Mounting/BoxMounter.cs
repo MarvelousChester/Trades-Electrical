@@ -1,9 +1,6 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
-using Random = System.Random;
 
 namespace VARLab.TradesElectrical
 {
@@ -38,7 +35,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent hideMeasurements = new();
 
         private MountLocation[] mountLocations;
-        private GameObject mountedObj;
+        private GameObject objectToMount;
         private MountLocation mountLoc;
         private BoxMountingTask previewingMountingTask;
         public TaskHandler TaskHandler;
@@ -115,7 +112,7 @@ namespace VARLab.TradesElectrical
 
         public override void OnMountConfirm()
         {
-            Mountable mountedItem = mountedObj.GetComponentInChildren<Mountable>();
+            Mountable mountedItem = objectToMount.GetComponentInChildren<Mountable>();
             mountLoc.MountedItem = mountedItem;
             BoxMounted?.Invoke(mountedItem);
             
@@ -132,7 +129,7 @@ namespace VARLab.TradesElectrical
             HideAllMountLocations(shouldDestroy: false);
 
             mountLoc.MountedItem = null;
-            Destroy(mountedObj);
+            Destroy(objectToMount);
 
             PreviewMountLocations(previewingMountingTask);
         }
@@ -188,7 +185,7 @@ namespace VARLab.TradesElectrical
             if (!location.MountedItem) // Previewing for the first time (when mounting)
             {
                 PlaceMountable(boxMountingTask.RequestedMountableName, location);
-                boxMountingTask.SelectedMountable = mountedObj.GetComponentInChildren<Mountable>();
+                boxMountingTask.SelectedMountable = objectToMount.GetComponentInChildren<Mountable>();
                 HideAllMountLocations(shouldDestroy: false);
                 AskForConfirmation?.Invoke();
             }
@@ -199,36 +196,14 @@ namespace VARLab.TradesElectrical
 
         private void PlaceMountable(MountableName objName, MountLocation location)
         {
-            if (location.MountedItem) { return; }
-            Transform locatorTransform = location.transform;
-            Vector3 colliderHalfSize = location.LocationCollider.bounds.size / 2;
-            Vector3 offsetSide = Vector3.Scale(colliderHalfSize, locatorTransform.right);
-            Vector3 offsetFront = Vector3.Scale(colliderHalfSize, locatorTransform.forward);
+            objectToMount = factory.Spawn(objName);
+            objectToMount.name = $"{objName} - {location.name}";
+            objectToMount.SetActive(true);
 
-            MountingSide mountingSide = location.OverriddenSides.ContainsKey(objName) ?
-                location.OverriddenSides[objName] : location.DefaultMountingSide;
-            if (mountingSide == MountingSide.Left)
-            {
-                offsetSide = -offsetSide;
-            }
-            else if (mountingSide == MountingSide.Front)
-            {
-                offsetSide = Vector3.zero;
-            }
-
-            mountedObj = factory.Spawn(objName);
-            mountedObj.name = $"{objName} - {locatorTransform.name}";
-            mountedObj.SetActive(true);
-            mountedObj.transform.position = locatorTransform.position + offsetSide + offsetFront;
-            mountedObj.transform.forward = locatorTransform.forward;
-
-            if (mountingSide == MountingSide.Left)
-            {
-                mountedObj.transform.Rotate(0f, 0f, 180f);
-            }
+            location.PlaceMountable(objectToMount.transform, objName);
 
             // Merge meshes if applicable
-            foreach (MeshMerger merger in mountedObj.GetComponentsInChildren<MeshMerger>(true))
+            foreach (MeshMerger merger in objectToMount.GetComponentsInChildren<MeshMerger>(true))
             {
                 merger.MergeMeshes();
             }
@@ -282,8 +257,8 @@ namespace VARLab.TradesElectrical
             mountLoc.SpawnOptionMarker(locationMarker, task.RequestedMountableName);
             PlaceMountable(task.RequestedMountableName, task.SelectedLocation);
 
-            mountLoc.MountedItem = mountedObj.GetComponentInChildren<Mountable>();
-            task.SelectedMountable = mountedObj.GetComponentInChildren<Mountable>();
+            mountLoc.MountedItem = objectToMount.GetComponentInChildren<Mountable>();
+            task.SelectedMountable = objectToMount.GetComponentInChildren<Mountable>();
             mountLoc.DestroyMarker();
             BoxMounted?.Invoke(task.SelectedMountable);
         }

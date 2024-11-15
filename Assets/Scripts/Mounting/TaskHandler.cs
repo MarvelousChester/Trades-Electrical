@@ -20,9 +20,10 @@ namespace VARLab.TradesElectrical
         [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
         [SerializeField] private FeedbackHandler feedbackHandler;
 
-        [SerializeField] private Mounter boxMounter;
-        [SerializeField] private Mounter cableMounter;
-        [SerializeField] private Mounter wireMounter;
+        [SerializeField] private BoxMounter boxMounter;
+        [SerializeField] private CableMounter cableMounter;
+        [SerializeField] private WireMounter wireMounter;
+        [SerializeField] private DeviceMounter deviceMounter;
 
         [field: Header("Events")]
 
@@ -141,7 +142,12 @@ namespace VARLab.TradesElectrical
             {
                 currentMountingTask = wireMountingTask;
                 currentMounter = wireMounter;
-                ((WireMounter)wireMounter).PrepareToPreview(wireMountingTask);
+                wireMounter.PrepareToPreview(wireMountingTask);
+            }
+            else if (mountingTask is DeviceMountingTask deviceMountingTask)
+            {
+                currentMountingTask = deviceMountingTask;
+                currentMounter = deviceMounter;
             }
         }
         
@@ -161,28 +167,26 @@ namespace VARLab.TradesElectrical
             {
                 if (isMountingFirstTime)
                 {
-                    ((BoxMounter)boxMounter).PreviewMountLocations(boxMountingTask);
+                    boxMounter.PreviewMountLocations(boxMountingTask);
                 }
                 else
                 {
                     if (isEditingViaScene || boxMountingTask.Action == MountableAction.Replace)
                     {
-                        ReplaceMountable((IReplaceable)boxMounter, boxMountingTask);
+                        ReplaceMountable(boxMounter, boxMountingTask);
                         // Immediately replace the box without showing location options if it is replaced
                         // via the edit dialog (by clicking on the box in the scene)
                         MountingTaskCompleted(boxMountingTask);
                     }
                     else if (boxMountingTask.Action == MountableAction.Move)
                     {
-                        MoveMountable((IMovable)boxMounter, boxMountingTask);
+                        MoveMountable(boxMounter, boxMountingTask);
                     }
                     else if (boxMountingTask.Action == (MountableAction.Replace | MountableAction.Move))
                     {
-                        MoveMountable((IMovable)boxMounter, boxMountingTask);
+                        MoveMountable(boxMounter, boxMountingTask);
                     }
-                    
                 }
-                
             }
             else if (currentMountingTask is CableMountingTask cableMountingTask)
             {
@@ -193,13 +197,18 @@ namespace VARLab.TradesElectrical
                 }
                 else
                 {
-                    ReplaceMountable((IReplaceable)cableMounter, cableMountingTask);
+                    ReplaceMountable(cableMounter, cableMountingTask);
                     MountingTaskCompleted(cableMountingTask);
                 }
             }
             else if (currentMountingTask is WireMountingTask wireMountingTask)
             {
-                ((WireMounter)wireMounter).ShowTerminationOptions(wireMountingTask);
+                wireMounter.ShowTerminationOptions(wireMountingTask);
+            }
+            else if (currentMountingTask is DeviceMountingTask deviceMountingTask)
+            {
+                deviceMountingTask.InteractingMountableName = selectedMountable;
+                deviceMounter.PrepareToPreview(deviceMountingTask);
             }
         }
 
@@ -257,7 +266,7 @@ namespace VARLab.TradesElectrical
             // we need to keep the information in the ConfirmSelectionMenu synced
             ConfirmSelectionInfo cfi = itemSelectionUI.GenerateSelectionInfo(task.SelectedMountable.Name, task.TaskName);
             ConfirmInfoChanged?.Invoke(cfi);
-            MoveMountable((IMovable)boxMounter, task);
+            MoveMountable(boxMounter, task);
         }
 
         /// <summary>
@@ -279,7 +288,7 @@ namespace VARLab.TradesElectrical
             }
             else if (mountingTask is WireMountingTask wireMountingTask)
             {
-                ((WireMounter)wireMounter).ShowTerminationOptions(wireMountingTask);
+                wireMounter.ShowTerminationOptions(wireMountingTask);
             }
         }
 
@@ -595,7 +604,7 @@ namespace VARLab.TradesElectrical
                 boxMountingTask.SelectedLocation = boxMountingTask.CorrectLocation;
                 boxMountingTask.RequestedMountableName = boxMountingTask.CorrectMountable;
                 
-                PlaceMountableAutomatic((IAutomaticPlaceable)boxMounter, boxMountingTask);
+                PlaceMountableAutomatic(boxMounter, boxMountingTask);
             }
             SupervisorFeedbackHandler();
             CompleteAndDisplayFeedback();
