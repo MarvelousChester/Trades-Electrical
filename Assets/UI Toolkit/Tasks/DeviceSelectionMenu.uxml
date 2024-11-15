@@ -1,4 +1,5 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="InstallFanDeviceOptions" src="project://database/Assets/UI%20Toolkit/Tasks/Device%20Selection/InstallFanDeviceOptions.uxml?fileID=9197481963319205126&amp;guid=8fe4c2e240e5a9c4f96b9f1bfae0578a&amp;type=3#InstallFanDeviceOptions" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/styles.uss?fileID=7433441132597879392&amp;guid=4845223a35bad7145a02684451d12f8c&amp;type=3#styles" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/TaskList.uss?fileID=7433441132597879392&amp;guid=8f037475a7b148344a152f7fce3834e1&amp;type=3#TaskList" />
@@ -8,7 +9,7 @@
             <ui:VisualElement name="Header" class="header">
                 <ui:VisualElement name="Trim" class="header-trim" />
                 <ui:VisualElement name="HeaderBackground" class="header-background">
-                    <ui:Label text="Install Devices" name="HeaderText" class="header-text h1" />
+                    <ui:Label name="HeaderText" text="Select &amp; Install Devices" class="header-text h1" />
                 </ui:VisualElement>
                 <ui:Button name="BtnClose" class="small-button small-button__close" />
             </ui:VisualElement>
@@ -18,8 +19,8 @@
                     <ui:Label text="My Tasks" name="NavLabelSelectTasks" class="nav-label" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Tabs" class="tab-bar">
-                    <ui:Button name="InstallFan" view-data-key="InstallFan" class="tab-button">
-                        <ui:Label text="Fan" name="Label" class="tab-title" />
+                    <ui:Button name="InstallExhaustFan" view-data-key="InstallFan" class="tab-button">
+                        <ui:Label text="Exhaust Fan" name="Label" class="tab-title" />
                     </ui:Button>
                     <ui:Button name="InstallLight" view-data-key="InstallLight" class="tab-button">
                         <ui:Label text="Light" name="Label" class="tab-title" />
@@ -34,11 +35,13 @@
                         <ui:Label text="Fan Switch" name="Label" class="tab-title" />
                     </ui:Button>
                     <ui:Button name="InstallCircuitBreaker" view-data-key="InstallBreaker" class="tab-button">
-                        <ui:Label text="Breaker" name="Label" class="tab-title" />
+                        <ui:Label text="Circuit Breaker" name="Label" class="tab-title" />
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="Underline" class="underline tab-underline" />
-                <ui:VisualElement name="TabContainers" style="flex-grow: 1;" />
+                <ui:VisualElement name="TabContainers" style="flex-grow: 1;">
+                    <ui:Instance template="InstallFanDeviceOptions" name="InstallFanDeviceOptions" view-data-key="InstallFan" class="container tab-container" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
