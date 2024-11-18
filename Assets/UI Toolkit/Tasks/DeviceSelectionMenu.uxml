@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <ui:Template name="InstallFanDeviceOptions" src="project://database/Assets/UI%20Toolkit/Tasks/Device%20Selection/InstallFanDeviceOptions.uxml?fileID=9197481963319205126&amp;guid=8fe4c2e240e5a9c4f96b9f1bfae0578a&amp;type=3#InstallFanDeviceOptions" />
+    <ui:Template name="InstallOutletDeviceOptions" src="project://database/Assets/UI%20Toolkit/Tasks/Device%20Selection/InstallOutletDeviceOptions.uxml?fileID=9197481963319205126&amp;guid=ccf6e43f978cb8b44bcc4007c8cbc79f&amp;type=3#InstallOutletDeviceOptions" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/styles.uss?fileID=7433441132597879392&amp;guid=4845223a35bad7145a02684451d12f8c&amp;type=3#styles" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/TaskList.uss?fileID=7433441132597879392&amp;guid=8f037475a7b148344a152f7fce3834e1&amp;type=3#TaskList" />
@@ -41,6 +42,7 @@
                 <ui:VisualElement name="Underline" class="underline tab-underline" />
                 <ui:VisualElement name="TabContainers" style="flex-grow: 1;">
                     <ui:Instance template="InstallFanDeviceOptions" name="InstallFanDeviceOptions" view-data-key="InstallFan" class="container tab-container" />
+                    <ui:Instance template="InstallOutletDeviceOptions" name="InstallOutletDeviceOptions" view-data-key="InstallOutlet" class="container tab-container" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
