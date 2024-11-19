@@ -3,17 +3,17 @@
     <Style src="project://database/Assets/UI%20Toolkit/Styles/TaskList.uss?fileID=7433441132597879392&amp;guid=8f037475a7b148344a152f7fce3834e1&amp;type=3#TaskList" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
     <ui:Button name="BtnExhaustFan14In" view-data-key="ExhaustFan14In" class="content-center task-button__square task-button">
-        <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Device%20Options/Exhaust%20Fan/ExhaustFan14In.png?fileID=2800000&amp;guid=45a92e1557b825c4881ce171588efe5c&amp;type=3#ExhaustFan14In&apos;); -unity-background-scale-mode: scale-to-fit;" />
+        <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Box%20icon.png?fileID=2800000&amp;guid=8e6a658f09f62184c948dd41703dfb52&amp;type=3#Box icon&apos;); -unity-background-scale-mode: scale-to-fit;" />
         <ui:Label text="14&quot; Bathroom Exhaust Fan" name="Label" class="content-text" />
         <ui:Label text="INSTALLED" name="Status" class="status-label" />
     </ui:Button>
     <ui:Button name="BtnVentilationFan20In" view-data-key="VentilationFan20In" class="content-center task-button__square task-button">
-        <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Device%20Options/Exhaust%20Fan/VentilationFan20In.png?fileID=2800000&amp;guid=6f5bb8e01b84cfd49a8ada2a69e2a5d9&amp;type=3#VentilationFan20In&apos;);" />
+        <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Box%20icon.png?fileID=2800000&amp;guid=8e6a658f09f62184c948dd41703dfb52&amp;type=3#Box icon&apos;);" />
         <ui:Label text="20&quot; Stainless Ventilation Fan" class="content-text" />
         <ui:Label text="INSTALLED" name="Status" class="status-label" />
     </ui:Button>
     <ui:Button name="BtnVentilationFan6In" view-data-key="VentilationFan6In" class="content-center task-button__square task-button">
-        <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Device%20Options/Exhaust%20Fan/VentilationFan6In.png?fileID=2800000&amp;guid=dcaa7c6e130c86749a90cd7b45ba7270&amp;type=3#VentilationFan6In&apos;);" />
+        <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Box%20icon.png?fileID=2800000&amp;guid=8e6a658f09f62184c948dd41703dfb52&amp;type=3#Box icon&apos;);" />
         <ui:Label text="6&quot; Stainless Ventilation Fan" class="content-text" />
         <ui:Label text="INSTALLED" name="Status" class="status-label" />
     </ui:Button>

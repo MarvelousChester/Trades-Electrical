@@ -6,7 +6,6 @@
 }
 
 .tab-button {
-    flex-grow: 1;
     height: 56px;
     flex-direction: row;
     background-color: rgba(255, 255, 255, 0);
@@ -18,7 +17,6 @@
     padding-right: 0;
     padding-top: 0;
     padding-bottom: 0;
-    width: auto;
     border-left-width: 0;
     border-right-width: 0;
     border-top-width: 0;
@@ -27,6 +25,12 @@
     justify-content: center;
     align-items: center;
     overflow: visible;
+    flex-grow: 1;
+    width: 25%;
+}
+
+.tab-button__small {
+    width: 16.6px;
 }
 
 .tab-button:hover:enabled {
@@ -59,6 +63,7 @@
     padding-right: 0;
     padding-top: 0;
     padding-bottom: 0;
+    white-space: nowrap;
 }
 
 .tab-container {
