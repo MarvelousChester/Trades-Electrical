@@ -26,11 +26,6 @@
     align-items: center;
     overflow: visible;
     flex-grow: 1;
-    width: 25%;
-}
-
-.tab-button__small {
-    width: 16.6px;
 }
 
 .tab-button:hover:enabled {
@@ -64,6 +59,7 @@
     padding-top: 0;
     padding-bottom: 0;
     white-space: nowrap;
+    width: 24px;
 }
 
 .tab-container {

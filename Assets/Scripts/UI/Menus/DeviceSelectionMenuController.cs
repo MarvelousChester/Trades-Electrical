@@ -2,9 +2,13 @@ namespace VARLab.TradesElectrical
 {
     public class DeviceSelectionMenuController : TabbedTaskMenuController
     {
-        public override Task DefaultTab { get; set; } = Task.InstallFan;
-        public override Task FallbackTab { get; set; } = Task.InstallFan;
+        public override Task DefaultTab { get => TrackedDefaultTab; set => TrackedDefaultTab = value; }
 
+        public override Task FallbackTab { get => TrackedFallbackTab; set => TrackedFallbackTab = value; }
+
+        protected Task TrackedDefaultTab = Task.InstallFan;
+
+        protected Task TrackedFallbackTab = Task.InstallFan;
 
         private const string InstallTaskHeaderPrefix = "Install ";
         private const string InstallTaskConfirmationPrefix = "Confirm selection for ";
