@@ -22,6 +22,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent HideInteractionWidget = new();
         public UnityEvent<ButtonType, Action> AddButton = new();
         public UnityEvent ResetCamera = new();
+        public UnityEvent HideToast = new();
         public UnityEvent EnableTaskListButton = new();
         public UnityEvent<MountingTask> ReplacingWire = new();
         public UnityEvent UpdatingGangBoxConductors = new();
@@ -34,6 +35,7 @@ namespace VARLab.TradesElectrical
         };
 
         private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
+        private const string SelectAConductorInitalMessage = "Select a conductor to terminate";
 
         private Dictionary<Task, List<WireTerminationOption>> taskOptionMap;
         private Dictionary<Task, List<InteractableWire>> taskWireMap;
@@ -82,6 +84,7 @@ namespace VARLab.TradesElectrical
                 SetActiveWires(mountingTask, true);
                 ShowReviewInteractionUI();
             }
+            ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
         }
 
         /// <summary>
@@ -91,6 +94,7 @@ namespace VARLab.TradesElectrical
         /// <param name="replacingWire">Wires will be replaced when clicking on termination options</param>
         public void ShowTerminationOptions(WireMountingTask mountingTask)
         {
+            HideToast?.Invoke();
             if (wireReplacingMode)
             {
                 SetActiveTerminationOptions(mountingTask, true);
@@ -100,6 +104,7 @@ namespace VARLab.TradesElectrical
 
             if (currentWire is not GangBoxConductor)
             {
+
                 if (!ValidateTerminationSequence(mountingTask))
                 {
                     return;
@@ -238,6 +243,7 @@ namespace VARLab.TradesElectrical
             {
                 wireReplacingMode = false;
                 ShowInteractionWidget?.Invoke();
+                ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
                 return;
             }
 
@@ -253,11 +259,14 @@ namespace VARLab.TradesElectrical
                 currentTerminationIndex = 0;
                 currentWire = null;
                 currentOption = null;
+                HideToast?.Invoke();
             }
             else
             {
                 // Some wires left to terminate, go back and preview them
                 SetActiveInitialWires(previewingMountingTask, true);
+                ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
+
             }
         }
 
@@ -303,6 +312,11 @@ namespace VARLab.TradesElectrical
             {
                 ShowFeedback?.Invoke(ToastMessageType.Error, WrongWireFeedback, 3f);
             }
+            else 
+            {
+                HideToast?.Invoke();
+            }
+           
             return isValid;
         }
 
@@ -344,6 +358,7 @@ namespace VARLab.TradesElectrical
                 wireReplacingMode = false;
                 currentWire = null;
                 currentOption = null;
+                HideToast?.Invoke();
             });
             ShowInteractionWidget?.Invoke();
         }
