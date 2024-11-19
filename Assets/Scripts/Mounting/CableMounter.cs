@@ -91,18 +91,18 @@ namespace VARLab.TradesElectrical
             foreach (var task in cableMountingTasksList)
             {
                 currentMountingTask = task;
+
                 foreach (var cable in task.MountableOptions)
                 {
-                    if (!cable.UnsecureCable.isActiveAndEnabled) continue;
-                    currentMountingTask.PreviewingMountable = cable.SecuredCables;
-                    
-                    if (cable.UnsecureCable == currentMountingTask.CorrectMountable)
+                    if (currentMountingTask.CorrectMountable.Equals(cable.UnsecureCable))
                     {
                         currentMountingTask.CorrectMountable = cable.SecuredCables;
                     }
                     
+                    if (!cable.UnsecureCable.isActiveAndEnabled) continue;
+                    
                     SwapPreviewingMountable(cable.SecuredCables);
-                    FinalizeMountingCable();
+                    FinalizeMountingCable(modifyState: false);
                 }
             }
         }
@@ -128,14 +128,17 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        private void FinalizeMountingCable()
+        private void FinalizeMountingCable(bool modifyState = true)
         {
             mountedCablesMap[currentMountingTask] = currentMountingTask.PreviewingMountable;
             currentMountingTask.SelectedMountable = currentMountingTask.PreviewingMountable;
             mountingFinalized?.Invoke(currentMountingTask);
-            SetMountedCablesState(isMounted: true);
 
-            currentMountingTask = null;
+            if (modifyState)
+            {
+                SetMountedCablesState(isMounted: true);
+                currentMountingTask = null;
+            }
         }
 
 #if UNITY_EDITOR
