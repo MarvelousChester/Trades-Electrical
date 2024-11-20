@@ -5,16 +5,20 @@ namespace VARLab.TradesElectrical
 {
     public class SceneControlCommand : MonoBehaviour, ICommand
     {
+        public const string KeywordReset = "reset";
         public const string KeywordStuds = "studs";
         public const string KeywordDrywall = "drywall";
-
+        public const string KeywordPanel = "panel";
+        
         public string Name => "scene";
 
-        public string Usage => $"{Name} {KeywordStuds} | {Name} {KeywordDrywall}";
+        public string Usage => $"{Name} [ {KeywordStuds} | {KeywordDrywall} | {KeywordPanel} | {KeywordReset} ]";
 
         public string Description => "Swap the construction site setting";
 
         public SceneController Controller;
+        public CameraController CameraController;
+        public DeviceMountingTask PanelBox;
 
         /// <summary>
         ///     Adds the command to the command interpreter, if it is available
@@ -35,6 +39,12 @@ namespace VARLab.TradesElectrical
                         return true;
                     case KeywordDrywall:
                         Controller.SetHouseFinalActive();
+                        return true;
+                    case KeywordPanel:
+                        CameraController.PreviewedPanelBox(PanelBox);
+                        return true;
+                    case KeywordReset:
+                        CameraController.SwitchDefaultCameraWithFade();
                         return true;
                 }
             }

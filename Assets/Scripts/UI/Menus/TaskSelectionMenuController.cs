@@ -66,7 +66,7 @@ namespace VARLab.TradesElectrical
             // new Device Selection Menu.
             // TODO:
             // Revert to false when done testing. 
-            SetInstallDevicesBtnState(true);
+            SetInstallDevicesBtnState(false);
         }
 
 

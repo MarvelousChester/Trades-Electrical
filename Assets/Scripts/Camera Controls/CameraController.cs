@@ -12,7 +12,14 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent PreviewingMountable { get; private set; } = new();
 
+        [Tooltip("Time in seconds for camera to fade to black for transitions")]
+        public float CameraFadeTime = 3f;
+
         private CinemachineCameraPriorityManager camPriorityManager;
+
+        private CinemachineFade fade;
+
+        private CinemachineBrain cinemachineBrain;
 
         public CameraPovHandler CameraPovHandler { get; private set; }
 
@@ -20,6 +27,8 @@ namespace VARLab.TradesElectrical
         {
             camPriorityManager = Camera.main.GetComponent<CinemachineCameraPriorityManager>();
             CameraPovHandler = gameObject.GetComponent<CameraPovHandler>();
+            fade = Camera.main.GetComponent<CinemachineFade>();
+            cinemachineBrain = Camera.main.GetComponent<CinemachineBrain>();
         }
 
         /// <summary>
@@ -66,6 +75,10 @@ namespace VARLab.TradesElectrical
             LookAtWithLock(terminateCableTask.TaskPreviewCamera.transform);
         }
 
+        public void PreviewedPanelBox(DeviceMountingTask installTask)
+        { 
+            StartCoroutine(CameraFadeTransitionCoroutine(installTask.TaskPreviewCamera));
+        }
         /// <summary>
         ///     Invoked by <see cref="BoxMounter.LookAtMountedObject" />
         /// </summary>
@@ -86,10 +99,36 @@ namespace VARLab.TradesElectrical
             SwitchCamera(DefaultCamera);
         }
 
+        public void SwitchDefaultCameraWithFade()
+        {
+            StartCoroutine(CameraFadeTransitionCoroutine(DefaultCamera));
+        }
+
         private void LookAtWithLock(Transform target)
         {
             CameraPovHandler.SetPovCamRecenterVector(target.position, DefaultCamera.transform.position);
             CameraPovHandler.EnableRecenterCamera(true);
+        }
+
+        /// <summary>
+        ///     Performs a camera fade transition where the screen fades to black, the camera
+        ///     is instantly changed, and then the screen fades back to normal at the new camera position.
+        ///     
+        ///     This allows for smooth camera transitions between disconnected areas in the scene
+        /// </summary>
+        /// <param name="installTask"></param>
+        /// <returns></returns>
+        private IEnumerator CameraFadeTransitionCoroutine(CinemachineVirtualCamera camera)
+        {
+            // Fade out and wait
+            FadeOutTrigger(CameraFadeTime);
+            yield return new WaitForSeconds(CameraFadeTime);
+
+            // Change active camera. Expecting that the provided camera has a
+            SwitchCamera(camera);
+
+            // Fade back in
+            FadeInTrigger(CameraFadeTime);
         }
 
         /// <summary>
@@ -118,5 +157,16 @@ namespace VARLab.TradesElectrical
             // Once aligned, disable the camera recentering to allow free look
             CameraPovHandler.EnableRecenterCamera(false);
         }
+        
+        public void FadeInTrigger(float time)
+        {
+            fade.FadeIn(time);
+        }
+        
+        public void FadeOutTrigger(float time)
+        {
+            fade.FadeOut(time);
+        }
+        
     }
 }
