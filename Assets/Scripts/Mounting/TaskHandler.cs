@@ -18,8 +18,9 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
         [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;
         [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
+        [SerializeField] private TerminateWiresMenuController terminateWiresMenuController;
+        [SerializeField] private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
         [SerializeField] private FeedbackHandler feedbackHandler;
-
         [SerializeField] private BoxMounter boxMounter;
         [SerializeField] private CableMounter cableMounter;
         [SerializeField] private WireMounter wireMounter;
@@ -49,10 +50,7 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent<bool> DisableContractorFeedback { get; private set; } = new();
 
-
-        //
         [Header("Task Completion Events")]
-
         [FormerlySerializedAs("AllBoxMountingTasksCompleted")]
         public UnityEvent BoxMountingTasksCompleted = new();
 
@@ -66,7 +64,7 @@ namespace VARLab.TradesElectrical
         [FormerlySerializedAs("WireMountingTasksCompleted")]
         public UnityEvent TerminateCableTasksCompleted = new();
 
-        public UnityEvent TerminateCableTasksCorrect = new();
+        [FormerlySerializedAs("TerminateCableTasksCorrect")] public UnityEvent RunSupplyCablesTaskCorrect = new();
 
         // Unused events until "Final" steps are implemented
         public UnityEvent DeviceInstallTasksCompleted = new();
@@ -77,13 +75,9 @@ namespace VARLab.TradesElectrical
         // Private fields
         private MountingTask currentMountingTask;
         private Mounter currentMounter;
-        private readonly Dictionary<Task, List<MountableName>> disableableItemOptionsDict = new();
         private readonly Dictionary<Task, MountingTask> allMountingTasksMap = new();
         private Dictionary<MountableName, string> mountableButtonTextMap;
         private readonly HashSet<MountingTask> completedMountingTasks = new();
-        private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
-        private const int TotalMountingTasks = 4;
-        
         private bool boxMountingTaskCorrectlyCompleted = false;
         
         // This flag will set when moving/replacing a mountable by clicking on it in the scene
@@ -106,12 +100,6 @@ namespace VARLab.TradesElectrical
                 allMountingTasksMap.Add(mountingTask.TaskName, mountingTask);
             }
 
-            foreach (var task in allMountingTasksMap.Keys)
-            {
-                disabledTaskOption.Add(task, new HashSet<MountableName>());
-            }
-
-            FillListWithDisabableMountTaskOptions();
         }
 
         /// <summary>
@@ -342,9 +330,12 @@ namespace VARLab.TradesElectrical
                     supplyCableSelectionUI.TaskTabs);
                 UpdateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
 
-                int completedTaskCount = completedMountingTasks.OfType<CableMountingTask>().Count();
-                taskSelectionUI.SetSupplyCableCompletedTasksNum(completedTaskCount);
-                runSupplyCableUI.UpdateSupplyToBoxesCompleteTasksNum(completedTaskCount);
+                int completedWireMountingTasks = completedMountingTasks.OfType<WireMountingTask>().Count();
+                int completedCableMountingTasks = completedMountingTasks.OfType<CableMountingTask>().Count();
+                taskSelectionUI.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
+                                                                completedWireMountingTasks);
+                runSupplyCableUI.UpdateSupplyToBoxesCompleteTasksNum(completedCableMountingTasks);
+                
                 feedbackHandler.CheckRunSupplyCableTaskForFeedback(cableMountingTask);
                 
                 // Given that we are able to edit supply cable tasks when terminating wires,
@@ -366,8 +357,6 @@ namespace VARLab.TradesElectrical
                 runSupplyCableUI.UpdateTerminateCompleteTasksNum(completedWireMountingTasks);
                 
                 // Call event to invoke the feedback
-                feedbackHandler.ProcessTerminationWireForFeedback(wireMountingTask);
-
                 if (HasAllWireMountingTasksCompleted())
                 {
                     TerminateCableTasksCompleted?.Invoke();
@@ -387,7 +376,7 @@ namespace VARLab.TradesElectrical
         private bool HasAllBoxMountingTasksCompleted()
         {
             int completionCount = completedMountingTasks.OfType<BoxMountingTask>().Count();
-            return completionCount == allMountingTasksMap.Values.OfType<BoxMountingTask>().Count();
+            return completionCount == feedbackHandler.TotalBoxMountingTasks;
         }
 
         /// <summary>
@@ -397,7 +386,7 @@ namespace VARLab.TradesElectrical
         private bool HasAllSupplyCableTasksCompleted()
         {
             int completionCount = completedMountingTasks.OfType<CableMountingTask>().Count();
-            return completionCount == allMountingTasksMap.Values.OfType<CableMountingTask>().Count();
+            return completionCount == feedbackHandler.TotalSupplyCableTasks;
         }
         
         /// <summary>
@@ -407,51 +396,10 @@ namespace VARLab.TradesElectrical
         private bool HasAllWireMountingTasksCompleted()
         {
             int completionCount = completedMountingTasks.OfType<WireMountingTask>().Count();
-            return completionCount == allMountingTasksMap.Values.OfType<WireMountingTask>().Count();
-        }
-        
-        private void FillListWithDisabableMountTaskOptions()
-        {
-            foreach (BoxMountingTask mountTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
-            {
-                List<MountableName> taskDisablableOptions = new();
-                foreach (var mountOption in mountTask.MountableOptions)
-                {
-                    taskDisablableOptions.Add(mountOption);
-                }
-
-                taskDisablableOptions.Remove(mountTask.CorrectMountable);
-                disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
-            }
-
-            foreach(CableMountingTask mountTask in allMountingTasksMap.Values.OfType<CableMountingTask>())
-            {
-                List<MountableName> taskDisablableOptions = new();
-                foreach (var mountOption in mountTask.MountableOptions)
-                {
-                    taskDisablableOptions.Add(mountOption.SecuredCables.Name);
-                }
-
-                taskDisablableOptions.Remove(mountTask.CorrectMountable.Name);
-                disableableItemOptionsDict.Add(mountTask.TaskName, taskDisablableOptions);
-            }
+            return completionCount == feedbackHandler.TotalTerminationTasks;
         }
 
-        private void DisableTaskOption(Task task, MountableName mountableName, TabbedTaskMenuController taskMenuController)
-        {
-            if(disabledTaskOption[task].Count() != 0)
-            {
-                MountableName previousMountable = disabledTaskOption[task].First();
-                taskMenuController.SetTaskOptionEnabled(task, previousMountable, true);
-                disabledTaskOption[task].Remove(previousMountable);
-            }
-            
-            disableableItemOptionsDict[task].Remove(mountableName);
-            taskMenuController.SetTaskOptionEnabled(task, mountableName, false); 
-            disabledTaskOption[task].Add(mountableName);
-        }
-
-
+        private bool isSetupCableTaskComplete = false;
         // This function seems to only refer to Box Mounting tasks.
         // Needs to either specifically reference BoxMounting or be made generic for all task feedback
         public void CompleteAndDisplayFeedback()
@@ -470,11 +418,12 @@ namespace VARLab.TradesElectrical
                 }
             }
 
-            if (tasksCorrect == TotalMountingTasks)
+            if (tasksCorrect == feedbackHandler.TotalBoxMountingTasks && !isSetupCableTaskComplete)
             {
                 boxMountingTaskCorrectlyCompleted = true;
                 BoxMountingTasksCorrect?.Invoke();
                 SetupCableTask();
+                isSetupCableTaskComplete = true;
             }
             else
             {
@@ -486,7 +435,7 @@ namespace VARLab.TradesElectrical
         private void SetupCableTask()
         {
             taskSelectionUI.SetSelectAndMountBtnState(false);
-            taskSelectionUI.SetMountingCompleteTasksNum(TotalMountingTasks);
+            taskSelectionUI.SetMountingCompleteTasksNum(feedbackHandler.TotalBoxMountingTasks);
             taskSelectionUI.SetMountingTaskBtnStatus(WorkflowStatus.Complete);
             taskSelectionUI.SetSupplyTaskBtnStatus(WorkflowStatus.Available);
             taskSelectionUI.SetRunSupplyCableBtnState(true);
@@ -522,67 +471,32 @@ namespace VARLab.TradesElectrical
         {
             if(!boxMountingTaskCorrectlyCompleted)
             {
-                foreach (BoxMountingTask mountTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
-                {
-                    bool mountAndLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation &&
-                                                   mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
-                    bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                                                     mountTask.CorrectLocation != mountTask.SelectedLocation;
-
-                    bool mountCorrectAndLocationIncorrect =
-                        mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
-                        mountTask.CorrectLocation != mountTask.SelectedLocation;
-                    bool mountIncorrectAndLocationCorrect =
-                        mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                        mountTask.CorrectLocation == mountTask.SelectedLocation;
-                    Debug.Log("current selected cable" + mountTask.SelectedMountable.Name);
-                    Debug.Log("current mountable to check cable" + mountTask.TaskName);
-                    if (mountAndLocationCorrect)
-                    {
-                        itemSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
-                        mountTask.Action = MountableAction.None;
-                    }
-                    else if (mountCorrectAndLocationIncorrect)
-                    {
-                        // Sets all options disabled except for the selected element
-                        itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name, true);
-                        mountTask.Action = MountableAction.Move;
-                    }
-                    else if (mountIncorrectAndLocationCorrect)
-                    {
-                        DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, itemSelectionUI);
-                        mountTask.Action = MountableAction.Replace;
-                    }
-                    else if (mountAndLocationIncorrect)
-                    {
-                        mountTask.Action = MountableAction.Move | MountableAction.Replace;
-                        DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, itemSelectionUI);
-
-                    }
-
-                }
+                feedbackHandler.ProcessMountBoxesTasks();
             }
             else if(HasAllSupplyCableTasksCompleted())
             {
-                foreach (CableMountingTask mountTask in allMountingTasksMap.Values.OfType<CableMountingTask>())
-                {
-                    var cableMountCorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable.Name;
-                    Debug.Log("current selected cable" + mountTask.SelectedMountable.Name);
-                    Debug.Log("current mountable to check cable" + mountTask.TaskName);
-                    if (cableMountCorrect)
-                    {
-                        supplyCableSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
-                    }
-                    else
-                    {
-                        DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, supplyCableSelectionUI);
-                    }
-
-                }
+                feedbackHandler.ProcessRunSupplyCableTasks();
             }
-           
+
+            if (HasAllWireMountingTasksCompleted())
+            {
+                feedbackHandler.ProcessTerminationTasks();
+            }
+
+            if (feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted && feedbackHandler.AllTerminationTasksCorrectlyComplete)
+            {
+                SetUpInstallDeviceTask();
+            }
         }
-        
+
+        private void SetUpInstallDeviceTask()
+        {
+            taskSelectionUI.SetSupplyTaskBtnStatus(WorkflowStatus.Complete);
+            taskSelectionUI.SetRunSupplyCableBtnState(false);
+            taskSelectionUI.SetInstallDevicesBtnState(true);
+            taskSelectionUI.SetDeviceInstallBtnStatus(WorkflowStatus.Available);
+            RunSupplyCablesTaskCorrect?.Invoke();
+        }
         
         /// <summary>
         /// Method that skips box mounting task by simulating the workflow of mounting the correct boxes and correct

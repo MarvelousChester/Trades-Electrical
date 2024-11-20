@@ -144,6 +144,16 @@ namespace VARLab.TradesElectrical
             OnlyEnableOptionButtonLabel(button, CompleteLabelName);
         }
 
+        public void SetTerminateTaskBtnEnabled(Task mountingTask, bool status)
+        {
+            if (mountingTask == Task.None) return;
+            currentTask = mountingTask;
+            Button button = GetButtonFromValidTask(currentTask);
+
+            // Mark mounting task as completed
+            button.SetEnabled(false);
+        }
+
         /// <summary>
         ///     Handles the event when all wires in the gang box have been terminated
         /// </summary>

@@ -11,7 +11,8 @@ namespace VARLab.TradesElectrical
         {
             public MountableName Conductor;
             public TerminationOptionType TerminationOption;
-
+            [NonSerialized] public GangBoxTerminationOption currentSelectedOrbOption;
+            
             public ConductorSelection()
             {
                 Conductor = MountableName.None;
@@ -29,6 +30,14 @@ namespace VARLab.TradesElectrical
                 Conductor = conductor;
                 TerminationOption = option;
             }
+            
+            public ConductorSelection(MountableName conductor, TerminationOptionType optionType, GangBoxTerminationOption option)
+            {
+                Conductor = conductor;
+                TerminationOption = optionType;
+                currentSelectedOrbOption = option;
+            }
+            
         }
 
         // Key = Connected box, Value = Conductors and correct options
@@ -36,7 +45,10 @@ namespace VARLab.TradesElectrical
 
         // Key = Connected box, Value = Conductors and selected options
         public Dictionary<MountableName, ConductorSelection> GangBoxSelectedOptionsMap { get; private set; }
+        
+        public HashSet<GangBoxTerminationOption> GangBoxOrbOptionsToDisable = new();
 
+        
         public WireNut PreviewingWireNut;
 
         [Header("Expected Selections for Gang Box")] 
@@ -44,7 +56,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private ConductorSelection fanCorrect;
         [SerializeField] private ConductorSelection lightCorrect;
         [SerializeField] private ConductorSelection panelCorrect;
-
+        
         private void Awake()
         {
             GangBoxCorrectOptionsMap = new Dictionary<MountableName, ConductorSelection>
@@ -62,6 +74,30 @@ namespace VARLab.TradesElectrical
                 { MountableName.OctagonalBracketBox, new ConductorSelection(MountableName.OctagonalBracketBox) },
                 { MountableName.Panel, new ConductorSelection(MountableName.Panel) },
             };
+        }
+
+        
+        public override bool IsCorrect()
+        {
+            bool isAllCorrect = false;
+            foreach (var kvp in GangBoxCorrectOptionsMap)
+            {
+                MountableName mountableName = kvp.Key;
+                ConductorSelection correctSelection = kvp.Value;
+                if (correctSelection.Conductor == GangBoxSelectedOptionsMap[mountableName].Conductor &&
+                    correctSelection.TerminationOption == GangBoxSelectedOptionsMap[mountableName].TerminationOption)
+                {
+                    isAllCorrect = true;
+                }
+                else
+                {
+                    isAllCorrect = false;
+                    break;
+
+                }
+            }
+            
+            return isAllCorrect;
         }
     }
 }

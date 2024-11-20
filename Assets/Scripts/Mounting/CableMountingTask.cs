@@ -16,5 +16,12 @@ namespace VARLab.TradesElectrical
         [field: SerializeField, Header("Expected Selection")] public Mountable CorrectMountable { get; set; }
 
         public MountableAction Action { get; set; } = MountableAction.Replace;
+
+        public override bool IsCorrect()
+        {
+            bool isCorrect = SelectedMountable == CorrectMountable;
+
+            return isCorrect;
+        }
     }
 }

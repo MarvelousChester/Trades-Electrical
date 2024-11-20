@@ -16,5 +16,12 @@ namespace VARLab.TradesElectrical
 
         public MountableAction Action { get; set; } = MountableAction.Move | MountableAction.Replace;
 
+        public override bool IsCorrect()
+        {
+            bool isLocationCorrect = SelectedLocation == CorrectLocation;
+            bool isMountableCorrect = SelectedMountable.Name == CorrectMountable;
+
+            return isLocationCorrect && isMountableCorrect;
+        }
     }
 }

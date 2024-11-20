@@ -26,7 +26,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent EnableTaskListButton = new();
         public UnityEvent<MountingTask> ReplacingWire = new();
         public UnityEvent UpdatingGangBoxConductors = new();
-
+        
         private static readonly MountableName[] TerminationSequence = new[]
         {
             MountableName.BondWire,
@@ -46,7 +46,7 @@ namespace VARLab.TradesElectrical
         private bool wireReplacingMode;
         private InteractableWire currentWire;
         private WireTerminationOption currentOption;
-
+        
         private void Start()
         {
             WireMountingTask[] wireMountingTasks = FindObjectsByType<WireMountingTask>(
@@ -227,13 +227,16 @@ namespace VARLab.TradesElectrical
             if (previewingMountingTask is GangBoxWireMountingTask gangBoxWireTask)
             {
                 gangBoxWireTask.GangBoxSelectedOptionsMap[((GangBoxConductor)currentWire).ConnectedBox] =
-                    new GangBoxWireMountingTask.ConductorSelection(selectedWire, selectedOption);
-
+                    new GangBoxWireMountingTask.ConductorSelection(selectedWire, selectedOption, 
+                        ((GangBoxTerminationOption)currentOption));
+                
                 gangBoxWireTask.PreviewingWireNut = null;
             }
             else
             {
-                previewingMountingTask.SelectedOptionsMap[selectedWire] = (InteractableWire)previewingMountingTask.SelectedMountable;
+                previewingMountingTask.SelectedInteractableWiresOptionsMap[selectedWire] = (InteractableWire)previewingMountingTask.SelectedMountable;
+                previewingMountingTask.SelectedOrbOptions[selectedWire] = currentOption;
+
             }
 
             SetActiveWires(previewingMountingTask, true);
@@ -336,7 +339,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                ret = task.SelectedOptionsMap.Values.All(option => option != null);
+                ret = task.SelectedInteractableWiresOptionsMap.Values.All(option => option != null);
             }
 
             return ret;
@@ -411,9 +414,28 @@ namespace VARLab.TradesElectrical
                     {
                         continue;
                     }
+                    // if found within hashset of orbs to disable, skip activating
+                    var orbOptionsToDisable = 
+                        ((GangBoxWireMountingTask)task).GangBoxOrbOptionsToDisable;
+                    if(orbOptionsToDisable != null && orbOptionsToDisable.Contains(gangBoxTerminationOption))
+                    {
+                       continue; 
+                    }
                 }
                 option.gameObject.SetActive(activate);
             }
+
+            if (!(task is GangBoxWireMountingTask))
+            {
+                if (currentWire == null) { return;}
+                
+                task.OptionsToDisable.TryGetValue(currentWire.Name, out var terminationOptionToDisable);
+                if (terminationOptionToDisable != null)
+                {
+                    terminationOptionToDisable.gameObject.SetActive(false);
+                }
+            }
+            
         }
 
         private void SetActiveInitialWires(WireMountingTask task, bool activate)
@@ -447,7 +469,7 @@ namespace VARLab.TradesElectrical
 
                 // Only activate wires that have not been mounted/selected
                 if (wire.Option == TerminationOptionType.None &&
-                    task.SelectedOptionsMap.TryGetValue(wire.Name, out InteractableWire option) && option == null)
+                    task.SelectedInteractableWiresOptionsMap.TryGetValue(wire.Name, out InteractableWire option) && option == null)
                 {
                     wire.gameObject.SetActive(true);
                 }
@@ -500,7 +522,7 @@ namespace VARLab.TradesElectrical
                     }
                 }
                 // Only activate wires that have not been mounted/selected
-                else if (task.SelectedOptionsMap.TryGetValue(wire.Name, out InteractableWire selected) && 
+                else if (task.SelectedInteractableWiresOptionsMap.TryGetValue(wire.Name, out InteractableWire selected) && 
                          selected != null &&
                          selected.Option == wire.Option)
                 {
@@ -519,7 +541,7 @@ namespace VARLab.TradesElectrical
             {
                 Task taskToHide = kvp.Key;
 
-                if (!TerminateGangBoxSubMenu.TaskSequence.Contains(taskToHide))
+                if (!TerminateGangBoxSubMenuController.TaskSequence.Contains(taskToHide))
                 {
                     // Continue if the task is not a Gang Box termination task
                     continue;

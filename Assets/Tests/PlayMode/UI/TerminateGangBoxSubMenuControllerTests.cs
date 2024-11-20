@@ -1,9 +1,7 @@
 using System.Collections;
 using NUnit.Framework;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using VARLab.TradesElectrical;
@@ -13,10 +11,10 @@ using VARLab.TradesElectrical;
 ///     Provides a test suite for the TerminateGangBoxSubMenu class, ensuring its UI and functionality work as
 ///     expected.
 /// </summary>
-public class TerminateGangBoxSubMenuTests
+public class TerminateGangBoxSubMenuControllerTests
 {
     private GameObject objMenu;
-    private TerminateGangBoxSubMenu controller;
+    private TerminateGangBoxSubMenuController controller;
     private VisualElement rootContainer;
     private WireMountingTask terminateSubLightBoxTask;
     
@@ -56,7 +54,7 @@ public class TerminateGangBoxSubMenuTests
         soUiDoc.ApplyModifiedProperties();
         
         // Controller setup
-        controller = objMenu.AddComponent<TerminateGangBoxSubMenu>();
+        controller = objMenu.AddComponent<TerminateGangBoxSubMenuController>();
         rootContainer = uiDoc.rootVisualElement;
         controller.gameObject.SetActive(true);
         yield return null;

@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    public class TerminateGangBoxSubMenu : MenuController
+    public class TerminateGangBoxSubMenuController : MenuController
     {
         private const string AvailableLabelName = "LabelStatusAvailable";
         private const string NotAvailableLabelName = "LabelStatusNotAvailable";
@@ -143,6 +143,30 @@ namespace VARLab.TradesElectrical
             // Mark mounting task as completed
             OnlyEnableOptionButtonLabel(button, CompleteLabelName);
         }
+        
+        
+        public void SetTerminateTaskBtnEnabled(GangBoxWireMountingTask mountingTask, bool status)
+        {
+            if (mountingTask.TaskName == Task.None) return;
+            Button button = GetButtonFromValidTask(mountingTask.TaskName);
+
+            // Mark mounting task as completed
+            button.SetEnabled(false);
+        }
+        
+        /// <summary>
+        ///     Retrieves the current button mapping the task name to its associated button
+        /// </summary>
+        /// <param name="task">The task associated with the button to retrieve</param>
+        /// <returns>A button object representing the option button</returns>
+        private Button GetButtonFromValidTask(Task task)
+        {
+            var buttonName = Array.Find(ItemOptionToTaskMap.Keys.ToArray(),
+                button => ItemOptionToTaskMap[button] == task);
+
+            return rootContainer.Q<Button>(name: buttonName);
+        }
+
 
         /// <summary>
         ///     Displays specified label on the given button by hiding all other labels and displaying the target.

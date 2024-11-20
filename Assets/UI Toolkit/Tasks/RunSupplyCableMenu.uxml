@@ -26,7 +26,7 @@
                     <ui:Button name="BtnTerminateCables" class="item-option task-button task-button__wide">
                         <ui:VisualElement name="Image" class="header-image header-image__bottom-border" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Workflow%20Selection%20Thumbnails/TerminateCablesThumbnail.jpg?fileID=2800000&amp;guid=2d3dfacab733c8349b7acc9713f71ee3&amp;type=3#TerminateCablesThumbnail&apos;);" />
                         <ui:Label text="Terminate Cables in Boxes" name="LabelTitle" class="task-title" />
-                        <ui:Label text="0 of 4 complete" name="LabelTaskCount" class="task-count" />
+                        <ui:Label text="0 of 6 complete" name="LabelTaskCount" class="task-count" />
                         <ui:Label text="NOT AVAILABLE" name="StatusLabel" class="status-label task-status__not-available" />
                     </ui:Button>
                 </ui:VisualElement>

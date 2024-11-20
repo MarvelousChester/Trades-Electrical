@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
-    public class MountingTask : MonoBehaviour
+    public abstract class MountingTask : MonoBehaviour
     {
         [field: SerializeField]
         public Task TaskName { get; private set; }
@@ -16,5 +16,10 @@ namespace VARLab.TradesElectrical
         public CinemachineVirtualCamera TaskPreviewCamera { get; private set; }
 
         public Mountable PreviewingMountable { get; set; }
+
+        public abstract bool IsCorrect();
+
+
+
     }
 }

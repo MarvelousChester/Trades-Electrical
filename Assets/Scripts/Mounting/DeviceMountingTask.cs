@@ -11,5 +11,10 @@ namespace VARLab.TradesElectrical
         public MountLocation InstalledLocation { get; private set; }
 
         [HideInInspector] public MountableName InteractingMountableName;
+
+        public override bool IsCorrect()
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }
