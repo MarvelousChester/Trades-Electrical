@@ -3409,6 +3409,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Neutral
       objectReference: {fileID: 0}
+    - target: {fileID: 5638910631051241154, guid: 2e1d8b6797bebdc4cba158b22ef5d56a,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7045454382656995408, guid: 2e1d8b6797bebdc4cba158b22ef5d56a,
         type: 3}
       propertyPath: compatibleConductors.Array.data[0]
@@ -3419,6 +3424,17 @@ PrefabInstance:
       propertyPath: compatibleConductors.Array.data[1]
       value: 
       objectReference: {fileID: 5959322987099818775}
+    - target: {fileID: 7894868884057866647, guid: 2e1d8b6797bebdc4cba158b22ef5d56a,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7894868884057866647, guid: 2e1d8b6797bebdc4cba158b22ef5d56a,
+        type: 3}
+      propertyPath: FeedbackScriptableObject.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 4fb6f71d3240a7b49889c9d6b64171d1,
+        type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
