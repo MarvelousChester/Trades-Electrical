@@ -1,17 +1,29 @@
 .toolbar {
+    width: 162px;
+    height: 100%;
+}
+
+.toolbar-background {
+    background-color: rgb(18, 18, 18);
+    align-items: center;
+    justify-content: space-around;
+    align-self: flex-start;
+    border-top-left-radius: 24px;
+    border-bottom-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-bottom-right-radius: 24px;
+    margin-left: 12px;
+    margin-right: 12px;
+    margin-top: 128px;
+    margin-bottom: 128px;
     flex-grow: 1;
-    width: 174px;
-    height: 1080px;
-    align-items: stretch;
-    display: flex;
-    flex-direction: row;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    flex-shrink: 0;
 }
 
 .toolbar-button {
-    width: 60px;
-    height: 60px;
     background-color: rgba(188, 188, 188, 0);
-    cursor: url('project://database/Assets/Art/Sprites/UI/Mouse%20Cursors/cursor-hand.png?fileID=2800000&guid=cfc2e70cdd830b24789c2a1c10170916&type=3#cursor-hand');
     margin-left: 0;
     margin-right: 0;
     margin-top: 0;
@@ -20,10 +32,6 @@
     padding-right: 0;
     padding-top: 0;
     padding-bottom: 0;
-    border-left-color: rgba(0, 0, 0, 0);
-    border-right-color: rgba(0, 0, 0, 0);
-    border-top-color: rgba(0, 0, 0, 0);
-    border-bottom-color: rgba(0, 0, 0, 0);
     border-left-width: 0;
     border-right-width: 0;
     border-top-width: 0;
@@ -32,10 +40,12 @@
 
 .toolbar-button:enabled:hover {
     -unity-background-image-tint-color: rgba(255, 192, 9, 0.5);
+    cursor: url('project://database/Assets/Art/Sprites/UI/Mouse%20Cursors/cursor-hand.png?fileID=2800000&guid=cfc2e70cdd830b24789c2a1c10170916&type=3#cursor-hand');
 }
 
 .toolbar-button:enabled:active {
     -unity-background-image-tint-color: rgb(255, 192, 9);
+    cursor: url('project://database/Assets/Art/Sprites/UI/Mouse%20Cursors/cursor-hand.png?fileID=2800000&guid=cfc2e70cdd830b24789c2a1c10170916&type=3#cursor-hand');
 }
 
 .toolbar-button:disabled {
@@ -103,29 +113,13 @@
 }
 
 .icon {
-    width: 60px;
-    height: 60px;
-    cursor: url('project://database/Assets/Art/Sprites/UI/Mouse%20Cursors/cursor-hand.png?fileID=2800000&guid=cfc2e70cdd830b24789c2a1c10170916&type=3#cursor-hand');
-    margin-left: 0;
-    margin-right: 0;
-    margin-top: 0;
-    margin-bottom: 0;
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-left-color: rgba(0, 0, 0, 0);
-    border-right-color: rgba(0, 0, 0, 0);
-    border-top-color: rgba(0, 0, 0, 0);
-    border-bottom-color: rgba(0, 0, 0, 0);
-    border-left-width: 0;
-    border-right-width: 0;
-    border-top-width: 0;
-    border-bottom-width: 0;
+    width: 64px;
+    height: 64px;
 }
 
 .toolbar-task-button:enabled:hover .icon {
     -unity-background-image-tint-color: rgb(231, 166, 32);
+    cursor: url('project://database/Assets/Art/Sprites/UI/Mouse%20Cursors/cursor-hand.png?fileID=2800000&guid=cfc2e70cdd830b24789c2a1c10170916&type=3#cursor-hand');
 }
 
 .toolbar-task-button:enabled:hover .toolbar-button-label {

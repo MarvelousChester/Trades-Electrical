@@ -824,10 +824,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b459061196b010641a4ddcdc73cc4d44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Shown:
+  Document: {fileID: 4782371596488593153}
+  OpenOnStart: 1
+  Opened:
     m_PersistentCalls:
       m_Calls: []
-  Hidden:
+  Closed:
     m_PersistentCalls:
       m_Calls: []
   ProjectSpecsButtonPressed:
@@ -860,9 +862,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  InspectionResultsButtonPressed:
-    m_PersistentCalls:
-      m_Calls: []
   HelpButtonPressed:
     m_PersistentCalls:
       m_Calls: []
@@ -1246,18 +1245,6 @@ MonoBehaviour:
           m_StringArgument: Select one location to preview
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: SetInspectionResultsBtnOn
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Select one location to preview
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 2522133799167614212}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
         m_MethodName: SetEnableBoxMountablesColliders
@@ -1577,18 +1564,6 @@ MonoBehaviour:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
         m_MethodName: SetTaskListBtnOn
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: TaskList
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: SetInspectionResultsBtnOn
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3087,18 +3062,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: SetInspectionResultsBtnOn
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical

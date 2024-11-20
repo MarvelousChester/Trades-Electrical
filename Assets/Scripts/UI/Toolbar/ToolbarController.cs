@@ -1,116 +1,56 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    [RequireComponent(typeof(UIDocument))]
-    public class ToolbarController : MonoBehaviour
+    public class ToolbarController : MenuController
     {
         // Style selector contants
-
         public const string ClassButton = "toolbar-button";
-
         public const string ClassTaskButton = "toolbar-task-button";
-
         public const string ClassTaskButtonSelected = ClassTaskButton + UIHelper.ClassSelectedSuffix;
 
+
+        // Class ID constants
         public const string ToolbarId = "Toolbar";
-
-        public const string ClosedToolbarId = "ToolbarClosed";
-
-        public const string OpenToolbarButtonId = "BtnOpenToolbar";
-
-        public const string ClosedToolbarButtonId = "BtnHideToolbar";
-
         public const string ProjectsSpecsButtonId = "BtnProjectSpecs";
-
         public const string TaskListButtonId = "BtnTaskList";
-
-        public const string InspectionResultsButtonId = "BtnInspectionResults";
-
         public const string SettingsButtonId = "BtnSettings";
-
         public const string HelpButtonId = "BtnHelp";
 
 
-        [Header("Events")]
-        public UnityEvent Shown = new();
-
-        public UnityEvent Hidden = new();
-
+        [Header("Navigation Events")]
         public UnityEvent ProjectSpecsButtonPressed = new();
 
         public UnityEvent TaskListButtonPressed = new();
 
-        public UnityEvent InspectionResultsButtonPressed = new();
-
         public UnityEvent HelpButtonPressed = new();
-        
+
         /// <summary> Event invoked when the "Settings" button is pressed </summary>
         public UnityEvent SettingsButtonPressed = new();
 
-        private VisualElement root;
-        private VisualElement toolbar;
-        private TemplateContainer closeTab;
 
-        private List<VisualElement> optionButtons;
-
+        // Private fields
         private Button taskListBtn;
         private Button projectSpecsBtn;
-        private Button inspectionResultsBtn;
 
         private Button helpBtn;
         private Button settingsBtn;
-        
-        private void Start()
+
+        public override void Initialize()
         {
-            InitUI();
-            Show();
-        }
+            projectSpecsBtn = GetTaskButton(Root, ProjectsSpecsButtonId, ProjectSpecsButtonPressed);
 
-        public void Show()
-        {
-            toolbar.style.display = DisplayStyle.Flex;
-            closeTab.style.display = DisplayStyle.None;
-            Shown?.Invoke();
-        }
-
-        public void Hide()
-        {
-            toolbar.style.display = DisplayStyle.None;
-            closeTab.style.display = DisplayStyle.Flex;
-            Hidden?.Invoke();
-        }
-
-        private void InitUI()
-        {
-            root = GetComponent<UIDocument>().rootVisualElement;
-            closeTab = root.Q<TemplateContainer>(ClosedToolbarId);
-            toolbar = root.Q<VisualElement>(ToolbarId);
-
-            projectSpecsBtn = GetTaskButton(toolbar, ProjectsSpecsButtonId, ProjectSpecsButtonPressed);
-
-            taskListBtn = GetTaskButton(toolbar, TaskListButtonId, TaskListButtonPressed);
-
-            inspectionResultsBtn = GetTaskButton(toolbar, InspectionResultsButtonId, InspectionResultsButtonPressed);
-
-            // Track all task buttons
-            optionButtons = new() { projectSpecsBtn, taskListBtn, inspectionResultsBtn };
-
-            // Why call this method to iterate over all buttons, and then query for the individual buttons later?
-            //SetupOptionButtons(toolbar.Q<VisualElement>("OptionsBackground"));
-
-            SetupToolbarNavigation();
+            taskListBtn = GetTaskButton(Root, TaskListButtonId, TaskListButtonPressed);
 
             // Configure utility toolbar buttons
-            settingsBtn = toolbar.Q<Button>(SettingsButtonId);
+            settingsBtn = Root.Q<Button>(SettingsButtonId);
             settingsBtn.clicked += () => SettingsButtonPressed?.Invoke();
 
             // Help button is disabled currently
-            helpBtn = toolbar.Q<Button>(HelpButtonId);
+            helpBtn = Root.Q<Button>(HelpButtonId);
             helpBtn.clicked += () => HelpButtonPressed?.Invoke();
             helpBtn.SetEnabled(false);
         }
@@ -150,25 +90,11 @@ namespace VARLab.TradesElectrical
             return button;
         }
 
-        /// <summary>
-        ///     Configures navigation buttons to show or hide the toolbar
-        /// </summary>
-        private void SetupToolbarNavigation()
-        {
-            // Toolbar navigation
-            Button hideBtn = toolbar.Q<Button>(ClosedToolbarButtonId);
-            hideBtn.clicked += Hide;
-
-            Button showBtn = closeTab.Q<Button>(OpenToolbarButtonId);
-            showBtn.clicked += Show;
-        }
 
         // This set of function calls can later be replaced with better stack-based UI management
         public void SetProjectSpecsButtonSelected(bool selected) => SetOptionSelected(projectSpecsBtn, selected);
 
         public void SetTaskListButtonSelected(bool selected) => SetOptionSelected(taskListBtn, selected);
-
-        public void SetInspectionResulsButtonSelected(bool selected) => SetOptionSelected(inspectionResultsBtn, selected);
 
         /// <summary>
         ///     Used to change the style of the task buttons in the toolbar when they are selected or deselected
@@ -191,10 +117,8 @@ namespace VARLab.TradesElectrical
 
         public void ResetSelectedButton()
         {
-            foreach (VisualElement element in optionButtons)
-            {
-                SetOptionSelected(element, false);
-            }
+            SetOptionSelected(taskListBtn, false);
+            SetOptionSelected(projectSpecsBtn, false);
         }
 
         /// <summary>
@@ -204,25 +128,14 @@ namespace VARLab.TradesElectrical
         {
             taskListBtn.SetEnabled(true);
             projectSpecsBtn.SetEnabled(true);
-            inspectionResultsBtn.SetEnabled(false);
         }
 
         public void FocusOnProjectSpecs()
         {
             taskListBtn.SetEnabled(false);
             projectSpecsBtn.SetEnabled(true);
-            inspectionResultsBtn.SetEnabled(false);
         }
 
-        /// <summary>
-        ///     Invoked by <see cref="ProjectSpecificationMenuController.MenuOpened"/>
-        /// </summary>
-        public void FocusInspectionResults()
-        {
-            taskListBtn.SetEnabled(false);
-            projectSpecsBtn.SetEnabled(false);
-            inspectionResultsBtn.SetEnabled(true);
-        }
 
         /// <summary>
         /// Invoked by <see cref="BoxMounter.OnMountConfirm"/>
@@ -231,18 +144,15 @@ namespace VARLab.TradesElectrical
         ///            <see cref="SupplyCableSelectionMenuController.RouteSelected"/> 
         ///            <see cref="SupplyCableSelectionMenuController.CloseButtonPressed"/>
         /// </summary>
-        public void ResetFocus(){
+        public void ResetFocus()
+        {
             taskListBtn.SetEnabled(true);
             projectSpecsBtn.SetEnabled(true);
-
-            // TODO: Enable when integrating inspection results UI
-            inspectionResultsBtn.SetEnabled(false);
         }
 
 
         /// <summary>
         /// Invoked by<see cref="ConfirmSelectionMenuController.MenuOpened"/>
-        ///           <see cref="ConfirmSelectionMenuController.MenuClosed"/>
         ///           <see cref="ConfirmSelectionMenuController.MenuClosed"/>
         ///           <see cref="ConfirmSelectionMenuController.PreviewRedoButtonPressed"/>
         ///           <see cref="SupplyCableSelectionMenuController.MenuOpened"/>
@@ -257,12 +167,6 @@ namespace VARLab.TradesElectrical
         public void SetProjectSpecsBtnOn(bool status)
         {
             projectSpecsBtn.SetEnabled(status);
-        }
-
-        /// <see cref="SupplyCableSelectionMenuController.MenuOpened"/>
-        public void SetInspectionResultsBtnOn(bool status)
-        {
-            inspectionResultsBtn.SetEnabled(status);
         }
     }
 }
