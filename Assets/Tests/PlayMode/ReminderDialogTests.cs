@@ -22,7 +22,7 @@ public class ReminderDialogTests
         PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/Reminder Dialog/ReminderDialog.uxml");
+            "Assets/UI Toolkit/Dialogs/ReminderDialog.uxml");
         objDialog = new("Reminder Dialog Test");
         UIDocument uiDoc = objDialog.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);

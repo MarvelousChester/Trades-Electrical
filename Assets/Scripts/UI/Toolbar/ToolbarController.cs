@@ -27,6 +27,9 @@ namespace VARLab.TradesElectrical
         public UnityEvent TaskListButtonPressed = new();
 
         public UnityEvent HelpButtonPressed = new();
+        
+        public UnityEvent TransitionScene = new();
+        
 
         /// <summary> Event invoked when the "Settings" button is pressed </summary>
         public UnityEvent SettingsButtonPressed = new();
@@ -53,6 +56,7 @@ namespace VARLab.TradesElectrical
             helpBtn = Root.Q<Button>(HelpButtonId);
             helpBtn.clicked += () => HelpButtonPressed?.Invoke();
             helpBtn.SetEnabled(false);
+            
         }
 
         /// <summary>
@@ -78,14 +82,21 @@ namespace VARLab.TradesElectrical
             // Ensures button is not selected on start
             SetOptionSelected(button, false);
 
-            button.clicked += () =>
+            if (id == TaskListButtonId)
             {
-                // Button is marked as selected when clicked
-                SetOptionSelected(button, true);
-                // A little hacky but the style option needs to be applied before the event is invoked, 
+                button.clicked += TaskListBtnFunctionToTaskListsMenu;
+            }
+            else
+            {
+                button.clicked += () =>
+                {
+                    // Button is marked as selected when clicked
+                    SetOptionSelected(button, true);
+                    // A little hacky but the style option needs to be applied before the event is invoked, 
 
-                action?.Invoke();
-            };
+                    action?.Invoke();
+                };
+            }
 
             return button;
         }
@@ -95,7 +106,32 @@ namespace VARLab.TradesElectrical
         public void SetProjectSpecsButtonSelected(bool selected) => SetOptionSelected(projectSpecsBtn, selected);
 
         public void SetTaskListButtonSelected(bool selected) => SetOptionSelected(taskListBtn, selected);
+        
+        public void SwapTaskListButtonFunctionalityToTransitionDryWall(bool isTransition)
+        {
+            if (isTransition)
+            {
+                UIHelper.SwapButtonFunctionality(Root, taskListBtn.name, TaskListBtnFunctionToTaskListsMenu, 
+                    TaskListBtnFunctionToTransition );
+            }
+            else
+            {
+                UIHelper.SwapButtonFunctionality(Root, taskListBtn.name, TaskListBtnFunctionToTransition, 
+                    TaskListBtnFunctionToTaskListsMenu );
+            }
+        }
+        
+        private void TaskListBtnFunctionToTransition()
+        {
+            TransitionScene?.Invoke();
+        }
 
+        private void TaskListBtnFunctionToTaskListsMenu()
+        {
+            SetOptionSelected(taskListBtn, true);
+            TaskListButtonPressed?.Invoke();
+        }
+        
         /// <summary>
         ///     Used to change the style of the task buttons in the toolbar when they are selected or deselected
         /// </summary>

@@ -118,6 +118,7 @@ public class ToolbarControllerTests
 
         btnTaskList.SendEvent(btnTaskListClick);
         yield return null;
+        Debug.Log(btnTaskList.enabledSelf);
         Assert.IsTrue(isTaskListBtnPressedEventInvoked);
 
         btnHelp.SendEvent(btnHelpClick);

@@ -48,11 +48,10 @@ namespace VARLab.TradesElectrical
             }
 
             Root = Document.rootVisualElement;
+            Initialize();
 
             // Set display based on initial IsOpen property
             Display(OpenOnStart);
-
-            Initialize();
         }
 
         /// <summary>
