@@ -71,10 +71,12 @@ namespace VARLab.TradesElectrical
             connectCablesBtn = Root.Q<Button>(ConnectCablesToBoxName);
             connectCablesBtn.clicked += HandleShowCableQuizEvent;
             SetConnectCablesBtnState(true);
+            UpdateSupplyToBoxesCompleteTasksNum();
 
             terminateCablesBtn = Root.Q<Button>(TerminateCablesInBoxName);
             terminateCablesBtn.clicked += HandleShowTerminateQuizEvent;
             SetTerminateCablesBtnState(false);
+            UpdateTerminateCompleteTasksNum();
         }
 
         /// <summary>
@@ -82,7 +84,7 @@ namespace VARLab.TradesElectrical
         ///     This method is invoked by <see cref="TaskHandler.OnCableMounted" />
         /// </summary>
         /// <param name="tasksCompleted">The number of completed tasks.</param>
-        public void UpdateSupplyToBoxesCompleteTasksNum(int tasksCompleted)
+        public void UpdateSupplyToBoxesCompleteTasksNum(int tasksCompleted = 0)
         {
             SetButtonCompletedTaskCount(connectCablesBtn, tasksCompleted, SupplyCableToBoxesTotalTasks);
         }
@@ -91,7 +93,7 @@ namespace VARLab.TradesElectrical
         ///     Updates the task completion status label for the Terminate Cables in Box button.
         /// </summary>
         /// <param name="tasksCompleted">The number of completed tasks.</param>
-        public void UpdateTerminateCompleteTasksNum(int tasksCompleted)
+        public void UpdateTerminateCompleteTasksNum(int tasksCompleted = 0)
         {
             SetButtonCompletedTaskCount(terminateCablesBtn, tasksCompleted, TerminateCableTotalTasks);
         }

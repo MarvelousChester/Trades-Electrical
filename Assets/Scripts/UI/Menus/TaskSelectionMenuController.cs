@@ -24,7 +24,7 @@ namespace VARLab.TradesElectrical
         public int TotalMountingTasks;
 
         public int TotalSupplyCableTasks;
-        public int TotalDeviceButtonTasks;
+        public int TotalDeviceInstallationTasks;
 
 
         // Context-specific Events
@@ -47,14 +47,18 @@ namespace VARLab.TradesElectrical
             {
                 HandleWorkflowButtonClick(selectAndMountBoxesButton, SelectAndMountBoxesButtonPressed);
             };
+            
             SetSelectAndMountBtnState(true);
+            SetMountingCompleteTasksNum();
 
             runSupplyCableButton = Root.Q<Button>(RunSupplyCableButtonId);
             runSupplyCableButton.clicked += () =>
             {
                 HandleWorkflowButtonClick(runSupplyCableButton, RunSupplyCableButtonPressed);
             };
+            
             SetRunSupplyCableBtnState(false);
+            SetSupplyCableCompletedTasksNum();
 
             installDevicesButton = Root.Q<Button>(InstallDevicesButtonId);
             installDevicesButton.clicked += () =>
@@ -66,7 +70,8 @@ namespace VARLab.TradesElectrical
             // new Device Selection Menu.
             // TODO:
             // Revert to false when done testing. 
-            SetInstallDevicesBtnState(false);
+            SetInstallDevicesBtnState(true);
+            SetDevicesCompletedTasksNum();
         }
 
 
@@ -105,19 +110,19 @@ namespace VARLab.TradesElectrical
         }
 
         // Update Task Count Labels
-        public void SetMountingCompleteTasksNum(int tasksCompleted)
+        public void SetMountingCompleteTasksNum(int tasksCompleted = 0)
         {
             SetButtonCompletedTaskCount(selectAndMountBoxesButton, tasksCompleted, TotalMountingTasks);
         }
 
-        public void SetSupplyCableCompletedTasksNum(int tasksCompleted)
+        public void SetSupplyCableCompletedTasksNum(int tasksCompleted = 0)
         {
             SetButtonCompletedTaskCount(runSupplyCableButton, tasksCompleted, TotalSupplyCableTasks);
         }
 
-        public void SetDevicesCompletedTasksNum(int tasksCompleted)
+        public void SetDevicesCompletedTasksNum(int tasksCompleted = 0)
         {
-            SetButtonCompletedTaskCount(installDevicesButton, tasksCompleted, TotalDeviceButtonTasks);
+            SetButtonCompletedTaskCount(installDevicesButton, tasksCompleted, TotalDeviceInstallationTasks);
         }
 
         // Update Button Status
