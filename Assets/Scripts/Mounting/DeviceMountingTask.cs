@@ -2,19 +2,35 @@ using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
+    [RequireComponent(typeof(WireMountingTask))]
     public class DeviceMountingTask : MountingTask
     {
+        public const Task FirstDeviceConnectionMember = Task.ConnectFan;
+
         [field: SerializeField, Tooltip("Location to instantiate before connecting conductors")]
         public MountLocation InteractionLocation { get; private set; }
 
         [field: SerializeField, Tooltip("Location to instantiate after connecting conductors")]
         public MountLocation InstalledLocation { get; private set; }
 
-        [HideInInspector] public MountableName InteractingMountableName;
+        public MountableName RequestedDevice { get; set; } = MountableName.None;
+
+        private WireMountingTask wireMountingTask;
+
+        public override MountableName RequestedMountableName
+        {
+            get => base.RequestedMountableName;
+            set => wireMountingTask.RequestedMountableName = value;
+        }
 
         public override bool IsCorrect()
         {
-            throw new System.NotImplementedException();
+            return wireMountingTask.IsCorrect();
+        }
+
+        private void Awake()
+        {
+            wireMountingTask = GetComponent<WireMountingTask>();
         }
     }
 }

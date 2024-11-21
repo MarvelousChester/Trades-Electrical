@@ -48,8 +48,6 @@ namespace VARLab.TradesElectrical
                 FindObjectsByType<MountingTask>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
             foreach (MountingTask mountingTask in mountingTasks)
             {
-                allMountingTasksMap.Add(mountingTask.TaskName, mountingTask);
-
                 switch (mountingTask)
                 {
                     case BoxMountingTask:
@@ -63,9 +61,20 @@ namespace VARLab.TradesElectrical
                         TotalTerminationTasks++;
                         break;
                     case WireMountingTask:
-                        TotalTerminationTasks++;
+                        // As device connection tasks reuse WireMountingTasks, we filter termination tasks by
+                        // their TaskName enum values
+                        if (mountingTask.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
+                        {
+                            TotalTerminationTasks++;
+                        }
+                        else
+                        {
+                            continue;
+                        }
                         break;
                 }
+
+                allMountingTasksMap.Add(mountingTask.TaskName, mountingTask);
             }
             
             foreach (var task in allMountingTasksMap.Keys)

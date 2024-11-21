@@ -756,6 +756,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7618097211350998652}
   - component: {fileID: 7754595998987029759}
+  - component: {fileID: 2871532454231001123}
   m_Layer: 0
   m_Name: Install Fan Task
   m_TagString: Untagged
@@ -793,8 +794,24 @@ MonoBehaviour:
   <TaskName>k__BackingField: 150
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
   <InteractionLocation>k__BackingField: {fileID: 7927460763993528871}
-  <InstalledLocation>k__BackingField: {fileID: 0}
-  InteractingMountableName: 0
+  <InstalledLocation>k__BackingField: {fileID: 6580264002655302015}
+--- !u!114 &2871532454231001123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277134206743048032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8671fcb0d3f90e64fb5d1f2512885b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 200
+  <TaskPreviewCamera>k__BackingField: {fileID: 8197446785304742819}
+  correctOptionBondWire: 1
+  correctOptionNeutralWire: 1
+  correctOptionHotWire: 1
 --- !u!1 &292131452670027219
 GameObject:
   m_ObjectHideFlags: 0
@@ -1310,7 +1327,6 @@ MonoBehaviour:
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
-  PreviewingWireNut: {fileID: 0}
   outletCorrect:
     Conductor: 202
     TerminationOption: 21
@@ -3114,6 +3130,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3908841951885972604}
   - component: {fileID: 6010744857121944285}
+  - component: {fileID: 7635130492198973208}
   m_Layer: 0
   m_Name: Install Fan Switch Task
   m_TagString: Untagged
@@ -3152,7 +3169,23 @@ MonoBehaviour:
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
   <InteractionLocation>k__BackingField: {fileID: 0}
   <InstalledLocation>k__BackingField: {fileID: 0}
-  InteractingMountableName: 0
+--- !u!114 &7635130492198973208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2728073002417347216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8671fcb0d3f90e64fb5d1f2512885b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 204
+  <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
 --- !u!1 &2772686815263338678
 GameObject:
   m_ObjectHideFlags: 0
@@ -3273,6 +3306,7 @@ GameObject:
   m_Component:
   - component: {fileID: 821187870194266834}
   - component: {fileID: 7819344297726141702}
+  - component: {fileID: 5020897244381416470}
   m_Layer: 0
   m_Name: Install Light Switch Task
   m_TagString: Untagged
@@ -3311,7 +3345,23 @@ MonoBehaviour:
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
   <InteractionLocation>k__BackingField: {fileID: 0}
   <InstalledLocation>k__BackingField: {fileID: 0}
-  InteractingMountableName: 0
+--- !u!114 &5020897244381416470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2782232377893367055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8671fcb0d3f90e64fb5d1f2512885b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 203
+  <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
 --- !u!1 &2786171814801668260
 GameObject:
   m_ObjectHideFlags: 0
@@ -4046,7 +4096,6 @@ MonoBehaviour:
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
-  PreviewingWireNut: {fileID: 0}
   outletCorrect:
     Conductor: 201
     TerminationOption: 21
@@ -4366,6 +4415,129 @@ Transform:
   - {fileID: 1830346793608362090}
   m_Father: {fileID: 4389336295918852387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4423765389338514040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 288178794749194660}
+  - component: {fileID: 6580264002655302015}
+  - component: {fileID: 6558687847325644620}
+  - component: {fileID: 5861730479874693965}
+  - component: {fileID: 9001352873752157241}
+  m_Layer: 0
+  m_Name: Fan Installed Location
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &288178794749194660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4423765389338514040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.70710707, y: -0, z: -0, w: 0.7071066}
+  m_LocalPosition: {x: 1.388, y: 2.956, z: 0.5279999}
+  m_LocalScale: {x: 0.047, y: 0.11, z: 0.16399999}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1304411093819794830}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &6580264002655302015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4423765389338514040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faa4220d31589b843af93f1848d8a628, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <DefaultMountingSide>k__BackingField: 2
+  mountingSideOverrides:
+  - mountable: 252
+    side: 0
+  <CameraPosition>k__BackingField: {fileID: 4379039758139219971}
+--- !u!33 &6558687847325644620
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4423765389338514040}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &5861730479874693965
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4423765389338514040}
+  m_Enabled: 0
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e959c7c8b4d3d8a4d93b4beb38a17e23, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &9001352873752157241
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4423765389338514040}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4477369987602965709
 GameObject:
   m_ObjectHideFlags: 0
@@ -4376,7 +4548,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4524016358923891899}
   m_Layer: 0
-  m_Name: Device Mounting Tasks
+  m_Name: Device Installation Tasks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5360,7 +5532,6 @@ MonoBehaviour:
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
-  PreviewingWireNut: {fileID: 0}
   outletCorrect:
     Conductor: 200
     TerminationOption: 3
@@ -5721,6 +5892,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5862822892732824888}
   - component: {fileID: 2275304266464468621}
+  - component: {fileID: 4226230199907673320}
   m_Layer: 0
   m_Name: Install Breaker Task
   m_TagString: Untagged
@@ -5759,7 +5931,23 @@ MonoBehaviour:
   <TaskPreviewCamera>k__BackingField: {fileID: 3143948743873427091}
   <InteractionLocation>k__BackingField: {fileID: 0}
   <InstalledLocation>k__BackingField: {fileID: 0}
-  InteractingMountableName: 0
+--- !u!114 &4226230199907673320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6640807390303981036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8671fcb0d3f90e64fb5d1f2512885b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 205
+  <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
 --- !u!1 &6697248965738034614
 GameObject:
   m_ObjectHideFlags: 0
@@ -6000,6 +6188,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 480781869995808926}
+  - {fileID: 288178794749194660}
   m_Father: {fileID: 4389336295918852387}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6917205292928134205
@@ -6619,6 +6808,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5508586681489019434}
   - component: {fileID: 4866148494623572091}
+  - component: {fileID: 3895741184673472382}
   m_Layer: 0
   m_Name: Install Light Task
   m_TagString: Untagged
@@ -6657,7 +6847,23 @@ MonoBehaviour:
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
   <InteractionLocation>k__BackingField: {fileID: 0}
   <InstalledLocation>k__BackingField: {fileID: 0}
-  InteractingMountableName: 0
+--- !u!114 &3895741184673472382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7297817219075670463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8671fcb0d3f90e64fb5d1f2512885b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 201
+  <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
 --- !u!1 &7302001027303271547
 GameObject:
   m_ObjectHideFlags: 0
@@ -7414,6 +7620,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3215070231138711148}
   - component: {fileID: 1950149193469922226}
+  - component: {fileID: 4225304292895531815}
   m_Layer: 0
   m_Name: Install Outlet Task
   m_TagString: Untagged
@@ -7452,7 +7659,23 @@ MonoBehaviour:
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
   <InteractionLocation>k__BackingField: {fileID: 0}
   <InstalledLocation>k__BackingField: {fileID: 0}
-  InteractingMountableName: 0
+--- !u!114 &4225304292895531815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8174946399150962695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8671fcb0d3f90e64fb5d1f2512885b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <TaskName>k__BackingField: 202
+  <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  correctOptionBondWire: 0
+  correctOptionNeutralWire: 0
+  correctOptionHotWire: 0
 --- !u!1 &8608960811123428171
 GameObject:
   m_ObjectHideFlags: 0

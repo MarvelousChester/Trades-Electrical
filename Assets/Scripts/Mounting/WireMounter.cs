@@ -4,7 +4,6 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using static VARLab.TradesElectrical.ObjectInteractionWidget;
-using Object = UnityEngine.Object;
 
 namespace VARLab.TradesElectrical
 {
@@ -26,7 +25,8 @@ namespace VARLab.TradesElectrical
         public UnityEvent EnableTaskListButton = new();
         public UnityEvent<MountingTask> ReplacingWire = new();
         public UnityEvent UpdatingGangBoxConductors = new();
-        
+        public UnityEvent<WireMountingTask> UpdateTerminationMenu = new();
+
         private static readonly MountableName[] TerminationSequence = new[]
         {
             MountableName.BondWire,
@@ -37,9 +37,9 @@ namespace VARLab.TradesElectrical
         private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
         private const string SelectAConductorInitalMessage = "Select a conductor to terminate";
 
-        private Dictionary<Task, List<WireTerminationOption>> taskOptionMap;
-        private Dictionary<Task, List<InteractableWire>> taskWireMap;
-        private Dictionary<Task, List<WireNut>> taskWireNutMap;
+        private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
+        private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
+        private readonly Dictionary<Task, List<WireNut>> taskWireNutMap = new();
         private readonly Dictionary<Task, WireMountingTask> allWireMountingTaskMap = new();
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
@@ -60,9 +60,9 @@ namespace VARLab.TradesElectrical
 
         public void Init()
         {
-            FetchComponents(out taskOptionMap);
-            FetchComponents(out taskWireMap);
-            FetchComponents(out taskWireNutMap);
+            FetchComponents(taskOptionMap);
+            FetchComponents(taskWireMap);
+            FetchComponents(taskWireNutMap);
         }
 
         /// <summary>
@@ -254,6 +254,13 @@ namespace VARLab.TradesElectrical
             {
                 ShowAllTerminatedGangBoxConductors();
 
+                // As device connection tasks reuse WireMountingTasks, we filter termination tasks by
+                // their TaskName enum values
+                if (previewingMountingTask.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
+                {
+                    UpdateTerminationMenu?.Invoke(previewingMountingTask);
+                }
+
                 // All wires in the box are terminated
                 MountingFinalized?.Invoke(previewingMountingTask);
                 ResetCamera?.Invoke();
@@ -269,7 +276,6 @@ namespace VARLab.TradesElectrical
                 // Some wires left to terminate, go back and preview them
                 SetActiveInitialWires(previewingMountingTask, true);
                 ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
-
             }
         }
 
@@ -300,6 +306,13 @@ namespace VARLab.TradesElectrical
             currentTerminationIndex--;
 
             SetActiveInitialWires(previewingMountingTask, true);
+        }
+
+        public void FetchComponentsFromObject(GameObject obj)
+        {
+            FetchComponents(taskOptionMap, obj);
+            FetchComponents(taskWireMap, obj);
+            FetchComponents(taskWireNutMap, obj);
         }
 
         private void SetWireInteractable(Mountable wire, bool interactable)
@@ -604,15 +617,26 @@ namespace VARLab.TradesElectrical
 
         /// <summary>
         /// This method will fill dictionaries that has a type of key = Task, value = T by finding
-        /// relevant type of objects in the scene
+        /// relevant type of components in the scene. If a GameObject is provided, this will find
+        /// relevant components in that GameObject instead of the scene.
         /// </summary>
         /// <param name="taskComponentMap">Dictionary to fill</param>
+        /// <param name="obj">Find components in the given GameObject instead</param>
         /// <typeparam name="T">Component type to search in the scene</typeparam>
-        private void FetchComponents<T>(out Dictionary<Task, List<T>> taskComponentMap) where T : Object
+        private void FetchComponents<T>(Dictionary<Task, List<T>> taskComponentMap, GameObject obj = null)
+            where T : Component
         {
-            taskComponentMap = new Dictionary<Task, List<T>>();
-
-            T[] components = FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            T[] components;
+            if (obj)
+            {
+                // Find in the given object
+                components = obj.GetComponentsInChildren<T>(true);
+            }
+            else
+            {
+                // Find in the scene
+                components = FindObjectsByType<T>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            }
 
             foreach (T component in components)
             {

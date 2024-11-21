@@ -45,5 +45,12 @@ namespace VARLab.TradesElectrical
         InstallLightSwitch,
         InstallFanSwitch,
         InstallBreaker,
+
+        ConnectFan = 200,
+        ConnectLight,
+        ConnectOutlet,
+        ConnectLightSwitch,
+        ConnectFanSwitch,
+        ConnectBreaker,
     }
 }

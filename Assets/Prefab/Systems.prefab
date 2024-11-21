@@ -375,6 +375,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   factory: {fileID: 4787327372102875374}
+  wireMounter: {fileID: 9160379722658889577}
 --- !u!1 &2123811870762375338
 GameObject:
   m_ObjectHideFlags: 0
@@ -2041,6 +2042,7 @@ MonoBehaviour:
   - {fileID: 6471045092152742654, guid: d6da3a27623ba964b877a4ca7596ed34, type: 3}
   - {fileID: 8558920044381356951, guid: 3979ccdb34024374d828d56cc59c616c, type: 3}
   - {fileID: 977836853057224329, guid: 946c6f70e7ffa8e4aa303f9a2462c9f8, type: 3}
+  - {fileID: 769973279665750981, guid: 2caa3034243a40048b395f12799cc53f, type: 3}
 --- !u!1 &4024026670258384032
 GameObject:
   m_ObjectHideFlags: 0
@@ -2882,10 +2884,34 @@ MonoBehaviour:
         m_CallState: 2
   TaskSelected:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountingTaskClick
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   ItemSelected:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableSelected
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   ConfirmInfoChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -3443,19 +3469,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1367820929890431733}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateWiresMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: HandleAllWiresTerminated
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   ShowFeedback:
     m_PersistentCalls:
       m_Calls:
@@ -3593,6 +3606,22 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  UpdateTerminationMenu:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1367820929890431733}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateWiresMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: HandleAllWiresTerminated
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &7536082235049412541
 GameObject:

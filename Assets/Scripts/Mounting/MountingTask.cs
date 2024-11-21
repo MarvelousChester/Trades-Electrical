@@ -5,10 +5,9 @@ namespace VARLab.TradesElectrical
 {
     public abstract class MountingTask : MonoBehaviour
     {
-        [field: SerializeField]
-        public Task TaskName { get; private set; }
+        [field: SerializeField] public Task TaskName { get; private set; } = Task.None;
 
-        public MountableName RequestedMountableName { get; set; }
+        public virtual MountableName RequestedMountableName { get; set; } = MountableName.None;
 
         public Mountable SelectedMountable { get; set; }
 

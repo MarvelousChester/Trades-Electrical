@@ -195,8 +195,8 @@ namespace VARLab.TradesElectrical
             }
             else if (currentMountingTask is DeviceMountingTask deviceMountingTask)
             {
-                deviceMountingTask.InteractingMountableName = selectedMountable;
-                deviceMounter.PrepareToPreview(deviceMountingTask);
+                deviceMountingTask.RequestedDevice = selectedMountable;
+                MountPreview(deviceMounter, deviceMountingTask);
             }
         }
 
@@ -395,7 +395,17 @@ namespace VARLab.TradesElectrical
         /// <returns>True if the count of completed tasks equals the total number of tasks, false otherwise.</returns>
         private bool HasAllWireMountingTasksCompleted()
         {
-            int completionCount = completedMountingTasks.OfType<WireMountingTask>().Count();
+            int completionCount = 0;
+            foreach (MountingTask mountingTask in completedMountingTasks)
+            {
+                // As device connection tasks reuse WireMountingTasks, we filter termination tasks by
+                // their TaskName enum values
+                if (mountingTask is WireMountingTask wireMountingTask &&
+                    wireMountingTask.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
+                {
+                    completionCount++;
+                }
+            }
             return completionCount == feedbackHandler.TotalTerminationTasks;
         }
 

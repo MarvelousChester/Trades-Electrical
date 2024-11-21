@@ -37,7 +37,6 @@ namespace VARLab.TradesElectrical
                 TerminationOption = optionType;
                 currentSelectedOrbOption = option;
             }
-            
         }
 
         // Key = Connected box, Value = Conductors and correct options
@@ -48,8 +47,7 @@ namespace VARLab.TradesElectrical
         
         public HashSet<GangBoxTerminationOption> GangBoxOrbOptionsToDisable = new();
 
-        
-        public WireNut PreviewingWireNut;
+        [NonSerialized] public WireNut PreviewingWireNut;
 
         [Header("Expected Selections for Gang Box")] 
         [SerializeField] private ConductorSelection outletCorrect;
@@ -76,7 +74,6 @@ namespace VARLab.TradesElectrical
             };
         }
 
-        
         public override bool IsCorrect()
         {
             bool isAllCorrect = false;
@@ -96,7 +93,7 @@ namespace VARLab.TradesElectrical
 
                 }
             }
-            
+
             return isAllCorrect;
         }
     }

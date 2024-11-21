@@ -12,6 +12,13 @@ namespace VARLab.TradesElectrical
         // Options specific for Gang Box
         TiedToWireNutAlone = 20,
         TiedToWireNutWithOthers,
+        // Options specific to device connections
+        TiedToNeutral = 50,
+        TiedToHot,
+        TiedToLoad,
+        TiedToLine,
+        TiedToBondLugSameSide,
+        TiedToBondLugOppositeSide,
     }
 
     public class WireTerminationOption : MonoBehaviour

@@ -474,7 +474,7 @@ public class TaskHandlerTests
         taskHandler.OnMountableSelected(selectedMountableName);
         yield return new WaitForSeconds(0.1f);
 
-        string expectedDeviceName = $"{selectedMountableName.ToString()} - {fanLocationName}";
+        string expectedDeviceName = $"{selectedMountableName.ToString()}";
         GameObject spawnedObject = GameObject.Find(expectedDeviceName);
         Assert.IsNotNull(spawnedObject);
     }
