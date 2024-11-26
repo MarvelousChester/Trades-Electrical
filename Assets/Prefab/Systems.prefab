@@ -906,6 +906,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5805468823292638527}
   - component: {fileID: 2522133799167614212}
+  - component: {fileID: 8674405731697234700}
   m_Layer: 0
   m_Name: Scene Interactions
   m_TagString: Untagged
@@ -925,7 +926,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3169102868002796905}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2522133799167614212
@@ -1012,6 +1014,63 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8674405731697234700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2664494036181588485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e0e828c59a7e514989e929aaa30c2b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  CustomInteractionGroup: 0
+  Interactables: []
+  MouseEnter:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4787061824381398401}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.OutlineInteraction, VARLab.TradesElectrical
+        m_MethodName: ShowOutline
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  MouseExit:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4787061824381398401}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.OutlineInteraction, VARLab.TradesElectrical
+        m_MethodName: HideOutline
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  MouseDown:
+    m_PersistentCalls:
+      m_Calls: []
+  MouseUp:
+    m_PersistentCalls:
+      m_Calls: []
+  MouseClick:
+    m_PersistentCalls:
+      m_Calls: []
+  MouseLongClick:
+    m_PersistentCalls:
+      m_Calls: []
+  ClickThreshold: 0.2
 --- !u!1 &2808987032650847672
 GameObject:
   m_ObjectHideFlags: 0
@@ -2044,6 +2103,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: daed31b0050a3364b900948c5d8e3d88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CreatedInteractable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8674405731697234700}
+        m_TargetAssemblyTypeName: VARLab.Interactions.InteractionHandler, com.varlab.interactions
+        m_MethodName: Add
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   mountablePrefabs:
   - {fileID: 7098076023966509197, guid: df736fe422e87a94c8e8bce81608a959, type: 3}
   - {fileID: 4955476177537458472, guid: d38409614dd26b445ac73d1db4ce5b71, type: 3}
@@ -3286,6 +3360,54 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!1 &7122303547944756920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3169102868002796905}
+  - component: {fileID: 4787061824381398401}
+  m_Layer: 0
+  m_Name: Interaction Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3169102868002796905
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122303547944756920}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5805468823292638527}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4787061824381398401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122303547944756920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faa05960701377a48add6dc44d3f6307, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  OutlinePrimary: {r: 0, g: 0.79607844, b: 1, a: 1}
+  OutlineSecondary: {r: 0.050980393, g: 0.24313726, b: 0.29411766, a: 1}
+  VisibleLayer: 1
+  HiddenLayer: 0
 --- !u!1 &7192114894514403181
 GameObject:
   m_ObjectHideFlags: 0

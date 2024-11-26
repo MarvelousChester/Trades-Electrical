@@ -1,10 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
+using VARLab.Interactions;
 
 namespace VARLab.TradesElectrical
 {
     public class EquipmentFactory : MonoBehaviour
     {
+        public UnityEvent<Interactable> CreatedInteractable = new();
+        
         [SerializeField] private GameObject[] mountablePrefabs;
 
         private readonly Dictionary<MountableName, GameObject> prefabMap = new();
@@ -25,7 +29,19 @@ namespace VARLab.TradesElectrical
 
         public GameObject Spawn(MountableName mountableName)
         {
-            return Instantiate(prefabMap[mountableName]);
+            GameObject obj = Instantiate(prefabMap[mountableName]);
+            var interactable = obj.GetComponentInChildren<Interactable>();
+
+            if (interactable)
+            {
+                CreatedInteractable?.Invoke(interactable);
+            }
+            else
+            {
+                Debug.LogWarning($"No interactable on object {obj.name}");
+            }
+
+            return obj;
         }
     }
 }
