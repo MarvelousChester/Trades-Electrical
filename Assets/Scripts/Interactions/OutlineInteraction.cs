@@ -12,12 +12,7 @@ namespace VARLab.TradesElectrical
     /// </summary>
     public class OutlineInteraction : MonoBehaviour
     {
-        
-        // Global colour preferences could be applied here
-
-        public Color OutlinePrimary;
-        
-        public Color OutlineSecondary;
+        [Header("Outliner Settings")]
 
         [Tooltip("A layer that is included in the Outliner layer mask")]
         public int VisibleLayer = 1;
@@ -25,6 +20,18 @@ namespace VARLab.TradesElectrical
         [Tooltip("A layer not included in the Outliner layer mask. " +
             "The Outline will be hidden when set to this layer.")]
         public int HiddenLayer = 0;
+
+
+        [Header("Outlinable Settings")]
+        
+        // Indicates whether the outline should be rendered for the front (visible) or back (occluded)
+        // portions of the mesh
+        public bool OutlineFront = true;
+        public bool OutlineBack = true;
+
+        // Defines the colours used for the front (primary) and back (secondary) of the outline 
+        public Color OutlinePrimary;
+        public Color OutlineSecondary;
 
 
         /// <summary>
@@ -44,6 +51,9 @@ namespace VARLab.TradesElectrical
             outline.RenderStyle = RenderStyle.FrontBack;
             outline.FrontParameters.Color = OutlinePrimary;
             outline.BackParameters.Color = OutlineSecondary;
+
+            outline.FrontParameters.Enabled = OutlineFront;
+            outline.BackParameters.Enabled = OutlineBack;
 
             outline.OutlineLayer = VisibleLayer;
         }

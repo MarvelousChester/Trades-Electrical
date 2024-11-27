@@ -3428,10 +3428,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faa05960701377a48add6dc44d3f6307, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  OutlinePrimary: {r: 0, g: 0.79607844, b: 1, a: 1}
-  OutlineSecondary: {r: 0.050980393, g: 0.24313726, b: 0.29411766, a: 1}
   VisibleLayer: 1
   HiddenLayer: 0
+  OutlineFront: 1
+  OutlineBack: 1
+  OutlinePrimary: {r: 0.9882353, g: 0.7909232, b: 0.086274475, a: 1}
+  OutlineSecondary: {r: 0.5647059, g: 0.44705883, b: 0, a: 1}
 --- !u!1 &7192114894514403181
 GameObject:
   m_ObjectHideFlags: 0
