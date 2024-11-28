@@ -147,7 +147,7 @@ public class TaskHandlerTests
     public IEnumerator EditBoxThroughTaskMenu()
     {
         const Task selectedTask = Task.MountGangBox;
-        const MountableName firstMountableSelection = MountableName.DeviceBox;
+        const MountableName firstMountableSelection = MountableName.DeviceBoxLowDepth;
         BoxMountingTask expectedMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
 
         yield return SelectTaskAndMountableFromMenu(selectedTask, firstMountableSelection);
@@ -193,7 +193,7 @@ public class TaskHandlerTests
     public IEnumerator ReplaceBoxByClickingOnIt()
     {
         const Task selectedTask = Task.MountGangBox;
-        const MountableName firstMountableSelection = MountableName.DeviceBox;
+        const MountableName firstMountableSelection = MountableName.DeviceBoxLowDepth;
         BoxMountingTask expectedMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
 
         yield return SelectTaskAndMountableFromMenu(selectedTask, firstMountableSelection);
@@ -245,7 +245,7 @@ public class TaskHandlerTests
     public IEnumerator MoveBoxByClickingOnIt()
     {
         const Task selectedTask = Task.MountGangBox;
-        const MountableName mountableSelection = MountableName.DeviceBox;
+        const MountableName mountableSelection = MountableName.DeviceBoxLowDepth;
         BoxMountingTask expectedMountingTask = GameObject.Find("Mount Gang Box Task").GetComponent<BoxMountingTask>();
 
         yield return SelectTaskAndMountableFromMenu(selectedTask, mountableSelection);

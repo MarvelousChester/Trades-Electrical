@@ -14,6 +14,8 @@ namespace VARLab.TradesElectrical
         [SerializeField] private UnityEvent<Task> openCableRouteSelection = new();
         [SerializeField] private UnityEvent<MountingTask> mountingFinalized = new();
 
+        public UnityEvent<bool> EnableSupplyCableColliders = new();
+        
         private Mountable previewingMountable;
         private readonly Dictionary<CableMountingTask, Mountable> mountedCablesMap = new();
         private CableMountingTask currentMountingTask;
@@ -33,6 +35,7 @@ namespace VARLab.TradesElectrical
                 SetMountedCablesState(isMounted: false);
                 SwapPreviewingMountable(mountable);
                 previewingCableSelection?.Invoke(currentMountingTask);
+                EnableSupplyCableColliders?.Invoke(false);
             }
         }
 
@@ -47,6 +50,7 @@ namespace VARLab.TradesElectrical
             currentMountingTask.PreviewingMountable.gameObject.SetActive(false);
             SetMountedCablesState(isMounted: true);
             openCableRouteSelection?.Invoke(currentMountingTask.TaskName);
+            EnableSupplyCableColliders?.Invoke(true);
         }
 
         public bool OnMountableReplace(MountingTask mountingTask)
@@ -133,6 +137,7 @@ namespace VARLab.TradesElectrical
             mountedCablesMap[currentMountingTask] = currentMountingTask.PreviewingMountable;
             currentMountingTask.SelectedMountable = currentMountingTask.PreviewingMountable;
             mountingFinalized?.Invoke(currentMountingTask);
+            EnableSupplyCableColliders?.Invoke(true);
 
             if (modifyState)
             {

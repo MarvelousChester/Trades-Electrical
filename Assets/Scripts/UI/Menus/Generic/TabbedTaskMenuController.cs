@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -149,8 +150,9 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void SetTaskOptionEnabled(Task task, MountableName name, bool value)
         {
-            List<VisualElement> taskBtnList = GetTaskOptions(task); 
-            taskBtnList.FindElementByViewData(name.ToString()).SetEnabled(value);
+            List<VisualElement> taskBtnList = GetTaskOptions(task);
+            taskBtnList.Find(button =>
+                name.ToString().StartsWith(button.viewDataKey)).SetEnabled(value);
         }
 
         /// <summary>
@@ -193,18 +195,31 @@ namespace VARLab.TradesElectrical
 
             // Item/equipment option button clicked
             ItemSelected?.Invoke(item);
-            
+        }
 
+        /// <summary>
+        ///     Sets the "selected" state for the Mountable option of the
+        ///     specified <paramref name="mountingTask"/>. This method updates the visual 
+        ///     representation of task options by setting the selected option to a highlighted 
+        ///     style while resetting all other options to the default style.
+        /// </summary>
+        public void SetMountableOptionSelected(MountingTask mountingTask)
+        {
+            VisualElement container = GetContainer(mountingTask.TaskName);
+            
             // Get all sibling task options, set them to default style
             container.Query<VisualElement>(className: UIHelper.ClassTaskOption).ForEach(button =>
             {
                 button.RemoveFromClassList(UIHelper.ClassTaskOptionSelected);
                 button.Q<VisualElement>(className: UIHelper.ClassStatusLabel).style.display = DisplayStyle.None;
             });
-
+            
+            List<VisualElement> taskBtnList = GetTaskOptions(mountingTask.TaskName);
+            VisualElement selection = taskBtnList.Find(button =>
+                mountingTask.RequestedMountableName.ToString().StartsWith(button.viewDataKey));
+            
             selection.AddToClassList(UIHelper.ClassTaskOptionSelected);
             selection.Q<VisualElement>(className: UIHelper.ClassStatusLabel).style.display = DisplayStyle.Flex;
-
         }
 
         /// <summary>

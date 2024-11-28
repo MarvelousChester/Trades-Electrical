@@ -177,16 +177,8 @@ namespace VARLab.TradesElectrical
             }
             else if (currentMountingTask is CableMountingTask cableMountingTask)
             {
-                if (isMountingFirstTime)
-                {
-                    cableMountingTask.RequestedMountableName = selectedMountable;
-                    MountPreview(cableMounter, cableMountingTask);
-                }
-                else
-                {
-                    ReplaceMountable(cableMounter, cableMountingTask);
-                    MountingTaskCompleted(cableMountingTask);
-                }
+                cableMountingTask.RequestedMountableName = selectedMountable;
+                MountPreview(cableMounter, cableMountingTask);
             }
             else if (currentMountingTask is WireMountingTask wireMountingTask)
             {
