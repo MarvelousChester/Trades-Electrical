@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 
 namespace VARLab.TradesElectrical
 {
@@ -14,7 +13,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
         [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;
         [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
-        [SerializeField] private TerminateWiresMenuController terminateWiresMenuController;
+        [SerializeField] private TerminateCablesMenuController terminateCablesMenuController;
         [SerializeField] private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
 
         private readonly Dictionary<Task, MountingTask> allMountingTasksMap = new();
@@ -204,7 +203,7 @@ namespace VARLab.TradesElectrical
                     correctlyCompletedWireMountingTasks.Add(mountTask);
                     if (TotalSubGangBoxTasksCorrectlyCompleted == TotalSubGangBoxTasks)
                     {
-                        terminateWiresMenuController.SetTerminateTaskBtnEnabled(Task.TerminateGangBox, false);
+                        terminateCablesMenuController.SetTerminateTaskBtnEnabled(Task.TerminateGangBox, false);
                         // Pick a random wire from the task and make the host box non-interactable
                         MakeHostBoxNonInteractable(taskWireMap[mountTask.TaskName][0]);
                     }
@@ -212,7 +211,7 @@ namespace VARLab.TradesElectrical
                 else
                 {
                     correctlyCompletedWireMountingTasks.Add(mountTask);
-                    terminateWiresMenuController.SetTerminateTaskBtnEnabled(mountTask.TaskName, false);
+                    terminateCablesMenuController.SetTerminateTaskBtnEnabled(mountTask.TaskName, false);
                     // Pick a random wire from the task and make the host box non-interactable
                     MakeHostBoxNonInteractable(taskWireMap[mountTask.TaskName][0]);
                 }

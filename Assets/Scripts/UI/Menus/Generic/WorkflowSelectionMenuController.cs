@@ -35,8 +35,6 @@ namespace VARLab.TradesElectrical
 
         public override void Initialize()
         {
-            Root = GetComponent<UIDocument>().rootVisualElement;
-
             // Configure Workflow Buttons (handled by derived classes)
             ConfigureWorkflowButtons();
 

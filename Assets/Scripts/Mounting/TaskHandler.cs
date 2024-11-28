@@ -3,7 +3,6 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
-using Random = System.Random;
 
 namespace VARLab.TradesElectrical
 {
@@ -18,7 +17,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
         [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;
         [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
-        [SerializeField] private TerminateWiresMenuController terminateWiresMenuController;
+        [SerializeField] private TerminateCablesMenuController terminateCablesMenuController;
         [SerializeField] private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
         [SerializeField] private FeedbackHandler feedbackHandler;
         [SerializeField] private BoxMounter boxMounter;

@@ -3,33 +3,37 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
     /// <summary>
-    ///     This class is a MonoBehaviour that manages the UI and behaviour of the TerminateWiresMenu in our
+    ///     This class is a MonoBehaviour that manages the UI and behaviour of the TerminateCablesMenu in our
     ///     simulation.
     /// </summary>
-    public class TerminateWiresMenuController : MonoBehaviour
+    public class TerminateCablesMenuController : MenuController
     {
-        private const string BackButtonContainerName = "BackBtnLabel";
-        private const string CloseButtonName = "BtnClose";
+        public const string GangBoxButtonClassName = "BtnGangBox";
 
         private const string AvailableLabelName = "LabelStatusAvailable";
         private const string NotAvailableLabelName = "LabelStatusNotAvailable";
         private const string CompleteLabelName = "LabelStatusComplete";
 
-        [field: SerializeField] public UnityEvent MenuOpened { get; private set; } = new();
-        [field: SerializeField] public UnityEvent MenuClosed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent CloseButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent BackButtonPressed { get; private set; } = new();
-        [field: SerializeField] public UnityEvent<Task> TerminateTaskSelected { get; private set; } = new();
+        [Header("Navigation Events")]
+        [FormerlySerializedAs("<CloseButtonPressed>k__BackingField")]
+        public UnityEvent CloseButtonPressed = new();
 
-        [field: SerializeField] public UnityEvent<Task> TerminateGangBoxSubTaskSelected { get; private set; } = new();
+        [FormerlySerializedAs("<BackButtonPressed>k__BackingField")]
+        public UnityEvent BackButtonPressed = new();
 
-        private VisualElement rootContainer;
-        private VisualElement backButtonContainer;
+        [FormerlySerializedAs("<TerminateTaskSelected>k__BackingField")]
+        public UnityEvent<Task> TerminateTaskSelected = new();
+
+        [FormerlySerializedAs("<TerminateGangBoxSubTaskSelected>k__BackingField")]
+        public UnityEvent<Task> TerminateGangBoxSubTaskSelected = new();
+
+
 
         private readonly Dictionary<string, Task> ItemOptionToTaskMap = new();
         private readonly Dictionary<Button, Dictionary<string, Label>> OptionButtonToLabelsMap = new();
@@ -42,90 +46,55 @@ namespace VARLab.TradesElectrical
         ///     Handles the MonoBehavior.Start Event to initialize UI elements
         ///     and hide the menu.
         /// </summary>
-        private void Start()
-        {
-            InitUI();
-            DisplayMenu(false);
-        }
 
         /// <summary>
         ///     Initializes the user interface elements of the menu.
         /// </summary>
-        private void InitUI()
+        public override void Initialize()
         {
-            rootContainer = GetComponent<UIDocument>().rootVisualElement;
-
             // Close button events
-            var closeButton = rootContainer.Q<Button>(CloseButtonName);
+            var closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
 
             closeButton.clicked += () =>
             {
                 CloseButtonPressed?.Invoke();
-                DisplayMenu(false);
+                Display(false);
             };
 
             // Back button events
-            backButtonContainer = rootContainer.Q<VisualElement>(BackButtonContainerName);
-            var backButton = backButtonContainer.Q<Button>();
+            var backButton = Root.Q<Button>(UIHelper.BackButtonId);
 
             backButton.clicked += () =>
             {
                 BackButtonPressed?.Invoke();
-                DisplayMenu(false);
+                Display(false);
             };
 
             // One-time setup
             PopulateItemOptionToTaskMap();
 
             // Categorized option buttons events
-            rootContainer.Query<Button>(className: "item-option").ForEach((button) =>
+            Root.Query<Button>(className: UIHelper.ClassTaskOption).ForEach((button) =>
             {
                 PopulateCurrentLabelsMapping(button);
                 OnlyEnableOptionButtonLabel(button, AvailableLabelName);
 
-                if (button.name == "BtnGangBox")
+                button.clicked += () =>
                 {
-                    button.clicked += () =>
+                    currentTask = ItemOptionToTaskMap[button.name];
+                    
+                    if (button.name == GangBoxButtonClassName)
                     {
-                        currentTask = ItemOptionToTaskMap[button.name];
                         TerminateGangBoxSubTaskSelected?.Invoke(currentTask);
-                        DisplayMenu(false);
-                    };
-                }
-                else
-                {
-                    button.clicked += () =>
+                    }
+                    else
                     {
-                        currentTask = ItemOptionToTaskMap[button.name];
                         TerminateTaskSelected?.Invoke(currentTask);
-                        DisplayMenu(false);
-                    };
-                }
+                    }
+
+                    Display(false);
+                };
             });
-        }
-
-        /// <summary>
-        ///     Displays or hides the menu based on the given visibility flag.
-        /// </summary>
-        /// <param name="isVisible">
-        ///     A boolean value indicating whether the menu should be visible or hidden.
-        /// </param>
-        public void DisplayMenu(bool isVisible)
-        {
-            if (isVisible)
-            {
-                MenuOpened?.Invoke();
-
-                rootContainer.style.display = DisplayStyle.Flex;
-                backButtonContainer.style.display = DisplayStyle.Flex;
-            }
-            else
-            {
-                MenuClosed?.Invoke();
-
-                rootContainer.style.display = DisplayStyle.None;
-                backButtonContainer.style.display = DisplayStyle.None;
-            }
         }
 
         /// <summary>
@@ -180,7 +149,7 @@ namespace VARLab.TradesElectrical
             var buttonName = Array.Find(ItemOptionToTaskMap.Keys.ToArray(),
                 button => ItemOptionToTaskMap[button] == task);
 
-            return rootContainer.Q<Button>(name: buttonName);
+            return Root.Q<Button>(name: buttonName);
         }
 
         /// <summary>

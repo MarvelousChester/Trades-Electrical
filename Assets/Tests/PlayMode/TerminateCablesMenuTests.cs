@@ -12,11 +12,11 @@ using VARLab.TradesElectrical;
 ///     Provides a test suite for the TerminateWiresMenuController class, ensuring its UI and functionality work as
 ///     expected.
 /// </summary>
-public class TerminateWiresMenuTests
+public class TerminateCablesMenuTests
 {
     // Setup objects
     private GameObject objMenu;
-    private TerminateWiresMenuController controller;
+    private TerminateCablesMenuController controller;
     private VisualElement rootContainer;
     private WireMountingTask terminateLightBoxTask;
 
@@ -33,7 +33,7 @@ public class TerminateWiresMenuTests
     private const string AvailableLabelName = "LabelStatusAvailable";
     private const string NotAvailableLabelName = "LabelStatusNotAvailable";
     private const string CompleteLabelName = "LabelStatusComplete";
-    private const string ScenePath = "Assets/Tests/PlayMode/TestScenes/TerminateWiresControllerTest.unity";
+    private const string ScenePath = "Assets/Tests/PlayMode/TestScenes/TerminateCablesControllerTest.unity";
     private const string TerminateLightBoxTaskName = "Terminate Light Box Task";
 
     [UnitySetUp]
@@ -63,17 +63,17 @@ public class TerminateWiresMenuTests
         soUiDoc.ApplyModifiedProperties();
 
         // Controller setup
-        controller = objMenu.AddComponent<TerminateWiresMenuController>();
+        controller = objMenu.AddComponent<TerminateCablesMenuController>();
         rootContainer = uiDoc.rootVisualElement;
         controller.gameObject.SetActive(true);
         yield return null;
 
         // Event listeners
         isMenuOpenedEventInvoked = false;
-        controller.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+        controller.Opened.AddListener(() => isMenuOpenedEventInvoked = true);
 
         isMenuClosedEventInvoked = false;
-        controller.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
+        controller.Closed.AddListener(() => isMenuClosedEventInvoked = true);
 
         isCloseButtonPressedEventInvoked = false;
         controller.CloseButtonPressed.AddListener(() => isCloseButtonPressedEventInvoked = true);
@@ -108,7 +108,7 @@ public class TerminateWiresMenuTests
         VerifyInitialValues();
 
         // Act
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Assert
@@ -124,7 +124,7 @@ public class TerminateWiresMenuTests
         VerifyInitialValues();
 
         // Act
-        controller.DisplayMenu(false);
+        controller.Display(false);
         yield return null;
 
         // Assert
@@ -141,7 +141,7 @@ public class TerminateWiresMenuTests
         VerifyInitialValues();
 
         // Arrange
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Ensure the root container is visible
@@ -171,7 +171,7 @@ public class TerminateWiresMenuTests
         VerifyInitialValues();
 
         // Arrange
-        controller.DisplayMenu(true);
+        controller.Display(true);
         yield return null;
 
         // Ensure the root container is visible
