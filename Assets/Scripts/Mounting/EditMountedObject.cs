@@ -45,7 +45,6 @@ namespace VARLab.TradesElectrical
             {
                 if (isAllBoxMountingTasksCorrect)
                 {
-                    Debug.Log("All box mounting tasks are done. Unable to edit boxes anymore.");
                     return;
                 }
 

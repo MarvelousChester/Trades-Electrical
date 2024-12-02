@@ -44,6 +44,16 @@ namespace VARLab.TradesElectrical
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
         private bool wireReplacingMode;
+
+        private const MountableName FirstSupplyCableRoute = MountableName.FanToGangA;
+        
+        /// <summary>
+        ///     Indicates whether the mounter is reactive to host box click events.
+        ///     This flag is set to true when a separate system initializes the Wire Mounter,
+        ///     allowing the learner to click on boxes to terminate conductors. 
+        /// </summary>
+        private bool isReactiveToHostBoxClicks;
+        
         private InteractableWire currentWire;
         private WireTerminationOption currentOption;
         
@@ -63,6 +73,7 @@ namespace VARLab.TradesElectrical
             FetchComponents(taskOptionMap);
             FetchComponents(taskWireMap);
             FetchComponents(taskWireNutMap);
+            isReactiveToHostBoxClicks = true;
         }
 
         /// <summary>
@@ -132,40 +143,31 @@ namespace VARLab.TradesElectrical
 
         public void OnHostBoxClick(Mountable mountable)
         {
-            // Clicked on the Gang Box to update conductors
-            if (mountable.Name == MountableName.TwoGangBox)
+            if (!isReactiveToHostBoxClicks)
             {
-                bool gangBoxTerminationStarted = false;
-                foreach (WireMountingTask wireMountingTask in allWireMountingTaskMap.Values)
-                {
-                    if (wireMountingTask is not GangBoxWireMountingTask) { continue; }
-
-                    if (IsTerminationCompleted(wireMountingTask))
-                    {
-                        gangBoxTerminationStarted = true;
-                        break;
-                    }
-                }
-
-                // Only respond to the click on the box once gang box termination has been started. This is to
-                // keep the workflow consistent with other boxes. Other boxes can only be clicked in the scene
-                // once they terminated via the menu for the first time.
-                if (gangBoxTerminationStarted)
-                {
-                    UpdatingGangBoxConductors?.Invoke();
-                    return;
-                }
+                return;
             }
 
-            InteractableWire fetchedWire = mountable.GetComponentInChildren<InteractableWire>();
+            if (!(mountable.Name < FirstSupplyCableRoute))
+            {
+                return;
+            }
+            
+            // Clicked on the Gang Box to terminate conductors
+            if (mountable.Name == MountableName.TwoGangBox)
+            {
+                UpdatingGangBoxConductors?.Invoke();
+                return;
+            }
+
+            InteractableWire fetchedWire = mountable.transform.parent.GetComponentInChildren<InteractableWire>(includeInactive: true);
             if (!fetchedWire)
             {
                 return;
             }
 
             // Mountable has interactable wires
-            WireMountingTask task = allWireMountingTaskMap[fetchedWire.TerminationTask];
-            PrepareToPreview(task);
+            TaskUpdated?.Invoke(fetchedWire.TerminationTask);
         }
 
         public void OnInteractableWireClick(InteractableWire interactableWire)
