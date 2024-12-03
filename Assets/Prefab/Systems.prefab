@@ -49,7 +49,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: f8a02c76a7f62974ba5af9d93db6e6ce,
     type: 3}
-  m_SortingOrder: 2
+  m_SortingOrder: 11
 --- !u!114 &2090139422966157053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -611,7 +611,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 03898c51e021b21469c0b69147406adb,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &6498591267463313089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -628,34 +628,10 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   HasBackwardsNavigation: 1
   BackButtonPressed:
     m_PersistentCalls:
@@ -677,19 +653,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -851,10 +815,22 @@ MonoBehaviour:
   TaskListButtonPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4248921790035688669}
+      - m_Target: {fileID: 2474865217860560697}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskMenuRouter, VARLab.TradesElectrical
+        m_MethodName: ToggleRelevantTaskMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2090139422966157053}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
+        m_MethodName: Close
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -866,21 +842,6 @@ MonoBehaviour:
   HelpButtonPressed:
     m_PersistentCalls:
       m_Calls: []
-  TransitionScene:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1859894271235577684}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
   SettingsButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -1120,7 +1081,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: ccc5d1ca8edc6bb49b895e6cae0ff898,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &4248921790035688669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1137,31 +1098,7 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: FocusOnTaskListBtn
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: TaskList
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2090139422966157053}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Close
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: TaskList
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
       m_Calls: []
@@ -1174,19 +1111,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1619,7 +1544,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: f78be54adefc948458596383212d5976,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &7789893344408109388
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1636,46 +1561,10 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: SetTaskListBtnOn
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: TaskList
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   Cancelled:
     m_PersistentCalls:
       m_Calls: []
@@ -1697,30 +1586,6 @@ MonoBehaviour:
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 8710167803637243707}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
         m_MethodName: OnIncompleteEquipmentSelection
@@ -1736,6 +1601,18 @@ MonoBehaviour:
       - m_Target: {fileID: 4421733709319788933}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: SwitchDefaultCamera
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1864,7 +1741,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 384536f959a92b04282fb58c57b55622,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &6568166179299571392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1882,18 +1759,6 @@ MonoBehaviour:
   Opened:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
       - m_Target: {fileID: 5146219402385849464}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.EquipmentMounter, VARLab.TradesElectrical
         m_MethodName: HideAllMountLocations
@@ -1908,19 +1773,7 @@ MonoBehaviour:
         m_CallState: 2
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   Cancelled:
     m_PersistentCalls:
       m_Calls:
@@ -1991,8 +1844,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2001,18 +1854,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
   TaskSelected:
     m_PersistentCalls:
@@ -2273,7 +2114,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 670dee0e3250e664e96f6f2c4c7bb65c,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &1367820929890431733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2290,64 +2131,16 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: SetTaskListBtnOn
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2607,7 +2400,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 8ea91bda931799a44b54d127f7982f20,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &218515719278017073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2624,52 +2417,16 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2911,7 +2668,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 4315864f7b28b364b992e7f93572912a,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &3035539219881353143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2928,34 +2685,10 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   Cancelled:
     m_PersistentCalls:
       m_Calls: []
@@ -2979,19 +2712,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3083,7 +2804,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 65fc4174c97af7548b80b5d9c26d18fa,
     type: 3}
-  m_SortingOrder: 1
+  m_SortingOrder: 20
 --- !u!114 &3141767512208520746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3219,18 +2940,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneController, VARLab.TradesElectrical
         m_MethodName: SetHouseFinalActive
         m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: SwapTaskListButtonFunctionalityToTransitionDryWall
-        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3526,6 +3235,7 @@ GameObject:
   m_Component:
   - component: {fileID: 928592672645109839}
   - component: {fileID: 4064380466818369359}
+  - component: {fileID: 2474865217860560697}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -3549,22 +3259,22 @@ Transform:
   - {fileID: 5741285352038775250}
   - {fileID: 7196326847039350302}
   - {fileID: 3730475019833355082}
+  - {fileID: 4249005797365557795}
   - {fileID: 5042303370984628165}
   - {fileID: 2172485447136603253}
+  - {fileID: 5363309957191597841}
   - {fileID: 8996900935107247766}
   - {fileID: 5227234778916125879}
+  - {fileID: 3356647359353374046}
+  - {fileID: 2807236011627206176}
+  - {fileID: 4312582620542745757}
+  - {fileID: 1530786362932777419}
+  - {fileID: 7111764500860009262}
+  - {fileID: 924558332456301107}
+  - {fileID: 5987567826585790848}
   - {fileID: 1127577906354322345}
   - {fileID: 3822116254965061085}
   - {fileID: 6930499011395312008}
-  - {fileID: 3356647359353374046}
-  - {fileID: 2807236011627206176}
-  - {fileID: 5363309957191597841}
-  - {fileID: 924558332456301107}
-  - {fileID: 4312582620542745757}
-  - {fileID: 1530786362932777419}
-  - {fileID: 5987567826585790848}
-  - {fileID: 7111764500860009262}
-  - {fileID: 4249005797365557795}
   m_Father: {fileID: 4459144410179286737}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4064380466818369359
@@ -3579,8 +3289,60 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b2a1038bbf317c4283d380d6e0110c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  cameraController: {fileID: 4421733709319788933}
-  taskHandler: {fileID: 8710167803637243707}
+  CameraMovement: {fileID: 4965582878277095757}
+--- !u!114 &2474865217860560697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7336053904197484882}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22247e8c406bc124c9c12a2e243db0c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TaskHandler: {fileID: 8710167803637243707}
+  TaskSelectionMenu: {fileID: 4248921790035688669}
+  BoxMountingSelectionMenu: {fileID: 6568166179299571392}
+  RunSupplyCableMenu: {fileID: 6498591267463313089}
+  SupplyCableSelectionMenu: {fileID: 7789893344408109388}
+  TerminateCablesMenu: {fileID: 1367820929890431733}
+  TerminateGangBoxSubMenu: {fileID: 7044199380236735353}
+  DeviceSelectionMenu: {fileID: 3035539219881353143}
+  RunCablesQuizMenu: {fileID: 829013936062888545}
+  TerminateCablesQuizMenu: {fileID: 218515719278017073}
+  SceneTransitionDialog: {fileID: 1859894271235577684}
+  Opened:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetTaskListButtonSelected
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  Closed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7439458204364631458
 GameObject:
   m_ObjectHideFlags: 0
@@ -3967,7 +3729,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 99f2a9e2959dcef4e9929b18a8c4aced,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &7044199380236735353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3987,37 +3749,13 @@ MonoBehaviour:
       m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4403,7 +4141,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 8ea91bda931799a44b54d127f7982f20,
     type: 3}
-  m_SortingOrder: 0
+  m_SortingOrder: 10
 --- !u!114 &829013936062888545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4420,52 +4158,16 @@ MonoBehaviour:
   OpenOnStart: 0
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4064380466818369359}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.UIHandler, VARLab.TradesElectrical
-        m_MethodName: EnableSceneInteraction
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: ResetSelectedButton
+        m_MethodName: Reset
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4672,13 +4374,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da367ffd6cf8e7046a236dc84370438b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  taskSelectionUI: {fileID: 4248921790035688669}
-  itemSelectionUI: {fileID: 6568166179299571392}
-  supplyCableSelectionUI: {fileID: 7789893344408109388}
-  runSupplyCableUI: {fileID: 6498591267463313089}
-  terminateCablesMenuController: {fileID: 1367820929890431733}
-  terminateGangBoxSubMenuController: {fileID: 7044199380236735353}
   feedbackHandler: {fileID: 6885293448788845872}
+  TaskSelectionMenu: {fileID: 4248921790035688669}
+  BoxMountingSelectionMenu: {fileID: 6568166179299571392}
+  RunSupplyCableMenu: {fileID: 6498591267463313089}
+  SupplyCableSelectionMenu: {fileID: 7789893344408109388}
+  TerminateCablesMenu: {fileID: 1367820929890431733}
+  TerminateGangBoxSubMenu: {fileID: 7044199380236735353}
+  DeviceSelectionMenu: {fileID: 3035539219881353143}
   boxMounter: {fileID: 5146219402385849464}
   cableMounter: {fileID: 7852304801406507619}
   wireMounter: {fileID: 9160379722658889577}
@@ -5152,5 +4855,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c9e8286b51235043963e284c6d044e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4965582878277095757 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 783443992898216104, guid: 066442ac7683a5f4d82b843302e5bfc2,
+    type: 3}
+  m_PrefabInstance: {fileID: 5635711193083245029}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c88b1abc0814af44b186e72edd19a41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

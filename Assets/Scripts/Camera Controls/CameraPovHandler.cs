@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using Cinemachine;
 using UnityEngine;
 using VARLab.CORECinema;
@@ -12,6 +10,7 @@ namespace VARLab.TradesElectrical
 
         public CinemachinePOV Pov { get; private set; }
 
+        private MouseHandler mouseHandler = new();
         private CinemachineCameraPriorityManager camPriorityManager;
         private CinemachineBrain cmBrain;
         private CinemachinePan cmBrainPan;
@@ -27,7 +26,6 @@ namespace VARLab.TradesElectrical
             Pov = DefaultCamera.GetCinemachineComponent<CinemachinePOV>();
         }
  
-        private MouseHandler mouseHandler = new MouseHandler();
         private void Update()
         {
             mouseHandler.HandleMouseInteractions();

@@ -1,46 +1,42 @@
-using System;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
+
     /// <summary>
-    /// This is a normal C# class that is created and used as a singleton that acts as a "service" to register callbacks for UI elements to disable interactions with inspectables based on mouse hovering ui
+    ///     UI controller which handles blocking mouse behaviour to scene elements when
+    ///     a UI document is displayed
     /// </summary>
-    public class UIBlocker
+    public class UIBlocker : MonoBehaviour
     {
-        public static UIBlocker Instance => instance.Value;
-        public UIHandler UiHandler { get; set; }
+        public CameraPovHandler CameraMovement;
 
-        private static readonly Lazy<UIBlocker> instance = new Lazy<UIBlocker>(() => new UIBlocker());
-        private bool withinUI;
-
-        
-        /// <summary>
-        /// Callback to be called when the Mouse enters the panel.
-        /// </summary>
-        /// <param name="evt"></param>
-        private void MouseEnterCallback(MouseEnterEvent evt, VisualElement elem)
+        private void Start()
         {
-            // check if the target of the event is the background element (because UI events "bubble" through the UI tree, so it could be an event for a different element).
-            if (evt.target == elem)
+            // Removes need of using intialized menu for all UI elements 
+            InitializeMouseEvents();
+        }
+
+        /// <summary>
+        ///     Registers mouse-enter and mouse-leave callbacks to block clicks through the UI
+        /// </summary>
+        private void InitializeMouseEvents()
+        {
+            foreach (var document in GetComponentsInChildren<UIDocument>())
             {
-                UiHandler.EnableSceneInteraction(false);
-                withinUI = true;
+                RegisterMouseEnterCallback(document.rootVisualElement);
+                RegisterMouseLeaveCallback(document.rootVisualElement);
             }
         }
 
         /// <summary>
-        /// Callback to be called when the Mouse leaves the panel.
+        ///     Enable or disable camera interactions
         /// </summary>
-        /// <param name="evt"></param>
-        private void MouseLeaveCallback(MouseLeaveEvent evt, VisualElement elem)
+        /// <param name="enabled"></param>
+        public void SetCameraMovementEnabled(bool enabled)
         {
-            // check if the target of the event is the background element (because UI events "bubble" through the UI tree, so it could be an event for a different element).
-            if (evt.target == elem)
-            {
-                UiHandler.EnableSceneInteraction(true);
-                withinUI = false;
-            }
+            CameraMovement.EnableCameraPanAndZoom(enabled);
         }
 
         /// <summary>
@@ -49,7 +45,7 @@ namespace VARLab.TradesElectrical
         public void RegisterMouseEnterCallback(VisualElement elem)
         {
             // Registers a callback on the MouseEnterEvent which will call MouseEnterCallback
-            elem.RegisterCallback<MouseEnterEvent, VisualElement>(MouseEnterCallback, elem);
+            elem.RegisterCallback<MouseEnterEvent, VisualElement>(HandleMouseEnter, elem);
         }
 
         /// <summary>
@@ -58,7 +54,31 @@ namespace VARLab.TradesElectrical
         public void RegisterMouseLeaveCallback(VisualElement elem)
         {
             // Registers a callback on the MouseLeaveEvent which will call MouseLeaveCallback
-            elem.RegisterCallback<MouseLeaveEvent, VisualElement>(MouseLeaveCallback, elem);
+            elem.RegisterCallback<MouseLeaveEvent, VisualElement>(HandleMouseLeave, elem);
+        }
+
+        /// <summary>
+        ///     Callback to be called when the Mouse enters the panel.
+        /// </summary>
+        private void HandleMouseEnter(MouseEnterEvent evt, VisualElement elem)
+        {
+            // check if the target of the event is the background element (because UI events "bubble" through the UI tree, so it could be an event for a different element).
+            if (evt.target == elem)
+            {
+                SetCameraMovementEnabled(false);
+            }
+        }
+
+        /// <summary>
+        ///     Callback to be called when the Mouse leaves the panel.
+        /// </summary>
+        private void HandleMouseLeave(MouseLeaveEvent evt, VisualElement elem)
+        {
+            // check if the target of the event is the background element (because UI events "bubble" through the UI tree, so it could be an event for a different element).
+            if (evt.target == elem)
+            {
+                SetCameraMovementEnabled(true);
+            }
         }
     }
 }

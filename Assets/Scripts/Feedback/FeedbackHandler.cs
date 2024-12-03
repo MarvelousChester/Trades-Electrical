@@ -8,7 +8,7 @@ namespace VARLab.TradesElectrical
 {
     public class FeedbackHandler : MonoBehaviour
     {
-        
+        // Possibly replace these references with the TaskMenuRouter since it holds all relevant UI controller references
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
         [SerializeField] private TabbedTaskMenuController supplyCableSelectionUI;

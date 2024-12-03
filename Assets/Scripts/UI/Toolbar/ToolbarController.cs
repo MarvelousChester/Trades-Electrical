@@ -27,9 +27,6 @@ namespace VARLab.TradesElectrical
         public UnityEvent TaskListButtonPressed = new();
 
         public UnityEvent HelpButtonPressed = new();
-        
-        public UnityEvent TransitionScene = new();
-        
 
         /// <summary> Event invoked when the "Settings" button is pressed </summary>
         public UnityEvent SettingsButtonPressed = new();
@@ -60,6 +57,15 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
+        ///     Enables all toolbar buttons and marks all as unselected (no highlights applied)
+        /// </summary>
+        public void Reset()
+        {
+            ResetFocus();
+            ResetSelectedButton();
+        }
+
+        /// <summary>
         ///     Factory for the main buttons in the taskbar that open the key menus for the DLX
         /// </summary>
         /// <param name="root">Room element from which to query</param>
@@ -82,21 +88,14 @@ namespace VARLab.TradesElectrical
             // Ensures button is not selected on start
             SetOptionSelected(button, false);
 
-            if (id == TaskListButtonId)
+            button.clicked += () =>
             {
-                button.clicked += TaskListBtnFunctionToTaskListsMenu;
-            }
-            else
-            {
-                button.clicked += () =>
-                {
-                    // Button is marked as selected when clicked
-                    SetOptionSelected(button, true);
-                    // A little hacky but the style option needs to be applied before the event is invoked, 
+                // Button is marked as selected when clicked
+                SetOptionSelected(button, true);
+                // A little hacky but the style option needs to be applied before the event is invoked, 
 
-                    action?.Invoke();
-                };
-            }
+                action?.Invoke();
+            };
 
             return button;
         }
@@ -106,31 +105,6 @@ namespace VARLab.TradesElectrical
         public void SetProjectSpecsButtonSelected(bool selected) => SetOptionSelected(projectSpecsBtn, selected);
 
         public void SetTaskListButtonSelected(bool selected) => SetOptionSelected(taskListBtn, selected);
-        
-        public void SwapTaskListButtonFunctionalityToTransitionDryWall(bool isTransition)
-        {
-            if (isTransition)
-            {
-                UIHelper.SwapButtonFunctionality(Root, taskListBtn.name, TaskListBtnFunctionToTaskListsMenu, 
-                    TaskListBtnFunctionToTransition );
-            }
-            else
-            {
-                UIHelper.SwapButtonFunctionality(Root, taskListBtn.name, TaskListBtnFunctionToTransition, 
-                    TaskListBtnFunctionToTaskListsMenu );
-            }
-        }
-        
-        private void TaskListBtnFunctionToTransition()
-        {
-            TransitionScene?.Invoke();
-        }
-
-        private void TaskListBtnFunctionToTaskListsMenu()
-        {
-            SetOptionSelected(taskListBtn, true);
-            TaskListButtonPressed?.Invoke();
-        }
         
         /// <summary>
         ///     Used to change the style of the task buttons in the toolbar when they are selected or deselected
@@ -166,6 +140,11 @@ namespace VARLab.TradesElectrical
             projectSpecsBtn.SetEnabled(true);
         }
 
+        /// <summary>
+        ///     Is this getting called by anything in the scene?
+        ///     It seems unlikely, since we don't want to disable the Task List button
+        ///     when Project Specs is open
+        /// </summary>
         public void FocusOnProjectSpecs()
         {
             taskListBtn.SetEnabled(false);
