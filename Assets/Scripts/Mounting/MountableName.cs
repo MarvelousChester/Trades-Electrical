@@ -98,6 +98,7 @@ namespace VARLab.TradesElectrical
         ExhaustFan14In = 250,
         VentilationFan20In,
         VentilationFan6In,
+        FanConnector,
 
         PotLight = 260,
         Floodlight,
