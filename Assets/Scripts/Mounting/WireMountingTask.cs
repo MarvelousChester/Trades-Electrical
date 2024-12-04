@@ -6,7 +6,9 @@ namespace VARLab.TradesElectrical
 {
     public class WireMountingTask : MountingTask
     {
+        [field: SerializeField] public MountableName HostBoxName { get; private set; } = MountableName.None;
         public TerminationOptionType RequestedOptionType { get; set; }
+        public Mountable HostBoxInstance { get; set; }
 
         public Dictionary<MountableName, TerminationOptionType> CorrectOptionsMap { get; private set; }
         public Dictionary<MountableName, InteractableWire> SelectedInteractableWiresOptionsMap { get; private set; }

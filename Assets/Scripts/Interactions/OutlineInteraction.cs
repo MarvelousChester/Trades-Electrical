@@ -51,7 +51,21 @@ namespace VARLab.TradesElectrical
             outline.RenderStyle = RenderStyle.FrontBack;
             outline.FrontParameters.Color = OutlinePrimary;
             outline.BackParameters.Color = OutlineSecondary;
+            
+            if (outline.OutlineTargets.Count <= 0)
+            {
+#if UNITY_EDITOR
+                Debug.Log($"The object {obj.name} does not have any outline targets. Attempting to add one");
+#endif
 
+                if (!outline.TryAddTarget(new OutlineTarget(obj.GetComponentInChildren<Renderer>())))
+                {
+#if UNITY_EDITOR
+                    Debug.LogWarning($"Unable to add outline target for object {obj.name}");
+#endif
+                }
+            }
+            
             outline.FrontParameters.Enabled = OutlineFront;
             outline.BackParameters.Enabled = OutlineBack;
 

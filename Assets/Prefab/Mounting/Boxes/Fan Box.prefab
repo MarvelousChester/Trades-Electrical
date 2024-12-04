@@ -134,7 +134,6 @@ Transform:
   - {fileID: 7345122261915194327}
   - {fileID: 2532469231248334433}
   - {fileID: 6630585683448943220}
-  - {fileID: 7499298074588977315}
   m_Father: {fileID: 5993350799265775353}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!65 &288798394891993619
@@ -1062,6 +1061,7 @@ Transform:
   - {fileID: 4576797330283854777}
   - {fileID: 2368715825572898918}
   - {fileID: 3809906978122952327}
+  - {fileID: 7499298074588977315}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &191576778192180146
@@ -1070,7 +1070,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3809906978122952327}
+    m_TransformParent: {fileID: 5993350799265775353}
     m_Modifications:
     - target: {fileID: 561676949643089471, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
@@ -1124,7 +1124,7 @@ PrefabInstance:
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.0935
       objectReference: {fileID: 0}
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
@@ -1134,17 +1134,17 @@ PrefabInstance:
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.078
       objectReference: {fileID: 0}
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7690536061465676561, guid: dfb942a1d1ec5ab479a63fb037302688,
         type: 3}

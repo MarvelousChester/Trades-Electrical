@@ -41,6 +41,7 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
         private readonly Dictionary<Task, List<WireNut>> taskWireNutMap = new();
         private readonly Dictionary<Task, WireMountingTask> allWireMountingTaskMap = new();
+        private readonly Dictionary<MountableName, List<WireMountingTask>> allWireMountingTasks = new(); // HostBox, WireTask list
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
         private bool wireReplacingMode;
@@ -65,11 +66,34 @@ namespace VARLab.TradesElectrical
             foreach (WireMountingTask wireMountingTask in wireMountingTasks)
             {
                 allWireMountingTaskMap.Add(wireMountingTask.TaskName, wireMountingTask);
+
+                if (allWireMountingTasks.ContainsKey(wireMountingTask.HostBoxName))
+                {
+                    allWireMountingTasks[wireMountingTask.HostBoxName].Add(wireMountingTask);
+                }
+                else
+                {
+                    allWireMountingTasks[wireMountingTask.HostBoxName] = new List<WireMountingTask> { wireMountingTask };
+                }
             }
         }
 
         public void Init()
         {
+            BoxMountingTask[] boxMountingTasks = FindObjectsByType<BoxMountingTask>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (BoxMountingTask task in boxMountingTasks)
+            {
+                if (allWireMountingTasks.TryGetValue(task.SelectedMountable.Name,
+                        out List<WireMountingTask> wireMountingTasks))
+                {
+                    foreach (WireMountingTask wireMountingTask in wireMountingTasks)
+                    {
+                        wireMountingTask.HostBoxInstance = task.SelectedMountable;
+                    }
+                }
+            }
+            
             FetchComponents(taskOptionMap);
             FetchComponents(taskWireMap);
             FetchComponents(taskWireNutMap);

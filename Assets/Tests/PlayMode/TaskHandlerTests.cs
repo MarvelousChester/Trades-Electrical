@@ -403,11 +403,12 @@ public class TaskHandlerTests
         const Task selectedTask = Task.TerminateLightBox;
 
         // Assume all the box mounting tasks are completed. We will manually spawn the required box.
-        GameObject hostBoxObj = equipmentFactory.Spawn(MountableName.OctagonalBracketBox);
-
+        yield return SkipBoxMountingTasks();
+        GameObject hostBoxObj = lightBoxMountingTask.SelectedMountable.gameObject.transform.parent.gameObject;
+        
         List<InteractableWire> initialWires = FetchInitialWires(hostBoxObj);
         Assert.IsFalse(AllObjectsActive(initialWires));
-
+       
         // Init the WireMounter to fetch newly spawned boxes
         wireMounter.Init();
         yield return null;
@@ -429,8 +430,7 @@ public class TaskHandlerTests
             GameObject.Find("Terminate Light Box Task").GetComponent<WireMountingTask>();
 
         // Assume all the box mounting tasks are completed. We will manually spawn the required box.
-        equipmentFactory.Spawn(MountableName.OctagonalBracketBox);
-
+        yield return SkipBoxMountingTasks();
         // Init the WireMounter to fetch newly spawned boxes
         wireMounter.Init();
         yield return null;

@@ -43,5 +43,6 @@ namespace VARLab.TradesElectrical
 
             return obj;
         }
+
     }
 }
