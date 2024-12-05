@@ -205,7 +205,7 @@ namespace VARLab.TradesElectrical
                     {
                         terminateCablesMenuController.SetTerminateTaskBtnEnabled(Task.TerminateGangBox, false);
                         // Pick a random wire from the task and make the host box non-interactable
-                        MakeHostBoxNonInteractable(taskWireMap[mountTask.TaskName][0]);
+                        MakeHostBoxNonInteractable(mountTask);
                     }
                 }
                 else
@@ -213,7 +213,7 @@ namespace VARLab.TradesElectrical
                     correctlyCompletedWireMountingTasks.Add(mountTask);
                     terminateCablesMenuController.SetTerminateTaskBtnEnabled(mountTask.TaskName, false);
                     // Pick a random wire from the task and make the host box non-interactable
-                    MakeHostBoxNonInteractable(taskWireMap[mountTask.TaskName][0]);
+                    MakeHostBoxNonInteractable(mountTask);
                 }
             }
             if (correctlyCompletedWireMountingTasks.Count == allMountingTasksMap.Values.OfType<WireMountingTask>().Count())
@@ -225,12 +225,12 @@ namespace VARLab.TradesElectrical
 
         }
 
-        private void MakeHostBoxNonInteractable(InteractableWire wire)
+        private void MakeHostBoxNonInteractable(WireMountingTask wireTask)
         {
             // Disabling the collider instead of switching the layer because when going back from
             // termination view, the layer will switched back to Default. Since we will not interact with
             // boxes after termination tasks, disabling the collider should not cause any issues.
-            wire.GetComponentInParent<BoxCollider>().enabled = false;
+            wireTask.HostBoxInstance.GetComponent<BoxCollider>().enabled = false;
         }
 
         private bool TryGetFeedbackData(FeedbackScriptableObject[] feedbacks, MountingTask mountingTask,
