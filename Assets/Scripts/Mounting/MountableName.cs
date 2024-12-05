@@ -115,6 +115,7 @@ namespace VARLab.TradesElectrical
         Switch3Way,
         Switch4Way,
         Timer60Minute,
+        SwitchIntermediate,
 
         Breaker15A120V = 290,
         Breaker20A120V,
