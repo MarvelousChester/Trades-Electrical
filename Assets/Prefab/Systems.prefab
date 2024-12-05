@@ -413,8 +413,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  factory: {fileID: 4787327372102875374}
-  wireMounter: {fileID: 9160379722658889577}
   BreakerPanelTaskSelected:
     m_PersistentCalls:
       m_Calls:
@@ -430,6 +428,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  factory: {fileID: 4787327372102875374}
+  wireMounter: {fileID: 9160379722658889577}
 --- !u!1 &2123811870762375338
 GameObject:
   m_ObjectHideFlags: 0
@@ -2050,6 +2050,7 @@ MonoBehaviour:
   - {fileID: 2645933321659398337, guid: 3d35f846075baa243b312d522d7ae152, type: 3}
   - {fileID: 2202027041892163958, guid: fe24a231adc6f0c49aabe71740ab15c6, type: 3}
   - {fileID: 2060767441276823722, guid: 64b6f3a0e66e3d649bee0f0bdb946d48, type: 3}
+  - {fileID: 2706145880655246725, guid: aba886bdb5306fe4d84622962ac4316e, type: 3}
 --- !u!1 &4024026670258384032
 GameObject:
   m_ObjectHideFlags: 0

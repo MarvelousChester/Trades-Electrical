@@ -178,6 +178,7 @@ GameObject:
   - component: {fileID: 1430456729118795979}
   - component: {fileID: 3805760766671488668}
   - component: {fileID: 1520015367223692821}
+  - component: {fileID: 7781433350023446215}
   m_Layer: 0
   m_Name: PotLight_Light
   m_TagString: Untagged
@@ -267,3 +268,24 @@ MonoBehaviour:
   <Name>k__BackingField: 260
   FeedbackScriptableObject: []
   <PreConnectionMountable>k__BackingField: 264
+--- !u!65 &7781433350023446215
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7814480827050741527}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1286, y: 0.12859999, z: 0.030159997}
+  m_Center: {x: 0, y: 0, z: 0}
