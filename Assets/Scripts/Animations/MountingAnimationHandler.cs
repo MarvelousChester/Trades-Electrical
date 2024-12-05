@@ -59,7 +59,7 @@ namespace VARLab.TradesElectrical
             var spawnedDrill = SpawnDrillAsChildOfMountObject(mountLoc);
             mountLoc.MountedItem.gameObject.AddComponent<Animator>();
             Animator animator = mountLoc.MountedItem.gameObject.GetComponent<Animator>();
-            MountableName mountable = mountLoc.MountedItem.Name;
+            MountableName mountable = mountLoc.MountedItem.GetComponentInChildren<Mountable>().Name;
             
             BoxAnimations boxAnimation = boxAnimationControllersMap[mountable]; 
             animator.runtimeAnimatorController = boxAnimation.MountAnimationController;

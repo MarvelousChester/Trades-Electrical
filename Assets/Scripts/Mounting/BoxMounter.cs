@@ -113,7 +113,6 @@ namespace VARLab.TradesElectrical
         public override void OnMountConfirm()
         {
             Mountable mountedItem = objectToMount.GetComponentInChildren<Mountable>();
-            mountLoc.MountedItem = mountedItem;
             BoxMounted?.Invoke(mountedItem);
             
             mountingFinalized?.Invoke(previewingMountingTask);
@@ -128,19 +127,18 @@ namespace VARLab.TradesElectrical
             hideMeasurements?.Invoke();
             HideAllMountLocations(shouldDestroy: false);
 
-            mountLoc.MountedItem = null;
-            Destroy(objectToMount);
+            mountLoc.DestroyMountable();
 
             PreviewMountLocations(previewingMountingTask);
         }
 
-        public bool OnMountableReplace(MountingTask mountingTask)
+        public void OnMountableReplace(MountingTask mountingTask)
         {
             BoxMountingTask task = (BoxMountingTask)mountingTask;
             if (!task)
             {
                 Debug.LogError("Trying to swap an invalid box!");
-                return false;
+                return;
             }
 
             if (mountingTask.RequestedMountableName != MountableName.None)
@@ -156,10 +154,8 @@ namespace VARLab.TradesElectrical
                     LookAtMountedObject?.Invoke(task.SelectedMountable.gameObject.transform);
                 }
             }
-
-            return true;
         }
-        
+
         public void OnMountableMove(MountingTask mountingTask)
         {
             Mountable currentItem = mountingTask.SelectedMountable;
@@ -213,12 +209,9 @@ namespace VARLab.TradesElectrical
         {
             Mountable oldMountable = mountingTask.SelectedMountable;
             BoxDestroyed?.Invoke(oldMountable);
-            
-            Transform oldMountableTransform = oldMountable.transform.parent; 
-            Destroy(oldMountableTransform.gameObject);
-            mountingTask.SelectedLocation.MountedItem = null;
+
+            mountingTask.SelectedLocation.DestroyMountable();
             mountingTask.SelectedMountable = null;
-           
         }
         
         /// <summary>
@@ -257,12 +250,9 @@ namespace VARLab.TradesElectrical
             mountLoc.SpawnOptionMarker(locationMarker, task.RequestedMountableName);
             PlaceMountable(task.RequestedMountableName, task.SelectedLocation);
 
-            mountLoc.MountedItem = objectToMount.GetComponentInChildren<Mountable>();
             task.SelectedMountable = objectToMount.GetComponentInChildren<Mountable>();
             mountLoc.DestroyMarker();
             BoxMounted?.Invoke(task.SelectedMountable);
         }
-        
-      
     }
 }

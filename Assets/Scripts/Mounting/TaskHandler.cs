@@ -42,6 +42,8 @@ namespace VARLab.TradesElectrical
         [field: SerializeField]
         public UnityEvent<Task> ShowSupplyCableSelectionMenu { get; private set; } = new();
 
+        public UnityEvent<Task> ShowDeviceSelectionMenu = new();
+
         [field: FormerlySerializedAs("displaySelectionFeedback")]
         [field: SerializeField]
         public UnityEvent<Task, bool, bool> DisplaySelectionFeedback { get; private set; } = new();
@@ -285,6 +287,10 @@ namespace VARLab.TradesElectrical
             else if (mountingTask is WireMountingTask wireMountingTask)
             {
                 wireMounter.ShowTerminationOptions(wireMountingTask);
+            }
+            else if (mountingTask is DeviceMountingTask deviceMountingTask)
+            {
+                ShowDeviceSelectionMenu?.Invoke(deviceMountingTask.TaskName);
             }
         }
 

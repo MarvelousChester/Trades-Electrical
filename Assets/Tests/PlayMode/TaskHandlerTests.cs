@@ -467,6 +467,8 @@ public class TaskHandlerTests
         DeviceMountingTask deviceMountingTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
         const string fanLocationName = "Fan Location";
 
+        yield return SkipBoxMountingTasks();
+
         // Simulate selecting the task tab in the Select & Install Devices menu
         taskHandler.OnMountingTaskClick(selectedTask);
 

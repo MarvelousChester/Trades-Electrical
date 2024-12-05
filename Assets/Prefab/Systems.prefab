@@ -374,6 +374,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 975417073a8cb9c4b835f39399732a6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  MountingFinalized:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountingTaskComplete
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: ResetSelectedButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetTaskListBtnOn
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   factory: {fileID: 4787327372102875374}
   wireMounter: {fileID: 9160379722658889577}
 --- !u!1 &2123811870762375338
@@ -3528,6 +3567,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  DeviceWireConnectionFinalized:
+    m_PersistentCalls:
+      m_Calls: []
   ShowFeedback:
     m_PersistentCalls:
       m_Calls:
@@ -4408,6 +4450,22 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7789893344408109388}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  ShowDeviceSelectionMenu:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3035539219881353143}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
           VARLab.TradesElectrical
         m_MethodName: Display

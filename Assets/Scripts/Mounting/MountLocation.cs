@@ -11,7 +11,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private MountingSetting[] mountingSideOverrides;
         [field:SerializeField] public CinemachineVirtualCamera CameraPosition { get; private set; }    
 
-        public Mountable MountedItem { get; set; } = null;
+        public GameObject MountedItem { get; private set; }
         public MeasurementMarkers Measurements { get; private set; } = null;
         public GameObject MarkerObj { get; private set; } = null;
 
@@ -39,12 +39,17 @@ namespace VARLab.TradesElectrical
             if (MarkerObj)
             {
                 Destroy(MarkerObj);
+                MarkerObj = null;
             }
         }
 
         public void PlaceMountable(Transform mountTransform, MountableName mountableName)
         {
-            if (MountedItem) { return; }
+            if (MountedItem)
+            {
+                Debug.LogWarning($"Can't place {mountableName}. {MountedItem.name} is already exists on this location.");
+                return;
+            }
 
             Vector3 colliderHalfSize = locationCollider.bounds.size / 2;
             Vector3 offsetSide = Vector3.Scale(colliderHalfSize, transform.right);
@@ -68,6 +73,20 @@ namespace VARLab.TradesElectrical
             {
                 mountTransform.Rotate(0f, 0f, 180f);
             }
+
+            MountedItem = mountTransform.gameObject;
+        }
+
+        public void DestroyMountable()
+        {
+            if (!MountedItem)
+            {
+                Debug.LogWarning("Trying to destroy a Mountable that has not been mounted");
+                return;
+            }
+
+            Destroy(MountedItem);
+            MountedItem = null;
         }
 
         public void SpawnOptionMarker(GameObject markerRef, MountableName mountableName)

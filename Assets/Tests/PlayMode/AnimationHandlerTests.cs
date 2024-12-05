@@ -35,8 +35,8 @@ public class AnimationHandlerTests
         fanBox = Object.Instantiate(mountable);
 
         location = GameObject.Find(mountLocationObjectName).GetComponent<MountLocation>();
-        
-        location.MountedItem = fanBox.GetComponentInChildren<Mountable>();
+        location.PlaceMountable(fanBox.transform, MountableName.FanBox);
+
         yield return null;
     }
 

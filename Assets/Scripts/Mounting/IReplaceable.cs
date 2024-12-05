@@ -2,6 +2,6 @@
 {
     public interface IReplaceable
     {
-        public bool OnMountableReplace(MountingTask mountingTask);
+        public void OnMountableReplace(MountingTask mountingTask);
     }
 }

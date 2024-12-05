@@ -53,13 +53,13 @@ namespace VARLab.TradesElectrical
             EnableSupplyCableColliders?.Invoke(true);
         }
 
-        public bool OnMountableReplace(MountingTask mountingTask)
+        public void OnMountableReplace(MountingTask mountingTask)
         {
             currentMountingTask = (CableMountingTask)mountingTask;
             if (!currentMountingTask)
             {
                 Debug.LogError("Trying to swap an invalid cable!");
-                return false;
+                return;
             }
             
             MountableName requestedMountable = mountingTask.RequestedMountableName;
@@ -70,10 +70,8 @@ namespace VARLab.TradesElectrical
             }
             SwapPreviewingMountable(mountable);
             FinalizeMountingCable();
-            
-            return true;
         }
-        
+
         private Mountable GetMountableFromMountableName(MountableName selectedMountable)
         {
             // Sticking to the iterative method to find the mountable instead of using a data container like

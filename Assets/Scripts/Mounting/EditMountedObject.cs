@@ -57,6 +57,10 @@ namespace VARLab.TradesElectrical
                 // TODO: Update camera when editing cables
                 SetupWidgetForEditingCables();
             }
+            else if (mountingTask is DeviceMountingTask)
+            {
+                SetupWidgetForEditingDevices();
+            }
 
             ShowInteractionWidget?.Invoke();
         }
@@ -136,6 +140,14 @@ namespace VARLab.TradesElectrical
             AddButton?.Invoke(ButtonType.GoBack, OnCancelButtonClick);
 
             UpdateButtonText?.Invoke(ButtonType.Replace, $"Replace Cable");
+        }
+
+        private void SetupWidgetForEditingDevices()
+        {
+            AddButton?.Invoke(ButtonType.Replace, OnReplaceButtonClick);
+            AddButton?.Invoke(ButtonType.GoBack, OnCancelButtonClick);
+
+            UpdateButtonText?.Invoke(ButtonType.Replace, $"Replace Device");
         }
     }
 }

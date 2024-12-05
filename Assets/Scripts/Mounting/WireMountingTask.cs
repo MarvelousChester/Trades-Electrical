@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -75,6 +74,28 @@ namespace VARLab.TradesElectrical
 
             return isAllCorrect;
 
+        }
+
+        public void ResetTask()
+        {
+            SelectedInteractableWiresOptionsMap = new Dictionary<MountableName, InteractableWire>()
+            {
+                { MountableName.BondWire, null},
+                { MountableName.NeutralWire, null},
+                { MountableName.HotWire, null}
+            };
+
+            SelectedOrbOptions = new Dictionary<MountableName, WireTerminationOption>()
+            {
+                { MountableName.BondWire, null },
+                { MountableName.NeutralWire, null },
+                { MountableName.HotWire, null }
+            };
+
+            HostBoxInstance = null;
+            SelectedMountable = null;
+            RequestedMountableName = MountableName.None;
+            PreviewingMountable = null;
         }
     }
 }

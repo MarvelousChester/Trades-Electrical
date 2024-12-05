@@ -807,9 +807,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 200
   <TaskPreviewCamera>k__BackingField: {fileID: 1192218765070282978}
-  correctOptionBondWire: 1
-  correctOptionNeutralWire: 1
-  correctOptionHotWire: 1
+  <HostBoxName>k__BackingField: 7
+  correctOptionBondWire: 3
+  correctOptionNeutralWire: 50
+  correctOptionHotWire: 51
 --- !u!1 &292131452670027219
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322,6 +1323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 14
   <TaskPreviewCamera>k__BackingField: {fileID: 8128458104399782884}
+  <HostBoxName>k__BackingField: 1
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
@@ -3508,6 +3510,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 204
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  <HostBoxName>k__BackingField: 1
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
@@ -3684,6 +3687,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 203
   <TaskPreviewCamera>k__BackingField: {fileID: 2209587243024349911}
+  <HostBoxName>k__BackingField: 1
   correctOptionBondWire: 1
   correctOptionNeutralWire: 1
   correctOptionHotWire: 1
@@ -4490,6 +4494,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 13
   <TaskPreviewCamera>k__BackingField: {fileID: 8128458104399782884}
+  <HostBoxName>k__BackingField: 1
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
@@ -6197,6 +6202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 12
   <TaskPreviewCamera>k__BackingField: {fileID: 8128458104399782884}
+  <HostBoxName>k__BackingField: 1
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
@@ -6613,6 +6619,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 205
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  <HostBoxName>k__BackingField: 11
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
@@ -7241,6 +7248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 9
   <TaskPreviewCamera>k__BackingField: {fileID: 7502830598681152707}
+  <HostBoxName>k__BackingField: 0
   correctOptionBondWire: 3
   correctOptionNeutralWire: 2
   correctOptionHotWire: 2
@@ -7533,6 +7541,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 201
   <TaskPreviewCamera>k__BackingField: {fileID: 5683420344119066440}
+  <HostBoxName>k__BackingField: 10
   correctOptionBondWire: 1
   correctOptionNeutralWire: 1
   correctOptionHotWire: 1
@@ -8345,6 +8354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 202
   <TaskPreviewCamera>k__BackingField: {fileID: 0}
+  <HostBoxName>k__BackingField: 0
   correctOptionBondWire: 0
   correctOptionNeutralWire: 0
   correctOptionHotWire: 0
@@ -9327,6 +9337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 8
   <TaskPreviewCamera>k__BackingField: {fileID: 2069952908375748489}
+  <HostBoxName>k__BackingField: 10
   correctOptionBondWire: 3
   correctOptionNeutralWire: 2
   correctOptionHotWire: 2
@@ -9376,6 +9387,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <TaskName>k__BackingField: 10
   <TaskPreviewCamera>k__BackingField: {fileID: 8197446785304742819}
+  <HostBoxName>k__BackingField: 7
   correctOptionBondWire: 3
   correctOptionNeutralWire: 2
   correctOptionHotWire: 2

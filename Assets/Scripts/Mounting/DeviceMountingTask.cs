@@ -28,6 +28,11 @@ namespace VARLab.TradesElectrical
             return wireMountingTask.IsCorrect();
         }
 
+        public void ResetTask()
+        {
+            wireMountingTask.ResetTask();
+        }
+
         private void Awake()
         {
             wireMountingTask = GetComponent<WireMountingTask>();

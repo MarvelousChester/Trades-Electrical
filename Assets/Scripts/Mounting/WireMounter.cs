@@ -16,6 +16,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent<WireMountingTask> Previewing = new();
         public UnityEvent<ConfirmSelectionInfo> ShowConfirmationDialog = new();
         public UnityEvent<WireMountingTask> MountingFinalized = new();
+        public UnityEvent DeviceWireConnectionFinalized = new();
         public UnityEvent<ToastMessageType, string, float> ShowFeedback = new();
         public UnityEvent ShowInteractionWidget = new();
         public UnityEvent HideInteractionWidget = new();
@@ -41,7 +42,10 @@ namespace VARLab.TradesElectrical
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
         private readonly Dictionary<Task, List<WireNut>> taskWireNutMap = new();
         private readonly Dictionary<Task, WireMountingTask> allWireMountingTaskMap = new();
-        private readonly Dictionary<MountableName, List<WireMountingTask>> allWireMountingTasks = new(); // HostBox, WireTask list
+
+        // HostBoxName, WireTask list
+        private readonly Dictionary<MountableName, List<WireMountingTask>> hostBoxNameMap = new();
+
         private WireMountingTask previewingMountingTask;
         private int currentTerminationIndex;
         private bool wireReplacingMode;
@@ -67,33 +71,21 @@ namespace VARLab.TradesElectrical
             {
                 allWireMountingTaskMap.Add(wireMountingTask.TaskName, wireMountingTask);
 
-                if (allWireMountingTasks.ContainsKey(wireMountingTask.HostBoxName))
+                if (hostBoxNameMap.TryGetValue(wireMountingTask.HostBoxName, out var wireMountingTaskList))
                 {
-                    allWireMountingTasks[wireMountingTask.HostBoxName].Add(wireMountingTask);
+                    wireMountingTaskList.Add(wireMountingTask);
                 }
                 else
                 {
-                    allWireMountingTasks[wireMountingTask.HostBoxName] = new List<WireMountingTask> { wireMountingTask };
+                    hostBoxNameMap[wireMountingTask.HostBoxName] = new List<WireMountingTask> { wireMountingTask };
                 }
             }
         }
 
         public void Init()
         {
-            BoxMountingTask[] boxMountingTasks = FindObjectsByType<BoxMountingTask>(
-                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-            foreach (BoxMountingTask task in boxMountingTasks)
-            {
-                if (allWireMountingTasks.TryGetValue(task.SelectedMountable.Name,
-                        out List<WireMountingTask> wireMountingTasks))
-                {
-                    foreach (WireMountingTask wireMountingTask in wireMountingTasks)
-                    {
-                        wireMountingTask.HostBoxInstance = task.SelectedMountable;
-                    }
-                }
-            }
-            
+            FindHostBoxes();
+
             FetchComponents(taskOptionMap);
             FetchComponents(taskWireMap);
             FetchComponents(taskWireNutMap);
@@ -107,6 +99,8 @@ namespace VARLab.TradesElectrical
         /// <param name="mountingTask">Relevant wire mounting task</param>
         public void PrepareToPreview(WireMountingTask mountingTask)
         {
+            DisableOldWiresWhenConnectingDevices(mountingTask);
+
             previewingMountingTask = mountingTask;
             Previewing?.Invoke(mountingTask);
             // Show initial wires
@@ -282,13 +276,20 @@ namespace VARLab.TradesElectrical
 
                 // As device connection tasks reuse WireMountingTasks, we filter termination tasks by
                 // their TaskName enum values
+                // PreviewingMountingTask is a Conductor Termination task
                 if (previewingMountingTask.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
                 {
                     UpdateTerminationMenu?.Invoke(previewingMountingTask);
+
+                    // All wires in the box are terminated
+                    MountingFinalized?.Invoke(previewingMountingTask);
+                }
+                else // PreviewingMountingTask is a Device Connection task
+                {
+                    // DeviceMountingTask deviceMountingTask = previewingMountingTask.GetComponent<DeviceMountingTask>();
+                    DeviceWireConnectionFinalized?.Invoke();
                 }
 
-                // All wires in the box are terminated
-                MountingFinalized?.Invoke(previewingMountingTask);
                 ResetCamera?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
@@ -339,6 +340,30 @@ namespace VARLab.TradesElectrical
             FetchComponents(taskOptionMap, obj);
             FetchComponents(taskWireMap, obj);
             FetchComponents(taskWireNutMap, obj);
+        }
+
+        public void ReleaseFetchedComponents(GameObject obj)
+        {
+            FetchComponents(taskOptionMap, obj, true);
+            FetchComponents(taskWireMap, obj, true);
+            FetchComponents(taskWireNutMap, obj, true);
+        }
+
+        private void FindHostBoxes()
+        {
+            BoxMountingTask[] boxMountingTasks = FindObjectsByType<BoxMountingTask>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            foreach (BoxMountingTask task in boxMountingTasks)
+            {
+                if (hostBoxNameMap.TryGetValue(task.SelectedMountable.Name,
+                        out List<WireMountingTask> wireMountingTasks))
+                {
+                    foreach (WireMountingTask wireMountingTask in wireMountingTasks)
+                    {
+                        wireMountingTask.HostBoxInstance = task.SelectedMountable;
+                    }
+                }
+            }
         }
 
         private void SetWireInteractable(Mountable wire, bool interactable)
@@ -621,6 +646,21 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        private void DisableOldWiresWhenConnectingDevices(WireMountingTask mountingTask)
+        {
+            if (hostBoxNameMap.TryGetValue(mountingTask.HostBoxName, out List<WireMountingTask> wireMountingTasks))
+            {
+                foreach (WireMountingTask taskFromMap in wireMountingTasks)
+                {
+                    if (mountingTask.TaskName >= DeviceMountingTask.FirstDeviceConnectionMember &&
+                        taskFromMap.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
+                    {
+                        SetActiveWires(taskFromMap, false);
+                    }
+                }
+            }
+        }
+
         private WireNut EnableCompatibleWireNut(GangBoxConductor gangBoxConductor)
         {
             if (gangBoxConductor.Option == TerminationOptionType.TiedToWireNutWithOthers)
@@ -648,8 +688,9 @@ namespace VARLab.TradesElectrical
         /// </summary>
         /// <param name="taskComponentMap">Dictionary to fill</param>
         /// <param name="obj">Find components in the given GameObject instead</param>
+        /// <param name="delete">Remove elements from the dictionary</param>
         /// <typeparam name="T">Component type to search in the scene</typeparam>
-        private void FetchComponents<T>(Dictionary<Task, List<T>> taskComponentMap, GameObject obj = null)
+        private void FetchComponents<T>(Dictionary<Task, List<T>> taskComponentMap, GameObject obj = null, bool delete = false)
             where T : Component
         {
             T[] components;
@@ -673,6 +714,12 @@ namespace VARLab.TradesElectrical
                     WireNut wireNut => wireNut.TerminationTask,
                     _ => Task.None
                 };
+
+                if (delete)
+                {
+                    taskComponentMap.Remove(key);
+                    continue;
+                }
 
                 if (!taskComponentMap.TryGetValue(key, out var componentList))
                 {

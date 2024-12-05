@@ -1,9 +1,12 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace VARLab.TradesElectrical
 {
     public class DeviceMounter : Mounter, IReplaceable
     {
+        public UnityEvent<DeviceMountingTask> MountingFinalized = new();
+
         [SerializeField] private EquipmentFactory factory;
         [SerializeField] private WireMounter wireMounter;
 
@@ -14,7 +17,7 @@ namespace VARLab.TradesElectrical
 
         private void Start()
         {
-            wireMounter.MountingFinalized.AddListener(ConductorConnectionCompleted);
+            wireMounter.DeviceWireConnectionFinalized.AddListener(ConductorConnectionCompleted);
         }
 
         public override void OnMountPreview(MountingTask mountingTask)
@@ -24,6 +27,12 @@ namespace VARLab.TradesElectrical
             {
                 Debug.LogError("Trying to preview an invalid device");
                 return;
+            }
+
+            // A device has already been installed by this task
+            if (!currentDeviceTask && deviceMountingTask.InstalledLocation.MountedItem)
+            {
+                OnMountableReplace(deviceMountingTask);
             }
 
             currentDeviceTask = deviceMountingTask;
@@ -40,12 +49,28 @@ namespace VARLab.TradesElectrical
             wireMounter.OnMountRedo();
         }
 
-        public bool OnMountableReplace(MountingTask mountingTask)
+        public void OnMountableReplace(MountingTask mountingTask)
         {
-            throw new System.NotImplementedException();
+            DeviceMountingTask deviceMountingTask = mountingTask as DeviceMountingTask;
+            if (!deviceMountingTask)
+            {
+                Debug.LogError("Trying to replace an invalid device");
+                return;
+            }
+
+            deviceMountingTask.InstalledLocation.gameObject.SetActive(true);
+            deviceMountingTask.InstalledLocation.DestroyMountable();
+            deviceMountingTask.InstalledLocation.gameObject.SetActive(false);
+
+            wireMounter.ReleaseFetchedComponents(deviceMountingTask.InteractionLocation.MountedItem);
+            deviceMountingTask.InteractionLocation.gameObject.SetActive(true);
+            deviceMountingTask.InteractionLocation.DestroyMountable();
+            deviceMountingTask.InteractionLocation.gameObject.SetActive(false);
+
+            deviceMountingTask.ResetTask();
         }
 
-        private void ConductorConnectionCompleted(MountingTask wireMountingTask)
+        private void ConductorConnectionCompleted()
         {
             if (postConnectionDeviceObj)
             {
@@ -58,6 +83,9 @@ namespace VARLab.TradesElectrical
                 location.gameObject.SetActive(true);
                 location.PlaceMountable(postConnectionDeviceObj.transform, requestedDeviceName);
                 location.gameObject.SetActive(false);
+
+                currentDeviceTask.SelectedMountable = postConnectionDeviceObj.GetComponentInChildren<Device>();
+                MountingFinalized?.Invoke(currentDeviceTask);
             }
 
             Reset();
@@ -105,6 +133,7 @@ namespace VARLab.TradesElectrical
                 postConnectionDeviceObj.name = $"{deviceName} - Post Connection";
 
                 interactingDeviceObj = factory.Spawn(device.PreConnectionMountable);
+                device.PreConnectionMountableInstance = interactingDeviceObj.GetComponentInChildren<Mountable>();
             }
 
             interactingDeviceObj.name = $"{deviceName}";
