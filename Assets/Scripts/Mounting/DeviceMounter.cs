@@ -5,10 +5,14 @@ namespace VARLab.TradesElectrical
 {
     public class DeviceMounter : Mounter, IReplaceable
     {
+        [Header("Events")]
         public UnityEvent<DeviceMountingTask> MountingFinalized = new();
+        public UnityEvent<DeviceMountingTask> BreakerPanelTaskSelected;
 
+        [Header("References")]
         [SerializeField] private EquipmentFactory factory;
         [SerializeField] private WireMounter wireMounter;
+
 
         private DeviceMountingTask currentDeviceTask;
         private MountableName requestedDeviceName;
@@ -22,10 +26,21 @@ namespace VARLab.TradesElectrical
 
         public override void OnMountPreview(MountingTask mountingTask)
         {
-            DeviceMountingTask deviceMountingTask = mountingTask as DeviceMountingTask;
-            if (!deviceMountingTask)
+            if (mountingTask is not DeviceMountingTask deviceMountingTask) 
             {
-                Debug.LogError("Trying to preview an invalid device");
+                Debug.LogError($"Device Mounter reeceived an invalid mounting task: {mountingTask.name}");
+                return;
+            }
+
+            // This is placeholder code simply to preview the panel box, should be reworked with TE-677
+            if (deviceMountingTask.TaskName == Task.InstallBreaker)
+            {
+                Debug.Log("Travelling to the breaker panel box");
+                BreakerPanelTaskSelected?.Invoke(deviceMountingTask);
+
+                // This is a placeholder info message simply to preview the panel box, should be removed with TE-677
+                FindObjectOfType<ToastMessageUI>().Show(ToastMessageType.Info, 
+                    "This is a preview of the breaker panel box. Circuit breaker installation coming soon...", 10f);
                 return;
             }
 
