@@ -374,8 +374,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4602078406049635862}
+  - component: {fileID: 7229173876060535357}
   m_Layer: 0
-  m_Name: ExteriorLight
+  m_Name: ExteriorLight - Supply
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -400,6 +401,20 @@ Transform:
   - {fileID: 2497448543621112581}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &7229173876060535357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2706145880655246725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34561501519ce74cbb1ae8ca603d73d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: 267
+  FeedbackScriptableObject: []
 --- !u!1 &4144937227987003226
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,8 +426,6 @@ GameObject:
   - component: {fileID: 7140094697349996822}
   - component: {fileID: 3860576039634156395}
   - component: {fileID: 8661913200679102696}
-  - component: {fileID: 5412339320750110881}
-  - component: {fileID: 2182225650659972989}
   m_Layer: 0
   m_Name: Meshes
   m_TagString: Untagged
@@ -485,42 +498,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &5412339320750110881
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4144937227987003226}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.1888997, y: 0.37434417, z: 0.24751227}
-  m_Center: {x: 0.0008001928, y: -8.142445e-11, z: 9.61391e-11}
---- !u!114 &2182225650659972989
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4144937227987003226}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea2c3178597984c45a277ec6771e06e5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  <Name>k__BackingField: 261
-  FeedbackScriptableObject: []
-  <PreConnectionMountable>k__BackingField: -1
 --- !u!1 &4270724833622247301
 GameObject:
   m_ObjectHideFlags: 0

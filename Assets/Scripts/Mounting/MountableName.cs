@@ -107,6 +107,7 @@ namespace VARLab.TradesElectrical
         PotLightSupply,
         FlushMountLEDSupply,
         WallSconceSupply,
+        FloodlightSupply,
 
         OutletGFCI = 270,
         Outlet20A,
