@@ -117,7 +117,7 @@ namespace VARLab.TradesElectrical
         SwitchSinglePole = 280,
         Switch3Way,
         Switch4Way,
-        Timer60Minute,
+        Timer60Minute,  // Should maybe rename to SwitchTimer60Minute
         SwitchIntermediate,
 
         Breaker15A120V = 290,
