@@ -120,9 +120,17 @@ namespace VARLab.TradesElectrical
         Timer60Minute,  // Should maybe rename to SwitchTimer60Minute
         SwitchIntermediate,
 
-        Breaker15A120V = 290,
+        SwitchFanSinglePole = 290,
+        SwitchFan3Way,
+        SwitchFan4Way,
+        TimerFan60Minute,
+        SwitchIntermediateFan,
+        
+        Breaker15A120V = 300,
         Breaker20A120V,
         BreakerAFCI15A120V,
         Breaker30A240V,
+
+        
     }
 }

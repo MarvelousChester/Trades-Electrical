@@ -32,7 +32,6 @@ namespace VARLab.TradesElectrical
             SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.Switch3Way, false);
             SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.Switch4Way, false);
             SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.Timer60Minute, false);
-            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.SwitchSinglePole, false);
         }
 
         public override ConfirmSelectionInfo GenerateSelectionInfo(MountableName mountable, Task task)

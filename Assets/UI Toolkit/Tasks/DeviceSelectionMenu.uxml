@@ -46,7 +46,9 @@
                 <ui:VisualElement name="Underline" class="underline tab-underline" />
                 <ui:VisualElement name="TabContainers" style="flex-grow: 1;">
                     <ui:Instance template="InstallFanDeviceOptions" name="InstallFanDeviceOptions" view-data-key="InstallFan" class="container tab-container" />
-                    <ui:Instance template="InstallFanSwitchDeviceOptions" name="InstallFanSwitchDeviceOptions" view-data-key="InstallFanSwitch" class="container tab-container" />
+                    <ui:Instance template="InstallFanSwitchDeviceOptions" name="InstallFanSwitchDeviceOptions" view-data-key="InstallFanSwitch" class="container tab-container">
+                        <AttributeOverrides element-name="BtnSwitchSinglePole" view-data-key="SwitchFanSinglePole" />
+                    </ui:Instance>
                     <ui:Instance template="InstallLightSwitchDeviceOptions" name="InstallLightSwitchDeviceOptions" view-data-key="InstallLightSwitch" class="container tab-container" />
                     <ui:Instance template="InstallCircuitBreakerDeviceOptions" name="InstallCircuitBreakerDeviceOptions" view-data-key="InstallBreaker" class="container tab-container" />
                     <ui:Instance template="InstallLightDeviceOptions" name="InstallLightDeviceOptions" view-data-key="InstallLight" class="container tab-container" />
