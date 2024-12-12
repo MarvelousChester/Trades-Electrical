@@ -28,8 +28,8 @@ namespace VARLab.TradesElectrical
         protected static readonly List<string> Logs = new() { };
 
         /// <summary> Static instance so that the LoginHandler can be accessed externally </summary>
-        public static LearnerSessionHandler Instance;
-        public static IAnalyticsWrapper Analytics = new CoreAnalyticsWrapper();
+        public static LearnerSessionHandler Instance = null;
+        public static IAnalyticsWrapper Analytics = null;
 
         // Fields tracking the current user session
         public string LearnerId = "Development";
@@ -205,14 +205,39 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public IEnumerator AnalyticsLoginCoroutine()
         {
-            Analytics.Initialize();
-            yield return null;
+            bool initialized = false;
 
+            // Instantiate a new CoreAnalyticsWrapper if no other
+            // Analytics service has been injected thus far
+            Analytics ??= new CoreAnalyticsWrapper();
+
+            try
+            {
+                Analytics.Initialize();
+                initialized = true;
+            }
+            catch (Exception)
+            {
+                Debug.LogWarning("Unable to initialize the Analytics system from LearnerSessionHandler");
+            }
+
+            if (!initialized)
+            {
+                yield break;
+            }
+
+            yield return null;
             Logs.Add($"Analytics login request sent at {DateTime.Now}");
 
-            Analytics.Login(LearnerId,
-                successCallback: LoginResultHandler,
-                errorCallback: ErrorResponseHandler);
+            try {
+                Analytics.Login(LearnerId,
+                    successCallback: LoginResultHandler,
+                    errorCallback: ErrorResponseHandler);
+            }
+            catch (Exception)
+            {
+                Debug.LogWarning($"Unable to log in to Analytics platform with username '{LearnerId}'");
+            }
         }
 
         /// <summary>

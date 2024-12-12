@@ -5,8 +5,8 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "VARLab.TradesElectrical",
-        "VARLab.Navigation.PointClick",
-        "Unity.Splines"
+        "Unity.Splines",
+        "com.varlab.cloudsave"
     ],
     "includePlatforms": [
         "Editor"
@@ -15,8 +15,7 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "nunit.framework.dll",
-        "Moq.dll"
+        "nunit.framework.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [
