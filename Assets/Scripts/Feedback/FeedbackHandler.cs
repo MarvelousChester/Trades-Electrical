@@ -16,20 +16,20 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TerminateCablesMenuController terminateCablesMenuController;
         [SerializeField] private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
 
-        private readonly Dictionary<Task, MountingTask> allMountingTasksMap = new();
-        
-        private readonly Dictionary<Task, HashSet<MountableName>> disabledTaskOption = new();
-        
         public UnityEvent<Dictionary<Task, List<RoughInFeedbackInformation>>> TaskFeedbackProcessed = new();
-        
-        private Dictionary<Task, List<InteractableWire>> taskWireMap = new();
-        
-        private Dictionary<Task, List<RoughInFeedbackInformation>> taskFeedbackMap = new();
 
-        private HashSet<WireMountingTask> correctlyCompletedWireMountingTasks = new HashSet<WireMountingTask>();
-        
-        private HashSet<CableMountingTask> correctlyCompletedSupplyTasks = new HashSet<CableMountingTask>();
-        
+        private readonly Dictionary<Task, MountingTask> AllMountingTasksMap = new();
+
+        private readonly Dictionary<Task, HashSet<MountableName>> DisabledTaskOption = new();
+
+        private readonly Dictionary<Task, List<InteractableWire>> TaskWireMap = new();
+
+        private readonly Dictionary<Task, List<RoughInFeedbackInformation>> TaskFeedbackMap = new();
+
+        private readonly HashSet<WireMountingTask> CorrectlyCompletedWireMountingTasks = new();
+
+        private readonly HashSet<CableMountingTask> CorrectlyCompletedSupplyTasks = new();
+
         public int TotalSubGangBoxTasks { get; private set; }
         public int TotalBoxMountingTasks { get; private set; }
         public int TotalTerminationTasks { get; private set; }
@@ -37,8 +37,8 @@ namespace VARLab.TradesElectrical
         public int TotalSupplyCablesTasksCorrectlyCompleted { get; private set; }
         public int TotalSubGangBoxTasksCorrectlyCompleted { get; private set; }
 
-        public bool AllSupplyCablesTasksCorrectlyCompleted { get; private set; } = false;
-        public bool AllTerminationTasksCorrectlyComplete { get; private set; } = false;
+        public bool AllSupplyCablesTasksCorrectlyCompleted { get; private set; }
+        public bool AllTerminationTasksCorrectlyComplete { get; private set; }
 
 
         public void Awake()
@@ -70,15 +70,16 @@ namespace VARLab.TradesElectrical
                         {
                             continue;
                         }
+
                         break;
                 }
 
-                allMountingTasksMap.Add(mountingTask.TaskName, mountingTask);
+                AllMountingTasksMap.Add(mountingTask.TaskName, mountingTask);
             }
-            
-            foreach (var task in allMountingTasksMap.Keys)
+
+            foreach (var task in AllMountingTasksMap.Keys)
             {
-                disabledTaskOption.Add(task, new HashSet<MountableName>());
+                DisabledTaskOption.Add(task, new HashSet<MountableName>());
             }
         }
 
@@ -86,15 +87,15 @@ namespace VARLab.TradesElectrical
         {
             FetchInteractableWires();
         }
-        
-        
-                /// <summary>
-        /// Method That handles GC Invokes and updates the status of the mounting task.
-        /// Invoked by <see cref="ReminderDialog.ConfirmButtonPressed"/>
+
+
+        /// <summary>
+        ///     Method That handles GC Invokes and updates the status of the mounting task.
+        ///     Invoked by <see cref="ReminderDialog.ConfirmButtonPressed" />
         /// </summary>
         public void ProcessMountBoxesTasks()
         {
-            foreach (BoxMountingTask mountTask in allMountingTasksMap.Values.OfType<BoxMountingTask>())
+            foreach (BoxMountingTask mountTask in AllMountingTasksMap.Values.OfType<BoxMountingTask>())
             {
                 bool mountAndLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation &&
                                                mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
@@ -107,8 +108,7 @@ namespace VARLab.TradesElectrical
                 bool mountIncorrectAndLocationCorrect =
                     mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
                     mountTask.CorrectLocation == mountTask.SelectedLocation;
-                Debug.Log("current selected cable" + mountTask.SelectedMountable.Name);
-                Debug.Log("current mountable to check cable" + mountTask.TaskName);
+
                 if (mountAndLocationCorrect)
                 {
                     itemSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
@@ -117,7 +117,8 @@ namespace VARLab.TradesElectrical
                 else if (mountCorrectAndLocationIncorrect)
                 {
                     // Sets all options disabled except for the selected element
-                    itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name, true);
+                    itemSelectionUI.SetTaskOptionEnabledInvert(mountTask.TaskName, mountTask.SelectedMountable.Name,
+                        true);
                     mountTask.Action = MountableAction.Move;
                 }
                 else if (mountIncorrectAndLocationCorrect)
@@ -129,46 +130,45 @@ namespace VARLab.TradesElectrical
                 {
                     mountTask.Action = MountableAction.Move | MountableAction.Replace;
                     DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, itemSelectionUI);
-
                 }
-
             }
         }
 
-        public void DisableTaskOption(Task task, MountableName mountableName, TabbedTaskMenuController taskMenuController)
+        public void DisableTaskOption(Task task, MountableName mountableName,
+            TabbedTaskMenuController taskMenuController)
         {
-            if(disabledTaskOption[task].Count() != 0)
+            if (DisabledTaskOption[task].Count() != 0)
             {
-                MountableName previousMountable = disabledTaskOption[task].First();
+                MountableName previousMountable = DisabledTaskOption[task].First();
                 taskMenuController.SetTaskOptionEnabled(task, previousMountable, true);
-                disabledTaskOption[task].Remove(previousMountable);
+                DisabledTaskOption[task].Remove(previousMountable);
             }
-            taskMenuController.SetTaskOptionEnabled(task, mountableName, false); 
-            disabledTaskOption[task].Add(mountableName);
+
+            taskMenuController.SetTaskOptionEnabled(task, mountableName, false);
+            DisabledTaskOption[task].Add(mountableName);
         }
-                
+
         public void ProcessRunSupplyCableTasks()
         {
-            foreach (CableMountingTask mountTask in allMountingTasksMap.Values.OfType<CableMountingTask>())
+            foreach (CableMountingTask mountTask in AllMountingTasksMap.Values.OfType<CableMountingTask>())
             {
-                if (correctlyCompletedSupplyTasks.Contains(mountTask))
+                if (CorrectlyCompletedSupplyTasks.Contains(mountTask))
                 {
                     continue;
                 }
+
                 var cableMountCorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable.Name;
-                Debug.Log("current selected cable" + mountTask.SelectedMountable.Name);
-                Debug.Log("current mountable to check cable" + mountTask.TaskName);
+
                 if (cableMountCorrect)
                 {
                     supplyCableSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
-                    correctlyCompletedSupplyTasks.Add(mountTask);
+                    CorrectlyCompletedSupplyTasks.Add(mountTask);
                     TotalSupplyCablesTasksCorrectlyCompleted += 1;
                 }
                 else
                 {
                     DisableTaskOption(mountTask.TaskName, mountTask.SelectedMountable.Name, supplyCableSelectionUI);
                 }
-
             }
 
             if (TotalSupplyCablesTasksCorrectlyCompleted == TotalSupplyCableTasks)
@@ -181,26 +181,26 @@ namespace VARLab.TradesElectrical
 
         public void ProcessTerminationTasks()
         {
-            IEnumerable<WireMountingTask> wireMountingTasks = allMountingTasksMap.Values.OfType<WireMountingTask>();
+            IEnumerable<WireMountingTask> wireMountingTasks = AllMountingTasksMap.Values.OfType<WireMountingTask>();
             foreach (WireMountingTask mountTask in wireMountingTasks)
             {
-                if (correctlyCompletedWireMountingTasks.Contains(mountTask))
+                if (CorrectlyCompletedWireMountingTasks.Contains(mountTask))
                 {
                     // Skip processing
                     continue;
                 }
-                
+
                 ProcessTerminationWireForFeedback(mountTask);
                 AddTerminationCurrentSelectedOrbOptionsToDisableList();
                 if (!mountTask.IsCorrect()) continue;
-                
+
                 if (mountTask is GangBoxWireMountingTask gangBoxWireMountingTask)
                 {
                     terminateGangBoxSubMenuController.SetTerminateTaskBtnEnabled
                         (gangBoxWireMountingTask, false);
                     TotalSubGangBoxTasksCorrectlyCompleted += 1;
 
-                    correctlyCompletedWireMountingTasks.Add(mountTask);
+                    CorrectlyCompletedWireMountingTasks.Add(mountTask);
                     if (TotalSubGangBoxTasksCorrectlyCompleted == TotalSubGangBoxTasks)
                     {
                         terminateCablesMenuController.SetTerminateTaskBtnEnabled(Task.TerminateGangBox, false);
@@ -210,19 +210,20 @@ namespace VARLab.TradesElectrical
                 }
                 else
                 {
-                    correctlyCompletedWireMountingTasks.Add(mountTask);
+                    CorrectlyCompletedWireMountingTasks.Add(mountTask);
                     terminateCablesMenuController.SetTerminateTaskBtnEnabled(mountTask.TaskName, false);
                     // Pick a random wire from the task and make the host box non-interactable
                     MakeHostBoxNonInteractable(mountTask);
                 }
             }
-            if (correctlyCompletedWireMountingTasks.Count == allMountingTasksMap.Values.OfType<WireMountingTask>().Count())
+
+            if (CorrectlyCompletedWireMountingTasks.Count ==
+                AllMountingTasksMap.Values.OfType<WireMountingTask>().Count())
             {
                 AllTerminationTasksCorrectlyComplete = true;
                 runSupplyCableUI.SetTerminateCablesBtnStatus(WorkflowStatus.Complete);
                 runSupplyCableUI.SetTerminateCablesBtnState(false);
             }
-
         }
 
         private void MakeHostBoxNonInteractable(WireMountingTask wireTask)
@@ -264,46 +265,27 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        ///     Go through all mounting tasks that are relevant and updates feedback data for them for UI
-        /// </summary>
-        /// <param name="wireMountingTasks"></param>
-        public void HandleAllSupplyCableFeedback(List<MountingTask> wireMountingTasks)
-        {
-            foreach (var task in wireMountingTasks)
-            {
-                if (task is WireMountingTask wireMountingTask)
-                {
-                    ProcessTerminationWireForFeedback(wireMountingTask);
-                }
-                else if (task is CableMountingTask cableMountingTask)
-                {
-                    CheckRunSupplyCableTaskForFeedback(cableMountingTask);
-                }
-            }
-        }
-
-        /// <summary>
         ///     Checks if correct or not and handles feedback according to that
         /// </summary>
         /// <param name="task"></param>
         public void CheckRunSupplyCableTaskForFeedback(CableMountingTask task)
         {
-            if (!correctlyCompletedSupplyTasks.Contains(task))
+            if (!CorrectlyCompletedSupplyTasks.Contains(task))
             {
                 // Get the supply cables 
-                taskFeedbackMap.TryAdd(task.TaskName, new List<RoughInFeedbackInformation>());
-                taskFeedbackMap[task.TaskName].Clear();
+                TaskFeedbackMap.TryAdd(task.TaskName, new List<RoughInFeedbackInformation>());
+                TaskFeedbackMap[task.TaskName].Clear();
 
                 if (task.SelectedMountable != task.CorrectMountable)
                 {
                     if (TryGetFeedbackData(task.SelectedMountable.FeedbackScriptableObject, task,
                             out List<RoughInFeedbackInformation> copy))
                     {
-                        taskFeedbackMap[task.TaskName] = copy;
+                        TaskFeedbackMap[task.TaskName] = copy;
                     }
                 }
 
-                TaskFeedbackProcessed?.Invoke(taskFeedbackMap);
+                TaskFeedbackProcessed?.Invoke(TaskFeedbackMap);
             }
         }
 
@@ -315,10 +297,10 @@ namespace VARLab.TradesElectrical
         public void ProcessTerminationWireForFeedback(WireMountingTask wireMountingTask)
         {
             List<RoughInFeedbackInformation> feedbacks = new();
-            
+
             if (wireMountingTask is GangBoxWireMountingTask gangBoxWireMountingTask)
             {
-                List<InteractableWire> interactableWires = taskWireMap[gangBoxWireMountingTask.TaskName];
+                List<InteractableWire> interactableWires = TaskWireMap[gangBoxWireMountingTask.TaskName];
                 foreach (GangBoxConductor wire in interactableWires)
                 {
                     var conductorSelection =
@@ -332,32 +314,38 @@ namespace VARLab.TradesElectrical
                             feedbacks);
                     }
                 }
-                
+
                 HandleWireFeedbackList(wireMountingTask, feedbacks);
 
                 return;
             }
 
-            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.BondWire), out InteractableWire bondWire);
+            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.BondWire),
+                out InteractableWire bondWire);
             wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.NeutralWire),
                 out InteractableWire neutralWire);
-            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.HotWire), out InteractableWire hotWire);
+            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.HotWire),
+                out InteractableWire hotWire);
 
-            HandleWireFeedbackTuple(VerifyAndGatherFeedback(bondWire, wireMountingTask, MountableName.BondWire), feedbacks);
-            HandleWireFeedbackTuple(VerifyAndGatherFeedback(neutralWire, wireMountingTask, MountableName.NeutralWire), feedbacks);
-            HandleWireFeedbackTuple(VerifyAndGatherFeedback(hotWire, wireMountingTask, MountableName.HotWire), feedbacks);
+            HandleWireFeedbackTuple(VerifyAndGatherFeedback(bondWire, wireMountingTask, MountableName.BondWire),
+                feedbacks);
+            HandleWireFeedbackTuple(VerifyAndGatherFeedback(neutralWire, wireMountingTask, MountableName.NeutralWire),
+                feedbacks);
+            HandleWireFeedbackTuple(VerifyAndGatherFeedback(hotWire, wireMountingTask, MountableName.HotWire),
+                feedbacks);
             HandleWireFeedbackList(wireMountingTask, feedbacks);
         }
 
-        private Tuple<bool, RoughInFeedbackInformation> VerifyAndGatherFeedback(InteractableWire wire, WireMountingTask task, MountableName name)
+        private Tuple<bool, RoughInFeedbackInformation> VerifyAndGatherFeedback(InteractableWire wire,
+            WireMountingTask task, MountableName name)
         {
             bool interactableWireCorrect = false;
             RoughInFeedbackInformation wireFeedback = default;
-            
+
             if (!VerifyInteractableWireCorrect(wire, task, name))
             {
                 TryGetFeedbackData(wire.FeedbackScriptableObject, task, out List<RoughInFeedbackInformation> copy);
-                
+
                 wireFeedback = copy.First();
                 TranslateFeedback(name, ref wireFeedback);
             }
@@ -366,19 +354,20 @@ namespace VARLab.TradesElectrical
                 wire.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
                 interactableWireCorrect = true;
             }
-            
+
             return new Tuple<bool, RoughInFeedbackInformation>(interactableWireCorrect, wireFeedback);
         }
 
-        private Tuple<bool, RoughInFeedbackInformation> VerifyAndGatherFeedback(GangBoxConductor wire, GangBoxWireMountingTask task, MountableName name)
+        private Tuple<bool, RoughInFeedbackInformation> VerifyAndGatherFeedback(GangBoxConductor wire,
+            GangBoxWireMountingTask task, MountableName name)
         {
             bool interactableWireCorrect = false;
             RoughInFeedbackInformation wireFeedback = default;
-            
+
             if (!VerifyConductorWireCorrect(wire, task))
             {
                 TryGetFeedbackData(wire.FeedbackScriptableObject, task, out List<RoughInFeedbackInformation> copy);
-                
+
                 wireFeedback = copy.First();
                 TranslateFeedback(wire, name, ref wireFeedback);
             }
@@ -387,45 +376,47 @@ namespace VARLab.TradesElectrical
                 wire.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
                 interactableWireCorrect = true;
             }
-            
+
             return new Tuple<bool, RoughInFeedbackInformation>(interactableWireCorrect, wireFeedback);
         }
 
         private void TranslateFeedback(MountableName wireType, ref RoughInFeedbackInformation feedback)
         {
             string wireTypeFriendlyName = wireType.ToDescription();
-            
+
             if (!string.IsNullOrEmpty(feedback.CodeViolation))
             {
                 feedback.CodeViolation = $"<b>{wireTypeFriendlyName}:</b> {feedback.CodeViolation}";
             }
-            
+
             if (!string.IsNullOrEmpty(feedback.FeedbackDescription))
             {
                 feedback.FeedbackDescription = $"<b>{wireTypeFriendlyName}:</b> {feedback.FeedbackDescription}";
             }
         }
-        
-        private void TranslateFeedback(GangBoxConductor wire, MountableName wireType, ref RoughInFeedbackInformation feedback)
+
+        private void TranslateFeedback(GangBoxConductor wire, MountableName wireType,
+            ref RoughInFeedbackInformation feedback)
         {
             string wireTypeFriendlyName = wireType.ToDescription();
             string connectedBox = GetConnectedBoxFromConductor(wire);
-            
+
             if (!string.IsNullOrEmpty(feedback.CodeViolation))
             {
                 feedback.CodeViolation = $"<b>{wireTypeFriendlyName} from {connectedBox}:</b> {feedback.CodeViolation}";
             }
-            
+
             if (!string.IsNullOrEmpty(feedback.FeedbackDescription))
             {
-                feedback.FeedbackDescription = $"<b>{wireTypeFriendlyName} from {connectedBox}:</b> {feedback.FeedbackDescription}";
+                feedback.FeedbackDescription =
+                    $"<b>{wireTypeFriendlyName} from {connectedBox}:</b> {feedback.FeedbackDescription}";
             }
         }
-        
+
         private string GetConnectedBoxFromConductor(GangBoxConductor wire)
         {
             string connectedBox = "";
-            
+
             switch (wire.ConnectedBox)
             {
                 // Outlet
@@ -448,8 +439,9 @@ namespace VARLab.TradesElectrical
 
             return connectedBox;
         }
-        
-        private void HandleWireFeedbackTuple(Tuple<bool, RoughInFeedbackInformation> feedbackTuple, List<RoughInFeedbackInformation> feedbacks)
+
+        private void HandleWireFeedbackTuple(Tuple<bool, RoughInFeedbackInformation> feedbackTuple,
+            List<RoughInFeedbackInformation> feedbacks)
         {
             if (!feedbackTuple.Item1) // Wire selection is not correct
             {
@@ -464,15 +456,15 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            taskFeedbackMap.TryAdd(task.TaskName, new List<RoughInFeedbackInformation>());
-            taskFeedbackMap[task.TaskName].Clear();
+            TaskFeedbackMap.TryAdd(task.TaskName, new List<RoughInFeedbackInformation>());
+            TaskFeedbackMap[task.TaskName].Clear();
 
             if (feedbackList.Count != 0)
             {
-                taskFeedbackMap[task.TaskName] = feedbackList;
+                TaskFeedbackMap[task.TaskName] = feedbackList;
             }
 
-            TaskFeedbackProcessed?.Invoke(taskFeedbackMap);
+            TaskFeedbackProcessed?.Invoke(TaskFeedbackMap);
         }
 
         private bool VerifyInteractableWireCorrect(InteractableWire interactableWire, WireMountingTask task,
@@ -499,24 +491,26 @@ namespace VARLab.TradesElectrical
 
             return false;
         }
-        
+
         /// <summary>
-        /// For each task it will add to the data structure the orbs that should be disabled
+        ///     For each task it will add to the data structure the orbs that should be disabled
         /// </summary>
         public void AddTerminationCurrentSelectedOrbOptionsToDisableList()
         {
-            foreach (var task in allMountingTasksMap.Values.OfType<WireMountingTask>())
-            {  
+            foreach (var task in AllMountingTasksMap.Values.OfType<WireMountingTask>())
+            {
                 if (task is GangBoxWireMountingTask gangBoxWireMountingTask)
                 {
                     // Clear if not empty
                     if ((gangBoxWireMountingTask.GangBoxOrbOptionsToDisable).Count != 0)
                     {
-                        gangBoxWireMountingTask.GangBoxOrbOptionsToDisable.Clear(); 
+                        gangBoxWireMountingTask.GangBoxOrbOptionsToDisable.Clear();
                     }
+
                     foreach (var conductor in gangBoxWireMountingTask.GangBoxSelectedOptionsMap)
                     {
-                        gangBoxWireMountingTask.GangBoxOrbOptionsToDisable.Add(conductor.Value.currentSelectedOrbOption);
+                        gangBoxWireMountingTask.GangBoxOrbOptionsToDisable.Add(conductor.Value
+                            .currentSelectedOrbOption);
                     }
                 }
                 else
@@ -525,11 +519,13 @@ namespace VARLab.TradesElectrical
                     {
                         task.OptionsToDisable.Clear();
                     }
-                    task.OptionsToDisable = new Dictionary<MountableName, WireTerminationOption>(task.SelectedOrbOptions);
+
+                    task.OptionsToDisable =
+                        new Dictionary<MountableName, WireTerminationOption>(task.SelectedOrbOptions);
                 }
             }
         }
-        
+
 
         private void FetchInteractableWires()
         {
@@ -537,9 +533,9 @@ namespace VARLab.TradesElectrical
                 FindObjectsByType<InteractableWire>(FindObjectsInactive.Include, FindObjectsSortMode.None);
             foreach (InteractableWire wire in interactableWires)
             {
-                if (!taskWireMap.TryGetValue(wire.TerminationTask, out List<InteractableWire> wireList))
+                if (!TaskWireMap.TryGetValue(wire.TerminationTask, out List<InteractableWire> wireList))
                 {
-                    taskWireMap[wire.TerminationTask] = new List<InteractableWire> { wire };
+                    TaskWireMap[wire.TerminationTask] = new List<InteractableWire> { wire };
                 }
                 else
                 {
