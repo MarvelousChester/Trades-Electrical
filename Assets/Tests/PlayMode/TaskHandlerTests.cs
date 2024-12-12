@@ -460,6 +460,47 @@ public class TaskHandlerTests
 
     [UnityTest]
     [Category("BuildServer")]
+    public IEnumerator TerminateWireFromScene()
+    {
+        //variables needed for test
+        const MountableName selectedMountableName = MountableName.BondWire;
+        WireMountingTask wireMountingTask =
+            GameObject.Find("Terminate Light Box Task").GetComponent<WireMountingTask>();
+   
+        // Assume all the box mounting tasks are completed. We will manually spawn the required box.
+        yield return SkipBoxMountingTasks();
+        // Init the WireMounter to fetch newly spawned boxes
+        wireMounter.Init();
+        yield return null;
+
+        // click  on box
+        wireMounter.OnHostBoxClick(wireMountingTask.HostBoxInstance);
+        yield return new WaitForSeconds(1f);
+        //select wire
+        taskHandler.OnMountableSelected(selectedMountableName);
+        yield return null;
+
+        WireTerminationOption selectedTerminationOption =
+                 GameObject.Find("Marker SmallVariant - Tucked Neat").GetComponent<WireTerminationOption>();
+
+        // Click on a yellow orb in the box
+        wireMounter.OnTerminationOptionClick(selectedTerminationOption);
+
+        // Click on the confirm button
+        taskHandler.OnMountConfirm();
+
+        Assert.IsFalse(AreSelectedOptionsFresh(wireMountingTask));
+        Assert.AreEqual(selectedTerminationOption.Option, wireMountingTask.SelectedInteractableWiresOptionsMap[selectedMountableName].Option);
+    }
+  
+  //***********************************************************************************************************************************************************
+  //NOTE: due to time constraints the tests were not able to be complete but code coverage can be improved in the wire mounter class by testing the following:
+  // terminate gang box from menu
+  // terminte gang box from scene
+  //************************************************************************************************************************************************************
+
+    [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator InstallDevice()
     {
         const Task selectedTask = Task.InstallFan;
