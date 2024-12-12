@@ -9,7 +9,7 @@
     </ui:Button>
     <ui:Button name="BtnFanBox" view-data-key="FanBox" class="content-center task-button__square task-button">
         <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/FanBox.png?fileID=2800000&amp;guid=140352f49e01acf4da68f678664126a7&amp;type=3#FanBox&apos;);" />
-        <ui:Label tabindex="-1" text="9-1/4&quot; x 9-3/4&quot; Standard Exhaust Fan Box" display-tooltip-when-elided="true" class="content-text" />
+        <ui:Label tabindex="-1" text="7-1/4&quot; x 7-1/2&quot; Exhaust Fan Box" display-tooltip-when-elided="true" class="content-text" />
         <ui:Label tabindex="-1" text="INSTALLED" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Status" class="status-label" style="display: flex;" />
     </ui:Button>
     <ui:Button name="BtnSquareBox" view-data-key="SquareBox" class="content-center task-button__square task-button">

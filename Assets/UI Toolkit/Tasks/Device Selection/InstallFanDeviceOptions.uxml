@@ -4,7 +4,7 @@
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
     <ui:Button name="BtnExhaustFan14In" view-data-key="ExhaustFan14In" class="content-center task-button__square task-button">
         <ui:VisualElement name="ButtonImage" class="thumbnail-image__square" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Device%20Options/Exhaust%20Fan/exhaust-fan.png?fileID=2800000&amp;guid=0c4f5fd9012ba014c8c157e16136bba0&amp;type=3#exhaust-fan&apos;); -unity-background-scale-mode: scale-to-fit;" />
-        <ui:Label text="14&quot; Bathroom Exhaust Fan" name="Label" class="content-text" />
+        <ui:Label text="9-1/4&quot; x 9-3/4&quot; Exhaust Fan" name="Label" class="content-text" />
         <ui:Label text="INSTALLED" name="Status" class="status-label" />
     </ui:Button>
     <ui:Button name="BtnVentilationFan20In" view-data-key="VentilationFan20In" class="content-center task-button__square task-button">

@@ -27,7 +27,7 @@ namespace VARLab.TradesElectrical
         SquareBox,
         [Description("4 x 1/4\" Round Box")]
         RoundBox,
-        [Description("9-1/4\" x 9-3/4\" Standard Exhaust Fan Box")]
+        [Description("7-1/4\" x 7-1/2\" Exhaust Fan Box")]
         FanBox,
         [Description("3x2x1-1/2\" Device Box")]
         DeviceBoxLowDepth,
