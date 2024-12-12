@@ -7,7 +7,7 @@ namespace VARLab.TradesElectrical
 {
     public class SceneInteractions : MonoBehaviour
     {
-        [field: SerializeField] public UnityEvent<MountLocation> ClickOnMountLocation { get; private set; } = new();
+        [field: SerializeField] public UnityEvent<MountLocation> ClickOnMountLocation { get; private set; }
         [field: SerializeField] public UnityEvent<Mountable> ClickOnMountable { get; private set; } = new();
         [field: SerializeField] public UnityEvent<InteractableWire> ClickOnWire { get; private set; } = new();
 
@@ -26,7 +26,8 @@ namespace VARLab.TradesElectrical
 
         public HashSet<Collider> boxColliders { get; private set; }= new HashSet<Collider>();
         private List<Collider> supplyCableColliders = new List<Collider>();
-
+        private bool isPanning = false;
+        
         private void Start()
         {
             mainCam = Camera.main;
@@ -39,43 +40,46 @@ namespace VARLab.TradesElectrical
             {
                 bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject;
                 Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
-                if (!Physics.Raycast(ray, out RaycastHit hit))
+                if (!Physics.Raycast(ray, out RaycastHit hit) || clickTakenOnUI)
                 {
+                    // Flagging GameObjects captured on mouse button down to make sure that the
+                    // mouse pointer is still on the same object when mouse button up. This will avoid
+                    // unintentional clicks when panning.
+                    isPanning = true;
                     return;
-                }
-
-                if (clickTakenOnUI)
-                {
-                    return;
-                }
-
-                // Flagging GameObjects captured on mouse button down to make sure that the
-                // mouse pointer is still on the same object when mouse button up. This will avoid
-                // unintentional clicks when panning.
-                if (hit.transform.parent.TryGetComponent(out MountLocation _))
-                {
-                    currentLocationMarker = hit.transform;
-                }
-
-                if (hit.transform.TryGetComponent(out Mountable mountable))
-                {
-                    currentMountable = mountable;
                 }
             }
             else if (Input.GetMouseButtonUp(LeftMouseButton))
             {
                 bool clickTakenOnUI = EventSystem.current.currentSelectedGameObject;
-                if (!clickTakenOnUI)
+                if (!clickTakenOnUI && !isPanning)
                 {
-                    HandleInteraction();
+                    ProcessMouseClickUp(Input.mousePosition);
                 }
 
                 // Reset flags that used to avoid unintentional mouse clicks
                 currentLocationMarker = null;
                 currentMountable = null;
+                isPanning = false;
             }
         }
 
+        public void ProcessMouseClickUp(Vector3 mousePosition)
+        {
+            Ray ray = mainCam.ScreenPointToRay(mousePosition);
+            if (!Physics.Raycast(ray, out RaycastHit hit))
+            {
+                return;
+            }
+            if(hit.transform.TryGetComponent(out Mountable mountable))
+            {
+                currentMountable = mountable;
+            }
+            currentLocationMarker = hit.transform;
+            HandleInteraction(hit);
+            
+        }
+        
         /// <summary>
         ///     Enables or disables the colliders for box mountables.
         ///     Invoked by
@@ -162,14 +166,8 @@ namespace VARLab.TradesElectrical
         /// <summary>
         ///     Handles interactions in the Scene by detecting clicks on various interactable objects
         /// </summary>
-        private void HandleInteraction()
+        private void HandleInteraction(RaycastHit hit)
         {
-            Ray ray = mainCam.ScreenPointToRay(Input.mousePosition);
-            if (!Physics.Raycast(ray, out RaycastHit hit))
-            {
-                return;
-            }
-
             if (hit.transform.parent.TryGetComponent(out MountLocation mountLocation) &&
                 hit.transform == currentLocationMarker)
             {
