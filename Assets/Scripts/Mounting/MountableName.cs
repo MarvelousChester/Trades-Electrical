@@ -98,7 +98,7 @@ namespace VARLab.TradesElectrical
         ExhaustFan14In = 250,
         VentilationFan20In,
         VentilationFan6In,
-        FanConnector,
+        FanSupply,
 
         PotLight = 260,
         Floodlight,
@@ -114,23 +114,22 @@ namespace VARLab.TradesElectrical
         OutletTR,
         OutletAFCI,
 
-        SwitchSinglePole = 280,
-        Switch3Way,
-        Switch4Way,
-        Timer60Minute,  // Should maybe rename to SwitchTimer60Minute
-        SwitchIntermediate,
+        LightSwitchSinglePole = 280,
+        LightSwitch3Way,
+        LightSwitch4Way,
+        LightSwitchTimer60Minute,
+        LightSwitchSupply,
 
-        SwitchFanSinglePole = 290,
-        SwitchFan3Way,
-        SwitchFan4Way,
-        TimerFan60Minute,
-        SwitchIntermediateFan,
-        
+        FanSwitchSinglePole = 290,
+        FanSwitch3Way,
+        FanSwitch4Way,
+        FanSwitchTimer60Minute,
+        FanSwitchSupply,
+
         Breaker15A120V = 300,
         Breaker20A120V,
         BreakerAFCI15A120V,
         Breaker30A240V,
 
-        
     }
 }

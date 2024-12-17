@@ -1,6 +1,6 @@
+using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -44,7 +44,11 @@ public class ObjectInteractionWidgetTests
         var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
         var uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/ObjectInteractionWidget.uxml");
+            "Assets/UI Toolkit/Dialogs/ObjectInteractionWidget.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
 
         // Setup UI document
         uiGameObj = new GameObject("Edit Mounted Object Dialog");

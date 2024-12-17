@@ -1,5 +1,5 @@
-using System.Collections;
 using NUnit.Framework;
+using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -36,14 +36,19 @@ public class ConfirmSelectionMenuTests
     [Category("BuildServer")]
     public IEnumerator Setup()
     {
-        PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
-    "Assets/UI Toolkit/Panel Settings.asset");
+        PanelSettings panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
+            "Assets/UI Toolkit/Panel Settings.asset");
         VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/Redo And Confirm/ConfirmDialog.uxml");
+            "Assets/UI Toolkit/Dialogs/ConfirmDialog.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
+
         objMenu = new("Confirm Selection Menu Test");
         UIDocument uiDoc = objMenu.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);
-        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = pannelSettings;
+        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 

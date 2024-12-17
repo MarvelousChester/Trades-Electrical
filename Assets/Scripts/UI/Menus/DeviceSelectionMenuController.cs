@@ -24,14 +24,14 @@ namespace VARLab.TradesElectrical
             SetTaskOptionEnabled(Task.InstallOutlet, MountableName.OutletTR, false);
 
             // Disable light switch installation buttons
-            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.Timer60Minute, false);
-            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.Switch4Way, false);
-            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.Switch3Way, false);
+            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.LightSwitch4Way, false);
+            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.LightSwitch3Way, false);
+            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.LightSwitchTimer60Minute, false);
 
             // Disable fan switch installation buttons
-            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.Switch3Way, false);
-            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.Switch4Way, false);
-            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.Timer60Minute, false);
+            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitch3Way, false);
+            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitch4Way, false);
+            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitchTimer60Minute, false);
         }
 
         public override ConfirmSelectionInfo GenerateSelectionInfo(MountableName mountable, Task task)
