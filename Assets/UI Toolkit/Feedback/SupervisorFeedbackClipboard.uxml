@@ -66,7 +66,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="ReviewFeedbackErrorContainer" class="review-container" style="height: 162px; display: flex; background-color: rgba(176, 0, 32, 0.2); border-left-color: rgb(176, 0, 32); border-right-color: rgb(176, 0, 32); border-top-color: rgb(176, 0, 32); border-bottom-color: rgb(176, 0, 32);">
             <ui:Label tabindex="-1" text="Try Again!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewErrorStatus" class="review-status" style="background-color: rgb(176, 0, 32);">
-                <ui:VisualElement name="ErrorIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/WarningIconTolast.png?fileID=2800000&amp;guid=e5ca60a5c57a709479dff4a2e83881b6&amp;type=3#WarningIconTolast&apos;);" />
+                <ui:VisualElement name="ErrorIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Warning%20Toast.png?fileID=2800000&amp;guid=e5ca60a5c57a709479dff4a2e83881b6&amp;type=3#Warning Toast&apos;);" />
             </ui:Label>
             <ui:Label tabindex="-1" text="Click on the &lt;b&gt;Task List&lt;/b&gt; or &lt;b&gt;select a box&lt;/b&gt; to fix your mistakes. &#10;&#10;Review the &lt;b&gt;Project Specifications&lt;/b&gt; and &lt;b&gt;CEC code book&lt;/b&gt;  before asking for feedback again." parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewLabelErrorFeedback" class="review-text" style="-unity-text-align: lower-left;" />
         </ui:VisualElement>

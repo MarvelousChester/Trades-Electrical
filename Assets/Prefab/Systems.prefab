@@ -492,14 +492,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c18e1b3e0f966224cac6c01acacc5fd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  installConfirmButtonPressed:
+  Document: {fileID: 6328090266832105225}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  ConfirmButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8396014305516568487}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Close
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -520,14 +527,13 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  installRedoButtonPressed:
+  RedoButtonPressed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8396014305516568487}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Close
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -548,74 +554,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  qMarkButtonPressed:
+  InfoButtonPressed:
     m_PersistentCalls:
       m_Calls: []
-  menuOpened:
-    m_PersistentCalls:
-      m_Calls: []
-  menuClosed:
-    m_PersistentCalls:
-      m_Calls: []
-  <EyeButtonPressed>k__BackingField:
-    m_PersistentCalls:
-      m_Calls: []
-  <PreviewRedoButtonPressed>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8396014305516568487}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: OnMountRedo
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  <PreviewConfirmButtonPressed>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8396014305516568487}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8710167803637243707}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: OnMountConfirm
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &2125240158499413403
 GameObject:
   m_ObjectHideFlags: 0
@@ -1375,9 +1316,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8396014305516568487}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3072,9 +3012,8 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 8396014305516568487}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3541,7 +3480,7 @@ MonoBehaviour:
       - m_Target: {fileID: 8396014305516568487}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ConfirmSelectionMenuController,
           VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
+        m_MethodName: Display
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4769,18 +4708,6 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.SupervisorFeedbackMenuController,
           VARLab.TradesElectrical
         m_MethodName: set_IsRoughInCorrect
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: SwapTaskListButtonFunctionalityToTransitionDryWall
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

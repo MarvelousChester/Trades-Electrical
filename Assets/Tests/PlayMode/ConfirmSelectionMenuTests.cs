@@ -8,23 +8,10 @@ using VARLab.TradesElectrical;
 
 public class ConfirmSelectionMenuTests
 {
-    private GameObject objMenu;
-    private ConfirmSelectionMenuController uiController;
-    private VisualElement rootContainer;
-
-    private bool isMenuOpenedEventInvoked = false;
-    private bool isMenuClosedEventInvoked = false;
-    private bool isInstallRedoButtonPressedEventInvoked = false;
-    private bool isInstallConfirmButtonPressedEventInvoked = false;
-    private bool isPreviewRedoButtonPressedEventInvoked = false;
-    private bool isPreviewConfirmButtonPressedEventInvoked = false;
-
-    private const string ConfirmButtonName = "BtnConfirm";
-    private const string RedoButtonName = "BtnRedo";
-    private const string QMarkName = "QMark";
-    private const string EyeName = "Eye";
-    private const string MainLabelName = "MainLabel";
-    private const string SecondaryLabelName = "SecondaryLabel";
+    private const string ConfirmButtonName = ConfirmSelectionMenuController.ConfirmButtonId;
+    private const string RedoButtonName = ConfirmSelectionMenuController.RedoButtonId;
+    private const string MainLabelName = ConfirmSelectionMenuController.MainLabelId;
+    private const string SecondaryLabelName = ConfirmSelectionMenuController.SecondaryLabelId;
 
     private const string InstallMainLabelText = "Is this...";
     private const string PreviewMainLabelText = "OPTION A";
@@ -32,9 +19,35 @@ public class ConfirmSelectionMenuTests
     private const string InstallSecondaryLabelText = "Install Gang Box";
 
 
+    private GameObject objMenu;
+    private ConfirmSelectionMenuController uiController;
+    private VisualElement rootContainer;
+
+    private bool isOpenedEventInvoked = false;
+    private bool isClosedEventInvoked = false;
+    private bool isConfirmEventInvoked = false;
+    private bool isRedoEventInvoked = false;
+
+
+    private ConfirmSelectionInfo installInfo = new()
+    {
+        MainLabelText = InstallMainLabelText,
+        SecondaryLabelText = InstallSecondaryLabelText,
+        IsPreviewing = false
+    };
+
+    private ConfirmSelectionInfo previewInfo = new()
+    {
+        MainLabelText = PreviewMainLabelText,
+        SecondaryLabelText = PreviewSecondaryLabelText,
+        IsPreviewing = true
+    };
+
+
+
     [UnitySetUp]
     [Category("BuildServer")]
-    public IEnumerator Setup()
+    public IEnumerator UnitySetUp()
     {
         PanelSettings panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
             "Assets/UI Toolkit/Panel Settings.asset");
@@ -57,41 +70,31 @@ public class ConfirmSelectionMenuTests
         uiController.gameObject.SetActive(true);
         yield return null;
 
-        isMenuOpenedEventInvoked = false;
-        uiController.MenuOpened.AddListener(() => isMenuOpenedEventInvoked = true);
+        isOpenedEventInvoked = false;
+        uiController.Opened.AddListener(() => isOpenedEventInvoked = true);
 
-        isMenuClosedEventInvoked = false;
-        uiController.MenuClosed.AddListener(() => isMenuClosedEventInvoked = true);
+        isClosedEventInvoked = false;
+        uiController.Closed.AddListener(() => isClosedEventInvoked = true);
 
-        isInstallRedoButtonPressedEventInvoked = false;
-        uiController.InstallRedoButtonPressed.AddListener(() => isInstallRedoButtonPressedEventInvoked = true);
+        isRedoEventInvoked = false;
+        uiController.RedoButtonPressed.AddListener(() => isRedoEventInvoked = true);
 
-        isInstallConfirmButtonPressedEventInvoked = false;
-        uiController.InstallConfirmButtonPressed.AddListener(() => isInstallConfirmButtonPressedEventInvoked = true);
-
-        isPreviewRedoButtonPressedEventInvoked = false;
-        uiController.PreviewRedoButtonPressed.AddListener(() => isPreviewRedoButtonPressedEventInvoked = true);
-
-        isPreviewConfirmButtonPressedEventInvoked = false;
-        uiController.PreviewConfirmButtonPressed.AddListener(() => isPreviewConfirmButtonPressedEventInvoked = true);
+        isConfirmEventInvoked = false;
+        uiController.ConfirmButtonPressed.AddListener(() => isConfirmEventInvoked = true);
     }
 
     [TearDown]
     public void TearDown()
     {
-        isMenuOpenedEventInvoked = false;
-        isMenuClosedEventInvoked = false;
-        isInstallRedoButtonPressedEventInvoked = false;
-        isInstallConfirmButtonPressedEventInvoked = false;
-        isPreviewRedoButtonPressedEventInvoked = false;
-        isPreviewConfirmButtonPressedEventInvoked = false;
-
         Object.Destroy(objMenu);
         objMenu = null;
         uiController = null;
         rootContainer = null;
     }
 
+    /// <summary>
+    ///     Validates base MenuController open/close functionality
+    /// </summary>
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator ShowAndHideMenuTest()
@@ -100,17 +103,18 @@ public class ConfirmSelectionMenuTests
         AssertInitialValues();
 
         //Show
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
-        Assert.IsTrue(isMenuOpenedEventInvoked);
-        Assert.IsFalse(isMenuClosedEventInvoked);
+
+        Assert.IsTrue(rootContainer.style.display == DisplayStyle.Flex);
+        Assert.IsTrue(isOpenedEventInvoked);
+        Assert.IsFalse(isClosedEventInvoked);
 
         //Hide
-        uiController.DisplayMenu(false);
+        uiController.Display(false);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
-        Assert.IsTrue(isMenuClosedEventInvoked);
+        Assert.IsTrue(rootContainer.style.display == DisplayStyle.None);
+        Assert.IsTrue(isClosedEventInvoked);
     }
 
     [UnityTest]
@@ -121,28 +125,31 @@ public class ConfirmSelectionMenuTests
         AssertInitialValues();
 
         // Arrange
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsTrue(rootContainer.style.display == DisplayStyle.Flex);
 
-        Button btnInstallRedo = rootContainer.Q<Button>(RedoButtonName);
-        Button btnInstallConfirm = rootContainer.Q<Button>(ConfirmButtonName);
-        var btnInstallRedoClick = new NavigationSubmitEvent() { target = btnInstallRedo };
-        var btnInstallConfirmClick = new NavigationSubmitEvent() { target = btnInstallConfirm };
+        Button btnRedo = rootContainer.Q<Button>(RedoButtonName);
+        Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
+        var btnInstallRedoClick = new NavigationSubmitEvent() { target = btnRedo };
+        var btnInstallConfirmClick = new NavigationSubmitEvent() { target = btnConfirm };
 
         // Act
-        btnInstallRedo.SendEvent(btnInstallRedoClick);
-        btnInstallConfirm.SendEvent(btnInstallConfirmClick);
+        btnRedo.SendEvent(btnInstallRedoClick);
+        btnConfirm.SendEvent(btnInstallConfirmClick);
 
         yield return null;
 
         // Assert
-        Assert.IsFalse(isInstallRedoButtonPressedEventInvoked);
-        Assert.IsFalse(isPreviewRedoButtonPressedEventInvoked);
-        Assert.IsFalse(isInstallConfirmButtonPressedEventInvoked);
-        Assert.IsFalse(isPreviewConfirmButtonPressedEventInvoked);
+        Assert.IsTrue(isRedoEventInvoked);
+        Assert.IsTrue(isConfirmEventInvoked);
     }
 
+    /// <summary>
+    ///     Validates the expected behaviour that when the dialog is shown in 
+    ///     'install' mode (not a preview), the 'question mark' icon is shown
+    ///     in the 'info icon' area (far left)
+    /// </summary>
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator InstallButtonsTest()
@@ -151,120 +158,106 @@ public class ConfirmSelectionMenuTests
         AssertInitialValues();
 
         // Arrange
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsTrue(rootContainer.style.display == DisplayStyle.Flex);
+        
+        VisualElement infoIcon = rootContainer.Q<VisualElement>(className: ConfirmSelectionMenuController.ClassInfoIcon);
 
-        VisualElement qMark = rootContainer.Q<VisualElement>(QMarkName);
-        Button btnInstallRedo = rootContainer.Q<Button>(RedoButtonName);
-        Button btnInstallConfirm = rootContainer.Q<Button>(ConfirmButtonName);
-        VisualElement eye = rootContainer.Q<VisualElement>(EyeName);
-        var btnInstallRedoClick = new NavigationSubmitEvent() { target = btnInstallRedo };
-        var btnInstallConfirmClick = new NavigationSubmitEvent() { target = btnInstallConfirm };
+        // Button setup
+        Button btnRedo = rootContainer.Q<Button>(RedoButtonName);
+        Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
+        var btnInstallRedoClick = new NavigationSubmitEvent() { target = btnRedo };
+        var btnInstallConfirmClick = new NavigationSubmitEvent() { target = btnConfirm };
 
+        // Label setup
         Label mainLabel = rootContainer.Q<Label>(MainLabelName);
         Label secondaryLabel = rootContainer.Q<Label>(SecondaryLabelName);
 
         Assert.AreNotEqual(InstallMainLabelText, mainLabel.text);
         Assert.AreNotEqual(InstallSecondaryLabelText, secondaryLabel.text);
 
-        // Send a message to the UI Controller indicating a state change
-        ConfirmSelectionInfo cfi = new()
-        {
-            MainLabelText = InstallMainLabelText,
-            SecondaryLabelText = InstallSecondaryLabelText,
-            IsPreviewing = false
-        };
-
-        uiController.HandleConfirmSelectionInfoChange(cfi);
-        yield return null;
 
         // Act
-        btnInstallRedo.SendEvent(btnInstallRedoClick);
-        btnInstallConfirm.SendEvent(btnInstallConfirmClick);
+        // Send a message to the UI Controller indicating a state change
+        uiController.HandleConfirmSelectionInfoChange(installInfo);
+        yield return null;
+
+        btnRedo.SendEvent(btnInstallRedoClick);
+        btnConfirm.SendEvent(btnInstallConfirmClick);
+
 
         // Assert
         Assert.AreEqual(InstallMainLabelText, mainLabel.text);
         Assert.AreEqual(InstallSecondaryLabelText, secondaryLabel.text);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, qMark.style.display);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, eye.style.display);
-        Assert.IsTrue(isInstallConfirmButtonPressedEventInvoked);
-        Assert.IsTrue(isInstallRedoButtonPressedEventInvoked);
-        Assert.IsFalse(isPreviewConfirmButtonPressedEventInvoked);
-        Assert.IsFalse(isPreviewRedoButtonPressedEventInvoked);
+        Assert.IsTrue(infoIcon.ClassListContains(ConfirmSelectionMenuController.ClassInfoIconQuestionMark));
+        Assert.IsFalse(infoIcon.ClassListContains(ConfirmSelectionMenuController.ClassInfoIconEye));
+        Assert.IsTrue(isRedoEventInvoked);
+        Assert.IsTrue(isConfirmEventInvoked);
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator PreviewButtonsTest()
     {
         // Pre-check
         AssertInitialValues();
 
+
         // Arrange
-        uiController.DisplayMenu(true);
+        uiController.Display(true);
         yield return null;
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
+        Assert.IsTrue(rootContainer.style.display == DisplayStyle.Flex);
 
-        VisualElement qMark = rootContainer.Q<VisualElement>(QMarkName);
-        Button btnPreviewRedo = rootContainer.Q<Button>(RedoButtonName);
-        Button btnPreviewConfirm = rootContainer.Q<Button>(ConfirmButtonName);
-        VisualElement eye = rootContainer.Q<VisualElement>(EyeName);
-        var btnPreviewRedoClick = new NavigationSubmitEvent() { target = btnPreviewRedo };
-        var btnPreviewConfirmClick = new NavigationSubmitEvent() { target = btnPreviewConfirm };
+        VisualElement infoIcon = rootContainer.Q<VisualElement>(className: ConfirmSelectionMenuController.ClassInfoIcon);
 
+        // Button setup
+        Button btnRedo = rootContainer.Q<Button>(RedoButtonName);
+        Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
+        var btnInstallRedoClick = new NavigationSubmitEvent() { target = btnRedo };
+        var btnInstallConfirmClick = new NavigationSubmitEvent() { target = btnConfirm };
+
+        // Label setup
         Label mainLabel = rootContainer.Q<Label>(MainLabelName);
         Label secondaryLabel = rootContainer.Q<Label>(SecondaryLabelName);
 
         Assert.AreNotEqual(PreviewMainLabelText, mainLabel.text);
         Assert.AreNotEqual(PreviewSecondaryLabelText, secondaryLabel.text);
 
-        // Send a message to the UI Controller indicating a state change
-        ConfirmSelectionInfo installCFI = new()
-        {
-            MainLabelText = InstallMainLabelText,
-            SecondaryLabelText = InstallSecondaryLabelText,
-            IsPreviewing = false
-        };
 
-        uiController.HandleConfirmSelectionInfoChange(installCFI);
+        // Act
+        // Send a message to the UI Controller indicating a state change
+        uiController.HandleConfirmSelectionInfoChange(installInfo);
         yield return null;
 
         // Simulate switching from Mounting/Installing Boxes to Previewing Cables:
         // This is to confirm that the controller is able to transition from past functionality/information
         // to newer.
-        ConfirmSelectionInfo previewCFI = new()
-        {
-            MainLabelText = PreviewMainLabelText,
-            SecondaryLabelText = PreviewSecondaryLabelText,
-            IsPreviewing = true
-        };
-
-        uiController.HandleConfirmSelectionInfoChange(previewCFI);
+        uiController.HandleConfirmSelectionInfoChange(previewInfo);
         yield return null;
 
-        // Act
-        btnPreviewRedo.SendEvent(btnPreviewRedoClick);
-        btnPreviewConfirm.SendEvent(btnPreviewConfirmClick);
+        btnRedo.SendEvent(btnInstallRedoClick);
+        btnConfirm.SendEvent(btnInstallConfirmClick);
+
 
         // Assert
         Assert.AreEqual(PreviewMainLabelText, mainLabel.text);
         Assert.AreEqual(PreviewSecondaryLabelText, secondaryLabel.text);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, qMark.style.display);
-        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, eye.style.display);
-        Assert.IsFalse(isInstallConfirmButtonPressedEventInvoked);
-        Assert.IsFalse(isInstallRedoButtonPressedEventInvoked);
-        Assert.IsTrue(isPreviewConfirmButtonPressedEventInvoked);
-        Assert.IsTrue(isPreviewRedoButtonPressedEventInvoked);
+        Assert.IsTrue(infoIcon.ClassListContains(ConfirmSelectionMenuController.ClassInfoIconEye));
+        Assert.IsFalse(infoIcon.ClassListContains(ConfirmSelectionMenuController.ClassInfoIconQuestionMark));
+        Assert.IsTrue(isRedoEventInvoked);
+        Assert.IsTrue(isConfirmEventInvoked);
     }
 
+    /// <summary>
+    ///     Asserts the expected initial state of the test
+    /// </summary>
     private void AssertInitialValues()
     {
-        Assert.IsFalse(isMenuOpenedEventInvoked);
-        Assert.IsFalse(isMenuClosedEventInvoked);
-        Assert.IsFalse(isInstallRedoButtonPressedEventInvoked);
-        Assert.IsFalse(isPreviewRedoButtonPressedEventInvoked);
-        Assert.IsFalse(isInstallConfirmButtonPressedEventInvoked);
-        Assert.IsFalse(isPreviewConfirmButtonPressedEventInvoked);
-        Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
+        Assert.IsFalse(isOpenedEventInvoked);
+        Assert.IsFalse(isClosedEventInvoked);
+        Assert.IsFalse(isRedoEventInvoked);
+        Assert.IsFalse(isConfirmEventInvoked);
+        Assert.IsTrue(rootContainer.style.display == DisplayStyle.None);
     }
 }

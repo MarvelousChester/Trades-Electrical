@@ -1,119 +1,107 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    // TODO:
-    // - Remove redundant fields/events/functionality from the generic MenuController
-    // - Refactor to allow for a proper relationship with the third workflow that is in development (Install Devices)
-    // - Use style selectors instead of in-line styling
-    // - Reuse functionality/fields from the UIHelper
-    public class ConfirmSelectionMenuController : MonoBehaviour
+    /// <summary>
+    ///     Handles a dialog which is used to confirm or redo a user's selection for installation 
+    ///     or replacement of mountables.
+    ///     <para />
+    ///     
+    ///     "Confirm" and "Redo" (cancel) button events can be accessed in code or through serialized fields.
+    /// </summary>
+    /// <remarks>
+    ///     The standard UI behaviours of showing and hiding a UXML document are handled by the 
+    ///     parent <see cref="MenuController"/> abstract class.
+    ///     
+    ///     This could be standardized even further with a DialogController class which could support 
+    ///     the <see cref="ReminderDialogController"/> and <see cref="TransitionDialogController"/> classes
+    /// </remarks>
+    public class ConfirmSelectionMenuController : MenuController
     {
-        [SerializeField]
-        private UnityEvent installConfirmButtonPressed = new();
-        public UnityEvent InstallConfirmButtonPressed { get => installConfirmButtonPressed; }
+        public const string ClassInfoIcon = "info-icon";
+        public const string ClassInfoIconQuestionMark = ClassInfoIcon + "__question";
+        public const string ClassInfoIconEye = ClassInfoIcon + "__eye";
 
-        [SerializeField]
-        private UnityEvent installRedoButtonPressed = new();
-        public UnityEvent InstallRedoButtonPressed { get => installRedoButtonPressed; }
+        public const string MainLabelId = "MainLabel";
+        public const string SecondaryLabelId = "SecondaryLabel";
 
-        [SerializeField]
-        private UnityEvent qMarkButtonPressed = new();
-        public UnityEvent QMarkButtonPressed { get => qMarkButtonPressed; }
+        public const string ConfirmButtonId = UIHelper.ConfirmButtonId;
+        public const string RedoButtonId = "BtnRedo";
 
-        [SerializeField]
-        private UnityEvent menuOpened = new();
-        public UnityEvent MenuOpened { get => menuOpened; }
 
-        [SerializeField]
-        private UnityEvent menuClosed = new();
-        public UnityEvent MenuClosed { get => menuClosed; }
+        public const string ConfirmPreviewLabel = "Confirm";
+        public const string RedoPreviewLabel = "No, thanks";
+        public const string ConfirmInstallLabel = "Confirm";
+        public const string RedoInstallLabel = "Redo";
 
-        [field: SerializeField]
-        public UnityEvent EyeButtonPressed { get; private set; } = new();
 
-        [field: SerializeField]
-        public UnityEvent PreviewRedoButtonPressed { get; private set; } = new();
+        [Header("Dialog Events")]
+        [Tooltip("Event invoked when the confirmation button (right) in the dialog is pressed.")]
+        [FormerlySerializedAs("installConfirmButtonPressed")]
+        public UnityEvent ConfirmButtonPressed = new();
 
-        [field: SerializeField]
-        public UnityEvent PreviewConfirmButtonPressed { get; private set; } = new();
+        [Tooltip("Event invoked when the decline/redo button (left) in the dialog is pressed.")]
+        [FormerlySerializedAs("installRedoButtonPressed")]
+        public UnityEvent RedoButtonPressed = new();
 
-        private readonly Color yellow = new(1, 0.8f, 0.2f, 1);
-        private readonly Color darkYellow = new(0.408f, 0.325f, 0.071f, 1);
+        [Header("Extras")]
+        [Tooltip("Event invoked when the info button on the far left of the dialog bar is pressed. Currently unused")]
+        public UnityEvent InfoButtonPressed = new();
 
-        private VisualElement rootContainer;
-        private VisualElement bodyMain;
 
-        private const string ConfirmButtonName = "BtnConfirm";
-        private const string RedoButtonName = "BtnRedo";
-        private const string QMarkName = "QMark";
-        private const string EyeName = "Eye";
-        private const string MainLabelName = "MainLabel";
-        private const string SecondaryLabelName = "SecondaryLabel";
+        // Private fields
+        private Button confirmButton;
+        private Button redoButton;
 
-        private const string ConfirmPreviewLabel = "Confirm";
-        private const string RedoPreviewLabel = "No, thanks";
-        private const string ConfirmInstallLabel = "Confirm";
-        private const string RedoInstallLabel = "Redo";
+        private VisualElement infoIcon;
 
-        private void Start()
+        private Label mainLabel;
+        private Label secondaryLabel;
+
+        private Label confirmButtonLabel;
+        private Label redoButtonLabel;
+
+        /// <summary>
+        ///     Initialize element fields and register events
+        /// </summary>
+        public override void Initialize()
         {
-            InitUI();
-            rootContainer.style.display = DisplayStyle.None;
+            // Find the info icon to the left of the dialog text and subscribe to MouseDownEvent
+            // as it is not a button in the UXML
+            infoIcon = Root.Q<VisualElement>(className: ClassInfoIcon);
+            infoIcon.RegisterCallback<MouseDownEvent>((data) => InfoButtonPressed?.Invoke());
+
+            // Find the dialog content labels
+            mainLabel = Root.Q<Label>(MainLabelId);
+            secondaryLabel = Root.Q<Label>(SecondaryLabelId);
+
+            // Find the dialog buttons and assign click events
+            confirmButton = Root.Q<Button>(ConfirmButtonId);
+            confirmButton.clicked += () => { ConfirmButtonPressed?.Invoke(); };
+
+            redoButton = Root.Q<Button>(RedoButtonId);
+            redoButton.clicked += () => { RedoButtonPressed?.Invoke(); };
+
+            // Store references to the text labels inside the buttons
+            confirmButtonLabel = confirmButton.Q<Label>();
+            redoButtonLabel = redoButton.Q<Label>();
         }
 
-        public void DisplayMenu(bool display)
-        {
-            if (display)
-            {
-                menuOpened.Invoke();
-                rootContainer.style.display = DisplayStyle.Flex;
-            }
-            else
-            {
-                menuClosed.Invoke();
-                rootContainer.style.display = DisplayStyle.None;
-            }
-        }
-
-        public void DisplayMenu(ConfirmSelectionInfo info)
+        /// <summary>
+        ///     Overloads the standard Display() function to accept <paramref name="info"/> 
+        ///     about the current selection context
+        /// </summary>
+        /// <param name="info">
+        ///     Struct containing text strings and data regarding the current selection context
+        /// </param>
+        public void Display(ConfirmSelectionInfo info)
         {
             HandleConfirmSelectionInfoChange(info);
-            menuOpened.Invoke();
-            rootContainer.style.display = DisplayStyle.Flex;
-        }
-
-        private void InitUI()
-        {
-            rootContainer = GetComponent<UIDocument>().rootVisualElement;
-            bodyMain = rootContainer.Q<VisualElement>("BodyMain");
-
-            // TODO:
-            // Use style selectors
-            Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);
-            confirmButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                UIHelper.UpdateBorderColor(confirmButton, Color.white);
-            });
-
-            confirmButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                UIHelper.UpdateBorderColor(confirmButton, yellow);
-            });
-
-            Button redoButton = rootContainer.Q<Button>(RedoButtonName);
-            redoButton.RegisterCallback<MouseOverEvent>(evt =>
-            {
-                redoButton.style.backgroundColor = darkYellow;
-            });
-
-            redoButton.RegisterCallback<MouseOutEvent>(evt =>
-            {
-                redoButton.style.backgroundColor = Color.black;
-            });
+            Open();
         }
 
         /// <summary>
@@ -127,111 +115,50 @@ namespace VARLab.TradesElectrical
         /// <param name="info">a struct containing all the necessary information to change the state of the menu</param>
         public void HandleConfirmSelectionInfoChange(ConfirmSelectionInfo info)
         {
-            ChangeMainLabel(info.MainLabelText);
-            ChangeSecondaryLabel(info.SecondaryLabelText);
-            ChangeMenuIcon(info.IsPreviewing);
+            mainLabel.text = info.MainLabelText;
+            secondaryLabel.text = info.SecondaryLabelText;
             ChangeButtonsContainer(info.IsPreviewing);
+            ChangeMenuIcon(info.IsPreviewing);
         }
 
+
         /// <summary>
-        /// A method to change the menu icon based on the state of the application,
-        /// previewing or installing
+        ///     Changes the menu icon based on the state of the application, using style selectors
         /// </summary>
-        /// <param name="isPreviewing">a flag that indicates if there is a mountable being previewed</param>
+        /// <remarks>
+        ///     An 'eye' icon is shown when previewing a mountable.
+        ///     A 'question mark' icon is shown when installing a mountable.
+        /// </remarks>
+        /// <param name="isPreviewing">
+        ///     Flag indicating if there is a mountable being previewed
+        /// </param>
         private void ChangeMenuIcon(bool isPreviewing)
         {
-            VisualElement qMark = rootContainer.Q<VisualElement>(QMarkName);
-            VisualElement eye = rootContainer.Q<VisualElement>(EyeName);
+            if (infoIcon == null) { return; }
 
             if (isPreviewing)
             {
-                qMark.style.display = DisplayStyle.None;
-                eye.style.display = DisplayStyle.Flex;
+                // Ensure they 'eye' icon is shown when previewing
+                infoIcon.RemoveFromClassList(ClassInfoIconQuestionMark);
+                infoIcon.AddToClassList(ClassInfoIconEye);
             }
             else
             {
-                qMark.style.display = DisplayStyle.Flex;
-                eye.style.display = DisplayStyle.None;
+                // Otherwise, the 'question mark' icon should be shown
+                infoIcon.RemoveFromClassList(ClassInfoIconEye);
+                infoIcon.AddToClassList(ClassInfoIconQuestionMark);
             }
         }
-        
+
         /// <summary>
-        /// A method to change the labels of the buttons in the Buttons Container,
-        /// as well as modify their respective functionality based on the state of
-        /// the application (previewing/installing).
+        ///     Changes the labels of the buttons in the Buttons Container based 
+        ///     on the state of the application (previewing/installing).
         /// </summary>
         /// <param name="isPreviewing">a flag that indicates if there is a mountable being previewed</param>
         private void ChangeButtonsContainer(bool isPreviewing)
         {
-            Button redoButton = rootContainer.Q<Button>(RedoButtonName);
-            Button confirmButton = rootContainer.Q<Button>(ConfirmButtonName);
-
-            if (isPreviewing)
-            {
-                HandleFunctionalityOnButtonClick(redoButton, HandleInstallRedoClicked, HandlePreviewRedoClicked);
-                HandleFunctionalityOnButtonClick(confirmButton, HandleInstallConfirmClicked, HandlePreviewConfirmClicked);
-
-                ChangeButtonLabel(confirmButton, ConfirmPreviewLabel);
-                ChangeButtonLabel(redoButton, RedoPreviewLabel);
-            }
-            else
-            {
-                HandleFunctionalityOnButtonClick(redoButton, HandlePreviewRedoClicked, HandleInstallRedoClicked);
-                HandleFunctionalityOnButtonClick(confirmButton, HandlePreviewConfirmClicked, HandleInstallConfirmClicked);
-
-                ChangeButtonLabel(confirmButton, ConfirmInstallLabel);
-                ChangeButtonLabel(redoButton, RedoInstallLabel);
-            }
-        }
-        
-        // TODO: Reuse SwapButtonFunctionality from UIHelper
-        private void HandleFunctionalityOnButtonClick(Button button, Action oldFunctionality, Action newFunctionality)
-        {
-            // Given that the `clicked` Action works with delegates (add/remove) we need to remove the old functionality,
-            // then add the new one
-            button.clicked -= newFunctionality; // Ensure that there is no duplicate functionality
-            button.clicked -= oldFunctionality;
-            button.clicked += newFunctionality;
-        }
-
-        private void ChangeMainLabel(string text)
-        {
-            Label mainLabel = rootContainer.Q<Label>(MainLabelName);
-
-            mainLabel.text = text;
-        }
-
-        private void ChangeSecondaryLabel(string text)
-        {
-            Label secondaryLabel = rootContainer.Q<Label>(SecondaryLabelName);
-
-            secondaryLabel.text = text;
-        }
-
-        private void HandleInstallConfirmClicked()
-        {
-            InstallConfirmButtonPressed?.Invoke();
-        }
-
-        private void HandleInstallRedoClicked()
-        {
-            InstallRedoButtonPressed?.Invoke();
-        }
-
-        private void HandlePreviewConfirmClicked()
-        {
-            PreviewConfirmButtonPressed?.Invoke();
-        }
-
-        private void HandlePreviewRedoClicked()
-        {
-            PreviewRedoButtonPressed?.Invoke();
-        }
-
-        private void ChangeButtonLabel(Button button, string newLabelText)
-        {
-            Label btnLabel = button.Q<VisualElement>().Q<Label>();
-            btnLabel.text = newLabelText;
+            confirmButtonLabel.text = isPreviewing ? ConfirmPreviewLabel : ConfirmInstallLabel;
+            redoButtonLabel.text = isPreviewing ? RedoPreviewLabel : RedoInstallLabel;
         }
     }
 }
