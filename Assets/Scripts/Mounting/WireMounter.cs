@@ -35,8 +35,12 @@ namespace VARLab.TradesElectrical
             MountableName.HotWire
         };
 
-        private const string WrongWireFeedback = "Try again. Conductors must be terminated in correct order.";
-        private const string SelectAConductorInitalMessage = "Select a conductor to terminate";
+        private const string WrongSequenceTermination = "Try again. Conductors must be terminated in correct order.";
+        private const string WrongSequenceConnection = "Try again. Conductors must be connected in correct order.";
+        private const string TerminationInstruction = "Select a conductor to terminate";
+        private const string ConnectionInstruction = "Select a conductor to connect";
+
+        private const float ToastTimeout = 3f; // Timeout in seconds
 
         private readonly Dictionary<Task, List<WireTerminationOption>> taskOptionMap = new();
         private readonly Dictionary<Task, List<InteractableWire>> taskWireMap = new();
@@ -113,7 +117,8 @@ namespace VARLab.TradesElectrical
                 SetActiveWires(mountingTask, true);
                 ShowReviewInteractionUI();
             }
-            ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
+
+            ShowInstructionToast(mountingTask);
         }
 
         /// <summary>
@@ -266,7 +271,7 @@ namespace VARLab.TradesElectrical
             {
                 wireReplacingMode = false;
                 ShowInteractionWidget?.Invoke();
-                ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
+                ShowInstructionToast(previewingMountingTask);
                 return;
             }
 
@@ -302,7 +307,7 @@ namespace VARLab.TradesElectrical
             {
                 // Some wires left to terminate, go back and preview them
                 SetActiveInitialWires(previewingMountingTask, true);
-                ShowFeedback?.Invoke(ToastMessageType.Info, SelectAConductorInitalMessage, ToastMessageUI.NoTimeout);
+                ShowInstructionToast(previewingMountingTask);
             }
         }
 
@@ -377,7 +382,8 @@ namespace VARLab.TradesElectrical
             bool isValid = task.RequestedMountableName == TerminationSequence[currentTerminationIndex];
             if (!isValid)
             {
-                ShowFeedback?.Invoke(ToastMessageType.Error, WrongWireFeedback, 3f);
+                ShowFeedback?.Invoke(ToastMessageType.Error,
+                    IsDeviceRelatedTask(task) ? WrongSequenceConnection : WrongSequenceTermination, ToastTimeout);
             }
             else 
             {
@@ -385,6 +391,18 @@ namespace VARLab.TradesElectrical
             }
            
             return isValid;
+        }
+
+        private bool IsDeviceRelatedTask(WireMountingTask wireMountingTask)
+        {
+            return wireMountingTask.GetComponent<DeviceMountingTask>();
+        }
+
+        private void ShowInstructionToast(WireMountingTask currentTask)
+        {
+            ShowFeedback?.Invoke(ToastMessageType.Info,
+                IsDeviceRelatedTask(currentTask) ? ConnectionInstruction : TerminationInstruction,
+                ToastMessageUI.NoTimeout);
         }
 
         /// <summary>
