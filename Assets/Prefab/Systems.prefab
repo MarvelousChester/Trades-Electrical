@@ -250,6 +250,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  MovingMountable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  ReplacingMountable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8710167803637243707}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+        m_MethodName: OnMountableReplace
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   ShowInteractionWidget:
     m_PersistentCalls:
       m_Calls:

@@ -26,11 +26,6 @@ public class ObjectInteractionWidgetTests
     private bool isReplaceButtonPressedEventInvoked = false;
     private bool isGoBackButtonPressedEventInvoked = false;
 
-    // Utility variables to find elements
-    private const string MoveButtonName = "BtnMove";
-    private const string ReplaceButtonName = "BtnReplace";
-    private const string GoBackButtonName = "BtnGoBack";
-
     // Utility variables for tests
     private const string ExpectedGoBackText = "Go Back";
     private const string ReplaceText = "Replace ...";

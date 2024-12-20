@@ -15,6 +15,8 @@ namespace VARLab.TradesElectrical
         [FormerlySerializedAs("ResetCamera")] public UnityEvent ActionDiscarded = new();
         public UnityEvent HideMeasurements = new();
         public UnityEvent<bool> EnableBoxColliders = new();
+        public UnityEvent<BoxMountingTask> MovingMountable = new();
+        public UnityEvent<MountingTask> ReplacingMountable = new();
 
         [Header("UI Events")]
         public UnityEvent ShowInteractionWidget = new();
@@ -89,8 +91,7 @@ namespace VARLab.TradesElectrical
         {
             if (currentlyEditingTask == null) { return; }
 
-            taskHandler.OnMountableMove((BoxMountingTask)currentlyEditingTask);
-
+            MovingMountable?.Invoke((BoxMountingTask)currentlyEditingTask);
             HideUIWidget();
         }
 
@@ -98,8 +99,7 @@ namespace VARLab.TradesElectrical
         {
             if (currentlyEditingTask == null) { return; }
 
-            taskHandler.OnMountableReplace(currentlyEditingTask);
-
+            ReplacingMountable?.Invoke(currentlyEditingTask);
             HideUIWidget();
         }
 

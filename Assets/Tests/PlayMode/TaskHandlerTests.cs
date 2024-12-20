@@ -16,6 +16,9 @@ public class TaskHandlerTests
     private CableMounter cableMounter;
     private BoxMounter boxMounter;
     private WireMounter wireMounter;
+    private EditMountedObject editMountedObject;
+    private ConfirmSelectionMenuController confirmDialog;
+    private ObjectInteractionWidget interactionWidget;
     
     // TODO Remove the uncessary finding of these tasks throughout tests, it only will increase the time it takes to run these tests.
     // Since these values are always reset on each test, it doesn't really matter if we modify them. Though Ask for sure.
@@ -26,7 +29,9 @@ public class TaskHandlerTests
 
     private bool showEquipmentSelectionMenuInvoked;
     private bool showSupplyCableSelectionMenuInvoked;
-    private Task currentTask;
+    private bool onMountableMoveInvoked;
+    private bool onMountableReplaceInvoked;
+    private bool actionDiscardedInvoked;
 
     [UnitySetUp]
     [Category("BuildServer")]
@@ -42,6 +47,9 @@ public class TaskHandlerTests
         (_, boxMounter) = TestUtils.FindGameObject<BoxMounter>(allObjects, "Box Mounter");
         (_, cableMounter) = TestUtils.FindGameObject<CableMounter>(allObjects, "Cable Mounter");
         (_, wireMounter) = TestUtils.FindGameObject<WireMounter>(allObjects, "Wire Mounter");
+        (_, editMountedObject) = TestUtils.FindGameObject<EditMountedObject>(allObjects, "Edit Mounted Object");
+        (_, confirmDialog) = TestUtils.FindGameObject<ConfirmSelectionMenuController>(allObjects, "Selection Confirmation Dialog");
+        (_, interactionWidget) = TestUtils.FindGameObject<ObjectInteractionWidget>(allObjects, "Object Interaction Widget");
         
         lightBoxMountingTask = GameObject.Find("Mount Light Box Task").GetComponent<BoxMountingTask>();
         fanBoxMountingTask = GameObject.Find("Mount Fan Box Task").GetComponent<BoxMountingTask>();
@@ -53,14 +61,17 @@ public class TaskHandlerTests
         yield return null;
     }
 
-    [TearDown]
+    [UnityTearDown]
     [Category("BuildServer")]
-    public void AfterTest()
+    public IEnumerator AfterTest()
     {
-        SceneManager.UnloadSceneAsync("TaskHandlerTest");
+        yield return SceneManager.UnloadSceneAsync("TaskHandlerTest");
 
         showEquipmentSelectionMenuInvoked = false;
         showSupplyCableSelectionMenuInvoked = false;
+        onMountableMoveInvoked = false;
+        onMountableReplaceInvoked = false;
+        actionDiscardedInvoked = false;
     }
 
     [UnityTest]
@@ -213,14 +224,12 @@ public class TaskHandlerTests
         yield return null;
 
         Assert.IsFalse(showEquipmentSelectionMenuInvoked);
-        currentTask = Task.None;
 
         // Click on Replace option of edit mounted object dialog
         taskHandler.OnMountableReplace(expectedMountingTask);
         yield return null;
 
         Assert.IsTrue(showEquipmentSelectionMenuInvoked);
-        currentTask = selectedTask;
 
         const MountableName secondMountableSelection = MountableName.ThreeGangBox;
         string expectedSecondObjName = $"{secondMountableSelection.ToString()} - {firstLocationSelection.name}";
@@ -325,13 +334,11 @@ public class TaskHandlerTests
         Assert.AreEqual(firstMountable, savedMountable);
 
         Assert.IsFalse(showSupplyCableSelectionMenuInvoked);
-        currentTask = Task.None;
 
         taskHandler.OnMountableReplace(expectedMountingTask);
         yield return null;
 
         Assert.IsTrue(showSupplyCableSelectionMenuInvoked);
-        currentTask = selectedTask;
 
         const MountableName newMountableName = MountableName.LightToGangC;
         GameObject secondCableObj = GameObject.Find("Light Box to Gang Box Correct");
@@ -524,6 +531,103 @@ public class TaskHandlerTests
 
     [UnityTest]
     [Category("BuildServer")]
+    public IEnumerator ValidateBoxInteractionWidget()
+    {
+        const Task selectedTask = Task.MountLightBox;
+        const MountableName selectedMountableName = MountableName.OctagonalBox;
+        MountingTask expectedMountingTask = GameObject.Find("Mount Light Box Task").GetComponent<BoxMountingTask>();
+
+        yield return SelectTaskAndMountableFromMenu(selectedTask, selectedMountableName);
+
+        // Select a random location option
+        MountLocation selectedLocation = ((BoxMountingTask)expectedMountingTask).LocationOptions[1];
+        string expectedName = $"{selectedMountableName.ToString()} - {selectedLocation.name}";
+
+        // Click on a mount location
+        boxMounter.OnMountLocationClick(selectedLocation);
+        yield return new WaitForSeconds(0.5f);
+
+        GameObject spawnedObject = GameObject.Find(expectedName);
+        Assert.IsNotNull(spawnedObject);
+
+        // Confirm selection
+        confirmDialog.ConfirmButtonPressed?.Invoke();
+        yield return null;
+
+        Mountable savedMountable = expectedMountingTask.SelectedMountable;
+        Assert.AreEqual(spawnedObject.GetComponentInChildren<Mountable>(), savedMountable);
+
+        UIDocument uiDoc = interactionWidget.GetComponent<UIDocument>();
+        // Object interaction widget's root
+        VisualElement rootElement = uiDoc.rootVisualElement;
+
+        Button moveButton = rootElement.Q<Button>(ObjectInteractionWidget.MoveButtonName);
+        Button replaceButton = rootElement.Q<Button>(ObjectInteractionWidget.ReplaceButtonName);
+        Button backButton = rootElement.Q<Button>(ObjectInteractionWidget.GoBackButtonName);
+
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, rootElement.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, moveButton.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, replaceButton.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, backButton.style.display);
+
+        editMountedObject.OnMountableClick(savedMountable);
+
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, rootElement.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, moveButton.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, replaceButton.style.display);
+        Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.Flex, backButton.style.display);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ValidateBoxInteractionMoveButtonClick()
+    {
+        UIDocument uiDoc = interactionWidget.GetComponent<UIDocument>();
+        VisualElement rootElement = uiDoc.rootVisualElement;
+
+        Button moveButton = rootElement.Q<Button>(ObjectInteractionWidget.MoveButtonName);
+        var moveButtonClick = new NavigationSubmitEvent() { target = moveButton };
+
+        yield return ValidateBoxInteractionWidget();
+        Assert.IsFalse(onMountableMoveInvoked);
+        moveButton.SendEvent(moveButtonClick);
+        Assert.IsTrue(onMountableMoveInvoked);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ValidateBoxInteractionReplaceButtonClick()
+    {
+        UIDocument uiDoc = interactionWidget.GetComponent<UIDocument>();
+        VisualElement rootElement = uiDoc.rootVisualElement;
+
+        Button replaceButton = rootElement.Q<Button>(ObjectInteractionWidget.ReplaceButtonName);
+        var replaceButtonClick = new NavigationSubmitEvent() { target = replaceButton };
+
+        yield return ValidateBoxInteractionWidget();
+        Assert.IsFalse(onMountableReplaceInvoked);
+        replaceButton.SendEvent(replaceButtonClick);
+        Assert.IsTrue(onMountableReplaceInvoked);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ValidateBoxInteractionBackButtonClick()
+    {
+        UIDocument uiDoc = interactionWidget.GetComponent<UIDocument>();
+        VisualElement rootElement = uiDoc.rootVisualElement;
+
+        Button backButton = rootElement.Q<Button>(ObjectInteractionWidget.GoBackButtonName);
+        var backButtonClick = new NavigationSubmitEvent() { target = backButton };
+
+        yield return ValidateBoxInteractionWidget();
+        Assert.IsFalse(actionDiscardedInvoked);
+        backButton.SendEvent(backButtonClick);
+        Assert.IsTrue(actionDiscardedInvoked);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator SkipBoxMountingTasks()
     {
         yield return new WaitForSeconds(1f);
@@ -651,13 +755,26 @@ public class TaskHandlerTests
         taskHandler.ShowEquipmentSelectionMenu.AddListener(task =>
         {
             showEquipmentSelectionMenuInvoked = true;
-            currentTask = task;
         });
 
         taskHandler.ShowSupplyCableSelectionMenu.AddListener(task =>
         {
             showSupplyCableSelectionMenuInvoked = true;
-            currentTask = task;
+        });
+
+        editMountedObject.MovingMountable.AddListener(boxMountingTask =>
+        {
+            onMountableMoveInvoked = true;
+        });
+
+        editMountedObject.ReplacingMountable.AddListener(mountingTask =>
+        {
+            onMountableReplaceInvoked = true;
+        });
+        
+        editMountedObject.ActionDiscarded.AddListener(() =>
+        {
+            actionDiscardedInvoked = true;
         });
     }
 }

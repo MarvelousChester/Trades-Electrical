@@ -24,9 +24,9 @@ namespace VARLab.TradesElectrical
             GoBack,
         }
 
-        private const string MoveButtonName = "BtnMove";
-        private const string ReplaceButtonName = "BtnReplace";
-        private const string GoBackButtonName = "BtnGoBack";
+        public const string MoveButtonName = "BtnMove";
+        public const string ReplaceButtonName = "BtnReplace";
+        public const string GoBackButtonName = "BtnGoBack";
 
         // Utility variables
         private VisualElement rootElement;
