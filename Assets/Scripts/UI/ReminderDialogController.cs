@@ -1,9 +1,13 @@
-using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
+
+    /// <summary>
+    ///     Handles the dialog displayed after requesting "Supervisor Feedback" in order to
+    ///     prompt learners to check their work.
+    /// </summary>
     public class ReminderDialogController : MenuController
     {
         // Events
@@ -13,8 +17,6 @@ namespace VARLab.TradesElectrical
 
         public override void Initialize()
         {
-            Color yellow = new(1, 0.8f, 0.2f, 1);
-
             // Close button events
             Button closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
 
@@ -31,17 +33,6 @@ namespace VARLab.TradesElectrical
                 ConfirmButtonPressed?.Invoke();
                 Display(false);
             };
-
-            // TODO: Use style selectors
-            confirmButton.RegisterCallback<MouseOverEvent>((evt) =>
-            {
-                UIHelper.UpdateBorderColor(confirmButton, Color.white);
-            });
-
-            confirmButton.RegisterCallback<MouseOutEvent>((evt) =>
-            {
-                UIHelper.UpdateBorderColor(confirmButton, yellow);
-            });
         }
     }
 }

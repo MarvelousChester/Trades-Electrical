@@ -113,14 +113,6 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private const string ClassCompleteSuffix = "__complete";
 
-        [Obsolete("Use style selectors instead of setting style from code!")]
-        public static void UpdateBorderColor(VisualElement element, Color color)
-        {
-            element.style.borderTopColor = color;
-            element.style.borderRightColor = color;
-            element.style.borderBottomColor = color;
-            element.style.borderLeftColor = color;
-        }
 
         /// <summary>
         ///     Returns the Description attribute of an enum value as string
