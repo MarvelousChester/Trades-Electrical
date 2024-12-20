@@ -30,19 +30,14 @@ namespace VARLab.TradesElectrical
         public GameObject Spawn(MountableName mountableName)
         {
             GameObject obj = Instantiate(prefabMap[mountableName]);
-            var interactable = obj.GetComponentInChildren<Interactable>();
 
-            if (interactable)
+            var interactables = obj.GetComponentsInChildren<Interactable>(includeInactive: true);
+            foreach (Interactable interactable in interactables)
             {
                 CreatedInteractable?.Invoke(interactable);
-            }
-            else
-            {
-                Debug.LogWarning($"No interactable on object {obj.name}");
             }
 
             return obj;
         }
-
     }
 }
