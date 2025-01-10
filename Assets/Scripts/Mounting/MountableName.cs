@@ -113,6 +113,7 @@ namespace VARLab.TradesElectrical
         Outlet20A,
         OutletTR,
         OutletAFCI,
+        OutletGFCISupply,
 
         LightSwitchSinglePole = 280,
         LightSwitch3Way,
