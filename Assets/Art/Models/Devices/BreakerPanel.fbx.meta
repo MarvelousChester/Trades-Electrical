@@ -17,7 +17,27 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: PanelBox_mat.001
+    second: {fileID: 2100000, guid: a31153168b9daf845bf5be6d60bd768a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PanelBox_mat.002
+    second: {fileID: 2100000, guid: a31153168b9daf845bf5be6d60bd768a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Screws_mat
+    second: {fileID: 2100000, guid: 0686c20f7f1ae0a48a0e318de25d0002, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Screws_mat.001
+    second: {fileID: 2100000, guid: 0686c20f7f1ae0a48a0e318de25d0002, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Screws_mat.002
     second: {fileID: 2100000, guid: 0686c20f7f1ae0a48a0e318de25d0002, type: 2}
   materials:
     materialImportMode: 2
@@ -86,8 +106,8 @@ ModelImporter:
     strictVertexDataChecks: 0
   tangentSpace:
     normalSmoothAngle: 60
-    normalImportMode: 1
-    tangentImportMode: 3
+    normalImportMode: 0
+    tangentImportMode: 2
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
     blendShapeNormalImportMode: 1

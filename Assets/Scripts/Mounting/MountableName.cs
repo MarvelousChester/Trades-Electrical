@@ -130,6 +130,5 @@ namespace VARLab.TradesElectrical
         Breaker20A120V,
         BreakerAFCI15A120V,
         Breaker30A240V,
-
     }
 }

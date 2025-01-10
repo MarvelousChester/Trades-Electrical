@@ -7,6 +7,13 @@ namespace VARLab.TradesElectrical
 {
     public class SceneInteractions : MonoBehaviour
     {
+        /// <value> Default Unity object layer name </summary>
+        public const string LayerDefault = "Default";
+
+        /// <value> Layer name for objects that should ignore raycasts </value>
+        public const string LayerIgnoreRaycast = "Ignore Raycast";
+
+
         [field: SerializeField] public UnityEvent<MountLocation> ClickOnMountLocation { get; private set; }
         [field: SerializeField] public UnityEvent<Mountable> ClickOnMountable { get; private set; } = new();
         [field: SerializeField] public UnityEvent<InteractableWire> ClickOnWire { get; private set; } = new();
@@ -92,7 +99,7 @@ namespace VARLab.TradesElectrical
         {
             foreach (var box in boxColliders)
             {
-                box.gameObject.layer = LayerMask.NameToLayer(enable ? "Default" : "Ignore Raycast");
+                box.gameObject.layer = LayerMask.NameToLayer(enable ? LayerDefault : LayerIgnoreRaycast);
             }
         }
 
@@ -106,7 +113,7 @@ namespace VARLab.TradesElectrical
         {
             foreach (var collider in supplyCableColliders)
             {
-                collider.gameObject.layer = LayerMask.NameToLayer(enable ? "Default" : "Ignore Raycast");
+                collider.gameObject.layer = LayerMask.NameToLayer(enable ? LayerDefault : LayerIgnoreRaycast);
             }
         }
 

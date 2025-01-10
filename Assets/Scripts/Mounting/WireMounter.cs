@@ -21,7 +21,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent ShowInteractionWidget = new();
         public UnityEvent HideInteractionWidget = new();
         public UnityEvent<ButtonType, Action> AddButton = new();
-        public UnityEvent ResetCamera = new();
+        public UnityEvent<MountingTask> ResetCamera = new();
         public UnityEvent HideToast = new();
         public UnityEvent EnableTaskListButton = new();
         public UnityEvent<MountingTask> ReplacingWire = new();
@@ -295,7 +295,7 @@ namespace VARLab.TradesElectrical
                     DeviceWireConnectionFinalized?.Invoke();
                 }
 
-                ResetCamera?.Invoke();
+                ResetCamera?.Invoke(previewingMountingTask);
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
                 currentTerminationIndex = 0;
@@ -373,7 +373,7 @@ namespace VARLab.TradesElectrical
 
         private void SetWireInteractable(Mountable wire, bool interactable)
         {
-            string layerMaskName = interactable ? "Default" : "Ignore Raycast";
+            string layerMaskName = interactable ? SceneInteractions.LayerDefault : SceneInteractions.LayerIgnoreRaycast;
             wire.gameObject.layer = LayerMask.NameToLayer(layerMaskName);
         }
 
@@ -436,7 +436,7 @@ namespace VARLab.TradesElectrical
                     ShowAllTerminatedGangBoxConductors();
                 }
 
-                ResetCamera?.Invoke();
+                ResetCamera?.Invoke(previewingMountingTask);
                 EnableTaskListButton?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
                 previewingMountingTask = null;
@@ -488,36 +488,68 @@ namespace VARLab.TradesElectrical
         private void SetActiveTerminationOptions(WireMountingTask task, bool activate)
         {
             List<WireTerminationOption> terminationOptions = taskOptionMap[task.TaskName];
-            foreach (var option in terminationOptions)
+
+            // Turn off all orbs if we are disabling
+            if (!activate)
             {
-                if (option is GangBoxTerminationOption gangBoxTerminationOption)
-                {
-                    if (((GangBoxConductor)currentWire).ConnectedBox != gangBoxTerminationOption.ConnectedBox)
-                    {
-                        continue;
-                    }
-                    // if found within hashset of orbs to disable, skip activating
-                    var orbOptionsToDisable = 
-                        ((GangBoxWireMountingTask)task).GangBoxOrbOptionsToDisable;
-                    if(orbOptionsToDisable != null && orbOptionsToDisable.Contains(gangBoxTerminationOption))
-                    {
-                       continue; 
-                    }
-                }
-                option.gameObject.SetActive(activate);
+                terminationOptions.ForEach(option => option.gameObject.SetActive(false));
+                return;
             }
 
-            if (!(task is GangBoxWireMountingTask))
+            // Special case for GangBoxWireMountingTask
+            if (task is GangBoxWireMountingTask gangBoxTask)
             {
-                if (currentWire == null) { return;}
-                
-                task.OptionsToDisable.TryGetValue(currentWire.Name, out var terminationOptionToDisable);
-                if (terminationOptionToDisable != null)
+                foreach (var option in terminationOptions)
                 {
-                    terminationOptionToDisable.gameObject.SetActive(false);
+                    if (option is GangBoxTerminationOption gangBoxTerminationOption)
+                    {
+                        if (((GangBoxConductor)currentWire).ConnectedBox != gangBoxTerminationOption.ConnectedBox)
+                        {
+                            continue;
+                        }
+
+                        // if found within hashset of orbs to disable, skip activating
+                        var orbOptionsToDisable = gangBoxTask.GangBoxOrbOptionsToDisable;
+                        if (orbOptionsToDisable != null && orbOptionsToDisable.Contains(gangBoxTerminationOption))
+                        {
+                            continue;
+                        }
+                    }
+                    option.gameObject.SetActive(true);
                 }
+
+                return;
             }
-            
+
+            if (currentWire == null) { return; }
+
+            // Set of all interactable wires based on conductor type (ie. all bond wire poses)
+            List<InteractableWire> wirePosesByType = taskWireMap[task.TaskName]
+                .Where(wire => wire.Name == currentWire.Name).ToList();
+
+            // Array for storing corresponding termination options for the given conductor type
+            foreach (var wire in wirePosesByType)
+            {
+                var selection = terminationOptions
+                    .DefaultIfEmpty(null)
+                    .FirstOrDefault(option => option.Option == wire.Option);
+
+                if (selection)
+                {
+                    selection.gameObject.SetActive(true);
+                }
+
+                // alternative without error check
+                // optionsByPosition.Add(terminationOptions.First(option => option.Option == wire.Option));
+            }
+
+
+            // Disable previously selected option after feedback
+            task.OptionsToDisable.TryGetValue(currentWire.Name, out var terminationOptionToDisable);
+            if (terminationOptionToDisable != null)
+            {
+                terminationOptionToDisable.gameObject.SetActive(false);
+            }
         }
 
         private void SetActiveInitialWires(WireMountingTask task, bool activate)

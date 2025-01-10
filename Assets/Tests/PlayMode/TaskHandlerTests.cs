@@ -431,8 +431,8 @@ public class TaskHandlerTests
     [Category("BuildServer")]
     public IEnumerator TerminateWire()
     {
+        const MountableName selectedMountableName = MountableName.BondWire; 
         const Task selectedTask = Task.TerminateLightBox;
-        const MountableName selectedMountableName = MountableName.BondWire;
         WireMountingTask wireMountingTask =
             GameObject.Find("Terminate Light Box Task").GetComponent<WireMountingTask>();
 
@@ -444,10 +444,12 @@ public class TaskHandlerTests
 
         // Simulate selecting the task tab in the Select & Mount Box menu
         taskHandler.OnMountingTaskClick(selectedTask);
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.1f);
 
         // Select a wire option
-        taskHandler.OnMountableSelected(selectedMountableName);
+        InteractableWire interactableWire =
+            GameObject.Find("Wire_Light_Bond_Initial").GetComponent<InteractableWire>();
+        wireMounter.OnInteractableWireClick(interactableWire);
         yield return null;
 
         WireTerminationOption selectedTerminationOption =
@@ -482,9 +484,13 @@ public class TaskHandlerTests
 
         // click  on box
         wireMounter.OnHostBoxClick(wireMountingTask.HostBoxInstance);
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.1f);
+
+
         //select wire
-        taskHandler.OnMountableSelected(selectedMountableName);
+        InteractableWire interactableWire =
+            GameObject.Find("Wire_Light_Bond_Initial").GetComponent<InteractableWire>();
+        wireMounter.OnInteractableWireClick(interactableWire);
         yield return null;
 
         WireTerminationOption selectedTerminationOption =
@@ -506,14 +512,22 @@ public class TaskHandlerTests
   // terminte gang box from scene
   //************************************************************************************************************************************************************
 
+    /// <summary>
+    ///     Workflow for installing a device:
+    ///     * Device is selected from UI
+    ///     * System loads both supply (active) and installed (inactive) prefabs for device
+    ///     * Learner connects bond, neutral, hot conductors in supply version of device
+    ///     * System disables "supply" and enables "installed" version of device
+    /// </summary>
+    /// <returns></returns>
     [UnityTest]
     [Category("BuildServer")]
-    public IEnumerator InstallDevice()
+    public IEnumerator DeviceMounter_SelectDeviceForInstallation_SupplyAndInstalledObjects()
     {
         const Task selectedTask = Task.InstallFan;
         const MountableName selectedMountableName = MountableName.VentilationFan6In;
+        const MountableName mountableSupplyEnum = MountableName.FanSupply;
         DeviceMountingTask deviceMountingTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
-        const string fanLocationName = "Fan Location";
 
         yield return SkipBoxMountingTasks();
 
@@ -522,12 +536,238 @@ public class TaskHandlerTests
 
         // Select a device
         taskHandler.OnMountableSelected(selectedMountableName);
-        yield return new WaitForSeconds(0.1f);
+        yield return null;
 
-        string expectedDeviceName = $"{selectedMountableName.ToString()}";
-        GameObject spawnedObject = GameObject.Find(expectedDeviceName);
-        Assert.IsNotNull(spawnedObject);
+        GameObject spawnedObjectSupply = Object.FindObjectsOfType<Mountable>(includeInactive: true).First(mountable => mountable.Name == mountableSupplyEnum).gameObject;
+
+        GameObject spawnedObjectInstalled = Object.FindObjectsOfType<Device>(includeInactive:true).First(device => device.Name == selectedMountableName).gameObject;
+        
+        Assert.IsNotNull(spawnedObjectSupply);
+        Assert.IsNotNull(spawnedObjectInstalled);
+        Assert.IsTrue(spawnedObjectSupply.activeInHierarchy);
+        Assert.IsFalse(spawnedObjectInstalled.activeInHierarchy);
     }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator DeviceMounter_InstallDeviceWorkflow_6InchVentFan()
+    {
+        const Task selectedTask = Task.InstallFan;
+        const MountableName selectedMountableName = MountableName.VentilationFan6In;
+        const MountableName additionalMountableName = MountableName.FanSupply;
+        DeviceMountingTask deviceMountingTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
+        bool deviceWireConnectionEventInvoked = false;
+
+        yield return SkipBoxMountingTasks();
+
+        // Simulate selecting the task tab in the Select & Install Devices menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+
+        // Select a device
+        taskHandler.OnMountableSelected(selectedMountableName);
+        yield return null;
+
+        Mountable fanSupply = Object.FindObjectsOfType<Mountable>(includeInactive: true).First(mountable => mountable.Name == additionalMountableName);
+
+        InteractableWire[] conductors = fanSupply.GetComponentsInChildren<InteractableWire>(includeInactive: true);
+        WireTerminationOption[] terminationOptions = fanSupply.transform.parent.GetComponentsInChildren<WireTerminationOption>(includeInactive: true);
+
+        // These are the conductors awaiting action
+        InteractableWire bondWire = conductors.First(wire => wire.Name == MountableName.BondWire && wire.Option == TerminationOptionType.None);
+        InteractableWire neutralWire = conductors.First(wire => wire.Name == MountableName.NeutralWire && wire.Option == TerminationOptionType.None);
+        InteractableWire hotWire = conductors.First(wire => wire.Name == MountableName.HotWire && wire.Option == TerminationOptionType.None);
+
+        wireMounter.DeviceWireConnectionFinalized.AddListener(() => deviceWireConnectionEventInvoked = true);
+
+        // Terminate bond conductor by selecting bond wire, choosing "tied to bond" option, then confirming
+        wireMounter.OnInteractableWireClick(bondWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToBond));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+
+        // Terminate neutral conductor, similar workflow
+        wireMounter.OnInteractableWireClick(neutralWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToNeutral));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        // Terminate hot conductor, similar workflow
+        wireMounter.OnInteractableWireClick(hotWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToHot));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+
+        // Device install is complete, camera will move back to default position.
+        // Now the actual vent fan prefab should be enabled instead of the supply
+        GameObject spawnedObjectInstalled = Object.FindObjectsOfType<Device>(includeInactive: true).First(device => device.Name == selectedMountableName).gameObject;
+
+        Assert.IsTrue(deviceWireConnectionEventInvoked);
+        Assert.IsFalse(fanSupply.gameObject.activeInHierarchy);
+        Assert.IsTrue(spawnedObjectInstalled.activeInHierarchy);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator DeviceMounter_InstallDeviceWorkflow_15A120VBreaker()
+    {
+        const Task selectedTask = Task.InstallBreaker;
+        const MountableName selectedMountableName = MountableName.Breaker15A120V;
+        DeviceMountingTask deviceMountingTask = GameObject.Find("Install Breaker Task").GetComponent<DeviceMountingTask>();
+        bool deviceWireConnectionEventInvoked = false;
+
+        yield return SkipBoxMountingTasks();
+
+        // Simulate selecting the task tab in the Select & Install Devices menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+
+        // Select a device
+        taskHandler.OnMountableSelected(selectedMountableName);
+        yield return null;
+
+        Device breakerMountable = Object.FindObjectsOfType<Device>(includeInactive: true).First(mountable => mountable.Name == selectedMountableName);
+
+        // Need to move to parent transform since breaker device is on the meshes and the wires are not children.
+        // This has no actual effect on the workflow
+        InteractableWire[] conductors = breakerMountable.GetComponentsInChildren<InteractableWire>(includeInactive: true);
+        WireTerminationOption[] terminationOptions = breakerMountable.GetComponentsInChildren<WireTerminationOption>(includeInactive: true);
+
+        // These are the conductors awaiting action
+        InteractableWire bondWire = conductors.First(wire => wire.Name == MountableName.BondWire && wire.Option == TerminationOptionType.None);
+        InteractableWire neutralWire = conductors.First(wire => wire.Name == MountableName.NeutralWire && wire.Option == TerminationOptionType.None);
+        InteractableWire hotWire = conductors.First(wire => wire.Name == MountableName.HotWire && wire.Option == TerminationOptionType.None);
+
+        wireMounter.DeviceWireConnectionFinalized.AddListener(() => deviceWireConnectionEventInvoked = true);
+
+        // Terminate bond conductor by selecting bond wire, choosing "tied to bond" option, then confirming
+        wireMounter.OnInteractableWireClick(bondWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToBondLugSameSide));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+
+        // Terminate neutral conductor, similar workflow
+        wireMounter.OnInteractableWireClick(neutralWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToNeutral));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        // Terminate hot conductor, similar workflow
+        wireMounter.OnInteractableWireClick(hotWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToHot));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+
+        // Device install is complete, camera will move back to default position.
+        // Now the actual vent fan prefab should be enabled instead of the supply
+        Assert.IsTrue(deviceWireConnectionEventInvoked);
+        Assert.IsTrue(breakerMountable.gameObject.activeInHierarchy);
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator DeviceMounter_ReplaceDevice_CleanUpPrevious()
+    {
+        const Task selectedTask = Task.InstallLight;
+        const MountableName initialSelectedMountableName = MountableName.PotLight;
+        const MountableName secondarySelectedMountableName = MountableName.FlushMountLED;
+        const MountableName initialMountableSupplyEnum = MountableName.PotLightSupply;
+        const MountableName secondaryMountableSupplyEnum = MountableName.FlushMountLEDSupply;
+
+        DeviceMountingTask deviceMountingTask = GameObject.Find("Install Light Task").GetComponent<DeviceMountingTask>();
+
+
+        /////////////
+        // This block is identical to the DeviceMounter_InstallDeviceWorkflow_6InchVentFan above
+        // but for installing the Pot Light instead. Need to set up a device first in order to load a second one
+        yield return SkipBoxMountingTasks();
+
+        // Simulate selecting the task tab in the Select & Install Devices menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+
+        // Select a device
+        taskHandler.OnMountableSelected(initialSelectedMountableName);
+        yield return null;
+
+        Mountable firstLightSupplyPrefab = Object.FindObjectsOfType<Mountable>(includeInactive: true).First(mountable => mountable.Name == initialMountableSupplyEnum);
+
+        InteractableWire[] conductors = firstLightSupplyPrefab.GetComponentsInChildren<InteractableWire>(includeInactive: true);
+        WireTerminationOption[] terminationOptions = firstLightSupplyPrefab.GetComponentsInChildren<WireTerminationOption>(includeInactive: true);
+
+        // These are the conductors awaiting action
+        InteractableWire bondWire = conductors.First(wire => wire.Name == MountableName.BondWire && wire.Option == TerminationOptionType.None);
+        InteractableWire neutralWire = conductors.First(wire => wire.Name == MountableName.NeutralWire && wire.Option == TerminationOptionType.None);
+        InteractableWire hotWire = conductors.First(wire => wire.Name == MountableName.HotWire && wire.Option == TerminationOptionType.None);
+
+        // Terminate bond conductor by selecting bond wire, choosing "tied to bond" option, then confirming
+        wireMounter.OnInteractableWireClick(bondWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToBond));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+
+        // Terminate neutral conductor, similar workflow
+        wireMounter.OnInteractableWireClick(neutralWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToNeutral));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        // Terminate hot conductor, similar workflow
+        wireMounter.OnInteractableWireClick(hotWire);
+        yield return null;
+        wireMounter.OnTerminationOptionClick(terminationOptions.First(option => option.Option == TerminationOptionType.TiedToHot));
+        yield return null;
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+
+        // Device install is complete, camera will move back to default position.
+        // Now the actual vent fan prefab should be enabled instead of the supply
+        GameObject firstSpawnedObjectInstalled = Object.FindObjectsOfType<Device>(includeInactive: true).First(device => device.Name == initialSelectedMountableName).gameObject;
+
+        Assert.IsFalse(firstLightSupplyPrefab.gameObject.activeInHierarchy);
+        Assert.IsTrue(firstSpawnedObjectInstalled.activeInHierarchy);
+
+        //
+        /////////////
+
+        // Now begin test part 2 where a different light device is selected
+        taskHandler.OnMountingTaskClick(selectedTask);
+
+        // Select a new device
+        taskHandler.OnMountableSelected(secondarySelectedMountableName);
+        yield return null;
+
+        Mountable secondLightSupplyPrefab = Object.FindObjectsOfType<Mountable>(includeInactive: true).First(mountable => mountable.Name == secondaryMountableSupplyEnum);
+
+        GameObject secondSpawnedObjectInstalled = Object.FindObjectsOfType<Device>(includeInactive: true).First(device => device.Name == secondarySelectedMountableName).gameObject;
+
+
+        Assert.IsFalse(firstLightSupplyPrefab);
+        Assert.IsTrue(secondLightSupplyPrefab);
+        Assert.IsTrue(secondLightSupplyPrefab.gameObject.activeInHierarchy);
+        Assert.IsTrue(secondSpawnedObjectInstalled);
+        Assert.IsFalse(secondSpawnedObjectInstalled.activeInHierarchy);
+    }
+
 
     [UnityTest]
     [Category("BuildServer")]

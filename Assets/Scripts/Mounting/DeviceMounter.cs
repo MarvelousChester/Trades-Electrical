@@ -7,7 +7,6 @@ namespace VARLab.TradesElectrical
     {
         [Header("Events")]
         public UnityEvent<DeviceMountingTask> MountingFinalized = new();
-        public UnityEvent<DeviceMountingTask> BreakerPanelTaskSelected;
 
         [Header("References")]
         [SerializeField] private EquipmentFactory factory;
@@ -29,18 +28,6 @@ namespace VARLab.TradesElectrical
             if (mountingTask is not DeviceMountingTask deviceMountingTask) 
             {
                 Debug.LogError($"Device Mounter reeceived an invalid mounting task: {mountingTask.name}");
-                return;
-            }
-
-            // This is placeholder code simply to preview the panel box, should be reworked with TE-677
-            if (deviceMountingTask.TaskName == Task.InstallBreaker)
-            {
-                Debug.Log("Travelling to the breaker panel box");
-                BreakerPanelTaskSelected?.Invoke(deviceMountingTask);
-
-                // This is a placeholder info message simply to preview the panel box, should be removed with TE-677
-                FindObjectOfType<ToastMessageUI>().Show(ToastMessageType.Info, 
-                    "This is a preview of the breaker panel box. Circuit breaker installation coming soon...", 10f);
                 return;
             }
 
@@ -87,6 +74,7 @@ namespace VARLab.TradesElectrical
 
         private void ConductorConnectionCompleted()
         {
+
             if (postConnectionDeviceObj)
             {
                 // Hide currently interacting object
@@ -94,14 +82,19 @@ namespace VARLab.TradesElectrical
 
                 // Show the final installed device after connecting
                 postConnectionDeviceObj.SetActive(true);
-                MountLocation location = currentDeviceTask.InstalledLocation;
-                location.gameObject.SetActive(true);
-                location.PlaceMountable(postConnectionDeviceObj.transform, requestedDeviceName);
-                location.gameObject.SetActive(false);
 
-                currentDeviceTask.SelectedMountable = postConnectionDeviceObj.GetComponentInChildren<Device>();
-                MountingFinalized?.Invoke(currentDeviceTask);
+                interactingDeviceObj = postConnectionDeviceObj;
             }
+
+            MountLocation location = currentDeviceTask.InstalledLocation;
+            location.gameObject.SetActive(true);
+            location.PlaceMountable(interactingDeviceObj.transform, requestedDeviceName);
+            location.gameObject.SetActive(false);
+
+            SetDeviceConductorsInteractable(interactingDeviceObj, false);
+
+            currentDeviceTask.SelectedMountable = interactingDeviceObj.GetComponentInChildren<Device>();
+            MountingFinalized?.Invoke(currentDeviceTask);
 
             Reset();
         }
@@ -155,6 +148,25 @@ namespace VARLab.TradesElectrical
             location.PlaceMountable(interactingDeviceObj.transform, deviceName);
 
             location.gameObject.SetActive(false);
+        }
+
+
+        /// <summary>
+        ///     Allows or prevents interactions with the set of <see cref="InteractableWire"/> components 
+        ///     on a given device object
+        /// </summary>
+        /// <remarks>
+        ///     If no InteractableWires are found, no action is taken
+        /// </remarks>
+        /// <param name="device"></param>
+        /// <param name="interactable"></param>
+        public static void SetDeviceConductorsInteractable(GameObject device, bool interactable)
+        {
+            foreach (var wire in device.GetComponentsInChildren<InteractableWire>())
+            {
+                string layerMaskName = interactable ? SceneInteractions.LayerDefault : SceneInteractions.LayerIgnoreRaycast;
+                wire.gameObject.layer = LayerMask.NameToLayer(layerMaskName);
+            }
         }
     }
 }

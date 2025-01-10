@@ -443,21 +443,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  BreakerPanelTaskSelected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4421733709319788933}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
-        m_MethodName: PreviewedPanelBox
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
   factory: {fileID: 4787327372102875374}
   wireMounter: {fileID: 9160379722658889577}
 --- !u!1 &2123811870762375338
@@ -2024,6 +2009,8 @@ MonoBehaviour:
   - {fileID: 2706145880655246725, guid: aba886bdb5306fe4d84622962ac4316e, type: 3}
   - {fileID: 8047304758212588831, guid: d28a6f61101c4ea47b9473fccd6a525a, type: 3}
   - {fileID: 2645933321659398337, guid: b639b842ba42b0441a3a5909ee4952fe, type: 3}
+  - {fileID: 3646765296839171262, guid: eebe89679940ced44883780dc4381de6, type: 3}
+  - {fileID: 3646765296839171262, guid: 2b862a5f17b6c8e42ad77e817083e19a, type: 3}
 --- !u!1 &4024026670258384032
 GameObject:
   m_ObjectHideFlags: 0
@@ -3631,7 +3618,7 @@ MonoBehaviour:
       - m_Target: {fileID: 4421733709319788933}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CameraController, VARLab.TradesElectrical
         m_MethodName: SwitchDefaultCamera
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4869,11 +4856,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8316800618191333472, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: <PreviewingMountable>k__BackingField.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 8396014305516568487}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -12,6 +12,9 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public UnityEvent PreviewingMountable { get; private set; } = new();
 
+        [Tooltip("Time in seconds for camera to wait before beginning fade back to default camera")]
+        public float CameraWaitTime = 1f;
+
         [Tooltip("Time in seconds for camera to fade to black for transitions")]
         public float CameraFadeTime = 3f;
 
@@ -71,14 +74,23 @@ namespace VARLab.TradesElectrical
 
         public void PreviewedTerminateBox(WireMountingTask terminateCableTask)
         {
+            // Triggers the camera fade action and prevents a camera jump cut beforehand
+            if (terminateCableTask.TaskName == Task.ConnectBreaker)
+            {
+                PreviewedPanelBox(terminateCableTask);
+                return;
+            }
+
+            // Custom behaviour above is necessary for Breaker tasks, all others use the default workflow below
             SwitchCamera(terminateCableTask.TaskPreviewCamera);
             LookAtWithLock(terminateCableTask.TaskPreviewCamera.transform);
         }
 
-        public void PreviewedPanelBox(DeviceMountingTask installTask)
-        { 
-            StartCoroutine(CameraFadeTransitionCoroutine(installTask.TaskPreviewCamera));
+        public void PreviewedPanelBox(MountingTask task)
+        {
+            StartCoroutine(CameraFadeTransitionCoroutine(task.TaskPreviewCamera));
         }
+
         /// <summary>
         ///     Invoked by <see cref="BoxMounter.LookAtMountedObject" />
         /// </summary>
@@ -99,9 +111,21 @@ namespace VARLab.TradesElectrical
             SwitchCamera(DefaultCamera);
         }
 
+        public void SwitchDefaultCamera(MountingTask task)
+        {
+            if (task && task.TaskName == Task.ConnectBreaker) 
+            {
+                CameraPovHandler.EnableRecenterCamera(false);
+                SwitchDefaultCameraWithFade();
+                return;
+            }
+
+            SwitchDefaultCamera();
+        }
+
         public void SwitchDefaultCameraWithFade()
         {
-            StartCoroutine(CameraFadeTransitionCoroutine(DefaultCamera));
+            StartCoroutine(CameraFadeTransitionCoroutine(DefaultCamera, CameraWaitTime));
         }
 
         private void LookAtWithLock(Transform target)
@@ -116,19 +140,31 @@ namespace VARLab.TradesElectrical
         ///     
         ///     This allows for smooth camera transitions between disconnected areas in the scene
         /// </summary>
-        /// <param name="installTask"></param>
-        /// <returns></returns>
-        private IEnumerator CameraFadeTransitionCoroutine(CinemachineVirtualCamera camera)
+        /// <param name="vcam"></param>
+        private IEnumerator CameraFadeTransitionCoroutine(CinemachineVirtualCamera vcam, float initialWait = 0f)
         {
+            if (vcam.Equals(cinemachineBrain.ActiveVirtualCamera))
+            {
+                // Ignore fade transition if we are already at the target camera
+                yield break;
+            }
+
+            yield return new WaitForSeconds(initialWait);
+
             // Fade out and wait
             FadeOutTrigger(CameraFadeTime);
             yield return new WaitForSeconds(CameraFadeTime);
 
-            // Change active camera. Expecting that the provided camera has a
-            SwitchCamera(camera);
+            SwitchCamera(vcam);
+
+            // Reset default camera while it is not active to simply look at the global forward direction,
+            // which happens to be towards the stairs across the site
+            CameraPovHandler.SetPovCamRecenterVector(DefaultCamera.transform.position + Vector3.forward, DefaultCamera.transform.position);
+            CameraPovHandler.EnableRecenterCamera(!vcam.Equals(DefaultCamera));
 
             // Fade back in
             FadeInTrigger(CameraFadeTime);
+
         }
 
         /// <summary>

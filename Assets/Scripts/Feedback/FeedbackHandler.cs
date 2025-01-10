@@ -351,7 +351,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                wire.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+                wire.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
                 interactableWireCorrect = true;
             }
 
@@ -373,7 +373,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                wire.gameObject.layer = LayerMask.NameToLayer("Ignore Raycast");
+                wire.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
                 interactableWireCorrect = true;
             }
 
