@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: BondSheathing
-    second: {fileID: 3149540149248006457, guid: c1f3261b4ce9243449bff456f43089b6,
+    second: {fileID: 3149540149248006457, guid: aebb86ed916e82749a730a4a7913e3fb,
       type: 3}
   - first:
       type: UnityEngine:Material
@@ -21,6 +21,11 @@ ModelImporter:
       name: PowerWire
     second: {fileID: -3162606201197453990, guid: fb09c92194a48244fa1bd56b12e7bd2a,
       type: 3}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WireNut
+    second: {fileID: 2100000, guid: e4d6de1d3a53879479f23e26bd2663aa, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

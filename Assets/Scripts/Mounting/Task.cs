@@ -49,7 +49,9 @@ namespace VARLab.TradesElectrical
         ConnectFan = 200,
         ConnectLight,
         ConnectOutlet,
+        [Description("Connect Light Switch")]
         ConnectLightSwitch,
+        [Description("Connect Fan Switch")]
         ConnectFanSwitch,
         ConnectBreaker,
     }

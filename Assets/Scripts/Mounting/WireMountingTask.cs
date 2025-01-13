@@ -6,6 +6,15 @@ namespace VARLab.TradesElectrical
     public class WireMountingTask : MountingTask
     {
         [field: SerializeField] public MountableName HostBoxName { get; private set; } = MountableName.None;
+
+        [field: SerializeField, Tooltip("Override termination/connection sequence")]
+        public MountableName[] OverriddenSequence { get; private set; }
+
+        [field: Header("Overridden Conductor Names")] 
+        [field: SerializeField] public MountableName OverriddenBondName { get; private set; } = MountableName.None;
+        [field: SerializeField] public MountableName OverriddenNeutralName { get; private set; } = MountableName.None;
+        [field: SerializeField] public MountableName OverriddenHotName { get; private set; } = MountableName.None;
+
         public TerminationOptionType RequestedOptionType { get; set; }
         public Mountable HostBoxInstance { get; set; }
 
@@ -15,7 +24,6 @@ namespace VARLab.TradesElectrical
         public Dictionary<MountableName, WireTerminationOption> SelectedOrbOptions;
         
         public Dictionary<MountableName, WireTerminationOption> OptionsToDisable = new();
-        
         
         [Header("Expected Selections")] 
         [SerializeField] private TerminationOptionType correctOptionBondWire;

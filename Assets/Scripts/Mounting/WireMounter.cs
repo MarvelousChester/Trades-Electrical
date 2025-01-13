@@ -379,7 +379,17 @@ namespace VARLab.TradesElectrical
 
         private bool ValidateTerminationSequence(WireMountingTask task)
         {
-            bool isValid = task.RequestedMountableName == TerminationSequence[currentTerminationIndex];
+            if (task.OverriddenSequence.Length != 0 &&
+                currentTerminationIndex >= task.OverriddenSequence.Length)
+            {
+                // Return after reaching the end of the OverriddenSequence
+                return true;
+            }
+
+            MountableName[] currentSequence =
+                task.OverriddenSequence.Length != 0 ? task.OverriddenSequence : TerminationSequence;
+
+            bool isValid = task.RequestedMountableName == currentSequence[currentTerminationIndex];
             if (!isValid)
             {
                 ShowFeedback?.Invoke(ToastMessageType.Error,
@@ -450,8 +460,19 @@ namespace VARLab.TradesElectrical
 
         private void OpenConfirmationDialog(WireMountingTask task)
         {
+            MountableName overriddenName = task.RequestedMountableName switch
+            {
+                MountableName.BondWire => task.OverriddenBondName,
+                MountableName.NeutralWire => task.OverriddenNeutralName,
+                MountableName.HotWire => task.OverriddenHotName,
+                _ => MountableName.None
+            };
+
             ConfirmSelectionInfo confirmInfo;
-            confirmInfo.MainLabelText = UIHelper.ToDescription(task.RequestedMountableName);
+
+            confirmInfo.MainLabelText = UIHelper.ToDescription(
+                overriddenName == MountableName.None ? task.RequestedMountableName : overriddenName);
+
             confirmInfo.SecondaryLabelText = UIHelper.ToDescription(task.TaskName);
             confirmInfo.IsPreviewing = true;
 

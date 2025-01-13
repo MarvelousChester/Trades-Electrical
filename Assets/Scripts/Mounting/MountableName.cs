@@ -88,11 +88,11 @@ namespace VARLab.TradesElectrical
         [Description("LightToGangCSecured")]
         LightToGangCSecured,
 
-        [Description("Bond Wire")]
+        [Description("Bond Conductor")]
         BondWire = 200,
-        [Description("Neutral Wire")]
+        [Description("Neutral Conductor")]
         NeutralWire,
-        [Description("Hot Wire")]
+        [Description("Hot Conductor")]
         HotWire,
 
         ExhaustFan14In = 250,
@@ -119,13 +119,15 @@ namespace VARLab.TradesElectrical
         LightSwitch3Way,
         LightSwitch4Way,
         LightSwitchTimer60Minute,
-        LightSwitchSupply,
+        LightSwitchSinglePoleSupply,
+        LightSwitch3WaySupply,
 
         FanSwitchSinglePole = 290,
         FanSwitch3Way,
         FanSwitch4Way,
         FanSwitchTimer60Minute,
-        FanSwitchSupply,
+        FanSwitchSinglePoleSupply,
+        FanSwitch3WaySupply,
 
         Breaker15A120V = 300,
         Breaker20A120V,
