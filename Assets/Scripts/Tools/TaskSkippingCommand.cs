@@ -1,32 +1,39 @@
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UIElements;
+using VARLab.TradesElectrical;
 
 namespace VARLab.DeveloperTools
 {
-    
+
     public class TaskSkippingCommand : MonoBehaviour, ICommand
     {
-        public enum MountableTask
+        protected const string BoxMountableTaskName = "boxes";
+        protected const string KeywordSkip = "skip";
+        protected const string KeywordSkipShort = "s";
+        protected const string KeywordEnable = "enable";
+        protected const string KeywordEnableShort = "e";
+
+        public enum MountingTask
         {
             None = -1,           // For invalid task
-            BoxMountable = 1,
-            SupplyMountable = 2,
-            DeviceMountable = 3
+            Boxes = 1,
+            Cables = 2,
+            Devices = 3
         }
         
-
-        protected const string BoxMountableTaskName = "boxes";
-        protected const string KeywordEvent = "skip";
-        protected const string invalidCommandResponse = "Invalid command: please type the number 1 or type name";
-        
         public string Name => "task";
-        
-        public string Usage => $"{Name} {KeywordEvent} <int task_number> || <string task_name>" +
-                               $"(Options: 1.Boxes) ";
 
-        public string Description => "Skip the given task name during runtime";
+        public string Usage => $"{Name} [ {KeywordSkip} | {KeywordEnable } ] <int task_number> | <string task_name>";
 
-        [SerializeField] public UnityEvent SkipBoxMountingTask = new();
+        public string Description => "Skips tasks based on the provided name or integer identifier. Options: Boxes (1), Cables (2), Devices (3)";
+
+        [Header("Resources")]
+        public TaskSelectionMenuController TaskMenu;
+
+        [Header("Events")]
+        public UnityEvent SkipBoxMountingTask = new();
         
         public void Start()
         {
@@ -37,14 +44,28 @@ namespace VARLab.DeveloperTools
         /// <summary>
         ///     Main entry point for the 'Tasks' command
         /// </summary>
-        /// <param name="e">EventArgs which stores the command-line arguments and handles the response string </param>
-        /// <returns>Boolean indicating whether the command was executed successfully.</returns>
+        /// <param name="e">
+        ///     EventArgs which stores the command-line arguments and handles the response string 
+        /// </param>
+        /// <returns>
+        ///     Boolean indicating whether the command was executed successfully.
+        /// </returns>
         public bool Execute(CommandEventArgs e)
         {
-            return e.Args.Length switch
+            if (e.Args.Length < 3) { return false; }
+
+            switch (e.Args[1])
             {
-                _ => Parse(e.Args[1..], out e.Response), // This is what I need to od
-            };
+                case KeywordSkip:
+                case KeywordSkipShort:
+                    return SkipTask(e.Args[2..], out e.Response);
+                case KeywordEnable:
+                case KeywordEnableShort:
+                    return EnableTaskOption(e.Args[2..], out e.Response);
+                default:
+                    e.Response = this.ErrorResponse();
+                    return false;
+            }
         }
 
         /// <summary>
@@ -53,40 +74,91 @@ namespace VARLab.DeveloperTools
         /// <param name="options"></param>
         /// <param name="response"></param>
         /// <returns></returns>
-        public bool Parse(string[] options, out string response)
+        public bool SkipTask(string[] options, out string response)
         {
-            response = this.ErrorResponse();
-            Debug.Log(options);
-            string taskName = string.Join(" ", options[1..]).Trim().ToLower();
-            
-            MountableTask task = int.TryParse(taskName, out int taskNumber) 
-                ? (MountableTask)taskNumber 
-                : TryParseTaskName(taskName);
-            
+            response = $"Error attempting to skip task: {string.Join(" ", options)}";
+
+            MountingTask task = GetTask(options);
+
             switch (task)
             {
-                case MountableTask.None:
-                    response = invalidCommandResponse;
-                    break;
-                case MountableTask.BoxMountable:
+                case MountingTask.Boxes:
                     SkipBoxMountingTask?.Invoke();
                     response = "Box Mounting Task Skipped";
+                    return true;
+                case MountingTask.Cables:
+                    response = "Cable tasks not yet skippable";
+                    return false;
+                case MountingTask.Devices:
+                    response = "Device tasks not yet skippable";
+                    return false;
+                default:
+                    return false;
+            }
+        }
+
+        public bool EnableTaskOption(string[] options, out string response)
+        {
+            response = $"Error attempting to enable task option: {string.Join(" ", options)}.\n {this.ErrorResponse()}";
+
+            MountingTask task = GetTask(options);
+
+            string fieldName;
+
+            switch (task)
+            {
+                case MountingTask.Boxes:
+                    fieldName = "selectAndMountBoxesButton";
+                    break;
+                case MountingTask.Cables:
+                    fieldName = "runSupplyCableButton";
+                    break;
+                case MountingTask.Devices:
+                    fieldName = "installDevicesButton";
                     break;
                 default:
-                    response = invalidCommandResponse;
-                    break;
+                    return false;
             }
+
+            // Uses System.Reflection to find the private Button field and enable it
+            if (typeof(TaskSelectionMenuController)
+                .GetField(fieldName, BindingFlags.NonPublic | BindingFlags.Instance)
+                .GetValue(TaskMenu) is Button button)
+            {
+                button.SetEnabled(true);
+                response = $"Enabled task menu option: {task}";
+                return true;
+            }
+            response += "\n\nReflection was not successful.";
             return false;
         }
-        
-        private MountableTask TryParseTaskName(string task)
+
+
+        protected static MountingTask GetTask(string[] options)
         {
-            if (task == BoxMountableTaskName)
+            string taskInput = string.Join(" ", options).Trim().ToLower();
+
+            return int.TryParse(taskInput, out int taskNumber)
+                ? (MountingTask)taskNumber
+                : TryParseTaskName(taskInput);
+        }
+
+        protected static MountingTask TryParseTaskName(string task)
+        {
+            if (task.Equals(MountingTask.Boxes.ToString().ToLower()))
             {
-                return MountableTask.BoxMountable;
+                return MountingTask.Boxes;
             }
-            
-            return MountableTask.None;
+            else if (task.Equals(MountingTask.Cables.ToString().ToLower()))
+            {
+                return MountingTask.Cables;
+            }
+            else if (task.Equals(MountingTask.Devices.ToString().ToLower()))
+            {
+                return MountingTask.Devices;
+            }
+
+            return MountingTask.None;
         }
     }
 }
