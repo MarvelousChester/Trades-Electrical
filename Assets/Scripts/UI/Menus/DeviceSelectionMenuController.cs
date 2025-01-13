@@ -24,7 +24,6 @@ namespace VARLab.TradesElectrical
 
             // Disable light switch installation buttons
             SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.LightSwitch4Way, false);
-            SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.LightSwitchTimer60Minute, false);
 
             // Disable fan switch installation buttons
             SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitch4Way, false);
