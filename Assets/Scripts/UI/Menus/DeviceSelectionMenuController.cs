@@ -18,7 +18,6 @@ namespace VARLab.TradesElectrical
             base.Initialize();
 
             // Disable Outlet installation buttons
-            SetTaskOptionEnabled(Task.InstallOutlet, MountableName.OutletAFCI, false);
             SetTaskOptionEnabled(Task.InstallOutlet, MountableName.OutletTR, false);
 
             // Disable light switch installation buttons
