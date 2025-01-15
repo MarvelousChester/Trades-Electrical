@@ -23,7 +23,6 @@ namespace VARLab.TradesElectrical
             SetTaskOptionEnabled(Task.InstallLightSwitch, MountableName.LightSwitch4Way, false);
 
             // Disable fan switch installation buttons
-            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitch4Way, false);
             SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitchTimer60Minute, false);
         }
 

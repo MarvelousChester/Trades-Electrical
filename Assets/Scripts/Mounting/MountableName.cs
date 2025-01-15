@@ -129,6 +129,7 @@ namespace VARLab.TradesElectrical
         FanSwitchTimer60Minute,
         FanSwitchSinglePoleSupply,
         FanSwitch3WaySupply,
+        FanSwitch4WaySupply,
 
         Breaker15A120V = 300,
         Breaker20A120V,
