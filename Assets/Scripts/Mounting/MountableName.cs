@@ -122,6 +122,7 @@ namespace VARLab.TradesElectrical
         LightSwitchSinglePoleSupply,
         LightSwitch3WaySupply,
         LightSwitchTimer60MinuteSupply,
+        LightSwitch4WaySupply,
 
         FanSwitchSinglePole = 290,
         FanSwitch3Way,
