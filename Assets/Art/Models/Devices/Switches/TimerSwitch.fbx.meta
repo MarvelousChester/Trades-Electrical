@@ -7,30 +7,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: BondSheathing
-    second: {fileID: 3149540149248006457, guid: 5bf84325a5f6d664fabde290942f043c,
-      type: 3}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: CopperWire
     second: {fileID: 2100000, guid: 701c9759dab7e2b4aa8a5ef7d46c665b, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: LED_mat
-    second: {fileID: 2100000, guid: a6944aff2fac89e4ea978b1cfa7ee88f, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
       name: LightSwitch_mat
     second: {fileID: 2100000, guid: 5255ee3a9ad47b246984bab37c5e311b, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: PowerWire
-    second: {fileID: -3162606201197453990, guid: fb09c92194a48244fa1bd56b12e7bd2a,
-      type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
