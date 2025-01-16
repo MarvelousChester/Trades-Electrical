@@ -20,7 +20,7 @@ namespace VARLab.TradesElectrical
             // Disable Outlet installation buttons
 
             // Disable fan switch installation buttons
-            SetTaskOptionEnabled(Task.InstallFanSwitch, MountableName.FanSwitchTimer60Minute, false);
+
         }
 
         public override ConfirmSelectionInfo GenerateSelectionInfo(MountableName mountable, Task task)
