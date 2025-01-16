@@ -216,7 +216,7 @@ namespace VARLab.TradesElectrical
             
             List<VisualElement> taskBtnList = GetTaskOptions(mountingTask.TaskName);
             VisualElement selection = taskBtnList.Find(button =>
-                mountingTask.RequestedMountableName.ToString().StartsWith(button.viewDataKey));
+                mountingTask.SelectedMountable.Name.ToString().StartsWith(button.viewDataKey));
             
             selection.AddToClassList(UIHelper.ClassTaskOptionSelected);
             selection.Q<VisualElement>(className: UIHelper.ClassStatusLabel).style.display = DisplayStyle.Flex;

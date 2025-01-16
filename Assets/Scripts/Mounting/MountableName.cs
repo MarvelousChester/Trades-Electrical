@@ -101,7 +101,7 @@ namespace VARLab.TradesElectrical
         FanSupply,
 
         PotLight = 260,
-        Floodlight,
+        FloodLight,
         WallSconce,
         FlushMountLED,
         PotLightSupply,

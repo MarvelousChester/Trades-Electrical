@@ -24,7 +24,7 @@ namespace VARLab.TradesElectrical
         public TabbedTaskMenuController SupplyCableSelectionMenu;
         public TerminateCablesMenuController TerminateCablesMenu; // unused
         public TerminateGangBoxSubMenuController TerminateGangBoxSubMenu; // unused
-        public MenuController DeviceSelectionMenu; // unused
+        public DeviceSelectionMenuController DeviceSelectionMenu; // unused
 
         [Header("Mounters")]
         [SerializeField] private BoxMounter boxMounter;
@@ -375,6 +375,10 @@ namespace VARLab.TradesElectrical
                 {
                     TerminateCableTasksCompleted?.Invoke();
                 }
+            }
+            else if (task is DeviceMountingTask deviceMountingTask)
+            {
+                TaskSelectionMenu.SetDevicesCompletedTasksNum(CompletedMountingTasks.OfType<DeviceMountingTask>().Count());
             }
 
             MountedObjectMap[task.SelectedMountable] = task;
