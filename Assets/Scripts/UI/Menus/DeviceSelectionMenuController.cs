@@ -13,16 +13,6 @@ namespace VARLab.TradesElectrical
         private const string InstallTaskHeaderPrefix = "Install ";
         private const string InstallTaskConfirmationPrefix = "Confirm selection for ";
 
-        public override void Initialize()
-        {
-            base.Initialize();
-
-            // Disable Outlet installation buttons
-
-            // Disable fan switch installation buttons
-
-        }
-
         public override ConfirmSelectionInfo GenerateSelectionInfo(MountableName mountable, Task task)
         {
             // The current implementation of the ConfirmSelectionMenuController will NOT work
