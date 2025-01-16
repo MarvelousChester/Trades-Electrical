@@ -94,9 +94,30 @@ namespace VARLab.TradesElectrical
             SetDeviceConductorsInteractable(interactingDeviceObj, false);
 
             currentDeviceTask.SelectedMountable = interactingDeviceObj.GetComponentInChildren<Device>();
+            SetSharedHostBoxSwitchesActive(currentDeviceTask, true);
             MountingFinalized?.Invoke(currentDeviceTask);
-
+            
             Reset();
+        }
+        
+        /// <summary>
+        /// Go through list of tasks that shares same host box and enables or disables based on parameter passed 
+        /// </summary>
+        /// <param name="mountingTask"></param>
+        /// <param name="enable"></param>
+        private void SetSharedHostBoxSwitchesActive(DeviceMountingTask mountingTask, bool enable)
+        {
+            if (mountingTask.SiblingTasks.Count != 0)
+            {
+                foreach (var otherTask in mountingTask.SiblingTasks)
+                {
+                    bool isOtherSwitchInstalled = otherTask.InstalledLocation.MountedItem != null;
+                    if (isOtherSwitchInstalled)
+                    {
+                        SetSelectedDeviceEnable(otherTask, enable);
+                    } 
+                }
+            }
         }
 
         private void Reset()
@@ -109,6 +130,7 @@ namespace VARLab.TradesElectrical
 
         private void PrepareToPreview(DeviceMountingTask mountingTask)
         {
+            SetSharedHostBoxSwitchesActive(mountingTask, false);
             var wireMountingTask = mountingTask.GetComponent<WireMountingTask>();
             if (!interactingDeviceObj)
             {
@@ -122,7 +144,24 @@ namespace VARLab.TradesElectrical
                 wireMounter.ShowTerminationOptions(wireMountingTask);
             }
         }
-
+        
+        /// <summary>
+        /// Disables the device that is installed on task
+        /// </summary>
+        /// <param name="mountingTask"></param>
+        /// <param name="enable"></param>
+        public void SetSelectedDeviceEnable(DeviceMountingTask mountingTask, bool enable)
+        {
+            try
+            {
+                mountingTask.InstalledLocation.MountedItem.gameObject.SetActive(enable);
+            }
+            catch
+            {
+                Debug.LogWarning("No Device is installed for this task");
+            }
+        }
+        
         private void PreviewDevice(DeviceMountingTask mountingTask)
         {
             MountableName deviceName = mountingTask.RequestedDevice;

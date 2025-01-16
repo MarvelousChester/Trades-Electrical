@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace VARLab.TradesElectrical
@@ -5,7 +6,7 @@ namespace VARLab.TradesElectrical
     [RequireComponent(typeof(WireMountingTask))]
     public class DeviceMountingTask : MountingTask
     {
-        public const Task FirstDeviceConnectionMember = Task.ConnectFan;
+        public const Task FirstDeviceConnectionMember = Task.ConnectFan; // Should it default to fan?
 
         [field: SerializeField, Tooltip("Location to instantiate before connecting conductors")]
         public MountLocation InteractionLocation { get; private set; }
@@ -15,6 +16,9 @@ namespace VARLab.TradesElectrical
 
         public MountableName RequestedDevice { get; set; } = MountableName.None;
 
+        [field: SerializeField, Tooltip("Tasks devices that will be hidden when installing")] 
+        public List<DeviceMountingTask> SiblingTasks { get; private set; }
+        
         private WireMountingTask wireMountingTask;
 
         public override MountableName RequestedMountableName
