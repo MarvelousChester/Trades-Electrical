@@ -34,13 +34,14 @@ namespace VARLab.TradesElectrical
         public int TotalBoxMountingTasks { get; private set; }
         public int TotalTerminationTasks { get; private set; }
         public int TotalSupplyCableTasks { get; private set; }
+        public int TotalDeviceTasks { get; private set; }
         public int TotalSupplyCablesTasksCorrectlyCompleted { get; private set; }
         public int TotalSubGangBoxTasksCorrectlyCompleted { get; private set; }
 
         public bool AllSupplyCablesTasksCorrectlyCompleted { get; private set; }
         public bool AllTerminationTasksCorrectlyComplete { get; private set; }
 
-
+        
         public void Awake()
         {
             MountingTask[] mountingTasks =
@@ -70,7 +71,10 @@ namespace VARLab.TradesElectrical
                         {
                             continue;
                         }
-
+                        
+                        break;
+                    case DeviceMountingTask:
+                        TotalDeviceTasks++;
                         break;
                 }
 

@@ -379,6 +379,11 @@ namespace VARLab.TradesElectrical
             else if (task is DeviceMountingTask deviceMountingTask)
             {
                 TaskSelectionMenu.SetDevicesCompletedTasksNum(CompletedMountingTasks.OfType<DeviceMountingTask>().Count());
+
+                if (HasAllDeviceMountingTasksComplete())
+                {
+                    DeviceInstallTasksCompleted?.Invoke();
+                }
             }
 
             MountedObjectMap[task.SelectedMountable] = task;
@@ -425,6 +430,12 @@ namespace VARLab.TradesElectrical
                 }
             }
             return completionCount == feedbackHandler.TotalTerminationTasks;
+        }
+
+        private bool HasAllDeviceMountingTasksComplete()
+        {
+            int completionCount = CompletedMountingTasks.OfType<DeviceMountingTask>().Count();
+            return completionCount == feedbackHandler.TotalDeviceTasks;
         }
 
         // This function seems to only refer to Box Mounting tasks.
