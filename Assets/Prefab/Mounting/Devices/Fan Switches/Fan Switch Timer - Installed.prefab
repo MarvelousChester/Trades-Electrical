@@ -20,18 +20,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6155733327057737846, guid: 1f288f18ebc596e4db944493ed527c89,
         type: 3}
+      propertyPath: FeedbackScriptableObject.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6155733327057737846, guid: 1f288f18ebc596e4db944493ed527c89,
+        type: 3}
       propertyPath: <PreConnectionMountable>k__BackingField
       value: 296
       objectReference: {fileID: 0}
     - target: {fileID: 6601602512374428293, guid: 1f288f18ebc596e4db944493ed527c89,
         type: 3}
       propertyPath: outlineTargets.Array.data[0].IsVisible
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6601602512374428293, guid: 1f288f18ebc596e4db944493ed527c89,
         type: 3}
       propertyPath: outlineTargets.Array.data[1].IsVisible
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8141835184700616507, guid: 1f288f18ebc596e4db944493ed527c89,
         type: 3}

@@ -94,48 +94,71 @@ namespace VARLab.TradesElectrical
         NeutralWire,
         [Description("Hot Conductor")]
         HotWire,
-
+        
+        [Description("9-1/4\" x 9-3/4\" Exhaust Fan")]
         ExhaustFan14In = 250,
+        [Description("20\" Stainless Ventilation Fan")]
         VentilationFan20In,
+        [Description("6\" Stainless Ventilation Fan")]
         VentilationFan6In,
         FanSupply,
-
+        
+        [Description("4\" Pot Light")]
         PotLight = 260,
+        [Description("Exterior Floodlight")]
         FloodLight,
+        [Description("Wall Sconce")]
         WallSconce,
+        [Description("12\" Flush Mount LED")]
         FlushMountLED,
         PotLightSupply,
         FlushMountLEDSupply,
         WallSconceSupply,
         FloodlightSupply,
 
+        [Description("15A 125V TR GFCI Outlet")]
         OutletGFCI = 270,
+        [Description("20A 125V TR Outlet")]
         Outlet20A,
+        [Description("15A 125V TR Outlet")]
         OutletTR,
+        [Description("15A 125V TR AFCI Outlet")]
         OutletAFCI,
         OutletSupply,
 
+        [Description("15A 120V Single Pole Switch")]
         LightSwitchSinglePole = 280,
+        [Description("15A 120V 3-Way Switch")]
         LightSwitch3Way,
+        [Description("15A 120V 4-Way Switch")]
         LightSwitch4Way,
+        [Description("Single Pole Timer Switch")]
         LightSwitchTimer60Minute,
         LightSwitchSinglePoleSupply,
         LightSwitch3WaySupply,
         LightSwitchTimer60MinuteSupply,
         LightSwitch4WaySupply,
-
+        
+        [Description("15A 120V Single Pole Switch")]
         FanSwitchSinglePole = 290,
+        [Description("15A 120V 3-Way Switch")]
         FanSwitch3Way,
+        [Description("15A 120V 4-Way Switch")]
         FanSwitch4Way,
+        [Description("Single Pole Timer Switch")]
         FanSwitchTimer60Minute,
         FanSwitchSinglePoleSupply,
         FanSwitch3WaySupply,
         FanSwitchTimer60MinuteSupply,
         FanSwitch4WaySupply,
 
+        [Description("15A 120V Single Pole Circuit Breaker")]
         Breaker15A120V = 300,
+        [Description("20A 120V Single Pole Circuit Breaker")]
         Breaker20A120V,
+        [Description("15A 120V AFCI Single Pole Circuit Breaker")]
         BreakerAFCI15A120V,
+        [Description("30A 240V Double Pole Circuit Breaker")]
         Breaker30A240V,
     }
 }

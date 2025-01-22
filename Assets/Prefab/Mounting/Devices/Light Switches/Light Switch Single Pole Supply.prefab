@@ -217,6 +217,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: LightSwitchWires
       objectReference: {fileID: 0}
+    - target: {fileID: 6093212456568048303, guid: 30157371b5108de418a6cf5745c3aab5,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6368588535231468813, guid: 30157371b5108de418a6cf5745c3aab5,
         type: 3}
       propertyPath: outlineTargets.Array.data[0].IsVisible

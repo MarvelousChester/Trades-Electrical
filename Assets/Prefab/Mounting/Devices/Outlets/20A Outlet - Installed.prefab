@@ -224,7 +224,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Name>k__BackingField: 271
-  FeedbackScriptableObject: []
+  FeedbackScriptableObject:
+  - {fileID: 11400000, guid: de6c0a3aff87a2941bd5c3cb1f741e48, type: 2}
   <PreConnectionMountable>k__BackingField: 274
 --- !u!65 &6967417162294185972
 BoxCollider:
