@@ -36,7 +36,6 @@ namespace VARLab.TradesElectrical
 
         private MountLocation[] mountLocations;
         private GameObject objectToMount;
-        private MountLocation mountLoc;
         private BoxMountingTask previewingMountingTask;
         public TaskHandler TaskHandler;
 
@@ -106,19 +105,21 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            mountLoc = boxMountingTask.SelectedLocation;
             PreviewMountedObject(boxMountingTask);
         }
 
         public override void OnMountConfirm()
         {
             Mountable mountedItem = objectToMount.GetComponentInChildren<Mountable>();
+            previewingMountingTask.SelectedMountable = mountedItem;
+            previewingMountingTask.SelectedLocation = previewingMountingTask.RequestedLocation;
             BoxMounted?.Invoke(mountedItem);
             
             mountingFinalized?.Invoke(previewingMountingTask);
-            playMountingAnimation?.Invoke(mountLoc);
+            playMountingAnimation?.Invoke(previewingMountingTask.SelectedLocation);
             hideMeasurements?.Invoke();
             HideAllMountLocations(shouldDestroy: true);
+            previewingMountingTask.RequestedLocation = null;
             previewingMountingTask = null;
         }
 
@@ -127,7 +128,8 @@ namespace VARLab.TradesElectrical
             hideMeasurements?.Invoke();
             HideAllMountLocations(shouldDestroy: false);
 
-            mountLoc.DestroyMountable();
+            previewingMountingTask.RequestedLocation.DestroyMountable();
+            previewingMountingTask.RequestedLocation = null;
 
             PreviewMountLocations(previewingMountingTask);
         }
@@ -158,7 +160,14 @@ namespace VARLab.TradesElectrical
 
         public void OnMountableMove(MountingTask mountingTask)
         {
+            if (mountingTask is not BoxMountingTask boxMountingTask)
+            {
+                Debug.LogError("Trying to move a box using an invalid task type");
+                return;
+            }
+
             Mountable currentItem = mountingTask.SelectedMountable;
+            boxMountingTask.SelectedLocation = null;
             BoxDestroyed?.Invoke(currentItem);
             Transform currentlyMountedBoxTransform = currentItem.transform.parent;
             Destroy(currentlyMountedBoxTransform.gameObject);
@@ -171,23 +180,27 @@ namespace VARLab.TradesElectrical
         /// <param name="clickedLocation">Selected location</param>
         public void OnMountLocationClick(MountLocation clickedLocation)
         {
-            previewingMountingTask.SelectedLocation = clickedLocation;
+            previewingMountingTask.RequestedLocation = clickedLocation;
             OnMountPreview(previewingMountingTask);
         }
 
         private void PreviewMountedObject(BoxMountingTask boxMountingTask)
         {
-            MountLocation location = boxMountingTask.SelectedLocation;
+            // Refer to the SelectedLocation if it is not null. RequestedLocation will
+            // be used when mounting a box for the first time or when moving it.
+            MountLocation location = boxMountingTask.SelectedLocation ?
+                boxMountingTask.SelectedLocation :
+                boxMountingTask.RequestedLocation;
+
             if (!location.MountedItem) // Previewing for the first time (when mounting)
             {
                 PlaceMountable(boxMountingTask.RequestedMountableName, location);
-                boxMountingTask.SelectedMountable = objectToMount.GetComponentInChildren<Mountable>();
                 HideAllMountLocations(shouldDestroy: false);
                 AskForConfirmation?.Invoke();
             }
 
             previewMounting?.Invoke(boxMountingTask);
-            ShowMeasurementsAfterColliderEnables(boxMountingTask);
+            ShowMeasurementsAfterColliderEnables(location);
         }
 
         private void PlaceMountable(MountableName objName, MountLocation location)
@@ -220,16 +233,16 @@ namespace VARLab.TradesElectrical
         /// immediately become active once the host GameObject become active. Therefore, we are
         /// giving a bit of time to enable colliders to show measurements.
         /// </summary>
-        private void ShowMeasurementsAfterColliderEnables(BoxMountingTask task)
+        private void ShowMeasurementsAfterColliderEnables(MountLocation mountLocation)
         {
-            StartCoroutine(ShowMeasurementsAfterDelayCoroutine(task));
+            StartCoroutine(ShowMeasurementsAfterDelayCoroutine(mountLocation));
         }
 
-        private IEnumerator ShowMeasurementsAfterDelayCoroutine(BoxMountingTask task)
+        private IEnumerator ShowMeasurementsAfterDelayCoroutine(MountLocation mountLocation)
         {
             yield return new WaitForSeconds(0.1f);
-            showMeasurements?.Invoke(task.SelectedLocation.Measurements,
-                                     task.SelectedMountable.GetComponent<Collider>());
+            showMeasurements?.Invoke(mountLocation.Measurements,
+                                     mountLocation.MountedItem.GetComponentInChildren<Collider>());
         }
         
         /// <summary>
@@ -245,7 +258,7 @@ namespace VARLab.TradesElectrical
             {
                 DestroyMountableInTask(task);
             }
-            mountLoc = task.SelectedLocation;
+            MountLocation mountLoc = task.SelectedLocation;
             mountLoc.Enable(true);
             mountLoc.SpawnOptionMarker(locationMarker, task.RequestedMountableName);
             PlaceMountable(task.RequestedMountableName, task.SelectedLocation);

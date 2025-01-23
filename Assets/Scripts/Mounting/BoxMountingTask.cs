@@ -12,6 +12,7 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField] public MountLocation CorrectLocation { get; private set; }
 
+        public MountLocation RequestedLocation { get; set; } = null;
         public MountLocation SelectedLocation { get; set; } = null;
 
         public MountableAction Action { get; set; } = MountableAction.Move | MountableAction.Replace;

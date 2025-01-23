@@ -52,7 +52,11 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public void PreviewedMounting(BoxMountingTask boxMountingTask)
         {
-            MountLocation mountLocation = boxMountingTask.SelectedLocation;
+            // Refer to the SelectedLocation if it is not null. RequestedLocation will
+            // be used when mounting a box for the first time or when moving it.
+            MountLocation mountLocation = boxMountingTask.SelectedLocation ?
+                boxMountingTask.SelectedLocation :
+                boxMountingTask.RequestedLocation;
             if (mountLocation.CameraPosition == null)
             {
                 Debug.LogWarning($"{mountLocation.name} location has no given preview camera");
