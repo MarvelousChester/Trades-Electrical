@@ -11,7 +11,12 @@ PrefabInstance:
     - target: {fileID: 2183708903407415621, guid: 7dcbd44dcb195f24c984a4f654542e12,
         type: 3}
       propertyPath: m_Name
-      value: Fan_hanging_wires
+      value: Fan_hanging_wires_6inch
+      objectReference: {fileID: 0}
+    - target: {fileID: 3467588325168559089, guid: 7dcbd44dcb195f24c984a4f654542e12,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.6739754
       objectReference: {fileID: 0}
     - target: {fileID: 3467588325168559089, guid: 7dcbd44dcb195f24c984a4f654542e12,
         type: 3}
