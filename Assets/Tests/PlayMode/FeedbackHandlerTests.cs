@@ -348,17 +348,12 @@ public class FeedbackHandlerTests
         yield return null;
 
         // Assert
-        Assert.That(TerminationTaskHasSpecificFeedback(terminateFanBoxTask, "<b>Hot Wire:</b>"));
-        Assert.That(TerminationTaskHasSpecificFeedback(terminateLightBoxTask,
-            "<b>Bond Wire:</b>"));
-        Assert.That(TerminationTaskHasSpecificFeedback(terminateOutletBoxTask,
-            "<b>Neutral Wire:</b>"));
-        Assert.That(TerminationTaskHasSpecificFeedback(terminateGangBoxBondsTask,
-            "<b>Bond Wire from Fan:</b>"));
-        Assert.That(TerminationTaskHasSpecificFeedback(terminateGangBoxNeutralsTask,
-            "<b>Neutral Wire from Light:</b>"));
-        Assert.That(TerminationTaskHasSpecificFeedback(terminateGangBoxHotsTask,
-            "<b>Hot Wire from Fan:</b>"));
+        Assert.That(TerminationTaskHasSpecificFeedback(terminateFanBoxTask, "<b>Hot Conductor:</b>"));
+        Assert.That(TerminationTaskHasSpecificFeedback(terminateLightBoxTask, "<b>Bond Conductor:</b>"));
+        Assert.That(TerminationTaskHasSpecificFeedback(terminateOutletBoxTask, "<b>Neutral Conductor:</b>"));
+        Assert.That(TerminationTaskHasSpecificFeedback(terminateGangBoxBondsTask, "<b>Bond Conductor from Fan:</b>"));
+        Assert.That(TerminationTaskHasSpecificFeedback(terminateGangBoxNeutralsTask, "<b>Neutral Conductor from Light:</b>"));
+        Assert.That(TerminationTaskHasSpecificFeedback(terminateGangBoxHotsTask, "<b>Hot Conductor from Fan:</b>"));
         Assert.That(feedbackHandler.TotalSubGangBoxTasksCorrectlyCompleted.Equals(0));
         Assert.That(HasAllTaskButtonsInState(terminateCablesMenuController, true));
         Assert.That(HasAllTaskButtonsInState(terminateGangBoxSubMenuController, true));
