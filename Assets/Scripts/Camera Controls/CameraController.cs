@@ -1,5 +1,5 @@
-using System.Collections;
 using Cinemachine;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VARLab.CORECinema;
@@ -26,12 +26,19 @@ namespace VARLab.TradesElectrical
 
         public CameraPovHandler CameraPovHandler { get; private set; }
 
+        /// <summary>
+        ///     Direction vector initially stored from the "Camera Follow Target" and used when applying camera recentering 
+        ///     for camera transitions (ie when returning from the breaker panel to the drywall-covered bathroom scene
+        /// </summary>
+        private Vector3 initialRecenterForward;
+
         private void Awake()
         {
             camPriorityManager = Camera.main.GetComponent<CinemachineCameraPriorityManager>();
             CameraPovHandler = gameObject.GetComponent<CameraPovHandler>();
             fade = Camera.main.GetComponent<CinemachineFade>();
             cinemachineBrain = Camera.main.GetComponent<CinemachineBrain>();
+            initialRecenterForward = DefaultCamera.Follow.forward;
         }
 
         /// <summary>
@@ -161,9 +168,8 @@ namespace VARLab.TradesElectrical
 
             SwitchCamera(vcam);
 
-            // Reset default camera while it is not active to simply look at the global forward direction,
-            // which happens to be towards the stairs across the site
-            CameraPovHandler.SetPovCamRecenterVector(DefaultCamera.transform.position + Vector3.forward, DefaultCamera.transform.position);
+            // Reset default camera while it is not active using the cached "initialRecenterForward" vector
+            CameraPovHandler.SetPovCamRecenterVector(initialRecenterForward);
             CameraPovHandler.EnableRecenterCamera(!vcam.Equals(DefaultCamera));
 
             // Fade back in

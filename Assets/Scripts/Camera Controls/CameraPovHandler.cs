@@ -6,6 +6,8 @@ namespace VARLab.TradesElectrical
 {
     public class CameraPovHandler : MonoBehaviour
     {
+        private const float NoInput = 0f;
+
         [field: SerializeField] public CinemachineVirtualCamera DefaultCamera { get; private set; }
 
         public CinemachinePOV Pov { get; private set; }
@@ -15,7 +17,6 @@ namespace VARLab.TradesElectrical
         private CinemachineBrain cmBrain;
         private CinemachinePan cmBrainPan;
         private CinemachineZoom cmBrainZoom;
-        private const float NoInput = 0f;
 
         private void Awake()
         {
@@ -110,6 +111,16 @@ namespace VARLab.TradesElectrical
         public void SetPovCamRecenterVector(Vector3 endpoint, Vector3 origin)
         {
             DefaultCamera.Follow.forward = endpoint - origin;
+        }
+
+        /// <summary>
+        ///     Assigns the provided vector to the POV camera to recenter the camera.
+        ///     Use <see cref="RecenterCamera(bool)" /> method to recenter the camera once the vector is set.
+        /// </summary>
+        /// <param name="forward">The forward vector used for camera recentering</param>
+        public void SetPovCamRecenterVector(Vector3 forward)
+        {
+            DefaultCamera.Follow.forward = forward;
         }
 
         public void EnableRecenterCamera(bool status)
