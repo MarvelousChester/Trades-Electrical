@@ -19,12 +19,10 @@ namespace VARLab.TradesElectrical
 
         [Header("Menu Controllers")]
         public TaskSelectionMenuController TaskSelectionMenu;
-        public TabbedTaskMenuController BoxMountingSelectionMenu;
+        public BoxMountingSelectionMenuController BoxMountingSelectionMenu;
         public RunSupplyCableMenuController RunSupplyCableMenu;
-        public TabbedTaskMenuController SupplyCableSelectionMenu;
-        public TerminateCablesMenuController TerminateCablesMenu; // unused
-        public TerminateGangBoxSubMenuController TerminateGangBoxSubMenu; // unused
-        public DeviceSelectionMenuController DeviceSelectionMenu; // unused
+        public SupplyCableSelectionMenuController SupplyCableSelectionMenu;
+        public DeviceSelectionMenuController DeviceSelectionMenu;
 
         [Header("Mounters")]
         [SerializeField] private BoxMounter boxMounter;
@@ -47,14 +45,6 @@ namespace VARLab.TradesElectrical
         [field: FormerlySerializedAs("displaySelectionFeedback")]
         [field: SerializeField]
         public UnityEvent<Task, bool, bool> DisplaySelectionFeedback { get; private set; } = new();
-
-        [field: FormerlySerializedAs("updateNewDefaultItemSelectionTab")]
-        [field: SerializeField]
-        public UnityEvent<Task> UpdateNewDefaultItemSelectionTab { get; private set; } = new();
-
-        [field: FormerlySerializedAs("updateNewDefaultCableSelectionTab")]
-        [field: SerializeField]
-        public UnityEvent<Task> UpdateNewDefaultCableSelectionTab { get; private set; } = new();
 
         [field: FormerlySerializedAs("confirmInfoChanged")]
         [field: SerializeField]
@@ -327,7 +317,7 @@ namespace VARLab.TradesElectrical
                 Task newDefaultUITaskTab = DetermineWhichTask(task,
                     CompletedMountingTasks,
                     BoxMountingSelectionMenu.TaskTabs);
-                UpdateNewDefaultItemSelectionTab?.Invoke(newDefaultUITaskTab);
+                BoxMountingSelectionMenu.SetDefaultTab(newDefaultUITaskTab);
 
                 int completedTaskCount = CompletedMountingTasks.OfType<BoxMountingTask>().Count();
                 TaskSelectionMenu.SetMountingCompleteTasksNum(completedTaskCount);
@@ -342,7 +332,7 @@ namespace VARLab.TradesElectrical
                 Task newDefaultUITaskTab = DetermineWhichTask(task,
                     CompletedMountingTasks,
                     SupplyCableSelectionMenu.TaskTabs);
-                UpdateNewDefaultCableSelectionTab?.Invoke(newDefaultUITaskTab);
+                SupplyCableSelectionMenu.SetDefaultTab(newDefaultUITaskTab);
 
                 int completedWireMountingTasks = CompletedMountingTasks.OfType<WireMountingTask>().Count();
                 int completedCableMountingTasks = CompletedMountingTasks.OfType<CableMountingTask>().Count();
@@ -378,6 +368,11 @@ namespace VARLab.TradesElectrical
             }
             else if (task is DeviceMountingTask deviceMountingTask)
             {
+                Task defaultTabTask = DetermineWhichTask(deviceMountingTask,
+                    CompletedMountingTasks,
+                    DeviceSelectionMenu.TaskTabs);
+                DeviceSelectionMenu.SetDefaultTab(defaultTabTask);
+
                 TaskSelectionMenu.SetDevicesCompletedTasksNum(CompletedMountingTasks.OfType<DeviceMountingTask>().Count());
 
                 if (HasAllDeviceMountingTasksComplete())
