@@ -26,7 +26,7 @@ namespace VARLab.TradesElectrical
         public const string ErrorFeedbackContainerId = "ReviewFeedbackErrorContainer";
 
         public const string BoxMountingFeedbackContainerId = "BoxMountingFeedback";
-        public const string RoughInFeedbackContainerId = "RoughInFeedback";
+        public const string CECFeedbackContainerId = "CECFeedback";
 
         // Box Mounting Feedback element IDs
         public const string FanBoxContainerId = "FanBoxContainer";
@@ -71,7 +71,7 @@ namespace VARLab.TradesElectrical
 
         private VisualElement boxMountingFeedbackContainer;
 
-        private VisualElement roughInFeedbackContainer;
+        private VisualElement cecFeedbackContainer;
 
         /// <summary> Holds the feedback status message to display when there are incorrect answers </summary>
         private VisualElement feedbackErrorContainer;
@@ -139,8 +139,8 @@ namespace VARLab.TradesElectrical
             feedbackCorrectContainer = Root.Q<VisualElement>(CorrectFeedbackContainerId);
 
             boxMountingFeedbackContainer = Root.Q<VisualElement>(BoxMountingFeedbackContainerId);
-            roughInFeedbackContainer = Root.Q<VisualElement>(RoughInFeedbackContainerId);
-            treeView = roughInFeedbackContainer.Q<TreeView>();
+            cecFeedbackContainer = Root.Q<VisualElement>(CECFeedbackContainerId);
+            treeView = cecFeedbackContainer.Q<TreeView>();
 
             // Box Mounting feedback setup
             BoxMountingFeedbackCollection.Add(new(Root.Q<VisualElement>(FanBoxContainerId), Task.MountFanBox));
@@ -177,7 +177,22 @@ namespace VARLab.TradesElectrical
 
         private TreeViewItemData<string> GetTaskWithViolations(Task task, List<RoughInFeedbackInformation> violations)
         {
-            return new((int)task, task.ToDescription(), GetViolations(violations));
+            string description = task.ToDescription();
+            
+            // Remove prefixes from task descriptions
+            if (description.StartsWith("Supply Cable"))
+            {
+                description = description.Replace("Supply Cable to ", "");
+            }
+            else if (description.StartsWith("Terminate"))
+            {
+                description = description.Replace("Terminate ", "");
+            }
+            
+            // add red color tags to the task description
+            description = $"<color=red>{description}</color>";
+            
+            return new((int)task, description, GetViolations(violations));
         }
 
         private List<TreeViewItemData<string>> GetViolations(List<RoughInFeedbackInformation> violations)
@@ -203,15 +218,37 @@ namespace VARLab.TradesElectrical
         private void ConfigureTreeView(TreeView treeView)
         {
             var items = new List<TreeViewItemData<string>>();
-
             treeViewIdCounter = TreeViewIdStartIndex;
 
+            // Create lists for supply and terminate tasks
+            var supplyTasks = new List<TreeViewItemData<string>>();
+            var terminateTasks = new List<TreeViewItemData<string>>();
+
+            // Sort existing tasks into appropriate lists
             foreach (var kvp in roughInFeedbackCollection)
             {
                 if (kvp.Value != null && kvp.Value.Count > 0)
                 {
-                    items.Add(GetTaskWithViolations(kvp.Key, kvp.Value));
+                    var taskData = GetTaskWithViolations(kvp.Key, kvp.Value);
+                    if (kvp.Key.ToString().Contains("Connect"))
+                    {
+                        supplyTasks.Add(taskData);
+                    }
+                    else if (kvp.Key.ToString().Contains("Terminate"))
+                    {
+                        terminateTasks.Add(taskData);
+                    }
                 }
+            }
+
+            // Only add categories if they have tasks with violations
+            if (supplyTasks.Count > 0)
+            {
+                items.Add(new TreeViewItemData<string>(treeViewIdCounter++, "<b>Supply Cables to Boxes</b>", supplyTasks));
+            }
+            if (terminateTasks.Count > 0)
+            {
+                items.Add(new TreeViewItemData<string>(treeViewIdCounter++, "<b>Terminate Cables in Boxes</b>", terminateTasks));
             }
 
             treeView.SetRootItems(items);
@@ -233,11 +270,6 @@ namespace VARLab.TradesElectrical
 
             // Top-level items for Run Supply Cable and Terminate Cable in Boxes will start in the open position
             treeView.ExpandAll();
-            // A note for the .UXML document - the ".unity-tree-view__item-toggle" selector has been set
-            // to a width/height of 0/0 so as to make it invisible and therefore non-interactable.
-            // This has to be done because simply setting the visibility to None removes the indenting
-            // provided by the elements nested within (for some reason).
-            // If expand/contract functionality is desired later on, reset the width & height values for that class (perhaps to 24x24)
 
             // Custom Scroll View behaviour, since the ScrollView in the UXML is read-only
             ScrollView scrollView = treeView.Q<ScrollView>();
@@ -279,10 +311,10 @@ namespace VARLab.TradesElectrical
             if (feedbackErrorContainer == null) { return; }
 
             if (boxMountingFeedbackContainer == null) { return; }
-            if (roughInFeedbackContainer == null) { return; }
+            if (cecFeedbackContainer == null) { return; }
 
             boxMountingFeedbackContainer.style.display = DisplayStyle.None;
-            roughInFeedbackContainer.style.display = DisplayStyle.None;
+            cecFeedbackContainer.style.display = DisplayStyle.None;
 
             switch (State)
             {
@@ -290,11 +322,12 @@ namespace VARLab.TradesElectrical
                     boxMountingFeedbackContainer.style.display = DisplayStyle.Flex;
                     break;
                 case FeedbackState.RoughIn:
-                    roughInFeedbackContainer.style.display = DisplayStyle.Flex;
+                case FeedbackState.Final:
+                    cecFeedbackContainer.style.display = DisplayStyle.Flex;
                     ConfigureTreeView(treeView);
                     break;
-                case FeedbackState.Final:
-                    Debug.LogWarning("'Final' feedback not yet defined");
+                default:
+                    Debug.LogWarning("Default case encountered - feedback not yet defined");
                     break;
             }
 

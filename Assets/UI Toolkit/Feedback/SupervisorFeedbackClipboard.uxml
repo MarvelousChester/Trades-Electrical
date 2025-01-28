@@ -8,7 +8,7 @@
                     <ui:VisualElement name="ContractorImage" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Supervisor%20Feedback/Contractor.png?fileID=2800000&amp;guid=71c76924556a8ef41a59b2af9b078255&amp;type=3#Contractor&apos;); width: 48px; height: 48px; -unity-background-scale-mode: scale-to-fit;" />
                 </ui:VisualElement>
             </ui:Label>
-            <ui:VisualElement name="BoxMountingFeedback" class="feedback-container" style="display: flex;">
+            <ui:VisualElement name="BoxMountingFeedback" class="feedback-container" style="display: none;">
                 <ui:VisualElement name="FanBoxContainer" class="box-mount-feedback-item">
                     <ui:Label tabindex="-1" text="Fan box" parse-escape-sequences="true" display-tooltip-when-elided="true" name="FanBoxLabel" class="box-mount-feedback-label" />
                     <ui:VisualElement name="FanBoxIndicatorsContainer" class="box-mount-indicator-group">
@@ -62,19 +62,22 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:TreeView view-data-key="unity-tree-view" focusable="true" name="RoughInFeedback" virtualization-method="DynamicHeight" show-border="false" class="feedback-container" style="border-left-color: rgb(188, 188, 188); border-right-color: rgb(188, 188, 188); border-top-color: rgb(188, 188, 188); border-bottom-color: rgb(188, 188, 188); border-left-width: 0; border-right-width: 0; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; display: flex; max-height: 390px; min-height: 390px;" />
+            <ui:VisualElement name="CECFeedback" class="feedback-container" style="display: none; height: 424px;">
+                <ui:Label name="CECRulesExplanation" text="CEC rule violations and project non-compliances are listed below" class="cec-rules-explanation" />
+                <ui:TreeView view-data-key="unity-tree-view" focusable="true" name="RoughInFeedback" virtualization-method="DynamicHeight" show-border="false" style="border-left-color: rgb(188, 188, 188); border-right-color: rgb(188, 188, 188); border-top-color: rgb(188, 188, 188); border-bottom-color: rgb(188, 188, 188); border-left-width: 0; border-right-width: 0; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="ReviewFeedbackErrorContainer" class="review-container" style="height: 162px; display: flex; background-color: rgba(176, 0, 32, 0.2); border-left-color: rgb(176, 0, 32); border-right-color: rgb(176, 0, 32); border-top-color: rgb(176, 0, 32); border-bottom-color: rgb(176, 0, 32);">
-            <ui:Label tabindex="-1" text="Try Again!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewErrorStatus" class="review-status" style="background-color: rgb(176, 0, 32);">
-                <ui:VisualElement name="ErrorIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Warning%20Toast.png?fileID=2800000&amp;guid=e5ca60a5c57a709479dff4a2e83881b6&amp;type=3#Warning Toast&apos;);" />
+            <ui:Label tabindex="-1" text="Try Again!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewErrorStatus" class="review-status" style="color: rgb(176, 0, 32); justify-content: flex-start;">
+                <ui:VisualElement name="ErrorIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Warning%20Icon.png?fileID=2800000&amp;guid=95df17c4a3e67bc4b81e927eb76ccc8e&amp;type=3#Warning Icon&apos;);" />
             </ui:Label>
-            <ui:Label tabindex="-1" text="Click on the &lt;b&gt;Task List&lt;/b&gt; or &lt;b&gt;select a box&lt;/b&gt; to fix your mistakes. &#10;&#10;Review the &lt;b&gt;Project Specifications&lt;/b&gt; and &lt;b&gt;CEC code book&lt;/b&gt;  before asking for feedback again." parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewLabelErrorFeedback" class="review-text" style="-unity-text-align: lower-left;" />
+            <ui:Label tabindex="-1" text="Select the &lt;b&gt;Task List&lt;/b&gt; (from the toolbar on your left) &lt;b&gt;OR&lt;/b&gt; Select the component in the scene that you want to fix.&#10;&#10;Always review your work before asking for feedback!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewLabelErrorFeedback" class="review-text" />
         </ui:VisualElement>
         <ui:VisualElement name="ReviewFeedbackCorrectContainer" class="review-container" style="display: none; background-color: rgba(9, 117, 56, 0.2); border-left-color: rgb(9, 117, 56); border-right-color: rgb(9, 117, 56); border-top-color: rgb(9, 117, 56); border-bottom-color: rgb(9, 117, 56);">
-            <ui:Label tabindex="-1" text="Great Job!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewCorrectStatus" class="review-status" style="background-color: rgb(9, 117, 56);">
-                <ui:VisualElement name="CorrectIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Checkmark%20Toast.png?fileID=2800000&amp;guid=8e871338155480b44a02e3d74892d114&amp;type=3#Checkmark%20Toast&apos;);" />
+            <ui:Label tabindex="-1" text="Great Job!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewCorrectStatus" class="review-status" style="color: rgb(20, 124, 65);">
+                <ui:VisualElement name="CorrectIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Great%20Job%20Icon.png?fileID=2800000&amp;guid=18a097e7510ff024c9e5121568a9c40c&amp;type=3#Great Job Icon&apos;);" />
             </ui:Label>
-            <ui:Label tabindex="-1" text="Click on the &lt;b&gt;Task List&lt;/b&gt; to continue with the next task." parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewLabelCorrectFeedback" class="review-text" />
+            <ui:Label tabindex="-1" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewLabelCorrectFeedback" text="Select the &lt;b&gt;Task List&lt;/b&gt; (from the toolbar on your left) to continue with the next task." class="review-text" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
