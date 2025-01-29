@@ -460,13 +460,7 @@ namespace VARLab.TradesElectrical
 
         private void OpenConfirmationDialog(WireMountingTask task)
         {
-            MountableName overriddenName = task.RequestedMountableName switch
-            {
-                MountableName.BondWire => task.OverriddenBondName,
-                MountableName.NeutralWire => task.OverriddenNeutralName,
-                MountableName.HotWire => task.OverriddenHotName,
-                _ => MountableName.None
-            };
+            MountableName overriddenName = task.GetOverridenName(task.RequestedMountableName);
 
             ConfirmSelectionInfo confirmInfo;
 

@@ -15,7 +15,8 @@ namespace VARLab.TradesElectrical
         [SerializeField] private RunSupplyCableMenuController runSupplyCableUI;
         [SerializeField] private TerminateCablesMenuController terminateCablesMenuController;
         [SerializeField] private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
-
+        [SerializeField] private DeviceSelectionMenuController deviceSelectionMenuController;
+        
         public UnityEvent<Dictionary<Task, List<RoughInFeedbackInformation>>> TaskFeedbackProcessed = new();
 
         private readonly Dictionary<Task, MountingTask> AllMountingTasksMap = new();
@@ -29,6 +30,8 @@ namespace VARLab.TradesElectrical
         private readonly HashSet<WireMountingTask> CorrectlyCompletedWireMountingTasks = new();
 
         private readonly HashSet<CableMountingTask> CorrectlyCompletedSupplyTasks = new();
+        
+        private readonly HashSet<DeviceMountingTask> CorrectlyCompletedDeviceTasks = new();
 
         public int TotalSubGangBoxTasks { get; private set; }
         public int TotalBoxMountingTasks { get; private set; }
@@ -37,11 +40,14 @@ namespace VARLab.TradesElectrical
         public int TotalDeviceTasks { get; private set; }
         public int TotalSupplyCablesTasksCorrectlyCompleted { get; private set; }
         public int TotalSubGangBoxTasksCorrectlyCompleted { get; private set; }
+        public int TotalDeviceTasksCorrectlyCompleted { get; private set; }
 
         public bool AllSupplyCablesTasksCorrectlyCompleted { get; private set; }
         public bool AllTerminationTasksCorrectlyComplete { get; private set; }
-
         
+        public bool AllDeviceTasksCorrectlyComplete { get; private set; }
+
+
         public void Awake()
         {
             MountingTask[] mountingTasks =
@@ -71,7 +77,7 @@ namespace VARLab.TradesElectrical
                         {
                             continue;
                         }
-                        
+
                         break;
                     case DeviceMountingTask:
                         TotalDeviceTasks++;
@@ -340,6 +346,90 @@ namespace VARLab.TradesElectrical
             HandleWireFeedbackList(wireMountingTask, feedbacks);
         }
 
+        public void ProcessAllDeviceTasksForFeedback()
+        {
+            IEnumerable<DeviceMountingTask> deviceMountingTasks =
+                AllMountingTasksMap.Values.OfType<DeviceMountingTask>();
+            foreach (var task in deviceMountingTasks)
+            {
+                if(CorrectlyCompletedDeviceTasks.Contains(task)){continue;} 
+                if (task.SelectedMountable == null)
+                {
+                    Debug.LogWarning($"No Device installed for task {task.TaskName} to process feedback");
+                    continue;
+                }
+                ProcessDeviceForFeedback(task);
+            }
+            
+            if (TotalDeviceTasksCorrectlyCompleted == TotalDeviceTasks)
+            {
+                taskSelectionUI.SetDeviceInstallBtnStatus(WorkflowStatus.Complete);
+                taskSelectionUI.SetInstallDevicesBtnState(false);
+                AllDeviceTasksCorrectlyComplete = true;
+            }
+        }
+
+        /// <summary>
+        /// Will get feedback from device and process it to the UI
+        /// </summary>
+        /// <param name="deviceMountingTask"></param>
+        private void ProcessDeviceForFeedback(DeviceMountingTask deviceMountingTask)
+        {
+            if (!deviceMountingTask.IsCorrect())
+            {
+                TaskFeedbackMap.TryAdd(deviceMountingTask.TaskName, new List<RoughInFeedbackInformation>());
+                TaskFeedbackMap[deviceMountingTask.TaskName].Clear();
+                
+                if (TryGetFeedbackData(deviceMountingTask.SelectedMountable.FeedbackScriptableObject,
+                        deviceMountingTask,
+                        out List<RoughInFeedbackInformation> copy))
+                {
+                    TaskFeedbackMap[deviceMountingTask.TaskName] = copy;
+                }
+                
+                WireMountingTask wireMountingTask = deviceMountingTask.GetComponent<WireMountingTask>();
+                TryCleanTaskFeedbackMapWithKey(wireMountingTask);
+                TaskFeedbackProcessed?.Invoke(TaskFeedbackMap);
+            }
+            else
+            {
+                TryCleanTaskFeedbackMapWithKey(deviceMountingTask);
+                ProcessDeviceWireTaskForFeedback(deviceMountingTask);
+                deviceSelectionMenuController.SetTaskOptionEnabledInvert(deviceMountingTask.TaskName, 
+                    deviceMountingTask.SelectedMountable.Name, true);
+            }
+            
+            if (deviceMountingTask.IsCorrect() && deviceMountingTask.IsWireTaskCorrect())
+            {
+                deviceSelectionMenuController.SetTaskOptionsEnabled(deviceMountingTask.TaskName, false); 
+                deviceMountingTask.SelectedMountable.gameObject.layer = 
+                    LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
+                TotalDeviceTasksCorrectlyCompleted += 1;
+                CorrectlyCompletedDeviceTasks.Add(deviceMountingTask);
+                
+            }
+        }
+
+        /// <summary>
+        /// Get feedback from devices wire mounting task and process it to UI
+        /// </summary>
+        /// <param name="deviceMountingTask"></param>
+        private void ProcessDeviceWireTaskForFeedback(DeviceMountingTask deviceMountingTask)
+        {
+            WireMountingTask wireMountingTask = deviceMountingTask.GetComponent<WireMountingTask>();
+            TryCleanTaskFeedbackMapWithKey(wireMountingTask);
+            ProcessTerminationWireForFeedback(wireMountingTask);
+            
+        }
+
+        private void TryCleanTaskFeedbackMapWithKey(MountingTask mountingTask)
+        {
+            if (TaskFeedbackMap.ContainsKey(mountingTask.TaskName))
+            {
+                TaskFeedbackMap[mountingTask.TaskName].Clear();
+            }
+        }
+
         private Tuple<bool, RoughInFeedbackInformation> VerifyAndGatherFeedback(InteractableWire wire,
             WireMountingTask task, MountableName name)
         {
@@ -351,7 +441,13 @@ namespace VARLab.TradesElectrical
                 TryGetFeedbackData(wire.FeedbackScriptableObject, task, out List<RoughInFeedbackInformation> copy);
 
                 wireFeedback = copy.First();
-                TranslateFeedback(name, ref wireFeedback);
+                MountableName overriddenName = task.GetOverridenName(name);
+                if (overriddenName == MountableName.None)
+                {
+                    overriddenName = name;
+                }
+                
+                TranslateFeedback(overriddenName, ref wireFeedback);
             }
             else
             {
@@ -386,6 +482,8 @@ namespace VARLab.TradesElectrical
 
         private void TranslateFeedback(MountableName wireType, ref RoughInFeedbackInformation feedback)
         {
+            
+            // IF override, use that
             string wireTypeFriendlyName = wireType.ToDescription();
 
             if (!string.IsNullOrEmpty(feedback.CodeViolation))

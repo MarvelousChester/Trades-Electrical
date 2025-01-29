@@ -39,20 +39,30 @@ namespace VARLab.TradesElectrical
         [Description("Terminate Hots in Gang Box")]
         TerminateGangBoxHots,
 
+        [Description("Install Fan")]
         InstallFan = 150,
+        [Description("Install Light")]
         InstallLight,
+        [Description("Install Outlet")]
         InstallOutlet,
+        [Description("Install Light Switch")]
         InstallLightSwitch,
+        [Description("Install Fan Switch")]
         InstallFanSwitch,
+        [Description("Install Breaker")]
         InstallBreaker,
 
+        [Description("Connect Fan")]
         ConnectFan = 200,
+        [Description("Connect Light")]
         ConnectLight,
+        [Description("Connect Outlet")]
         ConnectOutlet,
         [Description("Connect Light Switch")]
         ConnectLightSwitch,
         [Description("Connect Fan Switch")]
         ConnectFanSwitch,
+        [Description("Connect Breaker")]
         ConnectBreaker,
     }
 }

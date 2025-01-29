@@ -13,7 +13,10 @@ namespace VARLab.TradesElectrical
 
         [field: SerializeField, Tooltip("Location to instantiate after connecting conductors")]
         public MountLocation InstalledLocation { get; private set; }
-
+        
+        [field: SerializeField]
+        public MountableName CorrectDevice { get; private set; }
+        
         public MountableName RequestedDevice { get; set; } = MountableName.None;
 
         [field: SerializeField, Tooltip("Tasks devices that will be hidden when installing")] 
@@ -28,6 +31,16 @@ namespace VARLab.TradesElectrical
         }
 
         public override bool IsCorrect()
+        {
+            if (SelectedMountable.Name == CorrectDevice)
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool IsWireTaskCorrect()
         {
             return wireMountingTask.IsCorrect();
         }

@@ -28,6 +28,7 @@ public class FeedbackHandlerTests
     private SupplyCableSelectionMenuController supplyCableSelectionMenuController;
     private TerminateCablesMenuController terminateCablesMenuController;
     private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
+    private DeviceSelectionMenuController deviceMenuSelectionController;
 
     // Event Listeners
     private Dictionary<Task, List<RoughInFeedbackInformation>> currentTaskFeedbackMap = new();
@@ -79,7 +80,10 @@ public class FeedbackHandlerTests
             TestUtils.FindGameObject<TerminateCablesMenuController>(allObjects, "Terminate Cables Menu");
         (_, terminateGangBoxSubMenuController) =
             TestUtils.FindGameObject<TerminateGangBoxSubMenuController>(allObjects, "Terminate Gang Box Sub Menu");
-
+        (_, deviceMenuSelectionController) =
+            TestUtils.FindGameObject<DeviceSelectionMenuController>(allObjects, "Device Selection Menu");
+        
+    
         // Setup Event Listeners
         feedbackHandler.TaskFeedbackProcessed.AddListener((arg0 =>
         {
@@ -460,6 +464,101 @@ public class FeedbackHandlerTests
         Assert.That(HasAllTaskButtonsInState(terminateGangBoxSubMenuController, false));
     }
 
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ProcesssDeviceTaskFeedback_CorrectDeviceAndIncorrectConnection()
+    {
+        // Skip box mounting task
+        taskHandler.SkipBoxMountingTask();
+        yield return null;
+        
+        // retrieve the task
+        var fanDeviceTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
+        var wireMountingTask = fanDeviceTask.GetComponentInChildren<WireMountingTask>();
+        
+        Device installedDevice = GameObject.Find("14 Inch Exhaust Fan - Installed").GetComponentInChildren<Device>();
+        fanDeviceTask.SelectedMountable = installedDevice;
+
+        GameObject fanDeviceSupply = GameObject.Find("Fan Wire Connector - Supply");
+        List<InteractableWire> deviceConductors = fanDeviceSupply.GetComponentsInChildren<InteractableWire>(true).ToList();
+        
+        // Incorrect
+        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] = 
+                GetInteractableWire(deviceConductors, MountableName.BondWire, TerminationOptionType.TiedToNeutral);
+        // Correct
+        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+            GetInteractableWire(deviceConductors, MountableName.NeutralWire, TerminationOptionType.TiedToNeutral);
+        // Correct
+        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+            GetInteractableWire(deviceConductors, MountableName.HotWire, TerminationOptionType.TiedToHot);
+        
+        feedbackHandler.ProcessAllDeviceTasksForFeedback();
+        Assert.AreEqual(0, feedbackHandler.TotalDeviceTasksCorrectlyCompleted);
+        Assert.That(TerminationTaskHasSpecificFeedback(wireMountingTask, "<b>Bond Conductor:</b>"));
+        Assert.That(HasSingleOptionEnabled(fanDeviceTask, 
+            MountableName.ExhaustFan14In, deviceMenuSelectionController));
+
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ProcessDeviceTaskFeedback_IncorrectDevice()
+    {
+        taskHandler.SkipBoxMountingTask();
+        yield return null;
+        
+        // retrieve the task
+        var fanDeviceTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
+        
+        Device installedDevice = GameObject.Find("6 Inch Ventilation Fan - Installed").GetComponentInChildren<Device>();
+        fanDeviceTask.SelectedMountable = installedDevice;
+        const int ONLY_ONE_FEEDBACK = 1; // TODO check format const variable supposed to be.
+        
+        feedbackHandler.ProcessAllDeviceTasksForFeedback();
+        Assert.AreEqual(0, feedbackHandler.TotalDeviceTasksCorrectlyCompleted);
+        Assert.That(DeviceTaskHasSpecificFeedback(fanDeviceTask, "Inappropriate device"));
+        Assert.AreEqual(ONLY_ONE_FEEDBACK,currentTaskFeedbackMap.Count);
+        
+        yield return null;
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator ProcessDeviceTaskFeedback_CorrectDeviceAndCorrectConnection()
+    {
+        // Skip box mounting task
+        taskHandler.SkipBoxMountingTask();
+        yield return null;
+        
+        // retrieve the task
+        var fanDeviceTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
+        var wireMountingTask = fanDeviceTask.GetComponentInChildren<WireMountingTask>();
+        
+        Device installedDevice = GameObject.Find("14 Inch Exhaust Fan - Installed").GetComponentInChildren<Device>();
+        fanDeviceTask.SelectedMountable = installedDevice;
+        
+        GameObject fanDeviceSupply = GameObject.Find("Fan Wire Connector - Supply");
+        List<InteractableWire> deviceConductors = fanDeviceSupply.GetComponentsInChildren<InteractableWire>(true).ToList();
+        
+        // Incorrect
+        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] = 
+            GetInteractableWire(deviceConductors, MountableName.BondWire, TerminationOptionType.TiedToBond);
+        // Correct
+        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+            GetInteractableWire(deviceConductors, MountableName.NeutralWire, TerminationOptionType.TiedToNeutral);
+        // Correct
+        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+            GetInteractableWire(deviceConductors, MountableName.HotWire, TerminationOptionType.TiedToHot);
+
+        const int NO_FEEDBACK = 0;
+        feedbackHandler.ProcessAllDeviceTasksForFeedback();
+        Assert.AreEqual(1, feedbackHandler.TotalDeviceTasksCorrectlyCompleted);
+        Assert.That(HasAllTaskOptionsDisabled(fanDeviceTask, deviceMenuSelectionController));
+        Assert.AreEqual(NO_FEEDBACK,currentTaskFeedbackMap[Task.ConnectFan].Count);
+
+        yield return null;
+    }
+    
     /// <summary>
     ///     Coroutine used to skip a single <param name="task">box mounting task</param> that initially
     ///     sets the <param name="hasCorrectLocation">location of the box</param> and the
@@ -576,7 +675,18 @@ public class FeedbackHandlerTests
 
         return feedbackList.Any(f => f.FeedbackDescription.Equals(feedback));
     }
+    
+    /// <summary>
+    ///     Verifies that the local Task Feedback Map contains feedback information for the
+    ///     <param name="task">CableMountingTask</param>
+    /// </summary>
+    private bool DeviceTaskHasSpecificFeedback(DeviceMountingTask task, string feedback)
+    {
+        List<RoughInFeedbackInformation> feedbackList = currentTaskFeedbackMap[task.TaskName];
 
+        return feedbackList.Any(f => f.FeedbackDescription.Equals(feedback));
+    }
+    
     /// <summary>
     ///     Verifies that the local Task Feedback Map contains feedback information for the
     ///     <param name="task">WireMountingTask</param>

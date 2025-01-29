@@ -84,6 +84,18 @@ namespace VARLab.TradesElectrical
 
         }
 
+        public MountableName GetOverridenName(MountableName overrideToRetrieve)
+        {
+            MountableName overriddenName = overrideToRetrieve switch
+            {
+                MountableName.BondWire => OverriddenBondName,
+                MountableName.NeutralWire => OverriddenNeutralName,
+                MountableName.HotWire => OverriddenHotName,
+                _ => MountableName.None
+            };
+            return overriddenName;
+        }
+        
         public void ResetTask()
         {
             SelectedInteractableWiresOptionsMap = new Dictionary<MountableName, InteractableWire>()

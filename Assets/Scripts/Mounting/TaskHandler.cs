@@ -85,7 +85,7 @@ namespace VARLab.TradesElectrical
         private Mounter currentMounter;
         private Dictionary<MountableName, string> mountableButtonTextMap;
         private bool boxMountingTaskCorrectlyCompleted = false;
-
+        private bool deviceTaskStart = false;
         // This flag will set when moving/replacing a mountable by clicking on it in the scene
         private bool isEditingViaScene;
 
@@ -506,19 +506,33 @@ namespace VARLab.TradesElectrical
             {
                 feedbackHandler.ProcessMountBoxesTasks();
             }
-            else if (HasAllSupplyCableTasksCompleted())
+            
+                
+            if (HasAllSupplyCableTasksCompleted() && !feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted)
             {
                 feedbackHandler.ProcessRunSupplyCableTasks();
-            }
 
-            if (HasAllWireMountingTasksCompleted())
+            }
+            if (HasAllWireMountingTasksCompleted() && !feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {
                 feedbackHandler.ProcessTerminationTasks();
             }
+            
+            if (HasAllDeviceMountingTasksComplete() && feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted
+                                                    && feedbackHandler.AllTerminationTasksCorrectlyComplete)
+            {
+                feedbackHandler.ProcessAllDeviceTasksForFeedback();
+            }
 
-            if (feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted && feedbackHandler.AllTerminationTasksCorrectlyComplete)
+            if (!deviceTaskStart && feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted
+                                && feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {
                 SetUpInstallDeviceTask();
+            }
+
+            if (feedbackHandler.AllDeviceTasksCorrectlyComplete)
+            {
+                DeviceInstallTasksCorrect?.Invoke();
             }
         }
 
@@ -528,6 +542,7 @@ namespace VARLab.TradesElectrical
             TaskSelectionMenu.SetRunSupplyCableBtnState(false);
             TaskSelectionMenu.SetInstallDevicesBtnState(true);
             TaskSelectionMenu.SetDeviceInstallBtnStatus(WorkflowStatus.Available);
+            deviceTaskStart = true;
             RunSupplyCablesTaskCorrect?.Invoke();
         }
 

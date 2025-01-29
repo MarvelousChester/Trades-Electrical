@@ -27,6 +27,7 @@ namespace VARLab.TradesElectrical
 
         public const string BoxMountingFeedbackContainerId = "BoxMountingFeedback";
         public const string CECFeedbackContainerId = "CECFeedback";
+        public const string FinalFeedbackContainerId = "FinalFeedback";
 
         // Box Mounting Feedback element IDs
         public const string FanBoxContainerId = "FanBoxContainer";
@@ -68,10 +69,10 @@ namespace VARLab.TradesElectrical
 
 
         // Visual Elements
-
         private VisualElement boxMountingFeedbackContainer;
 
         private VisualElement cecFeedbackContainer;
+        private VisualElement FinalFeedbackContainer;
 
         /// <summary> Holds the feedback status message to display when there are incorrect answers </summary>
         private VisualElement feedbackErrorContainer;
@@ -80,7 +81,7 @@ namespace VARLab.TradesElectrical
         private VisualElement feedbackCorrectContainer;
 
         private TreeView treeView;
-
+        private TreeView finalTreeView;
 
         // Properties
 
@@ -89,6 +90,8 @@ namespace VARLab.TradesElectrical
         public bool IsBoxMountingCorrect { get; set; }
 
         public bool IsRoughInCorrect { get; set; }
+        
+        public bool IsFinalCorrect { get; set; }
 
         
         /// <summary>
@@ -102,7 +105,8 @@ namespace VARLab.TradesElectrical
         public bool IsCurrentTaskCorrect =>
             State == FeedbackState.None ||
             (State == FeedbackState.BoxMounting && IsBoxMountingCorrect) ||
-            (State == FeedbackState.RoughIn && IsRoughInCorrect);
+            (State == FeedbackState.RoughIn && IsRoughInCorrect) ||
+            (State == FeedbackState.Final && IsFinalCorrect);
 
         public override void Open()
         {
@@ -140,7 +144,9 @@ namespace VARLab.TradesElectrical
 
             boxMountingFeedbackContainer = Root.Q<VisualElement>(BoxMountingFeedbackContainerId);
             cecFeedbackContainer = Root.Q<VisualElement>(CECFeedbackContainerId);
+            FinalFeedbackContainer = Root.Q<VisualElement>(FinalFeedbackContainerId);
             treeView = cecFeedbackContainer.Q<TreeView>();
+            finalTreeView = FinalFeedbackContainer.Q<TreeView>();
 
             // Box Mounting feedback setup
             BoxMountingFeedbackCollection.Add(new(Root.Q<VisualElement>(FanBoxContainerId), Task.MountFanBox));
@@ -223,20 +229,26 @@ namespace VARLab.TradesElectrical
             // Create lists for supply and terminate tasks
             var supplyTasks = new List<TreeViewItemData<string>>();
             var terminateTasks = new List<TreeViewItemData<string>>();
+            var deviceTasks = new List<TreeViewItemData<string>>();
 
             // Sort existing tasks into appropriate lists
             foreach (var kvp in roughInFeedbackCollection)
             {
                 if (kvp.Value != null && kvp.Value.Count > 0)
                 {
+                    Debug.Log($"{kvp.Key}");
                     var taskData = GetTaskWithViolations(kvp.Key, kvp.Value);
-                    if (kvp.Key.ToString().Contains("Connect"))
+                    if (kvp.Key.ToDescription().StartsWith("Supply"))
                     {
                         supplyTasks.Add(taskData);
                     }
                     else if (kvp.Key.ToString().Contains("Terminate"))
                     {
                         terminateTasks.Add(taskData);
+                    }
+                    else if (kvp.Key.ToDescription().StartsWith("Connect") || kvp.Key.ToDescription().StartsWith("Install"))
+                    {
+                        deviceTasks.Add(taskData);
                     }
                 }
             }
@@ -249,6 +261,10 @@ namespace VARLab.TradesElectrical
             if (terminateTasks.Count > 0)
             {
                 items.Add(new TreeViewItemData<string>(treeViewIdCounter++, "<b>Terminate Cables in Boxes</b>", terminateTasks));
+            }            
+            if (deviceTasks.Count > 0)
+            {
+                items.Add(new TreeViewItemData<string>(treeViewIdCounter++, "<b>Select & Install Devices</b>", deviceTasks));
             }
 
             treeView.SetRootItems(items);
@@ -312,9 +328,11 @@ namespace VARLab.TradesElectrical
 
             if (boxMountingFeedbackContainer == null) { return; }
             if (cecFeedbackContainer == null) { return; }
+            if (FinalFeedbackContainer == null) { return; }
 
             boxMountingFeedbackContainer.style.display = DisplayStyle.None;
             cecFeedbackContainer.style.display = DisplayStyle.None;
+            FinalFeedbackContainer.style.display = DisplayStyle.None;
 
             switch (State)
             {
@@ -322,9 +340,13 @@ namespace VARLab.TradesElectrical
                     boxMountingFeedbackContainer.style.display = DisplayStyle.Flex;
                     break;
                 case FeedbackState.RoughIn:
-                case FeedbackState.Final:
                     cecFeedbackContainer.style.display = DisplayStyle.Flex;
                     ConfigureTreeView(treeView);
+                    break;
+                case FeedbackState.Final:
+                    FinalFeedbackContainer.style.display = DisplayStyle.Flex;
+                    ConfigureTreeView(finalTreeView);
+                    Debug.Log("Final");
                     break;
                 default:
                     Debug.LogWarning("Default case encountered - feedback not yet defined");
