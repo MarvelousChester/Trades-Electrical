@@ -29,7 +29,7 @@
                 <ui:VisualElement name="SelectionArray" class="container">
                     <ui:Button name="BtnOptionA" view-data-key="A" class="task-button task-button__tall">
                         <ui:VisualElement name="ImageOption" class="selection-image" />
-                        <ui:Label text="Option A description" name="LabelOption" class="selection-text" />
+                        <ui:Label text="Option A description&#10;Placeholder" name="LabelOption" class="selection-text" />
                         <ui:Label text="A" name="LabelID" class="task-button-indicator" />
                     </ui:Button>
                     <ui:Button name="BtnOptionB" view-data-key="B" class="task-button task-button__tall">
