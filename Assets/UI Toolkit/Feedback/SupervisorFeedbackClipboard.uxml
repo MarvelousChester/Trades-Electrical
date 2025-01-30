@@ -62,12 +62,9 @@
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="CECFeedback" class="feedback-container" style="display: none; height: 424px;">
+            <ui:VisualElement name="CECFeedback" class="feedback-container" style="height: 424px;">
                 <ui:Label name="CECRulesExplanation" text="CEC rule violations and project non-compliances are listed below" class="cec-rules-explanation" />
-                <ui:TreeView view-data-key="unity-tree-view" focusable="true" name="RoughInFeedback" virtualization-method="DynamicHeight" show-border="false" style="border-left-color: rgb(188, 188, 188); border-right-color: rgb(188, 188, 188); border-top-color: rgb(188, 188, 188); border-bottom-color: rgb(188, 188, 188); border-left-width: 0; border-right-width: 0; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
-            </ui:VisualElement>
-            <ui:VisualElement name="FinalFeedback" class="feedback-container" style="display: none; height: 424px;">
-                <ui:TreeView view-data-key="unity-tree-view" focusable="true" name="FinalInFeedback" virtualization-method="DynamicHeight" show-border="false" style="border-left-color: rgb(188, 188, 188); border-right-color: rgb(188, 188, 188); border-top-color: rgb(188, 188, 188); border-bottom-color: rgb(188, 188, 188); border-left-width: 0; border-right-width: 0; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
+                <ui:TreeView view-data-key="unity-tree-view" focusable="true" name="FeedbackTreeView" virtualization-method="DynamicHeight" show-border="false" style="border-left-color: rgb(188, 188, 188); border-right-color: rgb(188, 188, 188); border-top-color: rgb(188, 188, 188); border-bottom-color: rgb(188, 188, 188); border-left-width: 0; border-right-width: 0; border-top-width: 2px; border-bottom-width: 2px; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0;" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="ReviewFeedbackErrorContainer" class="review-container" style="height: 162px; display: flex; background-color: rgba(176, 0, 32, 0.2); border-left-color: rgb(176, 0, 32); border-right-color: rgb(176, 0, 32); border-top-color: rgb(176, 0, 32); border-bottom-color: rgb(176, 0, 32);">

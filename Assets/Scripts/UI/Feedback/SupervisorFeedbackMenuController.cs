@@ -27,7 +27,6 @@ namespace VARLab.TradesElectrical
 
         public const string BoxMountingFeedbackContainerId = "BoxMountingFeedback";
         public const string CECFeedbackContainerId = "CECFeedback";
-        public const string FinalFeedbackContainerId = "FinalFeedback";
 
         // Box Mounting Feedback element IDs
         public const string FanBoxContainerId = "FanBoxContainer";
@@ -72,7 +71,6 @@ namespace VARLab.TradesElectrical
         private VisualElement boxMountingFeedbackContainer;
 
         private VisualElement cecFeedbackContainer;
-        private VisualElement FinalFeedbackContainer;
 
         /// <summary> Holds the feedback status message to display when there are incorrect answers </summary>
         private VisualElement feedbackErrorContainer;
@@ -81,7 +79,6 @@ namespace VARLab.TradesElectrical
         private VisualElement feedbackCorrectContainer;
 
         private TreeView treeView;
-        private TreeView finalTreeView;
 
         // Properties
 
@@ -144,9 +141,7 @@ namespace VARLab.TradesElectrical
 
             boxMountingFeedbackContainer = Root.Q<VisualElement>(BoxMountingFeedbackContainerId);
             cecFeedbackContainer = Root.Q<VisualElement>(CECFeedbackContainerId);
-            FinalFeedbackContainer = Root.Q<VisualElement>(FinalFeedbackContainerId);
             treeView = cecFeedbackContainer.Q<TreeView>();
-            finalTreeView = FinalFeedbackContainer.Q<TreeView>();
 
             // Box Mounting feedback setup
             BoxMountingFeedbackCollection.Add(new(Root.Q<VisualElement>(FanBoxContainerId), Task.MountFanBox));
@@ -328,11 +323,9 @@ namespace VARLab.TradesElectrical
 
             if (boxMountingFeedbackContainer == null) { return; }
             if (cecFeedbackContainer == null) { return; }
-            if (FinalFeedbackContainer == null) { return; }
 
             boxMountingFeedbackContainer.style.display = DisplayStyle.None;
             cecFeedbackContainer.style.display = DisplayStyle.None;
-            FinalFeedbackContainer.style.display = DisplayStyle.None;
 
             switch (State)
             {
@@ -340,13 +333,9 @@ namespace VARLab.TradesElectrical
                     boxMountingFeedbackContainer.style.display = DisplayStyle.Flex;
                     break;
                 case FeedbackState.RoughIn:
+                case FeedbackState.Final:
                     cecFeedbackContainer.style.display = DisplayStyle.Flex;
                     ConfigureTreeView(treeView);
-                    break;
-                case FeedbackState.Final:
-                    FinalFeedbackContainer.style.display = DisplayStyle.Flex;
-                    ConfigureTreeView(finalTreeView);
-                    Debug.Log("Final");
                     break;
                 default:
                     Debug.LogWarning("Default case encountered - feedback not yet defined");
