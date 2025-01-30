@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -8,15 +7,10 @@ using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    public class TabbedTaskMenuController : MenuController
+    public class TabbedTaskMenuController : TabbedMenuController
     {
         public readonly List<Task> TaskTabs = new();
 
-        /// <summary> Enumerates all tab buttons in the Menu </summary>
-        protected readonly List<VisualElement> TabButtons = new();
-
-        /// <summary> Enumerates all tab container elements in the Menu </summary>
-        protected readonly List<VisualElement> TabContainers = new();
 
         // Events
         public UnityEvent Cancelled = new();
@@ -64,14 +58,13 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public override void Initialize()
         {
+            base.Initialize();
+
             BackButtonContainer = Root.Q<VisualElement>(UIHelper.NavigationContainerId);
             
             // Navigation buttons setup
             ConfigureCloseNavigation();
             ConfigureBackNavigation();
-
-            // Links button interactions for tabs, containers, and individual item options
-            ConfigureTabViewClasses();
 
             Display(false);
         }
@@ -242,8 +235,11 @@ namespace VARLab.TradesElectrical
 
         // UI Navigation
 
-        protected void ConfigureTabViewClasses()
+        protected override void ConfigureTabViewClasses()
         {
+            // Ignores the base implementation in favour of this custom Task-based mapping
+
+
             // Configure tab buttons
             Root.Query<Button>(className: UIHelper.ClassTabButton).ForEach((button) =>
             {
@@ -339,28 +335,7 @@ namespace VARLab.TradesElectrical
 
             TaskSelected?.Invoke(task);
 
-            // Ensure all tab buttons are enabled and free of styling
-            TabButtons.ForEach(element =>
-            {
-                element.SetEnabled(true);
-                element.RemoveFromClassList(UIHelper.ClassTabButtonSelected);
-            });
-
-            // Apply selected style to only the current tab
-            tab.AddToClassList(UIHelper.ClassTabButtonSelected);
-
-            // Hide all tab containers
-            TabContainers.ForEach(element => element.style.display = DisplayStyle.None);
-
-            // All containers set hidden on start
-            var container = GetContainer(task);
-            if (container == null)
-            {
-                Debug.LogWarning($"No tab container matches the task '{task}'");
-                return;
-            }
-
-            container.style.display = DisplayStyle.Flex;
+            SetActiveTab(tab);
         }
 
 
@@ -407,11 +382,6 @@ namespace VARLab.TradesElectrical
 
         // Container Mapping
 
-        public VisualElement GetContainer(VisualElement tab)
-        {
-            return TabContainers.FindElementByViewData(tab.viewDataKey);
-        }
-
         public VisualElement GetContainer(Task task)
         {
             return TabContainers.FindElementByViewData(task.ToString());
@@ -419,10 +389,6 @@ namespace VARLab.TradesElectrical
 
         // Tab Mapping
 
-        public VisualElement GetTab(VisualElement container)
-        {
-            return TabButtons.FindElementByViewData(container.viewDataKey);
-        }
 
         public VisualElement GetTab(Task task)
         {

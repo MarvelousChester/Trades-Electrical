@@ -70,6 +70,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ShowAndHideToolbarTest()
     {
         Assert.IsFalse(isToolbarInitializedEventInvoked);
@@ -93,6 +94,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ToolbarButtonClickTest()
     {
         Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
@@ -123,7 +125,7 @@ public class ToolbarControllerTests
 
         btnHelp.SendEvent(btnHelpClick);
         yield return null;
-        Assert.IsFalse(isHelpBtnPressedEventInvoked); // Help button is disabled until it is needed
+        Assert.IsTrue(isHelpBtnPressedEventInvoked); 
 
         btnSettings.SendEvent(btnSettingsClick);
         yield return null;
@@ -131,6 +133,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator FocusOnTaskListBtnTest()
     {
         Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
@@ -143,6 +146,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator FocusOnProjectSpecsTest()
     {
         Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
@@ -155,6 +159,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ResetFocusTest()
     {
         Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
@@ -167,6 +172,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator SetTaskListBtnOnTest()
     {
         Button btnTaskList = toolbar.Q<VisualElement>(ToolbarController.TaskListButtonId).Q<Button>();
@@ -181,6 +187,7 @@ public class ToolbarControllerTests
     }
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator SetProjectSpecsBtnOnTest()
     {
         Button btnProjectSpecs = toolbar.Q<VisualElement>(ToolbarController.ProjectsSpecsButtonId).Q<Button>();
@@ -196,6 +203,7 @@ public class ToolbarControllerTests
 
 
     [UnityTest]
+    [Category("BuildServer")]
     public IEnumerator ResetSelectedbuttonTest()
     {
         List<VisualElement> optionButtonArray = toolbar.Query<VisualElement>(className: ToolbarController.ClassTaskButton).ToList();

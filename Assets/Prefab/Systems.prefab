@@ -864,7 +864,19 @@ MonoBehaviour:
         m_CallState: 2
   HelpButtonPressed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5118918462902924541}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Toggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   SettingsButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -2871,6 +2883,77 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82ea27ab31b769d4781babd1a79f4263, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &6041246939486610834
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7105827204556018182}
+  - component: {fileID: 6916817861120473130}
+  - component: {fileID: 5118918462902924541}
+  m_Layer: 0
+  m_Name: Welcome Screen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7105827204556018182
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6041246939486610834}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6916817861120473130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6041246939486610834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: ed5e0343a5d260b439ef398f74631ad2,
+    type: 3}
+  m_SortingOrder: 101
+--- !u!114 &5118918462902924541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6041246939486610834}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f494a65e01f1ff4588e7f80e762182b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 6916817861120473130}
+  OpenOnStart: 1
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  InitialTabIndex: 0
 --- !u!1 &6105584888656843845
 GameObject:
   m_ObjectHideFlags: 0
@@ -3310,6 +3393,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5741285352038775250}
+  - {fileID: 7105827204556018182}
   - {fileID: 7196326847039350302}
   - {fileID: 3730475019833355082}
   - {fileID: 4249005797365557795}
@@ -4435,8 +4519,6 @@ MonoBehaviour:
   BoxMountingSelectionMenu: {fileID: 6568166179299571392}
   RunSupplyCableMenu: {fileID: 6498591267463313089}
   SupplyCableSelectionMenu: {fileID: 7789893344408109388}
-  TerminateCablesMenu: {fileID: 1367820929890431733}
-  TerminateGangBoxSubMenu: {fileID: 7044199380236735353}
   DeviceSelectionMenu: {fileID: 3035539219881353143}
   boxMounter: {fileID: 5146219402385849464}
   cableMounter: {fileID: 7852304801406507619}
@@ -4505,38 +4587,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-  <UpdateNewDefaultItemSelectionTab>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6568166179299571392}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: SetDefaultTab
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  <UpdateNewDefaultCableSelectionTab>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7789893344408109388}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: SetDefaultTab
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
   <ConfirmInfoChanged>k__BackingField:
     m_PersistentCalls:

@@ -49,11 +49,9 @@ namespace VARLab.TradesElectrical
             settingsBtn = Root.Q<Button>(SettingsButtonId);
             settingsBtn.clicked += () => SettingsButtonPressed?.Invoke();
 
-            // Help button is disabled currently
+            // Help button triggers the "Welcome" dialog so learners can review instructions and controls
             helpBtn = Root.Q<Button>(HelpButtonId);
             helpBtn.clicked += () => HelpButtonPressed?.Invoke();
-            helpBtn.SetEnabled(false);
-            
         }
 
         /// <summary>
