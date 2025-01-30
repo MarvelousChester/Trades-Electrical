@@ -34,6 +34,7 @@ namespace VARLab.TradesElectrical
 
         private VisualElement firstCategory;
         private VisualElement secondCategory;
+        private VisualElement thirdCategory;
 
         private Label backButtonLabel;
         private Label headerLabel;
@@ -44,6 +45,7 @@ namespace VARLab.TradesElectrical
         private const string SelectionArrayId = "SelectionArray";
         private const string FirstCategoryId = "Category0";
         private const string SecondCategoryId = "Category1";
+        private const string ThirdCategoryId = "Category2";
         private const string HeaderTextId = "HeaderText";
         private const string OptionButtonImageId = "ImageOption";
         private const string InstructionsId = "Instructions";
@@ -73,23 +75,27 @@ namespace VARLab.TradesElectrical
         public Sprite Category2OptionA;
         public Sprite Category2OptionB;
         public Sprite Category2OptionC;
+        public Sprite Category3OptionA;
+        public Sprite Category3OptionB;
+        public Sprite Category3OptionC;
 
         /// <summary> The duration in seconds for which toast messages remain visible. </summary>
         protected const float ToastTimeout = 7f;
 
-        /// <summary> The viewDataKey for the correct button in the first quiz category. </summary>
+        /// <summary> The viewDataKey for the correct button in each quiz category. </summary>
         protected string CorrectButtonKeyCategory1;
-
-        /// <summary> The viewDataKey for the correct button in the second quiz category. </summary>
         protected string CorrectButtonKeyCategory2;
+        protected string CorrectButtonKeyCategory3;
 
         protected string InstructionsTextCategory1;
         protected string InstructionsTextCategory2;
+        protected string InstructionsTextCategory3;
 
         protected string HeaderLabelText;
         protected string BackButtonLabelText;
         protected string FirstStepText;
         protected string SecondStepText;
+        protected string ThirdStepText;
 
         protected string OptionATextCategory1;
         protected string OptionBTextCategory1;
@@ -99,23 +105,46 @@ namespace VARLab.TradesElectrical
         protected string OptionBTextCategory2;
         protected string OptionCTextCategory2;
 
+        protected string OptionATextCategory3;
+        protected string OptionBTextCategory3;
+        protected string OptionCTextCategory3;
+
         /// <summary>
-        ///     Indicates whether the first quiz is active.
+        /// Virtual property that determines if the quiz has a third category.
+        /// Override this in derived classes to enable third category functionality.
+        /// </summary>
+        protected virtual bool HasThirdCategory => false;
+
+        /// <summary>
+        ///     Indicates which quiz is active.
         ///     Sets the active button key (correct answer) and quiz index
         ///     based on the quiz state.
         /// </summary>
-        private bool IsFirstQuizActive
+        private int ActiveQuizCategory
         {
-            get => isFirstQuizActive;
+            get => activeQuizCategory;
             set
             {
-                isFirstQuizActive = value;
-                activeButtonKey = value ? CorrectButtonKeyCategory1 : CorrectButtonKeyCategory2;
-                activeQuizIndex = value ? 0 : 1;
+                activeQuizCategory = value;
+                switch (value)
+                {
+                    case 1:
+                        activeButtonKey = CorrectButtonKeyCategory1;
+                        activeQuizIndex = 0;
+                        break;
+                    case 2:
+                        activeButtonKey = CorrectButtonKeyCategory2;
+                        activeQuizIndex = 1;
+                        break;
+                    case 3:
+                        activeButtonKey = CorrectButtonKeyCategory3;
+                        activeQuizIndex = 2;
+                        break;
+                }
             }
         }
 
-        private bool isFirstQuizActive;
+        private int activeQuizCategory = 1;
         private string activeButtonKey;
         private int activeQuizIndex;
 
@@ -123,6 +152,7 @@ namespace VARLab.TradesElectrical
         {
             firstCategory = Root.Q<VisualElement>(FirstCategoryId);
             secondCategory = Root.Q<VisualElement>(SecondCategoryId);
+            thirdCategory = Root.Q<VisualElement>(ThirdCategoryId);
 
             instructionsLabel = Root.Q<Label>(InstructionsId);
             headerLabel = Root.Q<Label>(HeaderTextId);
@@ -133,11 +163,17 @@ namespace VARLab.TradesElectrical
             OptionBButton = Root.Q<Button>(OptionBButtonId);
             OptionCButton = Root.Q<Button>(OptionCButtonId);
 
+            // Set third category visibility based on HasThirdCategory
+            if (thirdCategory != null)
+            {
+                thirdCategory.style.display = HasThirdCategory ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+
             // Fetch information fields from child class
             ConfigureInformationFields();
 
             // Setup initial information
-            IsFirstQuizActive = true;
+            ActiveQuizCategory = 1;
             OnlyEnableCurrentCategory();
             ConfigureInitialMenuInformation();
             ConfigureQuizInformation();
@@ -182,9 +218,15 @@ namespace VARLab.TradesElectrical
             if (selection.viewDataKey == activeButtonKey)
             {
                 // Process correct answer based on quiz state
-                if (IsFirstQuizActive)
+                if (ActiveQuizCategory == 1)
                 {
-                    IsFirstQuizActive = false;
+                    ActiveQuizCategory = 2;
+                    OnlyEnableCurrentCategory();
+                    ConfigureQuizInformation();
+                }
+                else if (ActiveQuizCategory == 2 && HasThirdCategory)
+                {
+                    ActiveQuizCategory = 3;
                     OnlyEnableCurrentCategory();
                     ConfigureQuizInformation();
                 }
@@ -216,6 +258,7 @@ namespace VARLab.TradesElectrical
             backButtonLabel.text = BackButtonLabelText;
             firstCategory.Q<Label>().text = FirstStepText;
             secondCategory.Q<Label>().text = SecondStepText;
+            thirdCategory.Q<Label>().text = ThirdStepText;
         }
 
         /// <summary>
@@ -230,35 +273,52 @@ namespace VARLab.TradesElectrical
             var optionCLabel = OptionCButton.Q<Label>();
 
             // Setup information based on the state of the knowledge checks
-            if (IsFirstQuizActive)
+            switch (ActiveQuizCategory)
             {
-                instructionsLabel.text = InstructionsTextCategory1;
+                case 1:
+                    instructionsLabel.text = InstructionsTextCategory1;
 
-                OptionAButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
-                    new StyleBackground(Category1OptionA);
-                OptionBButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
-                    new StyleBackground(Category1OptionB);
-                OptionCButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
-                    new StyleBackground(Category1OptionC);
+                    OptionAButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category1OptionA);
+                    OptionBButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category1OptionB);
+                    OptionCButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category1OptionC);
 
-                optionALabel.text = OptionATextCategory1;
-                optionBLabel.text = OptionBTextCategory1;
-                optionCLabel.text = OptionCTextCategory1;
-            }
-            else
-            {
-                instructionsLabel.text = InstructionsTextCategory2;
+                    optionALabel.text = OptionATextCategory1;
+                    optionBLabel.text = OptionBTextCategory1;
+                    optionCLabel.text = OptionCTextCategory1;
+                    break;
 
-                OptionAButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
-                    new StyleBackground(Category2OptionA);
-                OptionBButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
-                    new StyleBackground(Category2OptionB);
-                OptionCButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
-                    new StyleBackground(Category2OptionC);
+                case 2:
+                    instructionsLabel.text = InstructionsTextCategory2;
 
-                optionALabel.text = OptionATextCategory2;
-                optionBLabel.text = OptionBTextCategory2;
-                optionCLabel.text = OptionCTextCategory2;
+                    OptionAButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category2OptionA);
+                    OptionBButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category2OptionB);
+                    OptionCButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category2OptionC);
+
+                    optionALabel.text = OptionATextCategory2;
+                    optionBLabel.text = OptionBTextCategory2;
+                    optionCLabel.text = OptionCTextCategory2;
+                    break;
+
+                case 3:
+                    instructionsLabel.text = InstructionsTextCategory3;
+
+                    OptionAButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category3OptionA);
+                    OptionBButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category3OptionB);
+                    OptionCButton.Q<VisualElement>(OptionButtonImageId).style.backgroundImage =
+                        new StyleBackground(Category3OptionC);
+
+                    optionALabel.text = OptionATextCategory3;
+                    optionBLabel.text = OptionBTextCategory3;
+                    optionCLabel.text = OptionCTextCategory3;
+                    break;
             }
         }
 
@@ -287,15 +347,11 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private void OnlyEnableCurrentCategory()
         {
-            if (IsFirstQuizActive)
+            firstCategory.SetEnabled(ActiveQuizCategory == 1);
+            secondCategory.SetEnabled(ActiveQuizCategory == 2);
+            if (HasThirdCategory)
             {
-                firstCategory.SetEnabled(true);
-                secondCategory.SetEnabled(false);
-            }
-            else
-            {
-                firstCategory.SetEnabled(false);
-                secondCategory.SetEnabled(true);
+                thirdCategory.SetEnabled(ActiveQuizCategory == 3);
             }
         }
 
@@ -311,21 +367,12 @@ namespace VARLab.TradesElectrical
 
             // Ensure that the viewDataKey to ToastInformation List mapping exists with at least one element
             if (!ToastInfoMap.TryGetValue(element.viewDataKey, out List<ToastInformation> elementsList)
-                || elementsList.Count <= 0)
+                || elementsList.Count <= activeQuizIndex)
             {
                 return false;
             }
 
-            // Prevent out-of-bounds access
-            if (IsFirstQuizActive || elementsList.Count > 1)
-            {
-                toastInfo = elementsList[activeQuizIndex];
-            }
-            else
-            {
-                toastInfo = elementsList[activeQuizIndex - 1];
-            }
-
+            toastInfo = elementsList[activeQuizIndex];
             return true;
         }
 

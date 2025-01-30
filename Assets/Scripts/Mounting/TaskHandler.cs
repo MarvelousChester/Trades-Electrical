@@ -533,6 +533,7 @@ namespace VARLab.TradesElectrical
             if (feedbackHandler.AllDeviceTasksCorrectlyComplete)
             {
                 DeviceInstallTasksCorrect?.Invoke();
+                SetUpCircuitTestingQuiz();
             }
         }
 
@@ -544,6 +545,14 @@ namespace VARLab.TradesElectrical
             TaskSelectionMenu.SetDeviceInstallBtnStatus(WorkflowStatus.Available);
             deviceTaskStart = true;
             RunSupplyCablesTaskCorrect?.Invoke();
+        }
+
+        private void SetUpCircuitTestingQuiz()
+        {
+            TaskSelectionMenu.SetInstallDevicesBtnState(false);
+            TaskSelectionMenu.SetDeviceInstallBtnStatus(WorkflowStatus.Complete);
+            TaskSelectionMenu.SetCircuitTestingBtnState(true);
+            TaskSelectionMenu.SetCircuitTestingBtnStatus(WorkflowStatus.Available);
         }
 
         /// <summary>

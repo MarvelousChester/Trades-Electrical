@@ -72,3 +72,11 @@
     padding-bottom: 0;
     flex-grow: 1;
 }
+
+.category__third:enabled {
+    background-image: url('project://database/Assets/Art/Sprites/UI/Quiz/step2-active.png?fileID=2800000&guid=3dce5408bec180149a3496a68f1fe97f&type=3#step2-active');
+}
+
+.category__third:disabled {
+    background-image: url('project://database/Assets/Art/Sprites/UI/Quiz/step2-inactive.png?fileID=2800000&guid=252527dde208a744abd09d516b606cbe&type=3#step2-inactive');
+}

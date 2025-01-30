@@ -20,14 +20,15 @@ namespace VARLab.DeveloperTools
             None = -1,           // For invalid task
             Boxes = 1,
             Cables = 2,
-            Devices = 3
+            Devices = 3,
+            CircuitTesting = 4 // For circuit testing debugging purposes only
         }
         
         public string Name => "task";
 
         public string Usage => $"{Name} [ {KeywordSkip} | {KeywordEnable } ] <int task_number> | <string task_name>";
 
-        public string Description => "Skips tasks based on the provided name or integer identifier. Options: Boxes (1), Cables (2), Devices (3)";
+        public string Description => "Skips tasks based on the provided name or integer identifier. Options: Boxes (1), Cables (2), Devices (3), CircuitTesting (4)";
 
         [Header("Resources")]
         public TaskSelectionMenuController TaskMenu;
@@ -116,6 +117,9 @@ namespace VARLab.DeveloperTools
                 case MountingTask.Devices:
                     fieldName = "installDevicesButton";
                     break;
+                case MountingTask.CircuitTesting:
+                    fieldName = "circuitTestingButton";
+                    break;
                 default:
                     return false;
             }
@@ -156,6 +160,10 @@ namespace VARLab.DeveloperTools
             else if (task.Equals(MountingTask.Devices.ToString().ToLower()))
             {
                 return MountingTask.Devices;
+            }
+            else if (task.Equals(MountingTask.CircuitTesting.ToString().ToLower()))
+            {
+                return MountingTask.CircuitTesting;
             }
 
             return MountingTask.None;

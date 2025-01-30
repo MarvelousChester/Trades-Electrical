@@ -56,27 +56,42 @@ namespace VARLab.TradesElectrical
 
         protected override void ConfigureToastInfoMap()
         {
-            // Treat options A and B as "Wrong Answer" for unsheath quiz
-            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation()
+            // Category 1 (Unsheath) - Add incorrect answer messages for A and B
+            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = Cat0Feedback
             });
 
-            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation()
+            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = Cat0Feedback
             });
+
+            // Category 1 (Unsheath) - Add empty toast for correct answer (C)
+            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = string.Empty
+            });
             
-            // Treat options A and C as "Wrong Answer" for secure cable quiz
-            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation()
+            // Category 2 (Secure) - Add incorrect answer message for A
+            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = Cat1ButtonAFeedback
             });
 
-            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation()
+            // Category 2 (Secure) - Add empty toast for correct answer (B)
+            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = string.Empty
+            });
+
+            // Category 2 (Secure) - Add incorrect answer message for C
+            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = Cat1ButtonCFeedback

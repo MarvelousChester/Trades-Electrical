@@ -24,6 +24,9 @@
                     <ui:VisualElement name="Category1" class="category category__second">
                         <ui:Label text="Category 1" name="LabelCat1" class="category-label" />
                     </ui:VisualElement>
+                    <ui:VisualElement name="Category2" class="category category__third">
+                        <ui:Label text="Category 2" name="LabelCat2" class="category-label" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Label text="Instructions Text" name="Instructions" class="instructions-text" />
                 <ui:VisualElement name="SelectionArray" class="container">

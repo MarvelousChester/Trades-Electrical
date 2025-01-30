@@ -12,11 +12,13 @@ namespace VARLab.TradesElectrical
         private const string SelectAndMountBoxesButtonId = "BtnSelectAndMountBoxes";
         private const string RunSupplyCableButtonId = "BtnRunSupplyCable";
         private const string InstallDevicesButtonId = "BtnInstallDevices";
+        private const string CircuitTestingButtonId = "BtnCircuitTesting";
 
         // UI Elements
         private Button selectAndMountBoxesButton;
         private Button runSupplyCableButton;
         private Button installDevicesButton;
+        private Button circuitTestingButton;
 
         // Do these need to be exposed as serialized fields? Can they be injected from another controller?
         [Description("NOTE: This is information only used during updating not initialization")]
@@ -37,6 +39,7 @@ namespace VARLab.TradesElectrical
 
         [FormerlySerializedAs("installDevicesButtonPressed")]
         public UnityEvent InstallDevicesButtonPressed = new();
+        public UnityEvent CircuitTestingButtonPressed = new();
 
         // Start is called in the parent class
 
@@ -70,6 +73,14 @@ namespace VARLab.TradesElectrical
             // Task Selection Menu and the Device Selection Menu.
             SetInstallDevicesBtnState(false);
             SetDevicesCompletedTasksNum();
+
+            circuitTestingButton = Root.Q<Button>(CircuitTestingButtonId);
+            circuitTestingButton.clicked += () =>
+            {
+                HandleWorkflowButtonClick(circuitTestingButton, CircuitTestingButtonPressed);
+            };
+            
+            SetCircuitTestingBtnState(false);
         }
 
 
@@ -90,6 +101,11 @@ namespace VARLab.TradesElectrical
             installDevicesButton.SetEnabled(state);
         }
 
+        public void SetCircuitTestingBtnState(bool state)
+        {
+            circuitTestingButton.SetEnabled(state);
+        }
+
         // Button Status Checks
 
         public bool IsSelectAndMountBoxesBtnEnabled()
@@ -105,6 +121,11 @@ namespace VARLab.TradesElectrical
         public bool IsInstallDevicesBtnEnabled()
         {
             return installDevicesButton.enabledSelf;
+        }
+
+        public bool IsCircuitTestingBtnEnabled()
+        {
+            return circuitTestingButton.enabledSelf;
         }
 
         // Update Task Count Labels
@@ -138,6 +159,11 @@ namespace VARLab.TradesElectrical
         public void SetDeviceInstallBtnStatus(WorkflowStatus status)
         {
             SetButtonStatus(installDevicesButton, status);
+        }
+
+        public void SetCircuitTestingBtnStatus(WorkflowStatus status)
+        {
+            SetButtonStatus(circuitTestingButton, status);
         }
     }
 }

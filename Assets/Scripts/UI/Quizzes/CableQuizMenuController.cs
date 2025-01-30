@@ -60,31 +60,46 @@
 
         protected override void ConfigureToastInfoMap()
         {
-            // Treat options B and C as "Wrong Answer" for supply cable selection quiz
-            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation()
+            // Category 1 (Supply Cable) - Add empty toast for correct answer (A)
+            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = string.Empty
+            });
+
+            // Category 1 (Supply Cable) - Add incorrect answer messages for B and C
+            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = OptionBCableTypeMsg
             });
 
-            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation()
+            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = OptionCCableTypeMsg
             });
 
-            // Treat options A and C as "Wrong Answer" for cable length selection quiz
-            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation()
+            // Category 2 (Cable Length) - Add incorrect answer message for A and C
+            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = OptionACableLengthMsg
             });
-            
-            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation()
+
+            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = OptionCCableLengthMsg
             });
+
+            // Category 2 (Cable Length) - Add empty toast for correct answer (B)
+            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = string.Empty
+            });
+
         }
     }
 }
