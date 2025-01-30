@@ -1353,13 +1353,28 @@ MonoBehaviour:
         m_CallState: 2
   QuizFinished:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4643066676941544068}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   Category1OptionA: {fileID: 0}
   Category1OptionB: {fileID: 0}
   Category1OptionC: {fileID: 0}
   Category2OptionA: {fileID: 0}
   Category2OptionB: {fileID: 0}
   Category2OptionC: {fileID: 0}
+  Category3OptionA: {fileID: 0}
+  Category3OptionB: {fileID: 0}
+  Category3OptionC: {fileID: 0}
 --- !u!1 &3439346169982379536
 GameObject:
   m_ObjectHideFlags: 0
@@ -3417,6 +3432,79 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &6942900326238382486
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5276044963249051508}
+  - component: {fileID: 901240607772224721}
+  - component: {fileID: 4643066676941544068}
+  m_Layer: 0
+  m_Name: 'Final Transition Message Dialog '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5276044963249051508
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6942900326238382486}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &901240607772224721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6942900326238382486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: f82b20dd7400d304788c3d10adb3f612,
+    type: 3}
+  m_SortingOrder: 101
+--- !u!114 &4643066676941544068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6942900326238382486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af028d8844d979b4b90a4c6e4b786a9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 901240607772224721}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  ConfirmButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7122303547944756920
 GameObject:
   m_ObjectHideFlags: 0
@@ -3551,6 +3639,7 @@ Transform:
   - {fileID: 7196326847039350302}
   - {fileID: 3730475019833355082}
   - {fileID: 4249005797365557795}
+  - {fileID: 5276044963249051508}
   - {fileID: 5042303370984628165}
   - {fileID: 2172485447136603253}
   - {fileID: 5363309957191597841}
@@ -3606,6 +3695,7 @@ MonoBehaviour:
   TerminateCablesQuizMenu: {fileID: 218515719278017073}
   CircuitTestingQuizMenu: {fileID: 1136153629603282280}
   SceneTransitionDialog: {fileID: 1859894271235577684}
+  FinalSceneTransitionDialog: {fileID: 4643066676941544068}
   Opened:
     m_PersistentCalls:
       m_Calls:

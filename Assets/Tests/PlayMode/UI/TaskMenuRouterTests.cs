@@ -33,7 +33,7 @@ public class TaskMenuRouterTests
 
         // Initializing the MenuControllers first ensures a race condition with the Closed() event is not introduced
         List<MenuController> menus = new();
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 11; i++)
         {
             menus.Add(GenerateMockController(panelSettings));
         }
@@ -54,6 +54,7 @@ public class TaskMenuRouterTests
         router.RunCablesQuizMenu = menus[7];
         router.TerminateCablesQuizMenu = menus[8];
         router.SceneTransitionDialog = menus[9];
+        router.FinalSceneTransitionDialog = menus[10];
 
         router.TaskHandler = menuHolder.AddComponent<TaskHandler>();
 

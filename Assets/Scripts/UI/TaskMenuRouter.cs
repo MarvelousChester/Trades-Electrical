@@ -40,6 +40,7 @@ namespace VARLab.TradesElectrical
 
         [Header("Dialogs")]
         public MenuController SceneTransitionDialog;
+        public MenuController FinalSceneTransitionDialog;
 
         [Header("Events")]
         public UnityEvent Opened;
@@ -127,6 +128,13 @@ namespace VARLab.TradesElectrical
             SceneTransitionDialog.Closed?.AddListener(() =>
             {
                 MenuContext = DeviceSelectionMenu;
+                OverrideMenuContext(true);
+            });
+            
+            // After the scene transitions, the Task Selection menu is the default
+            FinalSceneTransitionDialog.Closed?.AddListener(() =>
+            {
+                MenuContext = TaskSelectionMenu;
                 OverrideMenuContext(true);
             });
 
