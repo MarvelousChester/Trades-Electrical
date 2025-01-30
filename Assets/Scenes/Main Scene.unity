@@ -23,7 +23,7 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 1.65
+  m_AmbientIntensity: 1.25
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.94117653, g: 0.91372555, b: 0.7960785, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: 95d1e074129341949afe3d0ffcffb68d, type: 2}
@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 0.95
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.609552, g: 0.6572418, b: 0.7058625, a: 0.95}
+  m_IndirectSpecularColor: {r: 0.22022538, g: 0.2595927, b: 0.37897626, a: 0.95}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -379,6 +379,11 @@ PrefabInstance:
       propertyPath: HouseRoughIn
       value: 
       objectReference: {fileID: 723683950}
+    - target: {fileID: 2747564161544349681, guid: 389ae4d4a58e3de469590923b921219f,
+        type: 3}
+      propertyPath: StagedForShowHouse
+      value: 
+      objectReference: {fileID: 1182732336}
     - target: {fileID: 4459144410179286737, guid: 389ae4d4a58e3de469590923b921219f,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -775,6 +780,79 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6e07033d9ad17264e969edd8663aaae3, type: 3}
+--- !u!1001 &1110044410
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7072302
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7069834
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577417333241902795, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7238421032776147878, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_Name
+      value: House Layout - StagedForShow
+      objectReference: {fileID: 0}
+    - target: {fileID: 7238421032776147878, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e8217b5c14fd1c74daa31ccbf70a02d2, type: 3}
 --- !u!1001 &1141294012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -843,6 +921,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce93bde5952201c4d910c1604c50ac2a, type: 3}
+--- !u!1 &1182732336 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7238421032776147878, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
+    type: 3}
+  m_PrefabInstance: {fileID: 1110044410}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1228117943
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1666,6 +1750,7 @@ SceneRoots:
   - {fileID: 1540875292}
   - {fileID: 723683949}
   - {fileID: 57761054}
+  - {fileID: 1110044410}
   - {fileID: 7685092642940016451}
   - {fileID: 2112753839}
   - {fileID: 1228117943}

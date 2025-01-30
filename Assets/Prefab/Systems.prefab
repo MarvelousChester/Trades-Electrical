@@ -2786,6 +2786,9 @@ MonoBehaviour:
   Category2OptionA: {fileID: 21300000, guid: ba71910c548dc0544be540e2d676dbe7, type: 3}
   Category2OptionB: {fileID: 21300000, guid: dd7c21a0104a5b4439a50e96f79af915, type: 3}
   Category2OptionC: {fileID: 21300000, guid: 5ffb5eaaa782deb469a6193e8ba6e0d7, type: 3}
+  Category3OptionA: {fileID: 0}
+  Category3OptionB: {fileID: 0}
+  Category3OptionC: {fileID: 0}
 --- !u!1 &5171153297160861286
 GameObject:
   m_ObjectHideFlags: 0
@@ -3169,6 +3172,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HouseRoughIn: {fileID: 0}
   HouseFinal: {fileID: 0}
+  StagedForShowHouse: {fileID: 0}
 --- !u!1 &6556082054715537752
 GameObject:
   m_ObjectHideFlags: 0
@@ -3504,7 +3508,19 @@ MonoBehaviour:
       m_Calls: []
   ConfirmButtonPressed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2747564161544349681}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneController, VARLab.TradesElectrical
+        m_MethodName: SetStagedForShowHouseActive
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7122303547944756920
 GameObject:
   m_ObjectHideFlags: 0
@@ -3693,7 +3709,6 @@ MonoBehaviour:
   DeviceSelectionMenu: {fileID: 3035539219881353143}
   RunCablesQuizMenu: {fileID: 829013936062888545}
   TerminateCablesQuizMenu: {fileID: 218515719278017073}
-  CircuitTestingQuizMenu: {fileID: 1136153629603282280}
   SceneTransitionDialog: {fileID: 1859894271235577684}
   FinalSceneTransitionDialog: {fileID: 4643066676941544068}
   Opened:
@@ -4643,6 +4658,9 @@ MonoBehaviour:
   Category2OptionA: {fileID: 21300000, guid: e98cd42596021c34d8dd7aa2cef74160, type: 3}
   Category2OptionB: {fileID: 21300000, guid: 5c71048fefa609d42a104eafea03b0c8, type: 3}
   Category2OptionC: {fileID: 21300000, guid: 4beebeab0dfd25846a77c26f6701052e, type: 3}
+  Category3OptionA: {fileID: 0}
+  Category3OptionB: {fileID: 0}
+  Category3OptionC: {fileID: 0}
 --- !u!1 &8117630007420416846
 GameObject:
   m_ObjectHideFlags: 0

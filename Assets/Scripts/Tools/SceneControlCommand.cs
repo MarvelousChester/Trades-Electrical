@@ -8,11 +8,12 @@ namespace VARLab.TradesElectrical
         public const string KeywordReset = "reset";
         public const string KeywordStuds = "studs";
         public const string KeywordDrywall = "drywall";
+        public const string KeywordFinished = "finished";
         public const string KeywordPanel = "panel";
         
         public string Name => "scene";
 
-        public string Usage => $"{Name} [ {KeywordStuds} | {KeywordDrywall} | {KeywordPanel} | {KeywordReset} ]";
+        public string Usage => $"{Name} [ {KeywordStuds} | {KeywordDrywall} | {KeywordPanel} | {KeywordFinished} | {KeywordReset} ]";
 
         public string Description => "Swap the construction site setting";
 
@@ -42,6 +43,9 @@ namespace VARLab.TradesElectrical
                         return true;
                     case KeywordPanel:
                         CameraController.PreviewedPanelBox(PanelBox);
+                        return true;                   
+                    case KeywordFinished:
+                        Controller.SetStagedForShowHouseActive();
                         return true;
                     case KeywordReset:
                         CameraController.SwitchDefaultCameraWithFade();

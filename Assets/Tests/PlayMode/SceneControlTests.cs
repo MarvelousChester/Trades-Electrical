@@ -28,6 +28,7 @@ public class SceneControlTests
         Assert.IsTrue(fakeObjectFinalHouse.activeSelf);
 
         // 
+        fakeObjectFinalHouse.SetActive(false); // Set false as would be in scene
         sceneController.SetHouseRoughInActive();
         yield return null;
 
