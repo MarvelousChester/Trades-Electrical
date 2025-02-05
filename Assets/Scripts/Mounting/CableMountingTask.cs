@@ -1,10 +1,14 @@
-﻿using UnityEngine;
+﻿using Newtonsoft.Json;
+using UnityEngine;
 using UnityEngine.Serialization;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     public class CableMountingTask : MountingTask
-    {   
+    {
         [System.Serializable]
         public class CableMountableContainer
         {

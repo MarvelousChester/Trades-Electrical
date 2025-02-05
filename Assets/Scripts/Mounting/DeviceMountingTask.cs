@@ -24,6 +24,7 @@ namespace VARLab.TradesElectrical
         
         private WireMountingTask wireMountingTask;
 
+        // TODO change this because get and set are unrelated
         public override MountableName RequestedMountableName
         {
             get => base.RequestedMountableName;

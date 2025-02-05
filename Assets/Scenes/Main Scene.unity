@@ -242,6 +242,18 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 113221189}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &170784111 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1454406121673457998, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &523734093 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5118918462902924541, guid: 389ae4d4a58e3de469590923b921219f,
@@ -373,6 +385,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &960919210 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8821347586763788327, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1014221767
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -483,6 +507,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e78525d6eabf8d041a8b3a6e7b0fd0c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1021037706 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2325025088864770315, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1053875820
@@ -1116,6 +1152,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1444677961 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2245443735636854928, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1540875292
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1638,6 +1686,18 @@ MonoBehaviour:
   - TrackedComponent: {fileID: 2184453274790248723}
     Id: 50f746af-9129-4206-8fba-b1fe8f90af61
     LastKnownName: Cloud Save
+  - TrackedComponent: {fileID: 1444677961}
+    Id: 77244ff0-063d-4b9e-b1f9-ee39911a65a8
+    LastKnownName: Connect Light Box to Gang Task
+  - TrackedComponent: {fileID: 170784111}
+    Id: 882b0ce4-8926-4ee7-8c36-102416ec324e
+    LastKnownName: Connect Outlet to Gang Task
+  - TrackedComponent: {fileID: 1021037706}
+    Id: 7776527a-e2a4-4032-85bd-69ad78eedd32
+    LastKnownName: Connect HomeRun To Gang Task
+  - TrackedComponent: {fileID: 960919210}
+    Id: 7a82aa97-e0c3-4438-945b-f26c32a2a9b6
+    LastKnownName: Connect Fan to Gang Task
 --- !u!1 &1789161576004223912
 GameObject:
   m_ObjectHideFlags: 0
