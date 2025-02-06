@@ -16,6 +16,7 @@ namespace VARLab.TradesElectrical
 
         [Header("Systems")]
         [SerializeField] private FeedbackHandler feedbackHandler;
+        [SerializeField] private CloudSaveAdapter cloudSaveAdapter;
 
         [Header("Menu Controllers")]
         public TaskSelectionMenuController TaskSelectionMenu;
@@ -238,6 +239,7 @@ namespace VARLab.TradesElectrical
         public void OnMountingTaskComplete(MountingTask mountingTask)
         {
             MountingTaskCompleted(mountingTask);
+            cloudSaveAdapter.Save(); // Save to cloud
         }
 
         /// <summary>

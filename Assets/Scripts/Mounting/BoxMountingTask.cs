@@ -1,8 +1,11 @@
-﻿using UnityEngine;
+﻿using Newtonsoft.Json;
+using UnityEngine;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
-    public class BoxMountingTask : MountingTask
+    [CloudSaved, JsonObject(MemberSerialization.OptIn)]
+    public class BoxMountingTask : MountingTask, ICloudSerialized
     {
         [field: SerializeField] public MountableName[] MountableOptions { get; private set; }
         [field: SerializeField] public MountLocation[] LocationOptions { get; private set; }
@@ -17,12 +20,25 @@ namespace VARLab.TradesElectrical
 
         public MountableAction Action { get; set; } = MountableAction.Move | MountableAction.Replace;
 
+        [JsonProperty] private int locationIndex = -1;
+
         public override bool IsCorrect()
         {
             bool isLocationCorrect = SelectedLocation == CorrectLocation;
             bool isMountableCorrect = SelectedMountable.Name == CorrectMountable;
 
             return isLocationCorrect && isMountableCorrect;
+        }
+
+        public void OnSerialize()
+        {
+            for (int i = 0; i < LocationOptions.Length; i++)
+            {
+                if (SelectedLocation != LocationOptions[i]) { continue; }
+
+                locationIndex = i;
+                break;
+            }
         }
     }
 }

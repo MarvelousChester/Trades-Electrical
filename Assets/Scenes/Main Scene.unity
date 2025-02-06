@@ -254,18 +254,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &523734093 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5118918462902924541, guid: 389ae4d4a58e3de469590923b921219f,
-    type: 3}
-  m_PrefabInstance: {fileID: 1014221767}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f494a65e01f1ff4588e7f80e762182b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &723683949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -833,6 +821,54 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6e07033d9ad17264e969edd8663aaae3, type: 3}
+--- !u!114 &1057567880 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6959597679315586333, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8a1e664dab4fa592faadb490cafe5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1057567881 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1402425762163418362, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8a1e664dab4fa592faadb490cafe5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1057567882 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2065357958444640996, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8a1e664dab4fa592faadb490cafe5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1057567883 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5778005568921745704, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8a1e664dab4fa592faadb490cafe5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1110044410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -992,7 +1028,7 @@ PrefabInstance:
         type: 3}
       propertyPath: saveHandler
       value: 
-      objectReference: {fileID: 3723237594302887349}
+      objectReference: {fileID: 2076789275}
     - target: {fileID: 2521868903132714000, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1244,6 +1280,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da367ffd6cf8e7046a236dc84370438b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2076789274 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5577618779739469509, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1014221767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6716ff17a384bd44eaf7c73f00eee411, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2076789275 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2307278607680084227, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1014221767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a64a6554505b04f850debc926c8379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2112753838
 GameObject:
   m_ObjectHideFlags: 0
@@ -1296,7 +1356,7 @@ MonoBehaviour:
   SessionStarted:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 3723237594302887349}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CloudSaveAdapter, VARLab.TradesElectrical
         m_MethodName: UpdateFileName
         m_Mode: 0
@@ -1308,7 +1368,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 3723237594302887349}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: VARLab.CloudSave.ExperienceSaveHandler, com.varlab.cloudsave
         m_MethodName: List
         m_Mode: 1
@@ -1683,9 +1743,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   trackedObjects:
-  - TrackedComponent: {fileID: 2184453274790248723}
-    Id: 50f746af-9129-4206-8fba-b1fe8f90af61
-    LastKnownName: Cloud Save
   - TrackedComponent: {fileID: 1444677961}
     Id: 77244ff0-063d-4b9e-b1f9-ee39911a65a8
     LastKnownName: Connect Light Box to Gang Task
@@ -1698,6 +1755,21 @@ MonoBehaviour:
   - TrackedComponent: {fileID: 960919210}
     Id: 7a82aa97-e0c3-4438-945b-f26c32a2a9b6
     LastKnownName: Connect Fan to Gang Task
+  - TrackedComponent: {fileID: 1057567880}
+    Id: cfc358aa-cce7-45a0-b3e2-35f5c04c542a
+    LastKnownName: Mount Fan Box Task
+  - TrackedComponent: {fileID: 1057567881}
+    Id: d4264650-ffc7-4221-86c8-7a46f2299663
+    LastKnownName: Mount Light Box Task
+  - TrackedComponent: {fileID: 1057567882}
+    Id: fcccdc66-95e6-4b1e-92f1-943f6a43b3c6
+    LastKnownName: Mount Gang Box Task
+  - TrackedComponent: {fileID: 1057567883}
+    Id: 97423e1c-0de3-4185-a695-f0b3cd0e37e2
+    LastKnownName: Mount Outlet Box Task
+  - TrackedComponent: {fileID: 2076789274}
+    Id: 7f2706e3-9bc4-44b4-a0fe-e281ec329faf
+    LastKnownName: Cloud Save
 --- !u!1 &1789161576004223912
 GameObject:
   m_ObjectHideFlags: 0
@@ -1707,102 +1779,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5370369272250933564}
-  - component: {fileID: 2326867137181499965}
   - component: {fileID: 309731259663003918}
-  - component: {fileID: 3723237594302887349}
-  - component: {fileID: 2184453274790248723}
   m_Layer: 0
-  m_Name: Cloud Save
+  m_Name: GUID Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2184453274790248723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1789161576004223912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6716ff17a384bd44eaf7c73f00eee411, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  TaskHandler: {fileID: 1924177304}
-  CustomData: 
---- !u!114 &2326867137181499965
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1789161576004223912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 004ed7826cc0a054db776a8f76dffd5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  blobStorageURI: https://varlabcloudsave.azurewebsites.net/core/
---- !u!114 &3723237594302887349
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1789161576004223912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41a64a6554505b04f850debc926c8379, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_AzureSaveSystem: {fileID: 2326867137181499965}
-  Container: trades-electrical
-  Blob: sample.txt
-  OnLoadStart:
-    m_PersistentCalls:
-      m_Calls: []
-  OnLoadComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  OnSaveStart:
-    m_PersistentCalls:
-      m_Calls: []
-  OnSaveComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  OnDeleteStart:
-    m_PersistentCalls:
-      m_Calls: []
-  OnDeleteComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  OnListStart:
-    m_PersistentCalls:
-      m_Calls: []
-  OnListComplete:
-    m_PersistentCalls:
-      m_Calls: []
-  SaveFileNotFound:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 523734093}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.PaginatedDialogController,
-          VARLab.TradesElectrical
-        m_MethodName: Open
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  SaveFileFound:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!4 &5370369272250933564
 Transform:
   m_ObjectHideFlags: 0

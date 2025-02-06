@@ -2546,6 +2546,7 @@ Transform:
   - {fileID: 90462882094811957}
   - {fileID: 8410901009122817181}
   - {fileID: 1003097770692931678}
+  - {fileID: 5812296659795902696}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4935809922247064505
@@ -4779,6 +4780,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   feedbackHandler: {fileID: 6885293448788845872}
+  cloudSaveAdapter: {fileID: 2307278607680084227}
   TaskSelectionMenu: {fileID: 4248921790035688669}
   BoxMountingSelectionMenu: {fileID: 6568166179299571392}
   RunSupplyCableMenu: {fileID: 6498591267463313089}
@@ -5102,6 +5104,125 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!1 &8775318130068216828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5812296659795902696}
+  - component: {fileID: 5812386026582147737}
+  - component: {fileID: 2307278607680084227}
+  - component: {fileID: 5577618779739469509}
+  m_Layer: 0
+  m_Name: Cloud Save
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5812296659795902696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8775318130068216828}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4459144410179286737}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5812386026582147737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8775318130068216828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004ed7826cc0a054db776a8f76dffd5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blobStorageURI: https://varlabcloudsave.azurewebsites.net/core/
+--- !u!114 &2307278607680084227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8775318130068216828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a64a6554505b04f850debc926c8379, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AzureSaveSystem: {fileID: 5812386026582147737}
+  Container: trades-electrical
+  Blob: sample.txt
+  OnLoadStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnLoadComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSaveStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSaveComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeleteStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDeleteComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  OnListStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnListComplete:
+    m_PersistentCalls:
+      m_Calls: []
+  SaveFileNotFound:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5118918462902924541}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.PaginatedDialogController,
+          VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  SaveFileFound:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &5577618779739469509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8775318130068216828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6716ff17a384bd44eaf7c73f00eee411, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TaskHandler: {fileID: 8710167803637243707}
+  CustomData: 
 --- !u!1 &8921742418868021074
 GameObject:
   m_ObjectHideFlags: 0
