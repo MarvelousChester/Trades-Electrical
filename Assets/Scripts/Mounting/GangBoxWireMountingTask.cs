@@ -1,9 +1,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VARLab.CloudSave;
+using Newtonsoft.Json;
 
 namespace VARLab.TradesElectrical
 {
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     public class GangBoxWireMountingTask : WireMountingTask
     {
         [Serializable]
@@ -43,7 +47,8 @@ namespace VARLab.TradesElectrical
         public Dictionary<MountableName, ConductorSelection> GangBoxCorrectOptionsMap { get; private set; }
 
         // Key = Connected box, Value = Conductors and selected options
-        public Dictionary<MountableName, ConductorSelection> GangBoxSelectedOptionsMap { get; private set; }
+        [JsonProperty]
+        public Dictionary<MountableName, ConductorSelection> GangBoxSelectedOptionsMap;
         
         public HashSet<GangBoxTerminationOption> GangBoxOrbOptionsToDisable = new();
 
