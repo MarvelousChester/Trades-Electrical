@@ -6,15 +6,14 @@
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Paginated.uss?fileID=7433441132597879392&amp;guid=a2345792050c7ed4a862200bf99e6e00&amp;type=3#Paginated" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Dialog.uss?fileID=7433441132597879392&amp;guid=c78e02c666155c94daaca31a97450884&amp;type=3#Dialog" />
-    <ui:VisualElement name="Screen" class="screen screen__modal">
+    <ui:VisualElement name="Screen" class="screen modal-light">
         <ui:VisualElement name="Window" class="window" style="width: 1180px;">
             <ui:VisualElement name="Header" class="header">
                 <ui:VisualElement name="Trim" class="header-trim" />
                 <ui:VisualElement name="HeaderBackground" class="header-background">
                     <ui:Label text="Instructions" name="HeaderText" class="header-text h1" />
                 </ui:VisualElement>
-                <ui:Button name="BtnClose" class="small-button small-button__close" style="display: none;" />
-                <ui:VisualElement name="Logo" style="flex-grow: 1; background-image: url(&apos;project://database/Assets/Art/Sprites/UI/conestoga-logo.png?fileID=21300000&amp;guid=725ad1130f2b67e4aa3b4a9e13100cd2&amp;type=3#conestoga-logo&apos;); -unity-background-scale-mode: scale-to-fit; width: 256px; align-self: flex-end; top: 18px; height: 128px;" />
+                <ui:Button name="BtnClose" class="small-button small-button__close" />
             </ui:VisualElement>
             <ui:VisualElement name="Content" class="content" style="flex-grow: 0;">
                 <ui:VisualElement name="TabContainers">
@@ -41,6 +40,7 @@
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:Label tabindex="-1" text="[ X ] of [ Y ]" parse-escape-sequences="true" display-tooltip-when-elided="true" name="PageLabel" style="-unity-text-align: upper-center; font-size: 24px; color: rgb(214, 214, 214);" />
+                <ui:VisualElement name="Logo" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/conestoga-logo.png?fileID=21300000&amp;guid=725ad1130f2b67e4aa3b4a9e13100cd2&amp;type=3#conestoga-logo&apos;); -unity-background-scale-mode: scale-to-fit; width: 256px; align-self: flex-end; height: 128px; left: 18px; position: absolute; bottom: -8px;" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

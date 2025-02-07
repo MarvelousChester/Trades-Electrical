@@ -3,7 +3,7 @@
     <Style src="project://database/Assets/UI%20Toolkit/Styles/TaskList.uss?fileID=7433441132597879392&amp;guid=8f037475a7b148344a152f7fce3834e1&amp;type=3#TaskList" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/QuizWindow.uss?fileID=7433441132597879392&amp;guid=16740a38ed254def94bb7b2d533c5c1a&amp;type=3#QuizWindow" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/styles.uss?fileID=7433441132597879392&amp;guid=4845223a35bad7145a02684451d12f8c&amp;type=3#styles" />
-    <ui:VisualElement name="Screen" class="screen screen__modal">
+    <ui:VisualElement name="Screen" class="screen modal-dark">
         <ui:VisualElement name="Window" class="window">
             <ui:VisualElement name="Header" class="header">
                 <ui:VisualElement name="Trim" class="header-trim" />

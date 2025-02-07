@@ -9,7 +9,7 @@
     <Style src="project://database/Assets/UI%20Toolkit/Styles/Window.uss?fileID=7433441132597879392&amp;guid=ee0854b48edff7a4ab564d4dede91840&amp;type=3#Window" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/TaskList.uss?fileID=7433441132597879392&amp;guid=8f037475a7b148344a152f7fce3834e1&amp;type=3#TaskList" />
     <Style src="project://database/Assets/UI%20Toolkit/Styles/TabView.uss?fileID=7433441132597879392&amp;guid=38b292bfa58ca214a85ec6e76bc6fcc6&amp;type=3#TabView" />
-    <ui:VisualElement name="Screen" class="screen screen__modal">
+    <ui:VisualElement name="Screen" class="screen modal-dark">
         <ui:VisualElement name="Window" class="window" style="width: 1180px;">
             <ui:VisualElement name="Header" class="header">
                 <ui:VisualElement name="Trim" class="header-trim" />

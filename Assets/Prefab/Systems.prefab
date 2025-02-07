@@ -825,7 +825,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2090139422966157053}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Toggle
+        m_MethodName: Open
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -840,7 +840,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2474865217860560697}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskMenuRouter, VARLab.TradesElectrical
-        m_MethodName: ToggleRelevantTaskMenu
+        m_MethodName: OpenRelevantTaskMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3125,6 +3125,21 @@ MonoBehaviour:
       m_Calls: []
   Closed:
     m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetHelpButtonSelected
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  CloseButtonPressed:
+    m_PersistentCalls:
       m_Calls: []
   InitialTabIndex: 0
 --- !u!1 &6105584888656843845
@@ -4711,7 +4726,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 16dba2ebf0ce5c74b9ff86ece92ccb5d,
     type: 3}
-  m_SortingOrder: 90
+  m_SortingOrder: 101
 --- !u!114 &6276197725898238161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4731,7 +4746,19 @@ MonoBehaviour:
       m_Calls: []
   Closed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetSettingsButtonSelected
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   MeasurementSystem: {fileID: 5607663280343822374}
   MinimumBrightness: 0.5
   MaximumBrightness: 2

@@ -165,6 +165,10 @@ namespace VARLab.TradesElectrical
 
         public void OpenRelevantTaskMenu()
         {
+            // Ensures two task menus are not opened at the same time due to change of context.
+            // This will be made redundant by changes from TE-544
+            if (IsTaskMenuDisplayed) { return; }
+
             // Opens the relevant task menu based on the current game state and context
             if (showMainMenu)
             {
@@ -180,6 +184,8 @@ namespace VARLab.TradesElectrical
 
         public void CloseAllTaskMenus()
         {
+            if (taskMenuElements == null) { return; }
+
             foreach (var menu in taskMenuElements)
             {
                 menu.Close();

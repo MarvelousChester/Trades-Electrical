@@ -12,8 +12,12 @@
                 <ui:Label tabindex="-1" text="Task List" parse-escape-sequences="true" display-tooltip-when-elided="true" name="Label" class="toolbar-button-label" />
             </ui:Button>
             <ui:VisualElement name="MenuSeparator" class="underline" style="align-self: stretch; margin-left: 36px; margin-right: 36px;" />
-            <ui:Button display-tooltip-when-elided="true" name="BtnHelp" class="toolbar-button icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Toolbar/help.png?fileID=2800000&amp;guid=b7f8932d5f89aec4f8b2b3ccd33f7fbf&amp;type=3#help&apos;);" />
-            <ui:Button name="BtnSettings" display-tooltip-when-elided="true" class="toolbar-button icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Toolbar/settings.png?fileID=2800000&amp;guid=b85e6b32250f09b4e9d6e9e3e4908f32&amp;type=3#settings&apos;);" />
+            <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnHelp" class="toolbar-task-button" style="height: 120px;">
+                <ui:VisualElement name="Icon" class="icon toolbar-button" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Toolbar/help.png?fileID=2800000&amp;guid=b7f8932d5f89aec4f8b2b3ccd33f7fbf&amp;type=3#help&apos;);" />
+            </ui:Button>
+            <ui:Button parse-escape-sequences="true" display-tooltip-when-elided="true" name="BtnSettings" class="toolbar-task-button" style="height: 120px;">
+                <ui:VisualElement name="Icon" class="icon toolbar-button" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Toolbar/settings.png?fileID=2800000&amp;guid=b85e6b32250f09b4e9d6e9e3e4908f32&amp;type=3#settings&apos;);" />
+            </ui:Button>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

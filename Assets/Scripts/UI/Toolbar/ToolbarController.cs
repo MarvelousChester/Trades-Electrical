@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -45,13 +44,9 @@ namespace VARLab.TradesElectrical
 
             taskListBtn = GetTaskButton(Root, TaskListButtonId, TaskListButtonPressed);
 
-            // Configure utility toolbar buttons
-            settingsBtn = Root.Q<Button>(SettingsButtonId);
-            settingsBtn.clicked += () => SettingsButtonPressed?.Invoke();
+            settingsBtn = GetTaskButton(Root, SettingsButtonId, SettingsButtonPressed);
 
-            // Help button triggers the "Welcome" dialog so learners can review instructions and controls
-            helpBtn = Root.Q<Button>(HelpButtonId);
-            helpBtn.clicked += () => HelpButtonPressed?.Invoke();
+            helpBtn = GetTaskButton(Root, HelpButtonId, HelpButtonPressed);
         }
 
         /// <summary>
@@ -103,6 +98,10 @@ namespace VARLab.TradesElectrical
         public void SetProjectSpecsButtonSelected(bool selected) => SetOptionSelected(projectSpecsBtn, selected);
 
         public void SetTaskListButtonSelected(bool selected) => SetOptionSelected(taskListBtn, selected);
+
+        public void SetHelpButtonSelected(bool selected) => SetOptionSelected(helpBtn, selected);
+
+        public void SetSettingsButtonSelected(bool selected) => SetOptionSelected(settingsBtn, selected);
         
         /// <summary>
         ///     Used to change the style of the task buttons in the toolbar when they are selected or deselected

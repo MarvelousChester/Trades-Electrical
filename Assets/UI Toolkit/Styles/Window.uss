@@ -7,8 +7,12 @@
     flex-shrink: 0;
 }
 
-.screen__modal {
+.modal-dark {
     background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-light {
+    background-color: rgba(60, 60, 60, 0.9);
 }
 
 .window {
