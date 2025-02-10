@@ -33,7 +33,7 @@ public class TaskMenuRouterTests
 
         // Initializing the MenuControllers first ensures a race condition with the Closed() event is not introduced
         List<MenuController> menus = new();
-        for (int i = 0; i < 11; i++)
+        for (int i = 0; i < 12; i++)
         {
             menus.Add(GenerateMockController(panelSettings));
         }
@@ -53,8 +53,9 @@ public class TaskMenuRouterTests
         router.DeviceSelectionMenu = menus[6];
         router.RunCablesQuizMenu = menus[7];
         router.TerminateCablesQuizMenu = menus[8];
-        router.SceneTransitionDialog = menus[9];
-        router.FinalSceneTransitionDialog = menus[10];
+        router.CircuitTestingQuizMenu = menus[9];
+        router.SceneTransitionDialog = menus[10];
+        router.FinalSceneTransitionDialog = menus[11];
 
         router.TaskHandler = menuHolder.AddComponent<TaskHandler>();
 
@@ -83,7 +84,7 @@ public class TaskMenuRouterTests
         Debug.Log($"Menu Context is controller {(router.MenuContext as MockMenuController).ControllerId}");
         Debug.Log($"BoxMounting is controller {(router.BoxMountingSelectionMenu as MockMenuController).ControllerId}");
 
-        Assert.AreEqual(router.MenuContext, router.BoxMountingSelectionMenu);
+        Assert.AreEqual(router.MenuContext, router.TaskSelectionMenu);
 
         if (!router.IsTaskMenuDisplayed)
         {
@@ -169,7 +170,7 @@ public class TaskMenuRouterTests
         Debug.Log($"Menu Context is controller {(router.MenuContext as MockMenuController).ControllerId}");
         Debug.Log($"RunSupplyCable is controller {(router.RunSupplyCableMenu as MockMenuController).ControllerId}");
 
-        Assert.AreEqual(router.MenuContext, router.RunSupplyCableMenu);
+        Assert.AreEqual(router.MenuContext, router.TaskSelectionMenu);
 
     }
 
@@ -177,7 +178,7 @@ public class TaskMenuRouterTests
     [UnityTest]
     public IEnumerator SupplyCableTasksCorrect_ChangeContext()
     {
-        router.TaskHandler.RunSupplyCablesTaskCorrect?.Invoke();
+        router.TaskHandler.SupplyCablesTaskCorrect?.Invoke();
 
         yield return null;
 

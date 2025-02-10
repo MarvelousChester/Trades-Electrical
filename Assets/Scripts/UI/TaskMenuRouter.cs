@@ -37,9 +37,13 @@ namespace VARLab.TradesElectrical
         [Header("Quiz Controllers")]
         public MenuController RunCablesQuizMenu;
         public MenuController TerminateCablesQuizMenu;
+        public MenuController CircuitTestingQuizMenu;
 
+
+        // These dialogs are important for events but are not included in the 
+        // 'taskMenuElements' array as they should only ever be shown once per session
         [Header("Dialogs")]
-        public MenuController SceneTransitionDialog;
+        public MenuController SceneTransitionDialog;        
         public MenuController FinalSceneTransitionDialog;
 
         [Header("Events")]
@@ -48,7 +52,6 @@ namespace VARLab.TradesElectrical
         
         // Private fields
         private HashSet<MenuController> taskMenuElements = null;
-        private bool showMainMenu = true;
 
 
         // Properties
@@ -87,10 +90,12 @@ namespace VARLab.TradesElectrical
                 RunSupplyCableMenu,
                 TerminateCablesMenu,
                 TerminateGangBoxSubMenu,
+                DeviceSelectionMenu,
 
                 // Adding Quiz Menus 
                 RunCablesQuizMenu,
-                TerminateCablesQuizMenu
+                TerminateCablesQuizMenu,
+                CircuitTestingQuizMenu
             };
         }
 
@@ -102,54 +107,59 @@ namespace VARLab.TradesElectrical
         {
             // Since Box Mounting is the first task, that menu is the default, but the
             // top-level menu should be shown until the task is "In Progress"
-            MenuContext = BoxMountingSelectionMenu;
-            OverrideMenuContext(true);
-
-
-            // Once Box Mounting tasks are completed, the Run Supply Cable menu is the default,
-            // but the top-level menu should be shown until the task is "In Progress"
-            TaskHandler.BoxMountingTasksCorrect?.AddListener(() =>
-            {
-                MenuContext = RunSupplyCableMenu;
-                OverrideMenuContext(true);
-            });
-
-            // Once all Supply Cable tasks are completed, the Scene Transition Dialog
-            // should be shown.
-            TaskHandler.RunSupplyCablesTaskCorrect?.AddListener(() =>
-            {
-                MenuContext = SceneTransitionDialog;
-                // Ensure that the SceneTransitionDialog IS shown, instead of the top-level menu
-                OverrideMenuContext(false); 
-            });
-
-            // After the scene transitions, the Device Selection menu is the default task menu,
-            // but the top-level menu should be shown until the task is "In Progress"
-            SceneTransitionDialog.Closed?.AddListener(() =>
-            {
-                MenuContext = DeviceSelectionMenu;
-                OverrideMenuContext(true);
-            });
-            
-            // After the scene transitions, the Task Selection menu is the default
-            FinalSceneTransitionDialog.Closed?.AddListener(() =>
-            {
-                MenuContext = TaskSelectionMenu;
-                OverrideMenuContext(true);
-            });
+            MenuContext = TaskSelectionMenu;
 
             // Once a specific task menu is opened and a task is marked as "In Progress",
             // the "Task Menu" button will open directly to that specific menu.
-            BoxMountingSelectionMenu.Opened?.AddListener(() => OverrideMenuContext(false));
-            RunSupplyCableMenu.Opened?.AddListener(() => OverrideMenuContext(false));
-            DeviceSelectionMenu.Opened?.AddListener(() => OverrideMenuContext(false));
-        }
+            //
+            // Previously, each menu had a specific event that indicated that once the
+            // menu had been opened, it should be used as the current context. 
+            //
+            // This loop now handles that iteratively instead of explicitly.
+            foreach (var menu in taskMenuElements)
+            {
+                menu.Opened?.AddListener(() => MenuContext = menu);
+            }
 
-        public void OverrideMenuContext(bool value)
-        {
-            showMainMenu = value;
-        }
+            // This /could/ be extended to the Terminate Cables in Gang Box sub-menu
+            // but they are not serialized. Additionally, this workflow feels better
+            // and the Gang Boxes sub-menu can be directly accessed by clicking on
+            // the gang box in the scene.
 
+
+
+            // Task Completion Event Tracking
+
+            // Once Box Mounting tasks are completed correctly, the menu context
+            // is reset. The top-level menu should be shown until the next
+            // task (Run Supply Cables) is "In Progress"
+            TaskHandler.BoxMountingTasksCorrect?.AddListener(() => MenuContext = TaskSelectionMenu);
+
+            // Once all "Supply Cables to Boxes" tasks have been completed,
+            // the menu context can be moved up to the Run Supply Cables parent menu.
+            // This will make it easier to correct mistakes in supervisor feedback.
+            TaskHandler.SupplyCableMountingTasksCompleted?.AddListener(() => MenuContext = RunSupplyCableMenu);
+
+            // Once all "Terminate Cables in Boxes" tasks have been completed,
+            // the menu context can be moved up to the Run Supply Cables parent menu.
+            // This will make it easier to correct mistakes in supervisor feedback.
+            TaskHandler.TerminateCableTasksCompleted?.AddListener(() => MenuContext = RunSupplyCableMenu);
+
+            // Once all Supply Cable tasks are completed, the Scene Transition Dialog should be shown
+            // when attempting to open the Task List
+            TaskHandler.SupplyCablesTaskCorrect?.AddListener(() => MenuContext = SceneTransitionDialog);
+
+            // After the scene transitions, the Device Selection menu is the default task menu,
+            // but the top-level menu should be shown until the task is "In Progress"
+            SceneTransitionDialog.Closed?.AddListener(() => MenuContext = TaskSelectionMenu);
+
+            // Once Device Installation tasks are completed correctly, the menu context is reset
+            TaskHandler.DeviceInstallTasksCorrect?.AddListener(() => MenuContext = TaskSelectionMenu);
+
+            // After the scene transitions, the Task Selection menu is the default, even though there
+            // are no more tasks to complete
+            FinalSceneTransitionDialog.Closed?.AddListener(() => MenuContext = TaskSelectionMenu);
+        }
 
         public void ToggleRelevantTaskMenu()
         {
@@ -166,18 +176,9 @@ namespace VARLab.TradesElectrical
         public void OpenRelevantTaskMenu()
         {
             // Ensures two task menus are not opened at the same time due to change of context.
-            // This will be made redundant by changes from TE-544
             if (IsTaskMenuDisplayed) { return; }
 
-            // Opens the relevant task menu based on the current game state and context
-            if (showMainMenu)
-            {
-                TaskSelectionMenu.Open();
-            }
-            else
-            {
-                MenuContext.Open();
-            }
+            MenuContext.Open();
 
             Opened?.Invoke();
         }
@@ -186,7 +187,8 @@ namespace VARLab.TradesElectrical
         {
             if (taskMenuElements == null) { return; }
 
-            foreach (var menu in taskMenuElements)
+            // Only need to call the Close() method if the menu is actually open
+            foreach (var menu in taskMenuElements.Where(menu => menu.IsOpen))
             {
                 menu.Close();
             }

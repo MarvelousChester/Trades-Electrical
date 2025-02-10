@@ -992,7 +992,7 @@ public class TaskHandlerTests
 
     private void SetupEvents()
     {
-        taskHandler.ShowEquipmentSelectionMenu.AddListener(task =>
+        taskHandler.ShowBoxSelectionMenu.AddListener(task =>
         {
             showEquipmentSelectionMenuInvoked = true;
         });

@@ -1,9 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 
 namespace VARLab.TradesElectrical
 {
@@ -31,46 +29,43 @@ namespace VARLab.TradesElectrical
         [SerializeField] private WireMounter wireMounter;
         [SerializeField] private DeviceMounter deviceMounter;
 
-        [field: Header("Events")]
 
-        [field: FormerlySerializedAs("showEquipmentSelectionMenu")]
-        [field: SerializeField]
-        public UnityEvent<Task> ShowEquipmentSelectionMenu { get; private set; } = new();
+        [Header("Feedback Events")]
+        public UnityEvent<Task, bool, bool> DisplaySelectionFeedback = new();
+        
+        public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged = new();
 
-        [field: FormerlySerializedAs("showSupplyCableSelectionMenu")]
-        [field: SerializeField]
-        public UnityEvent<Task> ShowSupplyCableSelectionMenu { get; private set; } = new();
+        public UnityEvent<bool> DisableContractorFeedback = new();
 
-        public UnityEvent<Task> ShowDeviceSelectionMenu = new();
 
-        [field: FormerlySerializedAs("displaySelectionFeedback")]
-        [field: SerializeField]
-        public UnityEvent<Task, bool, bool> DisplaySelectionFeedback { get; private set; } = new();
+        [Header("Box Mounting Task Events")]
 
-        [field: FormerlySerializedAs("confirmInfoChanged")]
-        [field: SerializeField]
-        public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged { get; private set; } = new();
+        public UnityEvent<Task> ShowBoxSelectionMenu = new();
 
-        [field: SerializeField] public UnityEvent<int> MountedCableCountUpdated { get; private set; } = new();
-
-        [field: SerializeField] public UnityEvent<bool> DisableContractorFeedback { get; private set; } = new();
-
-        [Header("Task Completion Events")]
-        [FormerlySerializedAs("AllBoxMountingTasksCompleted")]
         public UnityEvent BoxMountingTasksCompleted = new();
 
         public UnityEvent BoxMountingTasksCorrect = new();
 
-        [FormerlySerializedAs("AllSupplyCableTasksCompleted")]
-        public UnityEvent SupplyCableTasksCompleted = new();
 
-        [Obsolete("This is never used and causes confusion with RunSupplyCablesTaskCorrect")]
-        public UnityEvent SupplyCableTasksCorrect = new();
+        [Header("Supply Cable Task Events")]
+        
+        public UnityEvent<Task> ShowSupplyCableSelectionMenu = new();
 
-        [FormerlySerializedAs("WireMountingTasksCompleted")]
+        public UnityEvent<int> MountedCableCountUpdated = new();
+
+        [Tooltip("Event invoked when the learner has provided answers for all 'Supply Cables to Boxes' tasks")]
+        public UnityEvent SupplyCableMountingTasksCompleted = new();
+
+        [Tooltip("Event invoked when the learner has provided answers for all 'Terminate Cables in Boxes' tasks")]
         public UnityEvent TerminateCableTasksCompleted = new();
 
-        [FormerlySerializedAs("TerminateCableTasksCorrect")] public UnityEvent RunSupplyCablesTaskCorrect = new();
+        [Tooltip("Event invoked when the learner has provided correct answers for 'Supply Cables to Boxes' and 'Terminate Cables in Boxes' tasks")]
+        public UnityEvent SupplyCablesTaskCorrect = new();
+
+
+        [Header("Device Installation Task Events")]
+
+        public UnityEvent<Task> ShowDeviceSelectionMenu = new();
 
         // Unused events until "Final" steps are implemented
         public UnityEvent DeviceInstallTasksCompleted = new();
@@ -84,7 +79,6 @@ namespace VARLab.TradesElectrical
 
         private MountingTask currentMountingTask;
         private Mounter currentMounter;
-        private Dictionary<MountableName, string> mountableButtonTextMap;
         private bool boxMountingTaskCorrectlyCompleted = false;
         private bool deviceTaskStart = false;
         // This flag will set when moving/replacing a mountable by clicking on it in the scene
@@ -270,7 +264,7 @@ namespace VARLab.TradesElectrical
 
             if (mountingTask is BoxMountingTask)
             {
-                ShowEquipmentSelectionMenu?.Invoke(mountingTask.TaskName);
+                ShowBoxSelectionMenu?.Invoke(mountingTask.TaskName);
             }
             else if (mountingTask is CableMountingTask)
             {
@@ -347,10 +341,13 @@ namespace VARLab.TradesElectrical
                 // Given that we are able to edit supply cable tasks when terminating wires,
                 // we only need to update the status of the next workflow when we are mounting the last
                 // supply cable task for the first time
-                if (HasAllSupplyCableTasksCompleted() && isMountingFirstTime)
+                // UPDATE:
+                // This event will now invoke each time a supply cable mounting task is completed once 
+                // they have all bee completed initially
+                if (HasAllSupplyCableMountingTasksCompleted())// && isMountingFirstTime)
                 {
                     // Indicates the status of the next workflow
-                    SupplyCableTasksCompleted?.Invoke();
+                    SupplyCableMountingTasksCompleted?.Invoke();
                 }
 
             }
@@ -403,7 +400,7 @@ namespace VARLab.TradesElectrical
         /// Checks if all cable mounting tasks have been completed
         /// </summary>
         /// <returns>True if the count of completed tasks equals the total number of tasks, false otherwise.</returns>
-        private bool HasAllSupplyCableTasksCompleted()
+        private bool HasAllSupplyCableMountingTasksCompleted()
         {
             int completionCount = CompletedMountingTasks.OfType<CableMountingTask>().Count();
             return completionCount == feedbackHandler.TotalSupplyCableTasks;
@@ -510,7 +507,7 @@ namespace VARLab.TradesElectrical
             }
             
                 
-            if (HasAllSupplyCableTasksCompleted() && !feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted)
+            if (HasAllSupplyCableMountingTasksCompleted() && !feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted)
             {
                 feedbackHandler.ProcessRunSupplyCableTasks();
 
@@ -546,7 +543,7 @@ namespace VARLab.TradesElectrical
             TaskSelectionMenu.SetInstallDevicesBtnState(true);
             TaskSelectionMenu.SetDeviceInstallBtnStatus(WorkflowStatus.Available);
             deviceTaskStart = true;
-            RunSupplyCablesTaskCorrect?.Invoke();
+            SupplyCablesTaskCorrect?.Invoke();
         }
 
         private void SetUpCircuitTestingQuiz()

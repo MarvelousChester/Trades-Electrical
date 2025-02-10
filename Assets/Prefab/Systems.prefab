@@ -2733,18 +2733,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1367820929890431733}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 7852304801406507619}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CableMounter, VARLab.TradesElectrical
         m_MethodName: SwapAllCablesToSecuredVersions
@@ -2772,6 +2760,18 @@ MonoBehaviour:
       - m_Target: {fileID: 2522133799167614212}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
         m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 1367820929890431733}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3725,6 +3725,7 @@ MonoBehaviour:
   DeviceSelectionMenu: {fileID: 3035539219881353143}
   RunCablesQuizMenu: {fileID: 829013936062888545}
   TerminateCablesQuizMenu: {fileID: 218515719278017073}
+  CircuitTestingQuizMenu: {fileID: 1136153629603282280}
   SceneTransitionDialog: {fileID: 1859894271235577684}
   FinalSceneTransitionDialog: {fileID: 4643066676941544068}
   Opened:
@@ -4817,55 +4818,7 @@ MonoBehaviour:
   cableMounter: {fileID: 7852304801406507619}
   wireMounter: {fileID: 9160379722658889577}
   deviceMounter: {fileID: 2070630652528065117}
-  <ShowEquipmentSelectionMenu>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6568166179299571392}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  <ShowSupplyCableSelectionMenu>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7789893344408109388}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  ShowDeviceSelectionMenu:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3035539219881353143}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  <DisplaySelectionFeedback>k__BackingField:
+  DisplaySelectionFeedback:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5595143557808674245}
@@ -4881,7 +4834,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  <ConfirmInfoChanged>k__BackingField:
+  ConfirmInfoChanged:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8396014305516568487}
@@ -4897,23 +4850,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  <MountedCableCountUpdated>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6498591267463313089}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
-          VARLab.TradesElectrical
-        m_MethodName: UpdateSupplyToBoxesCompleteTasksNum
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  <DisableContractorFeedback>k__BackingField:
+  DisableContractorFeedback:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
@@ -4928,6 +4865,22 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+  ShowBoxSelectionMenu:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6568166179299571392}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
   BoxMountingTasksCompleted:
     m_PersistentCalls:
@@ -5022,7 +4975,39 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  SupplyCableTasksCompleted:
+  ShowSupplyCableSelectionMenu:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7789893344408109388}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  MountedCableCountUpdated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableController,
+          VARLab.TradesElectrical
+        m_MethodName: UpdateSupplyToBoxesCompleteTasksNum
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  SupplyCableMountingTasksCompleted:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6498591267463313089}
@@ -5038,9 +5023,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  SupplyCableTasksCorrect:
-    m_PersistentCalls:
-      m_Calls: []
   TerminateCableTasksCompleted:
     m_PersistentCalls:
       m_Calls:
@@ -5070,7 +5052,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  RunSupplyCablesTaskCorrect:
+  SupplyCablesTaskCorrect:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 5595143557808674245}
@@ -5085,6 +5067,22 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  ShowDeviceSelectionMenu:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3035539219881353143}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
   DeviceInstallTasksCompleted:
     m_PersistentCalls:

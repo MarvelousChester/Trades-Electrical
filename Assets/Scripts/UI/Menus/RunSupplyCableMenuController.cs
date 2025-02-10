@@ -101,6 +101,12 @@ namespace VARLab.TradesElectrical
 
         public void EnableConnectCablesWorkflow()
         {
+            // We will only update the button state if it is currently in the 'NotAvailable' state
+            if (GetButtonStatus(connectCablesBtn) != WorkflowStatus.Unavailable)
+            {
+                return;
+            }
+
             SetConnectCablesBtnState(true);
             SetConnectCablesBtnStatus(WorkflowStatus.Available);
         }
@@ -108,6 +114,12 @@ namespace VARLab.TradesElectrical
 
         public void EnableTerminateCablesWorkflow()
         {
+            // We will only update the button state if it is currently in the 'NotAvailable' state
+            if (GetButtonStatus(terminateCablesBtn) != WorkflowStatus.Unavailable)
+            {
+                return;
+            }
+
             SetTerminateCablesBtnState(true);
             SetTerminateCablesBtnStatus(WorkflowStatus.Available);
         }

@@ -26,7 +26,8 @@ namespace VARLab.TradesElectrical
         private const string TaskCountLabelId = "LabelTaskCount";
 
         // Events
-        [Header("Navigation Configuration")] [Tooltip("Does this menu have a back button available?")]
+        [Header("Navigation Configuration")]
+        [Tooltip("Does this menu have a back button available?")]
         public bool HasBackwardsNavigation = true;
 
         public UnityEvent BackButtonPressed = new();
@@ -74,6 +75,40 @@ namespace VARLab.TradesElectrical
         {
             var label = button.Q<Label>(TaskCountLabelId);
             label.text = $"{tasksCompleted} of {totalWorkflowTasks} complete";
+        }
+
+        /// <summary>
+        ///     Used by derived classes to determine the current status of the button
+        ///     as defined by its embedded status label
+        /// </summary>
+        /// <param name="button"></param>
+        /// <returns></returns>
+        protected WorkflowStatus GetButtonStatus(Button button)
+        {
+            var label = button.Q<Label>(StatusLabelId);
+            if (label == null || label.ClassListContains(UIHelper.ClassTaskStatusUnavailable))
+            {
+                return WorkflowStatus.Unavailable;
+            }
+
+            if (label.ClassListContains(UIHelper.ClassTaskStatusAvailable))
+            {
+                return WorkflowStatus.Available;
+            }
+
+            if (label.ClassListContains(UIHelper.ClassTaskStatusInProgress))
+            {
+                return WorkflowStatus.InProgress;
+            }
+
+            if (label.ClassListContains(UIHelper.ClassTaskStatusComplete))
+            {
+                return WorkflowStatus.Complete;
+            }
+
+            // Default case if button contains none of the status message states for some reason
+            return WorkflowStatus.Unavailable;
+
         }
 
         /// <summary>
