@@ -1,8 +1,12 @@
 using System.Collections.Generic;
+using Newtonsoft.Json;
 using UnityEngine;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     [RequireComponent(typeof(WireMountingTask))]
     public class DeviceMountingTask : MountingTask
     {
