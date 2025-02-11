@@ -69,7 +69,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="ReviewFeedbackErrorContainer" class="review-container" style="height: 162px; display: flex; background-color: rgba(176, 0, 32, 0.2); border-left-color: rgb(176, 0, 32); border-right-color: rgb(176, 0, 32); border-top-color: rgb(176, 0, 32); border-bottom-color: rgb(176, 0, 32);">
             <ui:Label tabindex="-1" text="Try Again!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewErrorStatus" class="review-status" style="color: rgb(176, 0, 32); justify-content: flex-start;">
-                <ui:VisualElement name="ErrorIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Warning%20Icon.png?fileID=2800000&amp;guid=95df17c4a3e67bc4b81e927eb76ccc8e&amp;type=3#Warning Icon&apos;);" />
+                <ui:VisualElement name="ErrorIcon" class="review-status-icon" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Icons/Warning%20Icon.png?fileID=2800000&amp;guid=95df17c4a3e67bc4b81e927eb76ccc8e&amp;type=3#Warning Icon&apos;); -unity-background-image-tint-color: rgb(176, 0, 32);" />
             </ui:Label>
             <ui:Label tabindex="-1" text="Select the &lt;b&gt;Task List&lt;/b&gt; (from the toolbar on your left) &lt;b&gt;OR&lt;/b&gt; Select the component in the scene that you want to fix.&#10;&#10;Always review your work before asking for feedback!" parse-escape-sequences="true" display-tooltip-when-elided="true" name="ReviewLabelErrorFeedback" class="review-text" />
         </ui:VisualElement>

@@ -55,8 +55,6 @@ namespace VARLab.TradesElectrical
 
 
         // Events
-        public UnityEvent CloseButtonPressed = new();
-
         public UnityEvent BackButtonPressed = new();
 
         public UnityEvent<ToastMessageType, string, float> OpenToast = new();
@@ -150,6 +148,8 @@ namespace VARLab.TradesElectrical
 
         public override void Initialize()
         {
+            base.Initialize();
+
             firstCategory = Root.Q<VisualElement>(FirstCategoryId);
             secondCategory = Root.Q<VisualElement>(SecondCategoryId);
             thirdCategory = Root.Q<VisualElement>(ThirdCategoryId);
@@ -381,14 +381,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private void ConfigureCloseNavigation()
         {
-            // Close button events
-            var closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-
-            closeButton.clicked += () =>
-            {
-                CloseButtonPressed?.Invoke();
-                CancelInteractions();
-            };
+            CloseButtonPressed.AddListener(() => ResetUIState());
         }
 
         /// <summary>

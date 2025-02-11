@@ -18,12 +18,13 @@ namespace VARLab.TradesElectrical
         protected readonly List<VisualElement> TabContainers = new();
 
 
-
         /// <summary>
         ///     Invoked in the Start() callback, driven by the parent class
         /// </summary>
         public override void Initialize()
         {
+            base.Initialize();
+
             // Links button interactions for tabs, containers, and individual item options
             ConfigureTabViewClasses();
         }

@@ -922,7 +922,7 @@ public class TaskHandlerTests
         
         // Check UI        
         var generalContractorFeedbackNotificationController =
-            GameObject.FindObjectOfType<ContractorFeedbackNotificationController>();
+            GameObject.FindObjectOfType<DialogController>();
         UIDocument uiDocumentGeneralContractorFeedback = generalContractorFeedbackNotificationController.GetComponent<UIDocument>();
         Assert.AreEqual((StyleEnum<DisplayStyle>)DisplayStyle.None, 
             uiDocumentGeneralContractorFeedback.rootVisualElement.style.display);        

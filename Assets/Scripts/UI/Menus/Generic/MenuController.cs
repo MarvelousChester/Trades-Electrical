@@ -7,14 +7,19 @@ namespace VARLab.TradesElectrical
 {
 
     [RequireComponent(typeof(UIDocument))]
-    public abstract class MenuController : MonoBehaviour
+    public class MenuController : MonoBehaviour
     {
         public UIDocument Document;
         public VisualElement Root;
         public bool OpenOnStart = false;
 
+        /// <summary>
+        ///     The close button in the top-right of the window. 
+        ///     Acts as the 'cancel' button in instances where it exists
+        /// </summary>
+        protected Button closeButton;
+
         [Header("Menu Events")]
-        
 
         /// <summary> Invoked when the window is opened </summary>
         /// <remarks> Existing menu controllers may be using 'menuOpened' events</remarks>
@@ -27,6 +32,11 @@ namespace VARLab.TradesElectrical
         [FormerlySerializedAs("menuClosed")]
         [FormerlySerializedAs("<MenuClosed>k__BackingField")]
         public UnityEvent Closed = new();
+
+
+        [Header("Navigation")]
+        /// <summary> Invoked when the window is closed via the "Close" button</summary>
+        public UnityEvent CloseButtonPressed = new();
 
         /// <summary> Indicates the current state of the menu </summary>
         public bool IsOpen => Root != null && Root.style.display == DisplayStyle.Flex;
@@ -57,7 +67,18 @@ namespace VARLab.TradesElectrical
         /// <summary>
         ///      Configures visual elements and their interactions
         /// </summary>
-        public abstract void Initialize();
+        public virtual void Initialize()
+        {
+            closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
+            if (closeButton != null)
+            {
+                closeButton.clicked += () =>
+                {
+                    CloseButtonPressed?.Invoke();
+                    Close();
+                };
+            }
+        }
 
         /// <summary>
         ///     Sets the current display state according to the <paramref name="enabled"/> parameter

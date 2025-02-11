@@ -9,7 +9,7 @@ using VARLab.TradesElectrical;
 public class ReminderDialogTests
 {
     private GameObject objDialog;
-    private ReminderDialogController uiController;
+    private DialogController uiController;
     private VisualElement rootContainer;
 
     private bool isOpenedEventInvoked = false;
@@ -30,7 +30,7 @@ public class ReminderDialogTests
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
-        uiController = objDialog.AddComponent<ReminderDialogController>();
+        uiController = objDialog.AddComponent<DialogController>();
         rootContainer = uiDoc.rootVisualElement;
         uiController.gameObject.SetActive(true);
         yield return null;
@@ -42,7 +42,7 @@ public class ReminderDialogTests
         uiController.Closed.AddListener(() => isClosedEventInvoked = true);
 
         isConfirmButtonPressInvoked = false;
-        uiController.ConfirmButtonPressed.AddListener(() =>
+        uiController.Confirmed.AddListener(() =>
             isConfirmButtonPressInvoked = true);
     }
 

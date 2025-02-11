@@ -43,6 +43,27 @@
     scale: 0.97 0.97;
 }
 
+.confirmation-button__alt {
+    background-color: rgb(0, 0, 0);
+    border-left-color: rgb(255, 204, 51);
+    border-right-color: rgb(255, 204, 51);
+    border-top-color: rgb(255, 204, 51);
+    border-bottom-color: rgb(255, 204, 51);
+    border-left-width: 2px;
+    border-right-width: 2px;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    color: rgb(255, 204, 51);
+}
+
+.confirmation-button__alt:hover:enabled {
+    background-color: rgb(102, 83, 18);
+    border-left-color: rgb(255, 204, 51);
+    border-right-color: rgb(255, 204, 51);
+    border-top-color: rgb(255, 204, 51);
+    border-bottom-color: rgb(255, 204, 51);
+}
+
 .title {
     height: auto;
     width: auto;
@@ -143,5 +164,5 @@
     flex-grow: 1;
     align-self: auto;
     flex-shrink: 0;
-    background-color:  rgb(18, 18, 18);
+    background-color: rgb(18, 18, 18);
 }

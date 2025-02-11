@@ -36,7 +36,6 @@ namespace VARLab.TradesElectrical
 
 
         // UI element fields
-        private Button closeButton;
         private Button measurementUnitsButton;
         private Slider mouseSensitivitySlider;
         private Button lowQualityButton;
@@ -45,8 +44,7 @@ namespace VARLab.TradesElectrical
 
         public override void Initialize()
         {
-            closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-            closeButton.clicked += () => Close();
+            base.Initialize();
 
             // Measurement Units toggles the values displayed through the Measurements System
             measurementUnitsButton = Root.Q<Button>(ButtonMeasurementUnitsId);

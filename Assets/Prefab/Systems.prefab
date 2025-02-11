@@ -59,7 +59,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 41795378700554917}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6130d15895bf44742a757e84c1994244, type: 3}
+  m_Script: {fileID: 11500000, guid: eb47fd4e2040d7b438cb4e391c3df7f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Document: {fileID: 5866533310262942276}
@@ -360,6 +360,85 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!1 &1485685535659642814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2962524441207424768}
+  - component: {fileID: 1825964743406493161}
+  - component: {fileID: 18495373237002913}
+  m_Layer: 0
+  m_Name: Existing Save Data Dialog
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2962524441207424768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485685535659642814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1825964743406493161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485685535659642814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 9f5d72b0f51859043a491b53629c5d00,
+    type: 3}
+  m_SortingOrder: 101
+--- !u!114 &18495373237002913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1485685535659642814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60d680c16f68d64384e4035d3d7c057, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 1825964743406493161}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  Confirmed:
+    m_PersistentCalls:
+      m_Calls: []
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1711037547751238179
 GameObject:
   m_ObjectHideFlags: 0
@@ -528,6 +607,9 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
   ConfirmButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -655,6 +737,21 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   HasBackwardsNavigation: 1
   BackButtonPressed:
     m_PersistentCalls:
@@ -670,21 +767,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-  CloseButtonPressed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: Reset
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
   SupplyCableToBoxesTotalTasks: 4
   TerminateCableTotalTasks: 6
@@ -818,6 +900,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  CloseButtonPressed:
     m_PersistentCalls:
       m_Calls: []
   ProjectSpecsButtonPressed:
@@ -1137,10 +1222,6 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
-  HasBackwardsNavigation: 0
-  BackButtonPressed:
-    m_PersistentCalls:
-      m_Calls: []
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -1156,6 +1237,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  HasBackwardsNavigation: 0
+  BackButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
   TotalMountingTasks: 4
   TotalSupplyCableTasks: 10
   TotalDeviceInstallationTasks: 6
@@ -1768,24 +1853,6 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
-  Cancelled:
-    m_PersistentCalls:
-      m_Calls: []
-  BackButtonPressed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6498591267463313089}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -1817,6 +1884,24 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
         m_MethodName: Reset
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
+  BackButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1977,6 +2062,21 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   Cancelled:
     m_PersistentCalls:
       m_Calls:
@@ -2042,21 +2142,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-  CloseButtonPressed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: Reset
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
   TaskSelected:
     m_PersistentCalls:
@@ -2369,6 +2454,21 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -2928,6 +3028,21 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   Cancelled:
     m_PersistentCalls:
       m_Calls: []
@@ -2945,21 +3060,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
-        m_CallState: 2
-  CloseButtonPressed:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
-        m_MethodName: Reset
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
         m_CallState: 2
   TaskSelected:
     m_PersistentCalls:
@@ -3259,7 +3359,10 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
-  ConfirmButtonPressed:
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  Confirmed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2747564161544349681}
@@ -3274,6 +3377,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6923646004838138384
 GameObject:
   m_ObjectHideFlags: 0
@@ -3522,7 +3628,10 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
-  ConfirmButtonPressed:
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  Confirmed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2747564161544349681}
@@ -3537,6 +3646,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7122303547944756920
 GameObject:
   m_ObjectHideFlags: 0
@@ -3668,6 +3780,7 @@ Transform:
   m_Children:
   - {fileID: 5741285352038775250}
   - {fileID: 7105827204556018182}
+  - {fileID: 2962524441207424768}
   - {fileID: 7196326847039350302}
   - {fileID: 3730475019833355082}
   - {fileID: 4249005797365557795}
@@ -4183,6 +4296,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   BackButtonPressed:
     m_PersistentCalls:
       m_Calls:
@@ -4269,7 +4397,7 @@ GameObject:
   - component: {fileID: 8364413622672525810}
   - component: {fileID: 2110511974546351309}
   m_Layer: 0
-  m_Name: General Contractor Feedback Reminder
+  m_Name: Supervisor Feedback Reminder Dialog
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4316,7 +4444,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7617542623337552605}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84d1658878305954fbab539865bc64c8, type: 3}
+  m_Script: {fileID: 11500000, guid: e60d680c16f68d64384e4035d3d7c057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Document: {fileID: 8364413622672525810}
@@ -4329,21 +4457,8 @@ MonoBehaviour:
       m_Calls: []
   CloseButtonPressed:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  ConfirmButtonPressed:
+      m_Calls: []
+  Confirmed:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8710167803637243707}
@@ -4398,6 +4513,21 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
         m_MethodName: Display
         m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8264221145909105774}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4474,10 +4604,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Close
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4489,14 +4618,16 @@ MonoBehaviour:
   Closed:
     m_PersistentCalls:
       m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
   ShowFeedbackButton:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4760,6 +4891,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
   MeasurementSystem: {fileID: 5607663280343822374}
   MinimumBrightness: 0.5
   MaximumBrightness: 2
@@ -4854,10 +4988,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Close
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4886,10 +5019,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5027,10 +5159,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5088,10 +5219,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8264221145909105774}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ContractorFeedbackNotificationController,
-          VARLab.TradesElectrical
-        m_MethodName: DisplayMenu
-        m_Mode: 6
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5233,7 +5363,19 @@ MonoBehaviour:
         m_CallState: 2
   SaveFileFound:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 18495373237002913}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &5577618779739469509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5260,7 +5402,7 @@ GameObject:
   - component: {fileID: 4283902960163575808}
   - component: {fileID: 8264221145909105774}
   m_Layer: 0
-  m_Name: General Contractor Feedback Notification
+  m_Name: Supervisor Feedback Notification
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5307,16 +5449,39 @@ MonoBehaviour:
   m_GameObject: {fileID: 8921742418868021074}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f529c3ab2bd8c2f48b9318c104ae1bdf, type: 3}
+  m_Script: {fileID: 11500000, guid: e60d680c16f68d64384e4035d3d7c057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ConfirmButtonPressed:
+  Document: {fileID: 4283902960163575808}
+  OpenOnStart: 0
+  Opened:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2110511974546351309}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
+        m_MethodName: Close
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  Confirmed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2110511974546351309}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5325,6 +5490,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &5635711193083245029
 PrefabInstance:
   m_ObjectHideFlags: 0

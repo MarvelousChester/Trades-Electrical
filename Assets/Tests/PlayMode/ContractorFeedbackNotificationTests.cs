@@ -10,7 +10,7 @@ public class ContractorFeedbackNotificationTests
 {
     // Setup objects
     private GameObject menuObject;
-    private ContractorFeedbackNotificationController cfnController;
+    private DialogController cfnController;
     private VisualElement rootContainer;
 
     // Event listeners
@@ -40,13 +40,13 @@ public class ContractorFeedbackNotificationTests
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
-        cfnController = menuObject.AddComponent<ContractorFeedbackNotificationController>();
+        cfnController = menuObject.AddComponent<DialogController>();
         rootContainer = uiDoc.rootVisualElement;
         cfnController.gameObject.SetActive(true);
         yield return null;
 
         isConfirmButtonPressedEventInvoked = false;
-        cfnController.ConfirmButtonPressed.AddListener(() => isConfirmButtonPressedEventInvoked = true);
+        cfnController.Confirmed.AddListener(() => isConfirmButtonPressedEventInvoked = true);
     }
 
     [TearDown]
@@ -71,12 +71,12 @@ public class ContractorFeedbackNotificationTests
         // Act and Assert
 
         // Show Menu
-        cfnController.DisplayMenu(true);
+        cfnController.Display(true);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.Flex);
 
         // Hide Menu
-        cfnController.DisplayMenu(false);
+        cfnController.Display(false);
         yield return null;
         Assert.AreEqual(rootContainer.style.display, (StyleEnum<DisplayStyle>)DisplayStyle.None);
     }
@@ -90,7 +90,7 @@ public class ContractorFeedbackNotificationTests
 
         // Arrange
         Button btnConfirm = rootContainer.Q<Button>(ConfirmButtonName);
-        cfnController.DisplayMenu(true);
+        cfnController.Display(true);
 
         yield return null;
 

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
@@ -16,13 +15,11 @@ namespace VARLab.TradesElectrical
     {
         public const string GangBoxButtonClassName = "BtnGangBox";
 
-        private const string AvailableLabelName = "LabelStatusAvailable";
-        private const string NotAvailableLabelName = "LabelStatusNotAvailable";
-        private const string CompleteLabelName = "LabelStatusComplete";
+        public const string AvailableLabelName = "LabelStatusAvailable";
+        public const string NotAvailableLabelName = "LabelStatusNotAvailable";
+        public const string CompleteLabelName = "LabelStatusComplete";
 
-        [Header("Navigation Events")]
-        [FormerlySerializedAs("<CloseButtonPressed>k__BackingField")]
-        public UnityEvent CloseButtonPressed = new();
+        private const Task FallbackGangBoxTask = Task.TerminateGangBox;
 
         [FormerlySerializedAs("<BackButtonPressed>k__BackingField")]
         public UnityEvent BackButtonPressed = new();
@@ -34,18 +31,12 @@ namespace VARLab.TradesElectrical
         public UnityEvent<Task> TerminateGangBoxSubTaskSelected = new();
 
 
-
-        private readonly Dictionary<string, Task> ItemOptionToTaskMap = new();
-        private readonly Dictionary<Button, Dictionary<string, Label>> OptionButtonToLabelsMap = new();
+        protected readonly Dictionary<string, Task> ItemOptionToTaskMap = new();
+        protected readonly Dictionary<Button, Dictionary<string, Label>> OptionButtonToLabelsMap = new();
         private readonly List<Task> GangBoxSubTasks = new();
 
         private Task currentTask;
-        private const Task FallbackGangBoxTask = Task.TerminateGangBox;
 
-        /// <summary>
-        ///     Handles the MonoBehavior.Start Event to initialize UI elements
-        ///     and hide the menu.
-        /// </summary>
 
         /// <summary>
         ///     Initializes the user interface elements of the menu.
@@ -53,13 +44,7 @@ namespace VARLab.TradesElectrical
         public override void Initialize()
         {
             // Close button events
-            var closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-
-            closeButton.clicked += () =>
-            {
-                CloseButtonPressed?.Invoke();
-                Display(false);
-            };
+            base.Initialize();
 
             // Back button events
             var backButton = Root.Q<Button>(UIHelper.BackButtonId);
@@ -73,6 +58,11 @@ namespace VARLab.TradesElectrical
             // One-time setup
             PopulateItemOptionToTaskMap();
 
+            ConfigureTaskOptions();
+        }
+
+        protected virtual void ConfigureTaskOptions()
+        {
             // Categorized option buttons events
             Root.Query<Button>(className: UIHelper.ClassTaskOption).ForEach((button) =>
             {
@@ -82,7 +72,7 @@ namespace VARLab.TradesElectrical
                 button.clicked += () =>
                 {
                     currentTask = ItemOptionToTaskMap[button.name];
-                    
+
                     if (button.name == GangBoxButtonClassName)
                     {
                         TerminateGangBoxSubTaskSelected?.Invoke(currentTask);
@@ -101,7 +91,7 @@ namespace VARLab.TradesElectrical
         ///     Handles the event when all wires in a box are terminated (excluding Gang Box)
         /// </summary>
         /// <param name="mountingTask">The mounting task that is being processed</param>
-        public void HandleAllWiresTerminated(WireMountingTask mountingTask)
+        public virtual void HandleAllWiresTerminated(WireMountingTask mountingTask)
         {
             if (mountingTask.TaskName == Task.None) return;
             if (GangBoxSubTasks.Contains(mountingTask.TaskName)) return;
@@ -144,7 +134,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         /// <param name="task">The task associated with the button to retrieve</param>
         /// <returns>A button object representing the option button</returns>
-        private Button GetButtonFromValidTask(Task task)
+        protected Button GetButtonFromValidTask(Task task)
         {
             var buttonName = Array.Find(ItemOptionToTaskMap.Keys.ToArray(),
                 button => ItemOptionToTaskMap[button] == task);
@@ -157,7 +147,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         /// <param name="button">The button whose label needs to be displayed.</param>
         /// <param name="labelName">The name of the label to be displayed.</param>
-        private void OnlyEnableOptionButtonLabel(Button button, string labelName)
+        protected virtual void OnlyEnableOptionButtonLabel(Button button, string labelName)
         {
             HideAllCurrentOptionLabels(button);
             OptionButtonToLabelsMap[button][labelName].style.display = DisplayStyle.Flex;
@@ -168,7 +158,7 @@ namespace VARLab.TradesElectrical
         ///     This method is used to ensure that only the relevant label is displayed for the button.
         /// </summary>
         /// <param name="button">The button whose option labels need to be hidden.</param>
-        private void HideAllCurrentOptionLabels(Button button)
+        protected virtual void HideAllCurrentOptionLabels(Button button)
         {
             foreach (var label in OptionButtonToLabelsMap[button].Select(kvp => kvp.Value))
             {
@@ -182,7 +172,7 @@ namespace VARLab.TradesElectrical
         ///     for the given button, so that they can be easily accessed and updated later.
         /// </summary>
         /// <param name="button">The button whose labels need to be mapped.</param>
-        private void PopulateCurrentLabelsMapping(Button button)
+        protected virtual void PopulateCurrentLabelsMapping(Button button)
         {
             var availableLabel = button.Q<Label>(AvailableLabelName);
             var notAvailableLabel = button.Q<Label>(NotAvailableLabelName);
@@ -202,7 +192,7 @@ namespace VARLab.TradesElectrical
         ///     Populates the ItemOptionToTaskMap with button name to terminate task
         ///     mappings
         /// </summary>
-        private void PopulateItemOptionToTaskMap()
+        protected virtual void PopulateItemOptionToTaskMap()
         {
             foreach (Task task in Enum.GetValues(typeof(Task)))
             {

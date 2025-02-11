@@ -22,9 +22,6 @@ namespace VARLab.TradesElectrical
         public const string NextLabelId = "LabelNext";
         public const string FinishLabelId = "LabelGotIt";
 
-        [Header("Navigation Events")]
-        public UnityEvent CloseButtonPressed = new();
-
         public int InitialTabIndex = 0;
 
         protected Label pageLabel;
@@ -38,8 +35,6 @@ namespace VARLab.TradesElectrical
         public override void Initialize()
         {
             base.Initialize();
-
-            ConfigureCloseNavigation();
 
             pageLabel = Root.Q<Label>(PageLabelId);
             nextLabel = Root.Q<Label>(NextLabelId);
@@ -60,24 +55,6 @@ namespace VARLab.TradesElectrical
             SetActiveTab(InitialTabIndex);
 
             base.Open();
-        }
-
-        /// <summary>
-        ///     Configures navigation events for the "Close" button in the header bar,
-        ///     allowing users to discard the current interaction with this UI
-        /// </summary>
-        protected void ConfigureCloseNavigation()
-        {
-            // Close button events
-            Button closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-
-            if (closeButton == null) { return; }
-
-            closeButton.clicked += () =>
-            {
-                CloseButtonPressed?.Invoke();
-                Close();
-            };
         }
 
         /// <summary>

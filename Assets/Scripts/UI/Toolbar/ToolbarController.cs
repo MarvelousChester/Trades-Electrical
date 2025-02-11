@@ -40,6 +40,8 @@ namespace VARLab.TradesElectrical
 
         public override void Initialize()
         {
+            // Does not need to use base.Initialize() as there is no "Close" button functionality
+
             projectSpecsBtn = GetTaskButton(Root, ProjectsSpecsButtonId, ProjectSpecsButtonPressed);
 
             taskListBtn = GetTaskButton(Root, TaskListButtonId, TaskListButtonPressed);

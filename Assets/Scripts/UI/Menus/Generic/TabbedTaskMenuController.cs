@@ -18,9 +18,6 @@ namespace VARLab.TradesElectrical
         [FormerlySerializedAs("<BackButtonPressed>k__BackingField")]
         public UnityEvent BackButtonPressed = new();
 
-        [FormerlySerializedAs("<CloseButtonPressed>k__BackingField")]
-        public UnityEvent CloseButtonPressed = new();
-
         [FormerlySerializedAs("<TaskSelected>k__BackingField")]
         public UnityEvent<Task> TaskSelected = new();
 
@@ -282,14 +279,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         protected void ConfigureCloseNavigation()
         {
-            // Close button events
-            Button closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-
-            closeButton.clicked += () =>
-            {
-                CloseButtonPressed?.Invoke();
-                Cancel();
-            };
+            CloseButtonPressed.AddListener(() => Cancelled?.Invoke());
         }
 
         /// <summary>

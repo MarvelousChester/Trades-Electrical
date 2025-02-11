@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -17,8 +16,8 @@ namespace VARLab.TradesElectrical
     ///     The standard UI behaviours of showing and hiding a UXML document are handled by the 
     ///     parent <see cref="MenuController"/> abstract class.
     ///     
-    ///     This could be standardized even further with a DialogController class which could support 
-    ///     the <see cref="ReminderDialogController"/> and <see cref="TransitionDialogController"/> classes
+    ///     This could be standardized even further with a <see cref="DialogController"> class which 
+    ///     could also support the <see cref="TransitionDialogController"/> classes
     /// </remarks>
     public class ConfirmSelectionMenuController : MenuController
     {
@@ -70,6 +69,8 @@ namespace VARLab.TradesElectrical
         /// </summary>
         public override void Initialize()
         {
+            // Does not need base.Initialize() as there is no "Close" button functionality
+
             // Find the info icon to the left of the dialog text and subscribe to MouseDownEvent
             // as it is not a button in the UXML
             infoIcon = Root.Q<VisualElement>(className: ClassInfoIcon);

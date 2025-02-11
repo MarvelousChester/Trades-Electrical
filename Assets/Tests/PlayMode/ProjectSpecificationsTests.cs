@@ -1,5 +1,5 @@
-using System.Collections;
 using NUnit.Framework;
+using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -9,7 +9,7 @@ using VARLab.TradesElectrical;
 public class ProjectSpecificationsTests
 {
     private GameObject objMenu;
-    private ProjectSpecificationMenuController uiController;
+    private MenuController uiController;
     private VisualElement rootContainer;
 
     private bool isMenuOpenedEventInvoked = false;
@@ -37,7 +37,7 @@ public class ProjectSpecificationsTests
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
 
-        uiController = objMenu.AddComponent<ProjectSpecificationMenuController>();
+        uiController = objMenu.AddComponent<MenuController>();
         rootContainer = uiDoc.rootVisualElement;
         uiController.gameObject.SetActive(true);
         yield return null;

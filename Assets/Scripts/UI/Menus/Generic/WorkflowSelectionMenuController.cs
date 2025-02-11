@@ -26,21 +26,19 @@ namespace VARLab.TradesElectrical
         private const string TaskCountLabelId = "LabelTaskCount";
 
         // Events
-        [Header("Navigation Configuration")]
         [Tooltip("Does this menu have a back button available?")]
         public bool HasBackwardsNavigation = true;
 
         public UnityEvent BackButtonPressed = new();
 
-        public UnityEvent CloseButtonPressed = new();
-
         public override void Initialize()
         {
+            base.Initialize();
+
             // Configure Workflow Buttons (handled by derived classes)
             ConfigureWorkflowButtons();
 
             // Configure Navigation
-            ConfigureCloseNavigation();
             if (HasBackwardsNavigation)
             {
                 ConfigureBackNavigation();
@@ -169,21 +167,6 @@ namespace VARLab.TradesElectrical
             label.RemoveFromClassList(UIHelper.ClassTaskStatusInProgress);
         }
 
-        /// <summary>
-        ///     Configures navigation events for the "Close" button in the header bar,
-        ///     allowing users to discard the current interaction with this UI
-        /// </summary>
-        private void ConfigureCloseNavigation()
-        {
-            // Close button events
-            var closeButton = Root.Q<Button>(UIHelper.CloseButtonId);
-
-            closeButton.clicked += () =>
-            {
-                CloseButtonPressed?.Invoke();
-                Display(false);
-            };
-        }
 
         /// <summary>
         ///     Configures navigation events for the "Back" button, allowing users

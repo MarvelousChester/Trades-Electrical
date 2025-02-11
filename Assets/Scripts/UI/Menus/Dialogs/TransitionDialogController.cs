@@ -1,15 +1,11 @@
-using UnityEngine.Events;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
 {
-    public class TransitionDialogController : MenuController
+    public class TransitionDialogController : DialogController
     {
         private readonly string VisibleSelectorClassName = "visible";
         private readonly string HiddenSelectorClassName = "hidden";
-
-        // Events
-        public UnityEvent ConfirmButtonPressed = new();
 
 
         private VisualElement window;
@@ -34,22 +30,17 @@ namespace VARLab.TradesElectrical
 
         public override void Initialize()
         {
-            
+            base.Initialize();
+
             window = Root.Q<VisualElement>(UIHelper.WindowRootId);
             dialogWindow = Root.Q<VisualElement>(UIHelper.ContentRootId);
             window.AddToClassList(HiddenSelectorClassName);
 
-            Button confirmButton = Root.Q<Button>(UIHelper.ConfirmButtonId);
-
-            confirmButton.clicked += () =>
+            if (confirmButton != null)
             {
                 // Disable button after confirmation click to avoid repeat events firing
-                confirmButton.SetEnabled(false);
-                ConfirmButtonPressed?.Invoke();
-                Display(false);
-            };
-            
-            Display(false);
+                confirmButton.clicked += () => confirmButton.SetEnabled(false);
+            }
         }
     }
 }

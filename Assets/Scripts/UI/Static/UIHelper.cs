@@ -26,6 +26,9 @@ namespace VARLab.TradesElectrical
         /// <summary> Windows should use this label to identify the "Confirm" button in their dialogs </summary>
         public const string ConfirmButtonId = "BtnConfirm";
 
+        /// <summary> Windows should use this label to identify the "Cancel" button in their dialogs </summary>
+        public const string CancelButtonId = "BtnCancel";
+
         /// <summary> Windows should use this label to identify the container holding navigation buttons </summary>
         public const string NavigationContainerId = "BackBtnContainer";
 
