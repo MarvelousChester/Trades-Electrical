@@ -266,13 +266,13 @@ public class FeedbackHandlerTests
 
         // Terminate Fan Box : Bond Correct, Neutral Correct, Hot Incorrect
         interactableWires = taskWireMap[terminateFanBoxTask.TaskName];
-        terminateFanBoxTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] =
+        terminateFanBoxTask.SelectedOptionsMap[MountableName.BondWire] =
             GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TiedToBond);
 
-        terminateFanBoxTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        terminateFanBoxTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(interactableWires, MountableName.NeutralWire, TerminationOptionType.TuckedNeat);
 
-        terminateFanBoxTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        terminateFanBoxTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(interactableWires, MountableName.HotWire, TerminationOptionType.BentOut);
 
         feedbackHandler.ProcessTerminationWireForFeedback(terminateFanBoxTask);
@@ -280,13 +280,13 @@ public class FeedbackHandlerTests
 
         // Terminate Light Box : Bond Incorrect, Neutral Correct, Hot Correct
         interactableWires = taskWireMap[terminateLightBoxTask.TaskName];
-        terminateLightBoxTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] =
+        terminateLightBoxTask.SelectedOptionsMap[MountableName.BondWire] =
             GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TuckedNeat);
 
-        terminateLightBoxTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        terminateLightBoxTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(interactableWires, MountableName.NeutralWire, TerminationOptionType.TuckedNeat);
 
-        terminateLightBoxTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        terminateLightBoxTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(interactableWires, MountableName.HotWire, TerminationOptionType.TuckedNeat);
 
         feedbackHandler.ProcessTerminationWireForFeedback(terminateLightBoxTask);
@@ -294,13 +294,13 @@ public class FeedbackHandlerTests
 
         // Terminate Outlet Box : Bond Correct, Neutral Incorrect, Hot Correct
         interactableWires = taskWireMap[terminateOutletBoxTask.TaskName];
-        terminateOutletBoxTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] =
+        terminateOutletBoxTask.SelectedOptionsMap[MountableName.BondWire] =
             GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TiedToBond);
 
-        terminateOutletBoxTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        terminateOutletBoxTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(interactableWires, MountableName.NeutralWire, TerminationOptionType.BentOut);
 
-        terminateOutletBoxTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        terminateOutletBoxTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(interactableWires, MountableName.HotWire, TerminationOptionType.TuckedNeat);
 
         feedbackHandler.ProcessTerminationWireForFeedback(terminateOutletBoxTask);
@@ -385,35 +385,35 @@ public class FeedbackHandlerTests
 
         // Terminate Fan Box
         interactableWires = taskWireMap[terminateFanBoxTask.TaskName];
-        terminateFanBoxTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] =
+        terminateFanBoxTask.SelectedOptionsMap[MountableName.BondWire] =
             GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TiedToBond);
 
-        terminateFanBoxTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        terminateFanBoxTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(interactableWires, MountableName.NeutralWire, TerminationOptionType.TuckedNeat);
 
-        terminateFanBoxTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        terminateFanBoxTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(interactableWires, MountableName.HotWire, TerminationOptionType.TuckedNeat);
 
         // Terminate Light Box
         interactableWires = taskWireMap[terminateLightBoxTask.TaskName];
-        terminateLightBoxTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] =
+        terminateLightBoxTask.SelectedOptionsMap[MountableName.BondWire] =
             GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TiedToBond);
 
-        terminateLightBoxTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        terminateLightBoxTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(interactableWires, MountableName.NeutralWire, TerminationOptionType.TuckedNeat);
 
-        terminateLightBoxTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        terminateLightBoxTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(interactableWires, MountableName.HotWire, TerminationOptionType.TuckedNeat);
 
         // Terminate Outlet Box
         interactableWires = taskWireMap[terminateOutletBoxTask.TaskName];
-        terminateOutletBoxTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] =
+        terminateOutletBoxTask.SelectedOptionsMap[MountableName.BondWire] =
             GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TiedToBond);
 
-        terminateOutletBoxTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        terminateOutletBoxTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(interactableWires, MountableName.NeutralWire, TerminationOptionType.TuckedNeat);
 
-        terminateOutletBoxTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        terminateOutletBoxTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(interactableWires, MountableName.HotWire, TerminationOptionType.TuckedNeat);
 
 
@@ -483,13 +483,13 @@ public class FeedbackHandlerTests
         List<InteractableWire> deviceConductors = fanDeviceSupply.GetComponentsInChildren<InteractableWire>(true).ToList();
         
         // Incorrect
-        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] = 
+        wireMountingTask.SelectedOptionsMap[MountableName.BondWire] = 
                 GetInteractableWire(deviceConductors, MountableName.BondWire, TerminationOptionType.TiedToNeutral);
         // Correct
-        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        wireMountingTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(deviceConductors, MountableName.NeutralWire, TerminationOptionType.TiedToNeutral);
         // Correct
-        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        wireMountingTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(deviceConductors, MountableName.HotWire, TerminationOptionType.TiedToHot);
         
         feedbackHandler.ProcessAllDeviceTasksForFeedback();
@@ -541,13 +541,13 @@ public class FeedbackHandlerTests
         List<InteractableWire> deviceConductors = fanDeviceSupply.GetComponentsInChildren<InteractableWire>(true).ToList();
         
         // Incorrect
-        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.BondWire] = 
+        wireMountingTask.SelectedOptionsMap[MountableName.BondWire] = 
             GetInteractableWire(deviceConductors, MountableName.BondWire, TerminationOptionType.TiedToBond);
         // Correct
-        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.NeutralWire] =
+        wireMountingTask.SelectedOptionsMap[MountableName.NeutralWire] =
             GetInteractableWire(deviceConductors, MountableName.NeutralWire, TerminationOptionType.TiedToNeutral);
         // Correct
-        wireMountingTask.SelectedInteractableWiresOptionsMap[MountableName.HotWire] =
+        wireMountingTask.SelectedOptionsMap[MountableName.HotWire] =
             GetInteractableWire(deviceConductors, MountableName.HotWire, TerminationOptionType.TiedToHot);
 
         const int NO_FEEDBACK = 0;

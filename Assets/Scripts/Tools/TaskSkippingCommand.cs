@@ -35,6 +35,7 @@ namespace VARLab.DeveloperTools
 
         [Header("Events")]
         public UnityEvent SkipBoxMountingTask = new();
+        public UnityEvent SkipTerminationTask = new();
         
         public void Start()
         {
@@ -88,6 +89,7 @@ namespace VARLab.DeveloperTools
                     response = "Box Mounting Task Skipped";
                     return true;
                 case MountingTask.Cables:
+                    SkipTerminationTask?.Invoke();
                     response = "Cable tasks not yet skippable";
                     return false;
                 case MountingTask.Devices:

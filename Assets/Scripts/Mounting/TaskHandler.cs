@@ -233,7 +233,8 @@ namespace VARLab.TradesElectrical
         public void OnMountingTaskComplete(MountingTask mountingTask)
         {
             MountingTaskCompleted(mountingTask);
-            cloudSaveAdapter.Save(); // Save to cloud
+            // TODO: Uncomment following once task loading is properly implemented
+            // cloudSaveAdapter.Save(); // Save to cloud
         }
 
         /// <summary>
@@ -380,7 +381,11 @@ namespace VARLab.TradesElectrical
                 }
             }
 
-            MountedObjectMap[task.SelectedMountable] = task;
+            // SelectedMountable is not useful for WireMountingTasks and will be null when loading
+            if (task.SelectedMountable)
+            {
+                MountedObjectMap[task.SelectedMountable] = task;
+            }
             isEditingViaScene = false;
             currentMountingTask = null;
             currentMounter = null;
@@ -586,9 +591,15 @@ namespace VARLab.TradesElectrical
             // TODO skip the cable mounting task + Quizzes, this requires getting the selected name of the cable   
         }
 
-        private void SkipCableTerminationSubTask()
+        public void SkipCableTerminationSubTask()
         {
             // TODO skip termination quiz + termination of wires
+
+            foreach (var wireMountingTask in AllMountingTasksMap.Values.OfType<WireMountingTask>())
+            {
+                if (wireMountingTask.TaskName > Task.TerminateGangBoxHots) { continue; }
+                wireMounter.OnLoadComplete(wireMountingTask);
+            }
         }
     }
 }

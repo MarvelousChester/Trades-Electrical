@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using VARLab.CloudSave;
 using Newtonsoft.Json;
@@ -100,6 +101,12 @@ namespace VARLab.TradesElectrical
             }
 
             return isAllCorrect;
+        }
+
+        public override bool IsComplete()
+        {
+            return GangBoxSelectedOptionsMap.Values.All(
+                    conductor => conductor.TerminationOption != TerminationOptionType.None);
         }
     }
 }

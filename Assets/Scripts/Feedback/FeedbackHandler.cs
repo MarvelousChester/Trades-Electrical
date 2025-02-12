@@ -330,11 +330,11 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.BondWire),
+            wireMountingTask.SelectedOptionsMap.TryGetValue((MountableName.BondWire),
                 out InteractableWire bondWire);
-            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.NeutralWire),
+            wireMountingTask.SelectedOptionsMap.TryGetValue((MountableName.NeutralWire),
                 out InteractableWire neutralWire);
-            wireMountingTask.SelectedInteractableWiresOptionsMap.TryGetValue((MountableName.HotWire),
+            wireMountingTask.SelectedOptionsMap.TryGetValue((MountableName.HotWire),
                 out InteractableWire hotWire);
 
             HandleWireFeedbackTuple(VerifyAndGatherFeedback(bondWire, wireMountingTask, MountableName.BondWire),

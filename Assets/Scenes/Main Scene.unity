@@ -254,6 +254,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b6f484648af45c3823d10d497f91cca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &230439821 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1950149193469922226, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aafb4057aa7acfb4d95021c8bba4c1eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &342322265 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7754595998987029759, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aafb4057aa7acfb4d95021c8bba4c1eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &723683949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1149,6 +1173,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ce93bde5952201c4d910c1604c50ac2a, type: 3}
+--- !u!114 &1162888171 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6010744857121944285, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aafb4057aa7acfb4d95021c8bba4c1eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1182732336 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7238421032776147878, guid: e8217b5c14fd1c74daa31ccbf70a02d2,
@@ -1210,9 +1246,44 @@ PrefabInstance:
       objectReference: {fileID: 1014221769}
     - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
         type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
       propertyPath: SkipBoxMountingTask.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1924177304}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1924177304}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SkipCableTerminationSubTask
+      objectReference: {fileID: 0}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
+      objectReference: {fileID: 0}
+    - target: {fileID: 6953108694396176064, guid: 8e975ed903ce50e4abbc794faa6cd4f8,
+        type: 3}
+      propertyPath: SkipTerminationTask.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1407,6 +1478,30 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0a554739559a505468a449d3b4bc8b67, type: 3}
+--- !u!114 &1668594949 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7819344297726141702, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aafb4057aa7acfb4d95021c8bba4c1eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1766019381 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4866148494623572091, guid: 6e07033d9ad17264e969edd8663aaae3,
+    type: 3}
+  m_PrefabInstance: {fileID: 1057567879}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aafb4057aa7acfb4d95021c8bba4c1eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1924177304 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8710167803637243707, guid: 389ae4d4a58e3de469590923b921219f,
@@ -1945,6 +2040,24 @@ MonoBehaviour:
   - TrackedComponent: {fileID: 1057567894}
     Id: a0fa82c6-f32b-463b-9798-1dd0d3832edf
     LastKnownName: Terminate Light Box Task
+  - TrackedComponent: {fileID: 1162888171}
+    Id: bfd70f5f-4adc-452c-9f64-09898a22f565
+    LastKnownName: Install Fan Switch Task
+  - TrackedComponent: {fileID: 1668594949}
+    Id: 786c41ca-4666-4c55-bc12-9a2601cd8787
+    LastKnownName: Install Light Switch Task
+  - TrackedComponent: {fileID: 230439821}
+    Id: dc622412-f453-40d2-82d7-cf9c90536768
+    LastKnownName: Install Outlet Task
+  - TrackedComponent: {fileID: 1766019381}
+    Id: 45387fdd-f3fb-4647-9620-cef1056abf0d
+    LastKnownName: Install Light Task
+  - TrackedComponent: {fileID: 342322265}
+    Id: 628b80ec-0748-40ba-abf8-4a4cea8aef80
+    LastKnownName: Install Fan Task
+  - TrackedComponent: {fileID: 1412132784}
+    Id: 2010cc50-a5fe-4f22-b744-0ba7c6e91c1b
+    LastKnownName: Install Breaker Task
 --- !u!1 &1789161576004223912
 GameObject:
   m_ObjectHideFlags: 0

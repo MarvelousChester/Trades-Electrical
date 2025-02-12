@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using VARLab.CloudSave;
 using Newtonsoft.Json;
@@ -23,7 +24,7 @@ namespace VARLab.TradesElectrical
         public Mountable HostBoxInstance { get; set; }
 
         public Dictionary<MountableName, TerminationOptionType> CorrectOptionsMap { get; private set; }
-        public Dictionary<MountableName, InteractableWire> SelectedInteractableWiresOptionsMap { get; private set; }
+        public Dictionary<MountableName, InteractableWire> SelectedOptionsMap { get; private set; }
         // This will be used to save the current state of the wire termination options
         [JsonProperty] public Dictionary<MountableName, TerminationOptionType> SavedWireTerminationOptions;
 
@@ -45,7 +46,7 @@ namespace VARLab.TradesElectrical
                 { MountableName.HotWire, correctOptionHotWire }
             };
             
-            SelectedInteractableWiresOptionsMap = new Dictionary<MountableName, InteractableWire>()
+            SelectedOptionsMap = new Dictionary<MountableName, InteractableWire>()
             {
                 { MountableName.BondWire, null},
                 { MountableName.NeutralWire, null},
@@ -71,21 +72,21 @@ namespace VARLab.TradesElectrical
             };
 
             // If SelectedInteractableWiresOptionsMap is null, we'll just use the last saved options
-            if (SelectedInteractableWiresOptionsMap == null)
+            if (SelectedOptionsMap == null)
             {
                 return;
             }
 
             // Try get value from SelectedInteractableWiresOptionsMap for BondWire, NeutralWire, HotWire
-            if (SelectedInteractableWiresOptionsMap.TryGetValue(MountableName.BondWire, out var bondWire) && bondWire)
+            if (SelectedOptionsMap.TryGetValue(MountableName.BondWire, out var bondWire) && bondWire)
             {
                 SavedWireTerminationOptions[MountableName.BondWire] = bondWire.Option;
             }
-            if (SelectedInteractableWiresOptionsMap.TryGetValue(MountableName.NeutralWire, out var neutralWire) && neutralWire)
+            if (SelectedOptionsMap.TryGetValue(MountableName.NeutralWire, out var neutralWire) && neutralWire)
             {
                 SavedWireTerminationOptions[MountableName.NeutralWire] = neutralWire.Option;
             }
-            if (SelectedInteractableWiresOptionsMap.TryGetValue(MountableName.HotWire, out var hotWire) && hotWire)
+            if (SelectedOptionsMap.TryGetValue(MountableName.HotWire, out var hotWire) && hotWire)
             {
                 SavedWireTerminationOptions[MountableName.HotWire] = hotWire.Option;
             }
@@ -102,7 +103,7 @@ namespace VARLab.TradesElectrical
                 MountableName mountableName = kvp.Key;
                 TerminationOptionType correctOption = kvp.Value;
 
-                if (SelectedInteractableWiresOptionsMap.TryGetValue(mountableName, out InteractableWire wire))
+                if (SelectedOptionsMap.TryGetValue(mountableName, out InteractableWire wire))
                 {
                     // Compare the TerminationOptionType with the Option property of InteractableWire
                     if (wire.Option == correctOption)
@@ -121,6 +122,15 @@ namespace VARLab.TradesElectrical
 
         }
 
+        /// <summary>
+        /// Determine if all wires are terminated in a box
+        /// </summary>
+        /// <returns>Return true if all the wires are terminated in the relevant box</returns>
+        public virtual bool IsComplete()
+        {
+            return SelectedOrbOptions.Values.All(option => option && option.Option != TerminationOptionType.None);
+        }
+
         public MountableName GetOverridenName(MountableName overrideToRetrieve)
         {
             MountableName overriddenName = overrideToRetrieve switch
@@ -135,7 +145,7 @@ namespace VARLab.TradesElectrical
         
         public void ResetTask()
         {
-            SelectedInteractableWiresOptionsMap = new Dictionary<MountableName, InteractableWire>()
+            SelectedOptionsMap = new Dictionary<MountableName, InteractableWire>()
             {
                 { MountableName.BondWire, null},
                 { MountableName.NeutralWire, null},

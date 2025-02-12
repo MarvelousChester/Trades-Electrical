@@ -68,7 +68,6 @@ namespace VARLab.TradesElectrical
                     }
 
                     TerminateTaskSelected?.Invoke(currentSubTask);
-                    HandleAllWiresTerminated(currentSubTask);
                     Display(false);
                 };
             });

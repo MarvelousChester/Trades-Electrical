@@ -33,7 +33,7 @@ namespace VARLab.TradesElectrical
 
         protected readonly Dictionary<string, Task> ItemOptionToTaskMap = new();
         protected readonly Dictionary<Button, Dictionary<string, Label>> OptionButtonToLabelsMap = new();
-        private readonly List<Task> GangBoxSubTasks = new();
+        private readonly HashSet<Task> gangBoxSubTasks = new();
 
         private Task currentTask;
 
@@ -94,7 +94,7 @@ namespace VARLab.TradesElectrical
         public virtual void HandleAllWiresTerminated(WireMountingTask mountingTask)
         {
             if (mountingTask.TaskName == Task.None) return;
-            if (GangBoxSubTasks.Contains(mountingTask.TaskName)) return;
+            if (gangBoxSubTasks.Contains(mountingTask.TaskName)) return;
 
             currentTask = mountingTask.TaskName;
             Button button = GetButtonFromValidTask(currentTask);
@@ -120,7 +120,7 @@ namespace VARLab.TradesElectrical
         public void HandleAllGangBoxWiresTerminated(Task subTask)
         {
             if (subTask == Task.None) return;
-            if (!GangBoxSubTasks.Contains(subTask)) return;
+            if (!gangBoxSubTasks.Contains(subTask)) return;
 
             currentTask = FallbackGangBoxTask;
             Button button = GetButtonFromValidTask(currentTask);
@@ -202,7 +202,7 @@ namespace VARLab.TradesElectrical
                 if (!taskName.StartsWith("Terminate")) continue;
                 if (!taskName.EndsWith("Box"))
                 {
-                    GangBoxSubTasks.Add(task);
+                    gangBoxSubTasks.Add(task);
                     continue;
                 }
 
