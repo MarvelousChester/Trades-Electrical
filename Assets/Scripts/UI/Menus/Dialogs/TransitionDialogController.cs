@@ -4,25 +4,21 @@ namespace VARLab.TradesElectrical
 {
     public class TransitionDialogController : DialogController
     {
-        private readonly string VisibleSelectorClassName = "visible";
-        private readonly string HiddenSelectorClassName = "hidden";
-
-
         private VisualElement window;
         private VisualElement dialogWindow;
 
         public override void Open()
         { 
-            window.AddToClassList(VisibleSelectorClassName);
-            window.RemoveFromClassList(HiddenSelectorClassName);
+            window.AddToClassList(UIHelper.ClassSelectorVisible);
+            window.RemoveFromClassList(UIHelper.ClassSelectorHidden);
             dialogWindow.style.display = DisplayStyle.Flex; 
             Opened?.Invoke();
         }
 
         public override void Close()
         {
-            window.RemoveFromClassList(VisibleSelectorClassName);
-            window.AddToClassList(HiddenSelectorClassName);
+            window.RemoveFromClassList(UIHelper.ClassSelectorVisible);
+            window.AddToClassList(UIHelper.ClassSelectorHidden);
             dialogWindow.style.display = DisplayStyle.None;
             Closed?.Invoke();
         }
@@ -34,7 +30,7 @@ namespace VARLab.TradesElectrical
 
             window = Root.Q<VisualElement>(UIHelper.WindowRootId);
             dialogWindow = Root.Q<VisualElement>(UIHelper.ContentRootId);
-            window.AddToClassList(HiddenSelectorClassName);
+            window.AddToClassList(UIHelper.ClassSelectorHidden);
 
             if (confirmButton != null)
             {

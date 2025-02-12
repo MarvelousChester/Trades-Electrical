@@ -39,7 +39,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent CloseButtonPressed = new();
 
         /// <summary> Indicates the current state of the menu </summary>
-        public bool IsOpen => Root != null && Root.style.display == DisplayStyle.Flex;
+        public virtual bool IsOpen => Root != null && Root.style.display == DisplayStyle.Flex;
 
 
         public virtual void OnValidate()

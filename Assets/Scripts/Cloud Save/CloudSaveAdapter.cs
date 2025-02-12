@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using VARLab.CloudSave;
@@ -17,11 +18,14 @@ namespace VARLab.TradesElectrical
     /// </remarks>
     public class CloudSaveAdapter : ExperienceSaveHandler
     {
+        private const int MaxAttempts = 5;
 
         public const string TradesElectricalContainer = "trades-electrical";
 
         public UnityEvent SaveFileNotFound = new();
         public UnityEvent SaveFileFound = new();
+
+        private int pingAttempts = 0;
 
 
         public void Reset()
@@ -29,30 +33,30 @@ namespace VARLab.TradesElectrical
             Container = TradesElectricalContainer;
         }
 
-        protected virtual void Start()
+        public void Start()
         {
-            OnSaveComplete.AddListener((response) =>
-            {
-                if (response) { Debug.Log("Save successful"); }
-                else { Debug.Log("Save failed"); }
-            });
-
-            OnLoadComplete.AddListener((response) =>
-            {
-                if (response) { Debug.Log("Load successful"); }
-                else { Debug.Log("Load failed"); }
-            });
-
-            OnDeleteComplete.AddListener((response) =>
-            {
-                if (response) { Debug.Log("Delete successful"); }
-                else { Debug.Log("Delete failed"); }
-            });
+            OnListComplete.AddListener((success) => StartCoroutine(CheckForSaveFileCallback(success)));
         }
 
         public void UpdateFileName(string name)
         {
             Blob = name;
+        }
+
+        private IEnumerator CheckForSaveFileCallback(bool success)
+        {
+            if (success) { yield break; }
+
+            if (pingAttempts++ >= MaxAttempts)
+            {
+                Debug.LogError($"Unable to reach Cloud Save service after {MaxAttempts} attempts. Saving progress is disabled");
+                // Maybe display this as a toast for 10s
+                SaveFileNotFound?.Invoke();
+            }
+
+            yield return new WaitForSeconds(1);
+
+            List();
         }
 
         public override void HandleRequestCompleted(object sender, RequestCompletedEventArgs args)
@@ -68,17 +72,15 @@ namespace VARLab.TradesElectrical
             {
                 return;
             }
+
             // Error state check
             if (!args.Success)
             {
-                Debug.LogWarning("Failed response from cloud save.");
                 return;
             }
 
             // Call the appropriate events
-            Debug.Log(args.Data);
             (args.Data.Contains(Blob) ? SaveFileFound : SaveFileNotFound)?.Invoke();
-
         }
     }
 }

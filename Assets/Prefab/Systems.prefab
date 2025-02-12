@@ -85,6 +85,95 @@ MonoBehaviour:
   CloseButtonPressed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &228094721964794360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 655278848808649804}
+  - component: {fileID: 8447952339642764570}
+  - component: {fileID: 8410960739272155173}
+  m_Layer: 0
+  m_Name: Splash Screen
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &655278848808649804
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228094721964794360}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8447952339642764570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228094721964794360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: cc6f655c8c7f2e6428373da2dabfcfda,
+    type: 3}
+  m_SortingOrder: 1000
+--- !u!114 &8410960739272155173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228094721964794360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53d0f3a396189fd4087a24813e424b84, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 8447952339642764570}
+  OpenOnStart: 1
+  Opened:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8410960739272155173}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SplashScreenController,
+          VARLab.TradesElectrical
+        m_MethodName: AnimateLoadingIcon
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  MinimumDisplayTimeSeconds: 3
+  RotationSpeed: 10
+  AnimationDelay: 0.03
 --- !u!1 &646388810221921245
 GameObject:
   m_ObjectHideFlags: 0
@@ -3775,6 +3864,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 655278848808649804}
   - {fileID: 5741285352038775250}
   - {fileID: 7105827204556018182}
   - {fileID: 2962524441207424768}
@@ -5389,12 +5479,38 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 8410960739272155173}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SplashScreenController,
+          VARLab.TradesElectrical
+        m_MethodName: DelayedClose
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   SaveFileFound:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 18495373237002913}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
         m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8410960739272155173}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SplashScreenController,
+          VARLab.TradesElectrical
+        m_MethodName: DelayedClose
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

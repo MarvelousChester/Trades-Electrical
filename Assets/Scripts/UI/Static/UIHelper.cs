@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
@@ -40,6 +39,18 @@ namespace VARLab.TradesElectrical
         public const string StatusAvailable = "AVAILABLE";
 
         // Class Selector State Modifiers
+
+        /// <summary> 
+        ///     Class selector used to indicate that a window should be made visible, 
+        ///     with a fade-in animation defined in relevant .uss file 
+        /// </summary>
+        public const string ClassSelectorVisible = "visible";
+
+        /// <summary> 
+        ///     Class selector used to indicate that a window should be hidden, 
+        ///     with a fade-out animation defined in relevant .uss file 
+        /// </summary>
+        public const string ClassSelectorHidden = "hidden";
 
         /// <summary> Class selector used to identify the tab navigation buttons </summary>
         public const string ClassTabButton = "tab-button";
