@@ -321,9 +321,9 @@ namespace VARLab.TradesElectrical
             movable.OnMountableMove(mountingTask);
         }
 
-        private void PlaceMountableAutomatic(IAutomaticPlaceable placeable, MountingTask mountingTask)
+        private void PlaceMountableAutomatic(MountingTask mountingTask)
         {
-            placeable.AutomaticMountablePlace(mountingTask);
+            currentMounter.OnLoadComplete(mountingTask);
             MountingTaskCompleted(mountingTask);
         }
 
@@ -601,24 +601,75 @@ namespace VARLab.TradesElectrical
                 return;
             }
             // Loop through Total Mounting Tasks Number
-            currentMounter = boxMounter;
             foreach (BoxMountingTask boxMountingTask in AllMountingTasksMap.Values.OfType<BoxMountingTask>())
             {
                 // Setup the Mounting Task
+                currentMounter = boxMounter;
                 currentMountingTask = boxMountingTask;
                 boxMountingTask.SelectedLocation = boxMountingTask.CorrectLocation;
                 boxMountingTask.RequestedMountableName = boxMountingTask.CorrectMountable;
 
-                PlaceMountableAutomatic(boxMounter, boxMountingTask);
+                ((BoxMounter)currentMounter).AutomaticMountablePlace(boxMountingTask);
+                MountingTaskCompleted(boxMountingTask);
             }
             SupervisorFeedbackHandler();
             CompleteAndDisplayFeedback();
             DisableContractorFeedback?.Invoke(false);
         }
 
-        private void SkipCableMountingSubTask()
+        /// <summary>
+        /// Skip supply cables task to their correct version by passing need to manually set them up for dev use
+        /// </summary>
+        /// <param name="mountingTask"></param>
+        public void SkipAllCableMountingTasks(MountingTask mountingTask)
         {
-            // TODO skip the cable mounting task + Quizzes, this requires getting the selected name of the cable   
+            foreach (var task in AllMountingTasksMap.OfType<CableMountingTask>())
+            {
+                task.RequestedMountableName = task.CorrectMountable.Name;
+                SkipCableMountingSubTask(task);
+            }
+        }
+        
+        /// <summary>
+        /// Set up all cable mounting tasks from loaded state of cable mounting tasks which would be done via cloud save
+        /// </summary>
+        /// <param name="mountingTask"></param>
+        public void LoadAllCableMountingTasksStates()
+        {
+            foreach (var task in AllMountingTasksMap.Values.OfType<CableMountingTask>().ToList())
+            {
+                if (task.SelectedMountableName != MountableName.None)
+                {
+                    SkipCableMountingSubTask(task);
+                }
+            }
+        }
+        
+        /// <summary>
+        /// Skips cable mounting task using requested mountable set in mounting task
+        /// </summary>
+        /// <param name="mountingTask"></param>
+        public void SkipCableMountingSubTask(MountingTask mountingTask)
+        {
+            // TODO Refactor this part when we are all combining our parts and making sure sequential
+            // Validate if Box Mounting Task correctly Completed
+            if (!boxMountingTaskCorrectlyCompleted)
+            {
+                Debug.Log("Box Mounting Task not complete, cannot skip supply cable");
+                return;
+            }
+
+            if (feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted)
+            {
+                Debug.Log("Cable supply tasks already completed");
+                return;
+            }
+            
+            RunSupplyCableMenu.SetConnectCablesBtnStatus(WorkflowStatus.InProgress);
+            TaskSelectionMenu.SetSupplyTaskBtnStatus(WorkflowStatus.InProgress);
+            
+            currentMounter = cableMounter;
+            PlaceMountableAutomatic(mountingTask);
         }
 
         public void SkipCableTerminationSubTask()

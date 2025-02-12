@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 0.95
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.22001275, g: 0.2593908, b: 0.37881774, a: 0.95}
+  m_IndirectSpecularColor: {r: 0.609552, g: 0.6572418, b: 0.7058625, a: 0.95}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -538,6 +538,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1460a11db06b3d4b8dbca89f82ced39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1014221772 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7852304801406507619, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1014221767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93ff85810fc04eb44be90787a5c27e6b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1021037706 stripped
@@ -2091,6 +2103,9 @@ MonoBehaviour:
   - TrackedComponent: {fileID: 1014221771}
     Id: d9b4d518-4cf7-490e-b86d-2fb964135527
     LastKnownName: Run Supply Cable Window
+  - TrackedComponent: {fileID: 1014221772}
+    Id: 151a5cec-4c19-4df6-8b5c-73db4df2e164
+    LastKnownName: Cable Mounter
 --- !u!1 &1789161576004223912
 GameObject:
   m_ObjectHideFlags: 0

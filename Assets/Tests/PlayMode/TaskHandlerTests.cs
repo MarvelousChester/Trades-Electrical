@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -951,6 +953,90 @@ public class TaskHandlerTests
 
     }
 
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator SkipSupplyCableTask()
+    {
+        // UI Objects
+        TaskSelectionMenuController taskSelectionMenuController =
+            GameObject.FindObjectOfType<TaskSelectionMenuController>();
+        var RunSupplyCableMenu = GameObject.FindObjectOfType<RunSupplyCableMenuController>();
+        var supplyCableToBoxesMenu = GameObject.FindObjectOfType<SupplyCableSelectionMenuController>();
+
+        // Installed Label Check
+        UIDocument uiDocSupplyCableToBoxesMenu = supplyCableToBoxesMenu.gameObject.GetComponent<UIDocument>();
+        VisualElement rootElementSupplyToBoxesMenu = uiDocSupplyCableToBoxesMenu.rootVisualElement;
+        Button fanToGangBBtn = rootElementSupplyToBoxesMenu.Q<Button>("BtnFanToGangB");
+        Assert.AreEqual(DisplayStyle.None,fanToGangBBtn.Q<Label>("Status").style.display.value);
+        // Task List UI
+        UIDocument uiDocTaskSelection = taskSelectionMenuController.gameObject.GetComponent<UIDocument>();
+        VisualElement rootElementTaskSelection = uiDocTaskSelection.rootVisualElement;
+        Button taskListRunSupplyCableBtn = rootElementTaskSelection.Q<Button>("BtnRunSupplyCable");
+        string taskListOldSupplyLabelText = taskListRunSupplyCableBtn.Q<Label>("LabelTaskCount").text;
+        
+        // Run Supply Cable Menu UI
+        UIDocument uiDocRunSupply = RunSupplyCableMenu.gameObject.GetComponent<UIDocument>();
+        VisualElement rootElementRunSupply = uiDocRunSupply.rootVisualElement;
+        Button runSupplyCableBtn = rootElementRunSupply.Q<Button>("BtnConnectCablesToBoxes");
+        string oldRunSupplyLabelText = runSupplyCableBtn.Q<Label>("LabelTaskCount").text;
+        
+        // Skip Task
+        taskHandler.SkipBoxMountingTask();
+        
+        // Setup task to skip
+        
+        Task task = Task.ConnectFanBoxToGangBox;
+        CableMountingTask expectedMountingTask =
+            GameObject.Find("Connect Fan to Gang Task").GetComponent<CableMountingTask>();
+
+        const string cableName = "Fan Box to Gang Box Incorrect 1";
+        GameObject cableObj = GameObject.Find(cableName);
+        Assert.IsNull(cableObj);
+        
+        // Mock up Selected Mountable
+        GameObject mockedUpSelectedMountable = new GameObject("Mocked up");
+        Mountable selectedMountable = mockedUpSelectedMountable.AddComponent<Mountable>();
+        typeof(Mountable)
+            .GetProperty(nameof(Mountable.Name), BindingFlags.Instance 
+                                                 | BindingFlags.NonPublic | BindingFlags.Public)
+            ?.SetValue(selectedMountable, MountableName.FanToGangB);
+        expectedMountingTask.SelectedMountable = selectedMountable;
+        yield return null;
+
+        // Skip Single Cable
+        taskHandler.SkipCableMountingSubTask(expectedMountingTask);
+        yield return new WaitForSeconds(1f);
+        
+        cableObj = GameObject.Find(cableName);
+        Assert.IsNotNull(cableObj.activeSelf);
+        
+        Mountable expectedMountable = cableObj.GetComponent<Mountable>();
+        Assert.IsTrue(expectedMountable.isActiveAndEnabled);
+        
+        Mountable savedMountable = expectedMountingTask.SelectedMountable;
+        Assert.AreEqual(expectedMountable, savedMountable);
+        
+        int expectedCompletedTasksNumber = 5;
+        Assert.AreEqual(expectedCompletedTasksNumber, taskHandler.GetCompletedTasksNum());
+     
+        // Task List UI 
+        Label taskListSupplyStatusLabel = taskListRunSupplyCableBtn.Q<Label>("StatusLabel");
+        Assert.AreEqual(UIHelper.StatusInProgress, taskListSupplyStatusLabel.text);
+
+        string taskListSupplyLabelText = taskListRunSupplyCableBtn.Q<Label>("LabelTaskCount").text;
+        Assert.AreNotEqual(taskListOldSupplyLabelText, taskListSupplyLabelText);
+        
+        // RUN SUPPLY 
+        Label runSupplyStatusLabel = runSupplyCableBtn.Q<Label>("StatusLabel");
+        Assert.AreEqual(UIHelper.StatusInProgress, runSupplyStatusLabel.text);
+
+        string supplyLabelText = runSupplyCableBtn.Q<Label>("LabelTaskCount").text;
+        Assert.AreNotEqual(oldRunSupplyLabelText, supplyLabelText);
+        
+        Assert.AreEqual(DisplayStyle.Flex,fanToGangBBtn.Q<Label>("Status").style.display.value);
+        
+        yield return null; 
+    }
     private bool AreSelectedOptionsFresh(WireMountingTask task)
     {
         foreach (InteractableWire wire in task.SelectedOptionsMap.Values)

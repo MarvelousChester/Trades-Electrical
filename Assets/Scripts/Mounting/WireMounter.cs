@@ -382,7 +382,7 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Loading conductor states. Assuming all the box mounting tasks and run supply cable tasks are done.
         /// </summary>
-        public void OnLoadComplete(MountingTask mountingTask)
+        public override void OnLoadComplete(MountingTask mountingTask)
         {
             if (mountingTask is WireMountingTask wireTask)
             {
@@ -801,7 +801,7 @@ namespace VARLab.TradesElectrical
                 }
             }
         }
-
+        
         private WireNut EnableCompatibleWireNut(GangBoxConductor gangBoxConductor)
         {
             if (gangBoxConductor.Option == TerminationOptionType.TiedToWireNutWithOthers)

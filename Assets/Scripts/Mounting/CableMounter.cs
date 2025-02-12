@@ -1,14 +1,27 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Events;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     public class CableMounter : Mounter, IReplaceable
     {
-        public bool SecuredCablesEnabled { private get; set; }
+        [JsonProperty] private bool securedCableEnabled;
+
+        public bool SecuredCablesEnabled
+        {
+            private get => securedCableEnabled;
+            set
+            {
+                securedCableEnabled = value;
+            }
+        }
 
         [SerializeField] private UnityEvent<CableMountingTask> previewingCableSelection = new();
         [SerializeField] private UnityEvent<Task> openCableRouteSelection = new();
@@ -78,7 +91,9 @@ namespace VARLab.TradesElectrical
             // a HashSet because the max number of cable selection options is going to be 3.
             foreach (CableMountingTask.CableMountableContainer mountable in currentMountingTask.MountableOptions)
             {
-                if (mountable.UnsecureCable.Name == selectedMountable)
+                bool matchingCableInContainerFound = mountable.UnsecureCable.Name == selectedMountable ||
+                                                      mountable.SecuredCables.Name == selectedMountable;
+                if (matchingCableInContainerFound)
                 {
                     return SecuredCablesEnabled ? mountable.SecuredCables : mountable.UnsecureCable;                
                 }
@@ -143,18 +158,22 @@ namespace VARLab.TradesElectrical
                 currentMountingTask = null;
             }
         }
-
-#if UNITY_EDITOR
-        /// <summary>
-        /// Invoked by <see cref="TaskSkipper.PlaceCable"/>
-        /// </summary>
-        /// <param name="selectedMountable"></param>
-        public void DebugPlaceCableWithoutConfirmation(Mountable selectedMountable)
+        
+        public override void OnLoadComplete(MountingTask task)
         {
-            currentMountingTask.PreviewingMountable = selectedMountable;
-            mountedCablesMap[currentMountingTask] = currentMountingTask.PreviewingMountable;
-            currentMountingTask.PreviewingMountable.gameObject.SetActive(true);
+            if (task is not CableMountingTask cableTask) return;
+            currentMountingTask = cableTask;
+
+            Mountable mountable = GetMountableFromMountableName(task.SelectedMountableName);
+            if (SecuredCablesEnabled)
+            {
+                currentMountingTask.PreviewingMountable = mountable;
+            }
+
+            currentMountingTask.PreviewingMountable = mountable;
+            mountable.gameObject.SetActive(true);
+            FinalizeMountingCable();
         }
-#endif
+        
     }
 }

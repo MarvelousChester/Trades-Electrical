@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 namespace VARLab.TradesElectrical
 {
-    public class BoxMounter : Mounter, IReplaceable, IMovable, IAutomaticPlaceable
+    public class BoxMounter : Mounter, IReplaceable, IMovable
     {
         [SerializeField] private GameObject locationMarker;
         [SerializeField] private EquipmentFactory factory;
@@ -268,7 +268,7 @@ namespace VARLab.TradesElectrical
             BoxMounted?.Invoke(task.SelectedMountable);
         }
 
-        public void OnLoadComplete(MountingTask mountingTask)
+        public override void OnLoadComplete(MountingTask mountingTask)
         {
             if (mountingTask is not BoxMountingTask task)
             {

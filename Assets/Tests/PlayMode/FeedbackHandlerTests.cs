@@ -570,6 +570,7 @@ public class FeedbackHandlerTests
         SetBoxMountable(task, hasCorrectBox);
 
         boxMounter.AutomaticMountablePlace(task);
+        taskHandler.OnMountingTaskComplete(task);
         yield return null;
     }
 

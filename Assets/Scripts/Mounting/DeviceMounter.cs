@@ -207,5 +207,10 @@ namespace VARLab.TradesElectrical
                 wire.gameObject.layer = LayerMask.NameToLayer(layerMaskName);
             }
         }
+
+        public override void OnLoadComplete(MountingTask mountingTask)
+        {
+            // TODO
+        }
     }
 }
