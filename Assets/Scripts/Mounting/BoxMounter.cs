@@ -261,11 +261,27 @@ namespace VARLab.TradesElectrical
             MountLocation mountLoc = task.SelectedLocation;
             mountLoc.Enable(true);
             mountLoc.SpawnOptionMarker(locationMarker, task.RequestedMountableName);
-            PlaceMountable(task.RequestedMountableName, task.SelectedLocation);
 
+            PlaceMountable(task.RequestedMountableName, task.SelectedLocation);
             task.SelectedMountable = objectToMount.GetComponentInChildren<Mountable>();
             mountLoc.DestroyMarker();
             BoxMounted?.Invoke(task.SelectedMountable);
+        }
+
+        public void OnLoadComplete(MountingTask mountingTask)
+        {
+            if (mountingTask is not BoxMountingTask task)
+            {
+                Debug.LogError("Trying to load an invalid box task");
+                return;
+            }
+
+            if (task.SelectedMountableName != MountableName.None && task.SelectedLocation != null)
+            {
+                task.RequestedMountableName = task.SelectedMountableName;
+                AutomaticMountablePlace(task);
+                mountingFinalized?.Invoke(task);
+            }
         }
     }
 }

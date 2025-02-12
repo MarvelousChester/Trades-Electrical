@@ -1,16 +1,22 @@
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     public class TaskHandler : MonoBehaviour
     {
         // Even though MountingTask also has a reference to the mounted Mountable, this
         // dictionary is defined for faster access to mounting tasks via Mountable references
         public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
+
         public bool IsGCFeedbackInvoked { get; set; }
+        [JsonProperty] private bool boxMountingFeedbackInvoked;
 
         [Header("Systems")]
         [SerializeField] private FeedbackHandler feedbackHandler;
@@ -45,6 +51,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent BoxMountingTasksCompleted = new();
 
         public UnityEvent BoxMountingTasksCorrect = new();
+        public UnityEvent LoadBoxMountingFeedbackInvoked = new();
 
 
         [Header("Supply Cable Task Events")]
@@ -93,6 +100,23 @@ namespace VARLab.TradesElectrical
         public int GetCompletedTasksNum()
         {
             return CompletedMountingTasks.Count;
+        }
+
+        public void LoadBoxMountingTasks()
+        {
+            foreach (BoxMountingTask boxMountingTask in AllMountingTasksMap.Values.OfType<BoxMountingTask>())
+            {
+                boxMounter.OnLoadComplete(boxMountingTask);
+            }
+            TaskSelectionMenu.SetMountingTaskBtnStatus(WorkflowStatus.InProgress);
+            if (boxMountingFeedbackInvoked)
+            {
+                LoadBoxMountingFeedbackInvoked?.Invoke();
+                if (boxMountingTaskCorrectlyCompleted)
+                {
+                    DisableContractorFeedback?.Invoke(false);
+                }
+            }
         }
 
         private void Awake()
@@ -509,6 +533,12 @@ namespace VARLab.TradesElectrical
             if (!boxMountingTaskCorrectlyCompleted)
             {
                 feedbackHandler.ProcessMountBoxesTasks();
+                boxMountingFeedbackInvoked = true;
+            }
+            else
+            {
+                // Feedback is called regardless so set the state here
+                boxMountingFeedbackInvoked = true;
             }
             
                 
@@ -521,7 +551,7 @@ namespace VARLab.TradesElectrical
             {
                 feedbackHandler.ProcessTerminationTasks();
             }
-            
+
             if (HasAllDeviceMountingTasksComplete() && feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted
                                                     && feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {

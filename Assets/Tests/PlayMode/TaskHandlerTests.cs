@@ -768,7 +768,6 @@ public class TaskHandlerTests
         Assert.IsFalse(secondSpawnedObjectInstalled.activeInHierarchy);
     }
 
-
     [UnityTest]
     [Category("BuildServer")]
     public IEnumerator ValidateBoxInteractionWidget()

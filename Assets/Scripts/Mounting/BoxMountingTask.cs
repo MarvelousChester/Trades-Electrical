@@ -5,7 +5,7 @@ using VARLab.CloudSave;
 namespace VARLab.TradesElectrical
 {
     [CloudSaved, JsonObject(MemberSerialization.OptIn)]
-    public class BoxMountingTask : MountingTask, ICloudSerialized
+    public class BoxMountingTask : MountingTask, ICloudSerialized, ICloudDeserialized
     {
         [field: SerializeField] public MountableName[] MountableOptions { get; private set; }
         [field: SerializeField] public MountLocation[] LocationOptions { get; private set; }
@@ -38,6 +38,15 @@ namespace VARLab.TradesElectrical
 
                 locationIndex = i;
                 break;
+            }
+        }
+
+        public void OnDeserialize()
+        {
+            // Restore selected location if we have a saved ID
+            if (locationIndex != -1)
+            {
+                SelectedLocation = LocationOptions[locationIndex];
             }
         }
     }
