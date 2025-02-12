@@ -63,6 +63,8 @@ namespace VARLab.TradesElectrical
 
         public UnityEvent QuizFinished = new();
 
+        public UnityEvent DisplayAfterQuizFinished = new();
+
 
         // Fields
 
@@ -233,6 +235,7 @@ namespace VARLab.TradesElectrical
                 else
                 {
                     QuizFinished?.Invoke();
+                    DisplayAfterQuizFinished?.Invoke();
                     Display(false);
                 }
             }

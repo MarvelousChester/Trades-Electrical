@@ -516,6 +516,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e78525d6eabf8d041a8b3a6e7b0fd0c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1014221770 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1136153629603282280, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1014221767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88c8de54770712c4ba12cf05bdefb620, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1014221771 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6498591267463313089, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1014221767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1460a11db06b3d4b8dbca89f82ced39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1021037706 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2325025088864770315, guid: 6e07033d9ad17264e969edd8663aaae3,
@@ -2061,6 +2085,12 @@ MonoBehaviour:
   - TrackedComponent: {fileID: 1924177304}
     Id: ce73c664-4f66-4b5e-945b-45843cc88419
     LastKnownName: Task Handler
+  - TrackedComponent: {fileID: 1014221770}
+    Id: eae78ad5-c725-483b-ba9e-e1d9835da678
+    LastKnownName: Circuit Testing Quiz
+  - TrackedComponent: {fileID: 1014221771}
+    Id: d9b4d518-4cf7-490e-b86d-2fb964135527
+    LastKnownName: Run Supply Cable Window
 --- !u!1 &1789161576004223912
 GameObject:
   m_ObjectHideFlags: 0

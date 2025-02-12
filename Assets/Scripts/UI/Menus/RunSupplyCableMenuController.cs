@@ -1,6 +1,8 @@
+using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
@@ -8,8 +10,15 @@ namespace VARLab.TradesElectrical
     ///     This class is a MonoBehaviour that manages the UI and behaviour of the Run Supply Cable Menu in our
     ///     simulation.
     /// </summary>
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     public class RunSupplyCableMenuController : WorkflowSelectionMenuController
     {
+        [JsonProperty] private bool isCableQuizCompleted;
+        [JsonProperty] private bool isTerminateQuizCompleted;
+        
+        public TerminateCablesQuizMenuController TerminateCablesQuizMenuController;
+
         // Serialized Fields
         [Header("Total Task Numbers")] public int SupplyCableToBoxesTotalTasks;
         public int TerminateCableTotalTasks;
@@ -179,6 +188,29 @@ namespace VARLab.TradesElectrical
         private void HandleTerminateCablesButtonPressedEvent()
         {
             HandleWorkflowButtonClick(terminateCablesBtn, TerminateCablesButtonPressed);
+        }
+
+        public void SetCableQuizCompletedStatus(bool status)
+        {
+            isCableQuizCompleted = status;
+        }
+
+        public void SetTerminateCableQuizCompletedStatus(bool status)
+        {
+            isTerminateQuizCompleted = status;
+        }
+
+        public void OnLoadComplete()
+        {
+            if (isCableQuizCompleted)
+            {
+                IsCableQuizCompleted = isCableQuizCompleted;
+            }
+            if (isTerminateQuizCompleted)
+            {
+                IsTerminateQuizCompleted = isTerminateQuizCompleted;
+                TerminateCablesQuizMenuController.QuizFinished.Invoke();
+            }
         }
     }
 }

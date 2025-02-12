@@ -1,9 +1,16 @@
+using VARLab.CloudSave;
+using Newtonsoft.Json;
+
 namespace VARLab.TradesElectrical
 {
     /// <summary>
     /// </summary>
+    [CloudSaved]
+    [JsonObject(MemberSerialization.OptIn)]
     public class CircuitTestingMenuController : QuizMenuController
     {
+        // Json saved field
+        [JsonProperty] private bool isCircuitTestingQuizCompleted;
         // Instructions
         private const string Cat1InstructionsText = "Question about circuit testing";
         private const string Cat2InstructionsText = "Question about circuit testing";
@@ -123,6 +130,20 @@ namespace VARLab.TradesElectrical
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = Feedback
             });
+        }
+
+        public void SetCircuitTestingQuizCompletedStatus(bool status)
+        {
+            isCircuitTestingQuizCompleted = status;
+        }
+
+        public void OnLoadComplete()
+        {
+            if (isCircuitTestingQuizCompleted)
+            {
+                QuizFinished?.Invoke();
+                DisplayAfterQuizFinished?.Invoke();
+            }
         }
     }
 }
