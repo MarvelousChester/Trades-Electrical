@@ -400,8 +400,11 @@ namespace VARLab.TradesElectrical
                 }
 
                 if (!wireTask.IsComplete()) { return; }
-                UpdateTaskMenu(wireTask);
-                MountingFinalized?.Invoke(wireTask);
+                if (wireTask.TaskName <= Task.TerminateGangBoxHots)
+                {
+                    UpdateTaskMenu(wireTask);
+                    MountingFinalized?.Invoke(wireTask);
+                }
             }
             else
             {

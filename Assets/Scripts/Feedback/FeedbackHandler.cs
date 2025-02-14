@@ -167,6 +167,8 @@ namespace VARLab.TradesElectrical
                     continue;
                 }
 
+                CheckRunSupplyCableTaskForFeedback(mountTask);
+
                 var cableMountCorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable.Name;
 
                 if (cableMountCorrect)

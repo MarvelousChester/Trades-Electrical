@@ -210,7 +210,11 @@ namespace VARLab.TradesElectrical
 
         public override void OnLoadComplete(MountingTask mountingTask)
         {
-            // TODO
+            currentDeviceTask = mountingTask as DeviceMountingTask;
+
+            PreviewDevice(mountingTask as DeviceMountingTask);
+            wireMounter.FetchComponentsFromObject(interactingDeviceObj);
+            ConductorConnectionCompleted();
         }
     }
 }

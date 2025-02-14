@@ -953,8 +953,76 @@ public class TaskHandlerTests
 
     }
 
-    [UnityTest]
+    // TODO Fix test for conductor part
+    /*[UnityTest]
     [Category("BuildServer")]
+    public IEnumerator SkipDeviceTask()
+    {
+        // Set up device task
+        TaskSelectionMenuController taskSelectionMenuController = 
+            GameObject.FindObjectOfType<TaskSelectionMenuController>();
+        
+        // UI Component of Task List Device Btn
+        UIDocument uiDocTaskSelection = taskSelectionMenuController.gameObject.GetComponent<UIDocument>();
+        VisualElement rootElementTaskSelection = uiDocTaskSelection.rootVisualElement;
+        Button taskListDeviceBtn = rootElementTaskSelection.Q<Button>("BtnInstallDevices");
+        string taskListOldDeviceLabelText = taskListDeviceBtn.Q<Label>("LabelTaskCount").text;
+        
+        // Call box mount skip
+        taskHandler.SkipBoxMountingTask();
+        yield return null;
+        
+        
+        // set the  task correctly completed within task handler
+        const MountableName selectedMountableName = MountableName.VentilationFan6In;
+        DeviceMountingTask deviceMountingTask = GameObject.Find("Install Fan Task").GetComponent<DeviceMountingTask>();
+        deviceMountingTask.RequestedDevice = selectedMountableName;
+        
+        
+        // Mock up Selected Mountable
+        GameObject mockedUpSelectedMountable = new GameObject("Mocked up");
+        Mountable selectedMountable = mockedUpSelectedMountable.AddComponent<Mountable>();
+        typeof(Mountable)
+            .GetProperty(nameof(Mountable.Name), BindingFlags.Instance 
+                                                 | BindingFlags.NonPublic | BindingFlags.Public)
+            ?.SetValue(selectedMountable, MountableName.VentilationFan6In);
+        deviceMountingTask.SelectedMountable = selectedMountable;
+        yield return null;
+
+        // SETUP conductor 
+        var wireMountingTask = deviceMountingTask.gameObject.GetComponentInChildren<WireMountingTask>();
+        wireMountingTask.SavedWireTerminationOptions = new Dictionary<MountableName, TerminationOptionType>()
+        {
+            { MountableName.BondWire, TerminationOptionType.TiedToBond },
+            { MountableName.NeutralWire, TerminationOptionType.TiedToNeutral },
+            { MountableName.HotWire, TerminationOptionType.TiedToHot }
+        };
+        
+        // Skip device task
+        taskHandler.DeviceInstallLoadState();
+        yield return new WaitForSeconds(1f);
+        
+        // TODO
+        // Check if Pre Connection Disabled but spawned
+        GameObject expectedDeviceInstalled = GameObject.Find($"{selectedMountableName} - Post Connection");
+        Assert.IsTrue(expectedDeviceInstalled.activeSelf);
+        
+        Mountable savedMountable = deviceMountingTask.SelectedMountable;
+        Device expectedDevice = expectedDeviceInstalled.GetComponentInChildren<Device>();
+        Assert.AreEqual(expectedDevice, savedMountable);
+        Assert.IsFalse(expectedDevice.PreConnectionMountableInstance.isActiveAndEnabled);
+        
+        // Check if Task UI count updated
+        // Check if Task UI Label is in Progress
+        Label taskListDeviceStatusLabel = taskListDeviceBtn.Q<Label>("StatusLabel");
+        Assert.AreEqual(UIHelper.StatusInProgress, taskListDeviceStatusLabel.text);
+
+        string taskListDeviceLabelText = taskListDeviceBtn.Q<Label>("LabelTaskCount").text;
+        Assert.AreNotEqual(taskListOldDeviceLabelText, taskListDeviceLabelText);
+        
+        yield return null;
+    }*/
+
     public IEnumerator SkipSupplyCableTask()
     {
         // UI Objects

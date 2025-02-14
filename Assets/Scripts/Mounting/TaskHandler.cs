@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
@@ -78,6 +79,9 @@ namespace VARLab.TradesElectrical
         public UnityEvent DeviceInstallTasksCompleted = new();
 
         public UnityEvent DeviceInstallTasksCorrect = new();
+        
+        [FormerlySerializedAs("SwitchScene")] [Header("Scene Transition Events for Loading")]
+        public UnityEvent SwitchToRoughInScene = new();
 
 
         // Private fields
@@ -305,6 +309,19 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        public void OnCloudLoadComplete()
+        {
+            LoadBoxMountingTasks();
+            if (!boxMountingTaskCorrectlyCompleted) { return; }
+
+            LoadAllCableMountingTasksStates();
+            RunSupplyCableMenu.OnLoadComplete();
+            SkipCableTerminationSubTask();
+            if (!feedbackHandler.AllTerminationTasksCorrectlyComplete ||
+                !feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted) { return; }
+            
+            DeviceInstallLoadState();
+        }
 
         private void MountPreview(Mounter mounter, MountingTask mountingTask)
         {
@@ -360,8 +377,6 @@ namespace VARLab.TradesElectrical
                 TaskSelectionMenu.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
                                                                 completedWireMountingTasks);
                 RunSupplyCableMenu.UpdateSupplyToBoxesCompleteTasksNum(completedCableMountingTasks);
-
-                feedbackHandler.CheckRunSupplyCableTaskForFeedback(cableMountingTask);
 
                 // Given that we are able to edit supply cable tasks when terminating wires,
                 // we only need to update the status of the next workflow when we are mounting the last
@@ -461,6 +476,7 @@ namespace VARLab.TradesElectrical
             return completionCount == feedbackHandler.TotalDeviceTasks;
         }
 
+        // TODO: Move this up since this is a public method
         // This function seems to only refer to Box Mounting tasks.
         // Needs to either specifically reference BoxMounting or be made generic for all task feedback
         public void CompleteAndDisplayFeedback()
@@ -524,6 +540,7 @@ namespace VARLab.TradesElectrical
             return defaultScreen;
         }
 
+        // TODO: Move this up since this is a public method
         /// <summary>
         /// Method That handles GC Invokes and updates the status of the mounting task.
         /// Invoked by <see cref="ReminderDialog.ConfirmButtonPressed"/>
@@ -672,6 +689,7 @@ namespace VARLab.TradesElectrical
             PlaceMountableAutomatic(mountingTask);
         }
 
+        // TODO: Rename this method
         public void SkipCableTerminationSubTask()
         {
             // TODO skip termination quiz + termination of wires
@@ -681,6 +699,29 @@ namespace VARLab.TradesElectrical
                 if (wireMountingTask.TaskName > Task.TerminateGangBoxHots) { continue; }
                 wireMounter.OnLoadComplete(wireMountingTask);
             }
+
+            SwitchToRoughInScene.Invoke();
+            if (boxMountingFeedbackInvoked)
+            {
+                SupervisorFeedbackHandler();
+            }
         }
+
+        public void DeviceInstallLoadState()
+        {
+            foreach (var task in AllMountingTasksMap.Values.OfType<DeviceMountingTask>())
+            {
+                if(task.SelectedMountableName == MountableName.None){ continue; } 
+                TaskSelectionMenu.SetDeviceInstallBtnStatus(WorkflowStatus.InProgress);
+                currentMounter = deviceMounter;
+                task.RequestedDevice = task.SelectedMountableName;
+                deviceMounter.OnLoadComplete(task);
+                
+                task.GetComponent<WireMountingTask>();
+                wireMounter.OnLoadComplete(task.GetComponent<WireMountingTask>());
+                MountingTaskCompleted(task);
+            }
+        }
+        
     }
 }
