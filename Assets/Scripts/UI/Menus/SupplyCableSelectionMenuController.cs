@@ -4,9 +4,9 @@ namespace VARLab.TradesElectrical
     {
         public const string SupplyCableTaskConfirmationPrefix = "Confirm selection for ";
 
-        protected Task defaultTab = Task.ConnectOutletBoxToGangBox;
+        protected Task defaultTab = Task.ConnectFanBoxToGangBox;
 
-        protected Task fallbackTab = Task.ConnectOutletBoxToGangBox;
+        protected Task fallbackTab = Task.ConnectFanBoxToGangBox;
 
         public override Task DefaultTab { get => defaultTab; set => defaultTab = value; }
 

@@ -22,14 +22,14 @@
                     <ui:Label text="Run Supply Cable" name="Label" class="nav-label" />
                 </ui:VisualElement>
                 <ui:VisualElement name="Tabs" class="tab-bar">
-                    <ui:Button name="OutletBoxToGangBox" view-data-key="ConnectOutletBoxToGangBox" class="tab-button">
-                        <ui:Label text="Outlet Box from Gang Box" name="Label" class="tab-title" />
+                    <ui:Button name="FanBoxToGangBox" view-data-key="ConnectFanBoxToGangBox" class="tab-button">
+                        <ui:Label text="Fan Box from Gang Box" name="Label" class="tab-title" />
                     </ui:Button>
                     <ui:Button name="LightBoxToGangBox" view-data-key="ConnectLightBoxToGangBox" class="tab-button">
                         <ui:Label text="Light Box from Gang Box" name="Label" class="tab-title" />
                     </ui:Button>
-                    <ui:Button name="FanBoxToGangBox" view-data-key="ConnectFanBoxToGangBox" class="tab-button">
-                        <ui:Label text="Fan Box from Gang Box" name="Label" class="tab-title" />
+                    <ui:Button name="OutletBoxToGangBox" view-data-key="ConnectOutletBoxToGangBox" class="tab-button">
+                        <ui:Label text="Outlet Box from Gang Box" name="Label" class="tab-title" />
                     </ui:Button>
                     <ui:Button name="GangBoxToPanel" view-data-key="ConnectGangBoxToPanel" class="tab-button">
                         <ui:Label text="Gang Box from Panel" name="Label" class="tab-title" />
@@ -38,9 +38,9 @@
                 <ui:VisualElement name="Underline" class="underline tab-underline" />
                 <ui:Label text="Choose any option to preview" name="Instructions" class="instructions-text" />
                 <ui:VisualElement name="TabContainers">
-                    <ui:Instance template="OutletBoxToGangBoxRoutes" name="OutletBoxToGangBoxRoutes" view-data-key="ConnectOutletBoxToGangBox" class="tab-container container" />
-                    <ui:Instance template="LightBoxToGangBoxRoutes" name="LightBoxToGangBoxRoutes" view-data-key="ConnectLightBoxToGangBox" class="container tab-container" />
                     <ui:Instance template="FanBoxToGangBoxRoutes" name="FanBoxToGangBoxRoutes" view-data-key="ConnectFanBoxToGangBox" class="container tab-container" />
+                    <ui:Instance template="LightBoxToGangBoxRoutes" name="LightBoxToGangBoxRoutes" view-data-key="ConnectLightBoxToGangBox" class="container tab-container" />
+                    <ui:Instance template="OutletBoxToGangBoxRoutes" name="OutletBoxToGangBoxRoutes" view-data-key="ConnectOutletBoxToGangBox" class="tab-container container" />
                     <ui:Instance template="GangBoxToPanelRoutes" name="GangBoxToPanelRoutes" view-data-key="ConnectGangBoxToPanel" class="container tab-container" />
                 </ui:VisualElement>
             </ui:VisualElement>
