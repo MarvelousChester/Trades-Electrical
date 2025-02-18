@@ -90,10 +90,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 444c24c6b4d70244391e32eea4d8fe5b,
+        type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 444c24c6b4d70244391e32eea4d8fe5b,
         type: 3}
       propertyPath: m_Name
       value: DomeLight
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 444c24c6b4d70244391e32eea4d8fe5b,
+        type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
