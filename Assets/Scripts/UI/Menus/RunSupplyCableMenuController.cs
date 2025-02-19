@@ -14,9 +14,11 @@ namespace VARLab.TradesElectrical
     [JsonObject(MemberSerialization.OptIn)]
     public class RunSupplyCableMenuController : WorkflowSelectionMenuController
     {
+        public UnityEvent QuizCompleted;
+
         [JsonProperty] private bool isCableQuizCompleted;
         [JsonProperty] private bool isTerminateQuizCompleted;
-        
+
         public TerminateCablesQuizMenuController TerminateCablesQuizMenuController;
 
         // Serialized Fields
@@ -46,7 +48,10 @@ namespace VARLab.TradesElectrical
                         previous: HandleShowCableQuizEvent,
                         current: HandleConnectCableButtonPressedEvent);
                 }
+                isCableQuizCompleted = value;
+                QuizCompleted?.Invoke();
             }
+            get => isCableQuizCompleted;
         }
 
         /// <summary>
@@ -63,7 +68,10 @@ namespace VARLab.TradesElectrical
                         previous: HandleShowTerminateQuizEvent,
                         current: HandleTerminateCablesButtonPressedEvent);
                 }
+                isTerminateQuizCompleted = value;
+                QuizCompleted?.Invoke();
             }
+            get => isTerminateQuizCompleted;
         }
 
         // UI Elements
@@ -188,16 +196,6 @@ namespace VARLab.TradesElectrical
         private void HandleTerminateCablesButtonPressedEvent()
         {
             HandleWorkflowButtonClick(terminateCablesBtn, TerminateCablesButtonPressed);
-        }
-
-        public void SetCableQuizCompletedStatus(bool status)
-        {
-            isCableQuizCompleted = status;
-        }
-
-        public void SetTerminateCableQuizCompletedStatus(bool status)
-        {
-            isTerminateQuizCompleted = status;
         }
 
         public void OnLoadComplete()

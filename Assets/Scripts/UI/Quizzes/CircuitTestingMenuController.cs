@@ -1,5 +1,6 @@
 using VARLab.CloudSave;
 using Newtonsoft.Json;
+using UnityEngine;
 
 namespace VARLab.TradesElectrical
 {
@@ -11,6 +12,9 @@ namespace VARLab.TradesElectrical
     {
         // Json saved field
         [JsonProperty] private bool isCircuitTestingQuizCompleted;
+
+        [SerializeField] private CloudSaveAdapter cloudSaveAdapter;
+
         // Instructions
         private const string Cat1InstructionsText = "Question about circuit testing";
         private const string Cat2InstructionsText = "Question about circuit testing";
@@ -135,6 +139,7 @@ namespace VARLab.TradesElectrical
         public void SetCircuitTestingQuizCompletedStatus(bool status)
         {
             isCircuitTestingQuizCompleted = status;
+            cloudSaveAdapter.Save();
         }
 
         public void OnLoadComplete()

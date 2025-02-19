@@ -25,8 +25,17 @@ namespace VARLab.TradesElectrical
         public UnityEvent SaveFileNotFound = new();
         public UnityEvent SaveFileFound = new();
 
+        public bool InternalsSyncing { private get; set; }
+
         private int pingAttempts = 0;
 
+        public override void Save()
+        {
+            if (!InternalsSyncing)
+            {
+                base.Save();
+            }
+        }
 
         public void Reset()
         {

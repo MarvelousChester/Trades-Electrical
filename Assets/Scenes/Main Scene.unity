@@ -1538,6 +1538,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aafb4057aa7acfb4d95021c8bba4c1eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1820741751 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6885293448788845872, guid: 389ae4d4a58e3de469590923b921219f,
+    type: 3}
+  m_PrefabInstance: {fileID: 1014221767}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 392f5d43c5267ce4481fc8e7687d2a57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1924177304 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8710167803637243707, guid: 389ae4d4a58e3de469590923b921219f,
@@ -2106,6 +2118,9 @@ MonoBehaviour:
   - TrackedComponent: {fileID: 1014221772}
     Id: 151a5cec-4c19-4df6-8b5c-73db4df2e164
     LastKnownName: Cable Mounter
+  - TrackedComponent: {fileID: 1820741751}
+    Id: 5f331e6a-626e-4826-992e-f95cf1173566
+    LastKnownName: Feedback Handler
 --- !u!1 &1789161576004223912
 GameObject:
   m_ObjectHideFlags: 0

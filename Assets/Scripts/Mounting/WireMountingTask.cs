@@ -128,7 +128,7 @@ namespace VARLab.TradesElectrical
         /// <returns>Return true if all the wires are terminated in the relevant box</returns>
         public virtual bool IsComplete()
         {
-            return SelectedOrbOptions.Values.All(option => option && option.Option != TerminationOptionType.None);
+            return SelectedOrbOptions.Values.All(option => option);
         }
 
         public MountableName GetOverridenName(MountableName overrideToRetrieve)

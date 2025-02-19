@@ -524,10 +524,34 @@ MonoBehaviour:
       m_Calls: []
   Confirmed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2307278607680084227}
+        m_TargetAssemblyTypeName: VARLab.CloudSave.ExperienceSaveHandler, com.varlab.cloudsave
+        m_MethodName: Load
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   Cancelled:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5118918462902924541}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Toggle
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1711037547751238179
 GameObject:
   m_ObjectHideFlags: 0
@@ -856,6 +880,21 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 1
+        m_CallState: 2
+  QuizCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2307278607680084227}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.CloudSaveAdapter, VARLab.TradesElectrical
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
         m_CallState: 2
   TerminateCablesQuizMenuController: {fileID: 218515719278017073}
   SupplyCableToBoxesTotalTasks: 4
@@ -1565,6 +1604,7 @@ MonoBehaviour:
   Category3OptionA: {fileID: 0}
   Category3OptionB: {fileID: 0}
   Category3OptionC: {fileID: 0}
+  cloudSaveAdapter: {fileID: 2307278607680084227}
 --- !u!1 &3439346169982379536
 GameObject:
   m_ObjectHideFlags: 0
@@ -2923,18 +2963,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 9160379722658889577}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
-        m_MethodName: OnTerminationQuizCompleted
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 7852304801406507619}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.CableMounter, VARLab.TradesElectrical
         m_MethodName: SwapAllCablesToSecuredVersions
@@ -2971,9 +2999,12 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 6498591267463313089}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: SetTerminateCableQuizCompletedStatus
+  DisplayAfterQuizFinished:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1367820929890431733}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Display
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2983,13 +3014,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  DisplayAfterQuizFinished:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1367820929890431733}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
-        m_MethodName: Display
-        m_Mode: 6
+      - m_Target: {fileID: 9160379722658889577}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.WireMounter, VARLab.TradesElectrical
+        m_MethodName: OnTerminationQuizCompleted
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4136,30 +4164,6 @@ MonoBehaviour:
   MountingFinalized:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: ResetFocus
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2752185861811221832}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarUI, VARLab.TradesElectrical
-        m_MethodName: SetTaskListBtnOn
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
       - m_Target: {fileID: 8710167803637243707}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
         m_MethodName: OnMountingTaskComplete
@@ -4172,9 +4176,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  DeviceWireConnectionFinalized:
+  ResetToolbar:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: ResetFocus
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2752185861811221832}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
+        m_MethodName: SetTaskListBtnOn
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   ShowFeedback:
     m_PersistentCalls:
       m_Calls:
@@ -4337,21 +4365,6 @@ MonoBehaviour:
           VARLab.TradesElectrical
         m_MethodName: HandleAllWiresTerminated
         m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  WireReplacementCompleted:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2307278607680084227}
-        m_TargetAssemblyTypeName: VARLab.CloudSave.ExperienceSaveHandler, com.varlab.cloudsave
-        m_MethodName: Save
-        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4924,19 +4937,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 6498591267463313089}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TabbedTaskMenuController,
-          VARLab.TradesElectrical
-        m_MethodName: SetCableQuizCompletedStatus
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
   DisplayAfterQuizFinished:
     m_PersistentCalls:
       m_Calls:
@@ -5101,6 +5101,7 @@ MonoBehaviour:
   RunSupplyCableMenu: {fileID: 6498591267463313089}
   SupplyCableSelectionMenu: {fileID: 7789893344408109388}
   DeviceSelectionMenu: {fileID: 3035539219881353143}
+  CircuitTestingMenu: {fileID: 1136153629603282280}
   boxMounter: {fileID: 5146219402385849464}
   cableMounter: {fileID: 7852304801406507619}
   wireMounter: {fileID: 9160379722658889577}
@@ -5451,9 +5452,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  SwitchScene:
+  LoadedPastRoughInTasks:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2747564161544349681}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneController, VARLab.TradesElectrical
+        m_MethodName: SetHouseFinalActive
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2474865217860560697}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskMenuRouter, VARLab.TradesElectrical
+        m_MethodName: ResetMenuContext
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8775318130068216828
 GameObject:
   m_ObjectHideFlags: 0

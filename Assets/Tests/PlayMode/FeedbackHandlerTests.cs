@@ -583,6 +583,7 @@ public class FeedbackHandlerTests
         // Replace functionality with cableMounter.AutomaticMountablePlace when implemented
         foreach (CableMountingTask task in tasks)
         {
+            cableMounter.SecuredCablesEnabled = true;
             cableMounter.OnMountableReplace(task);
             yield return null;
         }

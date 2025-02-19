@@ -55,7 +55,7 @@ namespace VARLab.TradesElectrical
 
 
         // Properties
-        public MenuController MenuContext { get; set; }
+        public MenuController MenuContext { get; private set; }
 
         /// <summary>
         ///     Uses LINQ to determine if any of the Task List menus are currently displayed
@@ -194,6 +194,11 @@ namespace VARLab.TradesElectrical
             }
 
             Closed?.Invoke();
+        }
+
+        public void ResetMenuContext()
+        {
+            MenuContext = TaskSelectionMenu;
         }
     }
 }

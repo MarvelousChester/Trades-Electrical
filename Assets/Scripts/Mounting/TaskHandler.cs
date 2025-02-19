@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
@@ -17,7 +16,9 @@ namespace VARLab.TradesElectrical
         public Dictionary<Mountable, MountingTask> MountedObjectMap { get; } = new();
 
         public bool IsGCFeedbackInvoked { get; set; }
-        [JsonProperty] private bool boxMountingFeedbackInvoked;
+        [JsonProperty] private bool boxMountingTasksDone;
+        [JsonProperty] private bool roughInTasksDone;
+        [JsonProperty] private bool finalTasksDone;
 
         [Header("Systems")]
         [SerializeField] private FeedbackHandler feedbackHandler;
@@ -29,6 +30,7 @@ namespace VARLab.TradesElectrical
         public RunSupplyCableMenuController RunSupplyCableMenu;
         public SupplyCableSelectionMenuController SupplyCableSelectionMenu;
         public DeviceSelectionMenuController DeviceSelectionMenu;
+        public CircuitTestingMenuController CircuitTestingMenu;
 
         [Header("Mounters")]
         [SerializeField] private BoxMounter boxMounter;
@@ -80,8 +82,8 @@ namespace VARLab.TradesElectrical
 
         public UnityEvent DeviceInstallTasksCorrect = new();
         
-        [FormerlySerializedAs("SwitchScene")] [Header("Scene Transition Events for Loading")]
-        public UnityEvent SwitchToRoughInScene = new();
+        [Header("Scene Transition Events for Loading")]
+        public UnityEvent LoadedPastRoughInTasks = new();
 
 
         // Private fields
@@ -100,7 +102,6 @@ namespace VARLab.TradesElectrical
 
         private bool isSetupCableTaskComplete = false;
 
-
         public int GetCompletedTasksNum()
         {
             return CompletedMountingTasks.Count;
@@ -112,15 +113,8 @@ namespace VARLab.TradesElectrical
             {
                 boxMounter.OnLoadComplete(boxMountingTask);
             }
+
             TaskSelectionMenu.SetMountingTaskBtnStatus(WorkflowStatus.InProgress);
-            if (boxMountingFeedbackInvoked)
-            {
-                LoadBoxMountingFeedbackInvoked?.Invoke();
-                if (boxMountingTaskCorrectlyCompleted)
-                {
-                    DisableContractorFeedback?.Invoke(false);
-                }
-            }
         }
 
         private void Awake()
@@ -261,8 +255,7 @@ namespace VARLab.TradesElectrical
         public void OnMountingTaskComplete(MountingTask mountingTask)
         {
             MountingTaskCompleted(mountingTask);
-            // TODO: Uncomment following once task loading is properly implemented
-            // cloudSaveAdapter.Save(); // Save to cloud
+            cloudSaveAdapter.Save(); // Save to cloud
         }
 
         /// <summary>
@@ -309,18 +302,50 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        /// <summary>
+        /// Invoked after successfully loading cloud save data (after filling JsonProperties)
+        /// </summary>
         public void OnCloudLoadComplete()
         {
+            cloudSaveAdapter.InternalsSyncing = true; // Make sure to keep this at the beginning of this method
+            SyncInternalSystemsWithCloud();
+            cloudSaveAdapter.InternalsSyncing = false; // Make sure to keep this at the end of this method
+        }
+
+        /// <summary>
+        /// Sync internal systems with successfully loaded cloud save data. Note that the sequence
+        /// here is very important. Tasks may not load properly if the sequence is updated incorrectly.
+        /// </summary>
+        private void SyncInternalSystemsWithCloud()
+        {
             LoadBoxMountingTasks();
-            if (!boxMountingTaskCorrectlyCompleted) { return; }
+            if (!boxMountingTasksDone) { return; }
+
+            LoadBoxMountingFeedbackInvoked?.Invoke();
+            DisableContractorFeedback?.Invoke(false);
+
+            RunSupplyCableMenu.OnLoadComplete(); // Sync completion of the first two quizzes
+            if (!RunSupplyCableMenu.IsCableQuizCompleted) { return; }
+            TaskSelectionMenu.SetSupplyTaskBtnStatus(WorkflowStatus.InProgress);
 
             LoadAllCableMountingTasksStates();
-            RunSupplyCableMenu.OnLoadComplete();
-            SkipCableTerminationSubTask();
-            if (!feedbackHandler.AllTerminationTasksCorrectlyComplete ||
-                !feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted) { return; }
-            
-            DeviceInstallLoadState();
+            if (!RunSupplyCableMenu.IsTerminateQuizCompleted) { return; }
+
+            LoadWireTerminationTasks();
+            if (!roughInTasksDone) { return; }
+
+            SupervisorFeedbackHandler(); // Handle feedback for rough-in stage
+
+            LoadedPastRoughInTasks?.Invoke();
+            DisableContractorFeedback?.Invoke(false);
+
+            LoadDeviceInstallationTasks();
+            if (!finalTasksDone) { return; }
+
+            SupervisorFeedbackHandler(); // Handle feedback for final stage
+            DisableContractorFeedback?.Invoke(false);
+
+            CircuitTestingMenu.OnLoadComplete();
         }
 
         private void MountPreview(Mounter mounter, MountingTask mountingTask)
@@ -375,7 +400,7 @@ namespace VARLab.TradesElectrical
                 int completedWireMountingTasks = CompletedMountingTasks.OfType<WireMountingTask>().Count();
                 int completedCableMountingTasks = CompletedMountingTasks.OfType<CableMountingTask>().Count();
                 TaskSelectionMenu.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
-                                                                completedWireMountingTasks);
+                                                                  completedWireMountingTasks);
                 RunSupplyCableMenu.UpdateSupplyToBoxesCompleteTasksNum(completedCableMountingTasks);
 
                 // Given that we are able to edit supply cable tasks when terminating wires,
@@ -396,7 +421,7 @@ namespace VARLab.TradesElectrical
                 int completedWireMountingTasks = CompletedMountingTasks.OfType<WireMountingTask>().Count();
                 int completedCableMountingTasks = CompletedMountingTasks.OfType<CableMountingTask>().Count();
                 TaskSelectionMenu.SetSupplyCableCompletedTasksNum(completedCableMountingTasks +
-                                                                   completedWireMountingTasks);
+                                                                  completedWireMountingTasks);
                 RunSupplyCableMenu.UpdateTerminateCompleteTasksNum(completedWireMountingTasks);
 
                 // Call event to invoke the feedback
@@ -498,6 +523,8 @@ namespace VARLab.TradesElectrical
             if (tasksCorrect == feedbackHandler.TotalBoxMountingTasks && !isSetupCableTaskComplete)
             {
                 boxMountingTaskCorrectlyCompleted = true;
+                boxMountingTasksDone = true;
+                cloudSaveAdapter.Save();
                 BoxMountingTasksCorrect?.Invoke();
                 SetupCableTask();
                 isSetupCableTaskComplete = true;
@@ -550,15 +577,8 @@ namespace VARLab.TradesElectrical
             if (!boxMountingTaskCorrectlyCompleted)
             {
                 feedbackHandler.ProcessMountBoxesTasks();
-                boxMountingFeedbackInvoked = true;
             }
-            else
-            {
-                // Feedback is called regardless so set the state here
-                boxMountingFeedbackInvoked = true;
-            }
-            
-                
+
             if (HasAllSupplyCableMountingTasksCompleted() && !feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted)
             {
                 feedbackHandler.ProcessRunSupplyCableTasks();
@@ -567,6 +587,10 @@ namespace VARLab.TradesElectrical
             if (HasAllWireMountingTasksCompleted() && !feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {
                 feedbackHandler.ProcessTerminationTasks();
+
+                roughInTasksDone = feedbackHandler.AllTerminationTasksCorrectlyComplete &&
+                                   feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted;
+                cloudSaveAdapter.Save();
             }
 
             if (HasAllDeviceMountingTasksComplete() && feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted
@@ -576,7 +600,7 @@ namespace VARLab.TradesElectrical
             }
 
             if (!deviceTaskStart && feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted
-                                && feedbackHandler.AllTerminationTasksCorrectlyComplete)
+                                 && feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {
                 SetUpInstallDeviceTask();
             }
@@ -585,6 +609,9 @@ namespace VARLab.TradesElectrical
             {
                 DeviceInstallTasksCorrect?.Invoke();
                 SetUpCircuitTestingQuiz();
+
+                finalTasksDone = true;
+                cloudSaveAdapter.Save();
             }
         }
 
@@ -635,24 +662,13 @@ namespace VARLab.TradesElectrical
         }
 
         /// <summary>
-        /// Skip supply cables task to their correct version by passing need to manually set them up for dev use
-        /// </summary>
-        /// <param name="mountingTask"></param>
-        public void SkipAllCableMountingTasks(MountingTask mountingTask)
-        {
-            foreach (var task in AllMountingTasksMap.OfType<CableMountingTask>())
-            {
-                task.RequestedMountableName = task.CorrectMountable.Name;
-                SkipCableMountingSubTask(task);
-            }
-        }
-        
-        /// <summary>
         /// Set up all cable mounting tasks from loaded state of cable mounting tasks which would be done via cloud save
         /// </summary>
         /// <param name="mountingTask"></param>
-        public void LoadAllCableMountingTasksStates()
+        private void LoadAllCableMountingTasksStates()
         {
+            RunSupplyCableMenu.SetConnectCablesBtnStatus(WorkflowStatus.InProgress);
+
             foreach (var task in AllMountingTasksMap.Values.OfType<CableMountingTask>().ToList())
             {
                 if (task.SelectedMountableName != MountableName.None)
@@ -681,33 +697,23 @@ namespace VARLab.TradesElectrical
                 Debug.Log("Cable supply tasks already completed");
                 return;
             }
-            
-            RunSupplyCableMenu.SetConnectCablesBtnStatus(WorkflowStatus.InProgress);
-            TaskSelectionMenu.SetSupplyTaskBtnStatus(WorkflowStatus.InProgress);
-            
+
             currentMounter = cableMounter;
             PlaceMountableAutomatic(mountingTask);
         }
 
-        // TODO: Rename this method
-        public void SkipCableTerminationSubTask()
+        private void LoadWireTerminationTasks()
         {
-            // TODO skip termination quiz + termination of wires
+            RunSupplyCableMenu.SetTerminateCablesBtnStatus(WorkflowStatus.InProgress);
 
             foreach (var wireMountingTask in AllMountingTasksMap.Values.OfType<WireMountingTask>())
             {
                 if (wireMountingTask.TaskName > Task.TerminateGangBoxHots) { continue; }
                 wireMounter.OnLoadComplete(wireMountingTask);
             }
-
-            SwitchToRoughInScene.Invoke();
-            if (boxMountingFeedbackInvoked)
-            {
-                SupervisorFeedbackHandler();
-            }
         }
 
-        public void DeviceInstallLoadState()
+        private void LoadDeviceInstallationTasks()
         {
             foreach (var task in AllMountingTasksMap.Values.OfType<DeviceMountingTask>())
             {
@@ -722,6 +728,5 @@ namespace VARLab.TradesElectrical
                 MountingTaskCompleted(task);
             }
         }
-        
     }
 }
