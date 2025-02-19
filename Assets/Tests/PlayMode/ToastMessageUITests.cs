@@ -19,15 +19,20 @@ public class ToastMessageUITests
     [UnitySetUp]
     public IEnumerator Setup()
     {
-        PanelSettings pannelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
+        var panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(
            "Assets/UI Toolkit/Panel Settings.asset");
-        VisualTreeAsset uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
-            "Assets/UI Toolkit/Toast Messages/ToastMessage.uxml");
+        var uxmlTemplate = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(
+            "Assets/UI Toolkit/Toast Messages/ToastMessageTopAnchor.uxml");
+
+        if (panelSettings == null) { throw new System.ArgumentNullException(nameof(panelSettings)); }
+
+        if (uxmlTemplate == null) { throw new System.ArgumentNullException(nameof(uxmlTemplate)); }
+
 
         objMenu = new("Toast Message Test");
         UIDocument uiDoc = objMenu.AddComponent<UIDocument>();
         SerializedObject soUiDoc = new(uiDoc);
-        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = pannelSettings;
+        soUiDoc.FindProperty("m_PanelSettings").objectReferenceValue = panelSettings;
         soUiDoc.FindProperty("sourceAsset").objectReferenceValue = uxmlTemplate;
         soUiDoc.ApplyModifiedProperties();
         rootContainer = uiDoc.rootVisualElement;

@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
@@ -84,6 +83,10 @@ namespace VARLab.TradesElectrical
                 currentCoroutine = HideAfterTimeout(timeout);
                 StartCoroutine(currentCoroutine);
             }
+
+            // Ensure all previous toast content such as the icon is hidden before enabling
+            // the context-specific information
+            HideVisualComponents();
 
             msgLabel.text = message;
             switch (msgType)
