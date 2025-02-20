@@ -297,6 +297,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1342312923254119099}
     m_Modifications:
+    - target: {fileID: 958303035708406422, guid: 2fd06075010fc7140be6e0de9c3d53f0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3054588007561785893, guid: 2fd06075010fc7140be6e0de9c3d53f0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3648637947807757269, guid: 2fd06075010fc7140be6e0de9c3d53f0,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -351,6 +361,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: FanSwitchWires
+      objectReference: {fileID: 0}
+    - target: {fileID: 7986903884446817229, guid: 2fd06075010fc7140be6e0de9c3d53f0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9149679618009319788, guid: 2fd06075010fc7140be6e0de9c3d53f0,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
