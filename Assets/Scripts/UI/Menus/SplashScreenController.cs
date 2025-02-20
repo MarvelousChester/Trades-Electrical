@@ -102,6 +102,8 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
+  //          loadingIcon.style.display = DisplayStyle.None;
+            //StopAllCoroutines();
             animationMutex = false;
         }
 
@@ -112,7 +114,7 @@ namespace VARLab.TradesElectrical
             float fadeOutElapsed = 0f;
             loadingIcon.style.display = DisplayStyle.Flex;
 
-            while (animationMutex || fadeOutElapsed < AnimationDelayEndTime)
+            while (animationMutex)// || fadeOutElapsed < AnimationDelayEndTime)
             {
                 var r = loadingIcon.worldTransform.rotation.eulerAngles;
                 r.z += RotationSpeed;
@@ -121,6 +123,8 @@ namespace VARLab.TradesElectrical
 
                 if (!animationMutex) { fadeOutElapsed += Time.unscaledDeltaTime; }
             }
+            loadingIcon.style.display = DisplayStyle.None;
+
         }
 
         protected void SetVisible(VisualElement element)

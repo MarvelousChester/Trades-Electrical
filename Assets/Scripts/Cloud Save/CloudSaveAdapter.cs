@@ -18,12 +18,20 @@ namespace VARLab.TradesElectrical
     /// </remarks>
     public class CloudSaveAdapter : ExperienceSaveHandler
     {
+        /// <summary>
+        ///     Defines the maximum number of network connection retries 
+        ///     before the <see cref="CloudSaveNetworkError" /> event is invoked
+        /// </summary>
         private const int MaxAttempts = 5;
 
         public const string TradesElectricalContainer = "trades-electrical";
 
+        [Header("Initial Session Events")]
         public UnityEvent SaveFileNotFound = new();
         public UnityEvent SaveFileFound = new();
+
+        [Header("Error Handling")]
+        public UnityEvent CloudSaveNetworkError = new();
 
         public bool InternalsSyncing { private get; set; }
 
@@ -52,15 +60,25 @@ namespace VARLab.TradesElectrical
             Blob = name;
         }
 
+        /// <summary>
+        ///     Callback from List() function in order to retry the connection upon failure.
+        ///     The connection is attempted <see cref="MaxAttempts"/> times before invoking
+        ///     the <see cref="CloudSaveNetworkError"/> event
+        /// </summary>
+        /// <param name="success">Indicates whether the last action was successful</param>
+        /// <returns></returns>
         private IEnumerator CheckForSaveFileCallback(bool success)
         {
             if (success) { yield break; }
 
-            if (pingAttempts++ >= MaxAttempts)
+            // If we've exceeded the max number of attempts, this function will invoke the network
+            // error event and exit
+            if (++pingAttempts >= MaxAttempts)
             {
-                Debug.LogError($"Unable to reach Cloud Save service after {MaxAttempts} attempts. Saving progress is disabled");
-                // Maybe display this as a toast for 10s
-                SaveFileNotFound?.Invoke();
+                Debug.LogError($"Unable to reach Cloud Save service after {MaxAttempts} attempts");
+                CloudSaveNetworkError?.Invoke();
+                pingAttempts = 0;
+                yield break;
             }
 
             yield return new WaitForSeconds(1);
@@ -68,6 +86,12 @@ namespace VARLab.TradesElectrical
             List();
         }
 
+        /// <summary>
+        ///     Custom request handler for Trades Electrical, in order to use the List() action
+        ///     to check whether the current user has a save file *BEFORE* attempting to load the file data
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="args"></param>
         public override void HandleRequestCompleted(object sender, RequestCompletedEventArgs args)
         {
             base.HandleRequestCompleted(sender, args);

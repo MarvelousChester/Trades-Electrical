@@ -151,20 +151,7 @@ MonoBehaviour:
   OpenOnStart: 1
   Opened:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8410960739272155173}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SplashScreenController,
-          VARLab.TradesElectrical
-        m_MethodName: AnimateLoadingIcon
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   Closed:
     m_PersistentCalls:
       m_Calls: []
@@ -498,7 +485,7 @@ MonoBehaviour:
   m_ParentUI: {fileID: 0}
   sourceAsset: {fileID: 9197481963319205126, guid: 9f5d72b0f51859043a491b53629c5d00,
     type: 3}
-  m_SortingOrder: 101
+  m_SortingOrder: 102
 --- !u!114 &18495373237002913
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2791,6 +2778,97 @@ Transform:
   - {fileID: 5812296659795902696}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4813182637013422537
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3982516725929130697}
+  - component: {fileID: 3835238359409115776}
+  - component: {fileID: 6606969977787682173}
+  m_Layer: 0
+  m_Name: Cloud Server Error Dialog
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3982516725929130697
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4813182637013422537}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 928592672645109839}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3835238359409115776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4813182637013422537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_PanelSettings: {fileID: 11400000, guid: 44a7e6137bfde0645956fea6b128a29d, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 783af565bfeaf254eb3c34cbf2b92317,
+    type: 3}
+  m_SortingOrder: 1001
+--- !u!114 &6606969977787682173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4813182637013422537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e60d680c16f68d64384e4035d3d7c057, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Document: {fileID: 3835238359409115776}
+  OpenOnStart: 0
+  Opened:
+    m_PersistentCalls:
+      m_Calls: []
+  Closed:
+    m_PersistentCalls:
+      m_Calls: []
+  CloseButtonPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  Confirmed:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2307278607680084227}
+        m_TargetAssemblyTypeName: VARLab.CloudSave.ExperienceSaveHandler, com.varlab.cloudsave
+        m_MethodName: List
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  Cancelled:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4935809922247064505
 GameObject:
   m_ObjectHideFlags: 0
@@ -4003,6 +4081,7 @@ Transform:
   - {fileID: 5741285352038775250}
   - {fileID: 7105827204556018182}
   - {fileID: 2962524441207424768}
+  - {fileID: 3982516725929130697}
   - {fileID: 7196326847039350302}
   - {fileID: 3730475019833355082}
   - {fileID: 4249005797365557795}
@@ -5738,7 +5817,20 @@ MonoBehaviour:
       m_Calls: []
   OnListStart:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8410960739272155173}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SplashScreenController,
+          VARLab.TradesElectrical
+        m_MethodName: AnimateLoadingIcon
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   OnListComplete:
     m_PersistentCalls:
       m_Calls:
@@ -5804,6 +5896,34 @@ MonoBehaviour:
           VARLab.TradesElectrical
         m_MethodName: DelayedClose
         m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  CloudSaveNetworkError:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6606969977787682173}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.MenuController, VARLab.TradesElectrical
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8410960739272155173}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SplashScreenController,
+          VARLab.TradesElectrical
+        m_MethodName: AnimateLoadingIcon
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
