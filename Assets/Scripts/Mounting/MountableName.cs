@@ -125,6 +125,7 @@ namespace VARLab.TradesElectrical
         [Description("15A 125V TR AFCI Outlet")]
         OutletAFCI,
         OutletSupply,
+        OutletSupplyXFCI,
 
         [Description("15A 120V Single Pole Switch")]
         LightSwitchSinglePole = 280,
