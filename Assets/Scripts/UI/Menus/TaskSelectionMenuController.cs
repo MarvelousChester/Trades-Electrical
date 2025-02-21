@@ -165,5 +165,11 @@ namespace VARLab.TradesElectrical
         {
             SetButtonStatus(circuitTestingButton, status);
         }
+
+        public void CompleteCircuitTestingQuiz()
+        {
+            SetCircuitTestingBtnState(false);
+            SetCircuitTestingBtnStatus(WorkflowStatus.Complete);
+        }
     }
 }
