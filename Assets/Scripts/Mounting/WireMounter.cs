@@ -330,7 +330,10 @@ namespace VARLab.TradesElectrical
 
             ResetToolbar?.Invoke();
             ResetCamera?.Invoke(previewingMountingTask);
-            SetEnableOtherInteractables.Invoke(true);
+            if (previewingMountingTask.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
+            {
+                SetEnableOtherInteractables.Invoke(true);
+            }
             previewingMountingTask = null;
             currentTerminationIndex = 0;
             currentWire = null;
