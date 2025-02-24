@@ -391,6 +391,7 @@ namespace VARLab.TradesElectrical
         {
             if (mountingTask is WireMountingTask wireTask)
             {
+                DisableOldWiresWhenConnectingDevices(wireTask);
                 // Just activating wires is sufficient for gang box wire loading. Unfortunately, that's
                 // not the case for other wires.
                 if (mountingTask is not GangBoxWireMountingTask)
