@@ -1,7 +1,7 @@
 using System.Reflection;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UIElements;
+using VARLab.CloudSave;
 using VARLab.TradesElectrical;
 
 namespace VARLab.DeveloperTools
@@ -9,13 +9,12 @@ namespace VARLab.DeveloperTools
 
     public class TaskSkippingCommand : MonoBehaviour, ICommand
     {
-        protected const string BoxMountableTaskName = "boxes";
         protected const string KeywordSkip = "skip";
         protected const string KeywordSkipShort = "s";
         protected const string KeywordEnable = "enable";
         protected const string KeywordEnableShort = "e";
 
-        public enum MountingTask
+        public enum TaskIndex
         {
             None = -1,           // For invalid task
             Boxes = 1,
@@ -23,7 +22,7 @@ namespace VARLab.DeveloperTools
             Devices = 3,
             CircuitTesting = 4 // For circuit testing debugging purposes only
         }
-        
+
         public string Name => "task";
 
         public string Usage => $"{Name} [ {KeywordSkip} | {KeywordEnable } ] <int task_number> | <string task_name>";
@@ -32,11 +31,13 @@ namespace VARLab.DeveloperTools
 
         [Header("Resources")]
         public TaskSelectionMenuController TaskMenu;
+        public ExperienceSaveHandler SaveHandler;
 
-        [Header("Events")]
-        public UnityEvent SkipBoxMountingTask = new();
-        public UnityEvent SkipTerminationTask = new();
-        
+        private const string SkipBoxesBlobName = "SkipBoxMounting";
+        private const string SkipTerminationBlobName = "SkipCableTermination";
+        private const string SkipDevicesBlobName = "SkipDeviceInstallation";
+        private const string SkipCircuitQuizBlobName = "SkipCircuitQuiz";
+
         public void Start()
         {
             if (CommandInterpreter.Instance == null) { return; }
@@ -60,7 +61,9 @@ namespace VARLab.DeveloperTools
             {
                 case KeywordSkip:
                 case KeywordSkipShort:
-                    return SkipTask(e.Args[2..], out e.Response);
+                    TaskIndex task = GetTask(e.Args[2..]);
+                    e.Response = $"Skipping task: {task.ToString()}";
+                    return SkipTasks(task);
                 case KeywordEnable:
                 case KeywordEnableShort:
                     return EnableTaskOption(e.Args[2..], out e.Response);
@@ -71,55 +74,61 @@ namespace VARLab.DeveloperTools
         }
 
         /// <summary>
-        ///     Determines which tasks to skip based on the command given with option of an int or string
+        /// Skip tasks using pre-recorded save file blobs. These blobs must present
+        /// in the cloud.
         /// </summary>
-        /// <param name="options"></param>
-        /// <param name="response"></param>
-        /// <returns></returns>
-        public bool SkipTask(string[] options, out string response)
+        /// <param name="task">Task index used in the skipping command</param>
+        public bool SkipTasks(TaskIndex task)
         {
-            response = $"Error attempting to skip task: {string.Join(" ", options)}";
-
-            MountingTask task = GetTask(options);
+            string currentBlobName = SaveHandler.Blob;
+            string blobToLoad;
 
             switch (task)
             {
-                case MountingTask.Boxes:
-                    SkipBoxMountingTask?.Invoke();
-                    response = "Box Mounting Task Skipped";
-                    return true;
-                case MountingTask.Cables:
-                    SkipTerminationTask?.Invoke();
-                    response = "Cable tasks not yet skippable";
-                    return false;
-                case MountingTask.Devices:
-                    response = "Device tasks not yet skippable";
-                    return false;
+                case TaskIndex.Boxes:
+                    blobToLoad = SkipBoxesBlobName;
+                    break;
+                case TaskIndex.Cables:
+                    blobToLoad = SkipTerminationBlobName;
+                    break;
+                case TaskIndex.Devices:
+                    blobToLoad = SkipDevicesBlobName;
+                    break;
+                case TaskIndex.CircuitTesting:
+                    blobToLoad = SkipCircuitQuizBlobName;
+                    break;
                 default:
+                    Debug.LogError("Trying to skip an unknown task!");
                     return false;
             }
+
+            SaveHandler.Blob = blobToLoad;
+            SaveHandler.Load();
+            SaveHandler.Blob = currentBlobName;
+
+            return true;
         }
 
         public bool EnableTaskOption(string[] options, out string response)
         {
             response = $"Error attempting to enable task option: {string.Join(" ", options)}.\n {this.ErrorResponse()}";
 
-            MountingTask task = GetTask(options);
+            TaskIndex taskIndex = GetTask(options);
 
             string fieldName;
 
-            switch (task)
+            switch (taskIndex)
             {
-                case MountingTask.Boxes:
+                case TaskIndex.Boxes:
                     fieldName = "selectAndMountBoxesButton";
                     break;
-                case MountingTask.Cables:
+                case TaskIndex.Cables:
                     fieldName = "runSupplyCableButton";
                     break;
-                case MountingTask.Devices:
+                case TaskIndex.Devices:
                     fieldName = "installDevicesButton";
                     break;
-                case MountingTask.CircuitTesting:
+                case TaskIndex.CircuitTesting:
                     fieldName = "circuitTestingButton";
                     break;
                 default:
@@ -132,43 +141,42 @@ namespace VARLab.DeveloperTools
                 .GetValue(TaskMenu) is Button button)
             {
                 button.SetEnabled(true);
-                response = $"Enabled task menu option: {task}";
+                response = $"Enabled task menu option: {taskIndex}";
                 return true;
             }
             response += "\n\nReflection was not successful.";
             return false;
         }
 
-
-        protected static MountingTask GetTask(string[] options)
+        protected static TaskIndex GetTask(string[] options)
         {
             string taskInput = string.Join(" ", options).Trim().ToLower();
 
             return int.TryParse(taskInput, out int taskNumber)
-                ? (MountingTask)taskNumber
+                ? (TaskIndex)taskNumber
                 : TryParseTaskName(taskInput);
         }
 
-        protected static MountingTask TryParseTaskName(string task)
+        protected static TaskIndex TryParseTaskName(string task)
         {
-            if (task.Equals(MountingTask.Boxes.ToString().ToLower()))
+            if (task.Equals(TaskIndex.Boxes.ToString().ToLower()))
             {
-                return MountingTask.Boxes;
+                return TaskIndex.Boxes;
             }
-            else if (task.Equals(MountingTask.Cables.ToString().ToLower()))
+            else if (task.Equals(TaskIndex.Cables.ToString().ToLower()))
             {
-                return MountingTask.Cables;
+                return TaskIndex.Cables;
             }
-            else if (task.Equals(MountingTask.Devices.ToString().ToLower()))
+            else if (task.Equals(TaskIndex.Devices.ToString().ToLower()))
             {
-                return MountingTask.Devices;
+                return TaskIndex.Devices;
             }
-            else if (task.Equals(MountingTask.CircuitTesting.ToString().ToLower()))
+            else if (task.Equals(TaskIndex.CircuitTesting.ToString().ToLower()))
             {
-                return MountingTask.CircuitTesting;
+                return TaskIndex.CircuitTesting;
             }
 
-            return MountingTask.None;
+            return TaskIndex.None;
         }
     }
 }

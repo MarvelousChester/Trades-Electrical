@@ -59,21 +59,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3892a17e10e13754aa9f86077742f215, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SkipBoxMountingTask:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: VARLab.TradesElectrical.TaskHandler, VARLab.TradesElectrical
-        m_MethodName: SkipBoxMountingTask
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  saveHandler: {fileID: 0}
+  TaskMenu: {fileID: 0}
 --- !u!114 &2628799805925208889
 MonoBehaviour:
   m_ObjectHideFlags: 0

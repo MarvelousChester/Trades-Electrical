@@ -636,6 +636,8 @@ namespace VARLab.TradesElectrical
         /// <summary>
         /// Method that skips box mounting task by simulating the workflow of mounting the correct boxes and correct
         /// locations for completing the task.
+        /// NOTE: This method will only be used for testing purposes. Dev tool console uses <see cref="TaskSkipper"/>
+        /// to skip tasks, including boxes.
         /// </summary>
         public void SkipBoxMountingTask()
         {
