@@ -29,10 +29,13 @@ namespace VARLab.TradesElectrical
 
         [Header("GameObject References")]
         public MeasurementSystem MeasurementSystem;
+        public CameraPovHandler CameraPovHandler;
 
         [Header("Value Configurations")]
         public float MinimumBrightness = 0.5f;
         public float MaximumBrightness = 2.0f;
+        public float MinMouseSensitivity = 0.1f;
+        public float MaxMouseSensitivity = 4.0f;
 
 
         // UI element fields
@@ -50,10 +53,12 @@ namespace VARLab.TradesElectrical
             measurementUnitsButton = Root.Q<Button>(ButtonMeasurementUnitsId);
             measurementUnitsButton.clicked += UpdateUnits;
 
-            // TODO add functionality to the mouse sensitivity slider
+            // Mouse sensitivity slider controls camera panning speed
             mouseSensitivitySlider = Root.Q<Slider>(SliderSensitivityId);
-            mouseSensitivitySlider.SetEnabled(false);
-
+            mouseSensitivitySlider.lowValue = MinMouseSensitivity;
+            mouseSensitivitySlider.highValue = MaxMouseSensitivity;
+            mouseSensitivitySlider.RegisterValueChangedCallback((data) => UpdateMouseSensitivity(data.newValue));
+            mouseSensitivitySlider.SetEnabled(true);
 
             // The Quality buttons allow users to toggle between Low and High quality
             lowQualityButton = Root.Q<Button>(QualityLowButtonId);
@@ -80,6 +85,7 @@ namespace VARLab.TradesElectrical
             UpdateUnitsLabel();
             UpdateQualityLevelButtons();
             UpdateBrightnessSliderValue();
+            UpdateMouseSensitivitySliderValue();
 
             base.Open();
         }
@@ -119,6 +125,13 @@ namespace VARLab.TradesElectrical
             RenderSettings.ambientIntensity = brightness;
         }
 
+        private void UpdateMouseSensitivity(float sensitivity)
+        {
+            if (CameraPovHandler != null)
+            {
+                CameraPovHandler.CameraPanSensitivity = sensitivity;
+            }
+        }
 
         // UI Refresh Methods
 
@@ -159,6 +172,18 @@ namespace VARLab.TradesElectrical
         private void UpdateBrightnessSliderValue()
         {
             brightnessSlider.SetValueWithoutNotify(RenderSettings.ambientIntensity);
+        }
+
+        /// <summary>
+        ///     Updates the value of the mouse sensitivity slider based on the value
+        ///     provided by the CameraPovHandler class
+        /// </summary>
+        private void UpdateMouseSensitivitySliderValue()
+        {
+            if (CameraPovHandler != null)
+            {
+                mouseSensitivitySlider.SetValueWithoutNotify(CameraPovHandler.CameraPanSensitivity);
+            }
         }
     }
 }
