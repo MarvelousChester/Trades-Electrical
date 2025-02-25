@@ -122,7 +122,12 @@ namespace VARLab.TradesElectrical
         public void PrepareToPreview(WireMountingTask mountingTask)
         {
             DisableOldWiresWhenConnectingDevices(mountingTask);
-            SetWiresInteractable(mountingTask, true);
+
+            if (!previewingMountingTask && mountingTask.IsComplete())
+            {
+                SetupInteractionWidget();
+                ShowInteractionWidget?.Invoke();
+            }
 
             previewingMountingTask = mountingTask;
             Previewing?.Invoke(mountingTask);
@@ -131,7 +136,6 @@ namespace VARLab.TradesElectrical
             {
                 wireReplacingMode = true;
                 SetActiveWires(mountingTask, true);
-                ShowReviewInteractionUI();
             }
             else
             {
@@ -139,6 +143,7 @@ namespace VARLab.TradesElectrical
                 SetActiveInitialWires(mountingTask, true);
             }
 
+            SetWiresInteractable(mountingTask, true);
             SetEnableOtherInteractables.Invoke(false);
             ShowInstructionToast(mountingTask);
         }
@@ -299,11 +304,6 @@ namespace VARLab.TradesElectrical
 
             // Process the completed task from here on out
 
-            if (previewingMountingTask is GangBoxWireMountingTask)
-            {
-                ShowAllTerminatedGangBoxConductors();
-            }
-
             // As device connection tasks reuse WireMountingTasks, we filter termination tasks by
             // their TaskName enum values
             // PreviewingMountingTask is a Conductor Termination task
@@ -318,6 +318,11 @@ namespace VARLab.TradesElectrical
                     ShowInteractionWidget?.Invoke();
                     ShowInstructionToast(previewingMountingTask);
                     return;
+                }
+
+                if (previewingMountingTask is GangBoxWireMountingTask)
+                {
+                    ShowAllTerminatedGangBoxConductors();
                 }
 
                 UpdateTaskMenu(previewingMountingTask);
@@ -484,6 +489,9 @@ namespace VARLab.TradesElectrical
         {
             foreach (InteractableWire wire in taskWireMap[wireMountingTask.TaskName])
             {
+                // Only set intractability of the visible wires
+                if (!wire.isActiveAndEnabled) { continue; }
+
                 SetWireInteractable(wire, interactable);
             }
         }
@@ -526,7 +534,7 @@ namespace VARLab.TradesElectrical
                 ToastMessageUI.NoTimeout);
         }
 
-        private void ShowReviewInteractionUI()
+        private void SetupInteractionWidget()
         {
             AddButton?.Invoke(ButtonType.GoBack, () =>
             {
@@ -535,6 +543,7 @@ namespace VARLab.TradesElectrical
                     ShowAllTerminatedGangBoxConductors();
                 }
 
+                SetWiresInteractable(previewingMountingTask, false);
                 ResetCamera?.Invoke(previewingMountingTask);
                 EnableTaskListButton?.Invoke();
                 SetEnableOtherInteractables.Invoke(true);
@@ -544,7 +553,6 @@ namespace VARLab.TradesElectrical
                 currentOption = null;
                 HideToast?.Invoke();
             });
-            ShowInteractionWidget?.Invoke();
         }
 
         private void OpenConfirmationDialog(WireMountingTask task)
