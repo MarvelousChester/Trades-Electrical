@@ -43,10 +43,10 @@ namespace VARLab.TradesElectrical
 
         public void Start()
         {
-            if (!saveHandler) 
-            { 
-                Debug.Log("No SaveHandler provided for CloudSave dev command."); 
-                return; 
+            if (!saveHandler)
+            {
+                Debug.Log("No SaveHandler provided for CloudSave dev command.");
+                return;
             }
 
             if (CommandInterpreter.Instance == null) { return; }
@@ -67,7 +67,7 @@ namespace VARLab.TradesElectrical
             if (!saveHandler) { return false; }
 
 
-            if (args.Args.Length > 2)
+            if (args.Args.Length > 3)
             {
                 args.Response = this.ErrorResponse();
                 return false;
@@ -101,6 +101,28 @@ namespace VARLab.TradesElectrical
                 }
             }
 
+            if (args.Args.Length == 3)
+            {
+                switch (args.Args[1])
+                {
+                    case SaveKey:
+                        SaveBlobWithName(args.Args[2]);
+                        args.Response = GetAttemptMessage(SaveKey);
+                        return true;
+                    case LoadKey:
+                        LoadBlobWithName(args.Args[2]);
+                        args.Response = GetAttemptMessage(LoadKey);
+                        return true;
+                    case DeleteKey:
+                        DeleteBlobWithName(args.Args[2]);
+                        args.Response = GetAttemptMessage(DeleteKey);
+                        return true;
+                    default:
+                        args.Response = this.ErrorResponse();
+                        return false;
+                }
+            }
+
             // No arguments provided, simply list content in memory
             string data = saveHandler.CloudSerializer.Serialize();
 
@@ -120,6 +142,36 @@ namespace VARLab.TradesElectrical
         protected void LogResult(bool result, string action)
         {
             logs.Add($"'{action}' action returned '{result}' at {DateTime.Now}");
+        }
+
+        protected void SaveBlobWithName(string name)
+        {
+            string old = saveHandler.Blob;
+            saveHandler.Blob = name;
+            saveHandler.Save();
+            // Even though Save() calls a coroutine internally, it
+            // should be safe to reset the blob name now
+            saveHandler.Blob = old;
+        }
+
+        protected void LoadBlobWithName(string name)
+        {
+            string old = saveHandler.Blob;
+            saveHandler.Blob = name;
+            saveHandler.Load();
+            // Even though Load() calls a coroutine internally, it
+            // should be safe to reset the blob name now
+            saveHandler.Blob = old;
+        }
+
+        protected void DeleteBlobWithName(string name)
+        {
+            string old = saveHandler.Blob;
+            saveHandler.Blob = name;
+            saveHandler.Delete();
+            // Even though Delete() calls a coroutine internally, it
+            // should be safe to reset the blob name now
+            saveHandler.Blob = old;
         }
     }
 }
