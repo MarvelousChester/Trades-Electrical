@@ -33,6 +33,8 @@ namespace VARLab.TradesElectrical
 
         public UnityEvent TerminateCablesButtonPressed = new();
 
+        public UnityEvent<bool> EnableBoxColliders = new();
+
         // Quiz Flags
         /// <summary>
         ///     Tracks whether the cable quiz has been completed.
@@ -164,6 +166,17 @@ namespace VARLab.TradesElectrical
         public void SetTerminateCablesBtnStatus(WorkflowStatus status)
         {
             SetButtonStatus(terminateCablesBtn, status);
+        }
+
+        /// <summary>
+        /// Enables the box mountable colliders AFTER the termination quiz is completed
+        /// </summary>
+        public void EnableBoxCollidersPostTermination()
+        {
+            if (IsTerminateQuizCompleted)
+            {
+                EnableBoxColliders?.Invoke(true);
+            }
         }
 
         /// <summary>

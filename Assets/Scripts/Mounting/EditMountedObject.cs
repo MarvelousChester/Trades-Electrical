@@ -9,6 +9,7 @@ namespace VARLab.TradesElectrical
     public class EditMountedObject : MonoBehaviour
     {
         [SerializeField] private TaskHandler taskHandler;
+        [SerializeField] private RunSupplyCableMenuController runSupplyCableMenuController;
 
         [Header("Backend Events")]
         public UnityEvent<BoxMountingTask> PreviewBox = new();
@@ -34,6 +35,8 @@ namespace VARLab.TradesElectrical
 
         public void OnMountableClick(Mountable clickedMountable)
         {
+            HideInteractionWidget?.Invoke(); // Hide existing widget if any
+
             if (!taskHandler.MountedObjectMap.TryGetValue(clickedMountable, out MountingTask mountingTask))
             {
                 Debug.Log($"Make sure the mountable: {clickedMountable.transform.parent.name} is mounted " +
@@ -77,14 +80,21 @@ namespace VARLab.TradesElectrical
             HideInteractionWidget?.Invoke();
             HideMeasurements?.Invoke();
 
-            if (!currentlyEditingTask)
+            // For cables, only enable box colliders if terminate quiz is completed
+            if (currentlyEditingTask is CableMountingTask)
+            {
+                if (runSupplyCableMenuController.IsTerminateQuizCompleted)
+                {
+                    EnableBoxColliders?.Invoke(true);
+                }
+            }
+            // For other objects, enable box colliders with no conditions
+            else
             {
                 EnableBoxColliders?.Invoke(true);
             }
-            else
-            {
-                currentlyEditingTask = null;
-            }
+
+            currentlyEditingTask = null;
         }
 
         private void OnMoveButtonClick()
@@ -105,7 +115,6 @@ namespace VARLab.TradesElectrical
 
         private void OnCancelButtonClick()
         {
-            currentlyEditingTask = null;
             HideUIWidget();
             ActionDiscarded?.Invoke();
         }

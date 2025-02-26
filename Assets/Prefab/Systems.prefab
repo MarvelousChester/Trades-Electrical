@@ -254,6 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   taskHandler: {fileID: 8710167803637243707}
+  runSupplyCableMenuController: {fileID: 6498591267463313089}
   PreviewBox:
     m_PersistentCalls:
       m_Calls:
@@ -939,6 +940,21 @@ MonoBehaviour:
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.TerminateCablesMenuController,
           VARLab.TradesElectrical
         m_MethodName: Display
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  EnableBoxColliders:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2040,6 +2056,19 @@ MonoBehaviour:
       - m_Target: {fileID: 2752185861811221832}
         m_TargetAssemblyTypeName: VARLab.TradesElectrical.ToolbarController, VARLab.TradesElectrical
         m_MethodName: Reset
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 6498591267463313089}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.RunSupplyCableMenuController,
+          VARLab.TradesElectrical
+        m_MethodName: EnableBoxCollidersPostTermination
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3775,6 +3804,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   openCableRouteSelection:
     m_PersistentCalls:
       m_Calls:
@@ -3855,6 +3896,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+  runSupplyCableMenuController: {fileID: 6498591267463313089}
   EnableSupplyCableColliders:
     m_PersistentCalls:
       m_Calls:
@@ -3869,6 +3911,21 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
+        m_CallState: 2
+  EnableBoxMountableColliders:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2522133799167614212}
+        m_TargetAssemblyTypeName: VARLab.TradesElectrical.SceneInteractions, VARLab.TradesElectrical
+        m_MethodName: SetEnableBoxMountablesColliders
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1 &6942900326238382486
 GameObject:
