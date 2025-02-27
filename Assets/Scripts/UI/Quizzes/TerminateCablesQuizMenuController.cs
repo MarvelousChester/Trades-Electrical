@@ -32,6 +32,9 @@ namespace VARLab.TradesElectrical
         private const string Cat1ButtonCFeedback =
             "Try again! CEC rules 2-026 and 2-112 require that conductors be protected by sheathing in this situation.";
 
+        // This quiz only has 2 questions, so the 3rd category marker should be hidden by the parent class
+        protected override int NumQuestions => 2;
+
         protected override void ConfigureInformationFields()
         {
             CorrectButtonKeyCategory1 = OptionCButton.viewDataKey;

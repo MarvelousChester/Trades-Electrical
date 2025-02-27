@@ -34,9 +34,9 @@
                         <ui:Label text="NOT AVAILABLE" name="StatusLabel" class="status-label task-status__not-available" />
                     </ui:Button>
                     <ui:Button name="BtnCircuitTesting" class="item-option task-button__square task-button" style="justify-content: flex-start;">
-                        <ui:VisualElement name="Image" class="header-image header-image__bottom-border" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Workflow%20Selection%20Thumbnails/InstallDevicesThumbnail.png?fileID=2800000&amp;guid=66a33a12a8a80c149a816ae181a241f6&amp;type=3#InstallDevicesThumbnail&apos;);" />
-                        <ui:Label text="Circuit Testing Placeholder" name="LabelTitle" class="task-title" />
-                        <ui:Label text="0 of 3 complete" name="LabelTaskCount" class="task-count" />
+                        <ui:VisualElement name="Image" class="header-image header-image__bottom-border" style="background-image: url(&apos;project://database/Assets/Art/Sprites/UI/Thumbnails/Workflow%20Selection%20Thumbnails/ResistanceTestingQuiz.png?fileID=2800000&amp;guid=d42a001fc690ff2418e664fef6bd887f&amp;type=3#ResistanceTestingQuiz&apos;);" />
+                        <ui:Label text="Circuit Resistance Testing" name="LabelTitle" class="task-title" />
+                        <ui:Label text="0 of 1 complete" name="LabelTaskCount" class="task-count" />
                         <ui:Label text="NOT AVAILABLE" name="StatusLabel" class="status-label task-status__not-available" />
                     </ui:Button>
                 </ui:VisualElement>

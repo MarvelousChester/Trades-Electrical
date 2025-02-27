@@ -1,6 +1,6 @@
-using VARLab.CloudSave;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using UnityEngine;
+using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
 {
@@ -16,34 +16,26 @@ namespace VARLab.TradesElectrical
         [SerializeField] private CloudSaveAdapter cloudSaveAdapter;
 
         // Instructions
-        private const string Cat1InstructionsText = "Question about circuit testing";
-        private const string Cat2InstructionsText = "Question about circuit testing";
-        private const string Cat3InstructionsText = "Question about circuit testing";
+        private const string Cat1InstructionsText = "What is the <b>expected resistance reading</b> when the meter leads are connected \nbetween the Breaker screw (Hot conductor) and the Bond bar?";
+        private const string Cat2InstructionsText = "What is the <b>expected resistance reading</b> when the meter leads are connected between the Hot conductor and the Neutral conductor, when the Light and Fan Switches are in the OFF position?";
+        private const string Cat3InstructionsText = "What is the <b>expected resistance reading</b> when the meter leads are connected between the Hot conductor and the Neutral conductor, when the Light and Fan Switches are in the ON position?";
 
         // Initial menu information
-        private const string HeaderText = "Circuit Testing";
-        private const string BackButtonText = "Task List Menu";
-        private const string Category1Text = "Question 1";
-        private const string Category2Text = "Question 2";
-        private const string Category3Text = "Question 3";
+        private const string HeaderText = "Circuit Resistance Testing";
+        private const string BackButtonText = "My Tasks"; // Same label as other task menus that return to the top-level task selection menu
+        private const string Category1Text = "Hot to Bond";
+        private const string Category2Text = "Hot to Neutral";
+        private const string Category3Text = "Load Check";
 
-        // Selection options content
-        private const string Cat0ButtonAText = "Correct Option";
-        private const string Cat0ButtonBText = "Incorrect Option";
-        private const string Cat0ButtonCText = "Incorrect Option";
-        private const string Cat1ButtonAText = "Incorrect Option";
-        private const string Cat1ButtonBText = "Correct Option";
-        private const string Cat1ButtonCText = "Incorrect Option";
-        private const string Cat2ButtonAText = "Incorrect Option";
-        private const string Cat2ButtonBText = "Incorrect Option";
-        private const string Cat2ButtonCText = "Correct Option";
+        // All 3 quiz questions use the same text fields for answers
+        private const string ButtonAText = "0Ω";
+        private const string ButtonBText = "O/L";
+        private const string ButtonCText = "150Ω";
 
-        // Toast feedback messages (Placeholder feedback for now)
-        private const string Feedback =
-            "That is the incorrect Option";
-
-        // Override to enable third category
-        protected override bool HasThirdCategory => true;
+        // Toast feedback messages 
+        private const string OptionAFeedback = "0Ω indicates a dead short in the circuit.";
+        private const string OptionBFeedback = "O/L indicates incomplete circuit.";
+        private const string OptionCFeedback = "The meter should not be able to read resistance on an open circuit.";
 
         // Overriden setup functionality
         protected override void ConfigureInformationFields()
@@ -59,84 +51,79 @@ namespace VARLab.TradesElectrical
             ThirdStepText = Category3Text;
 
             // Set the correct button keys for each category
-            CorrectButtonKeyCategory1 = OptionAButton.viewDataKey;
+            CorrectButtonKeyCategory1 = OptionBButton.viewDataKey;
             CorrectButtonKeyCategory2 = OptionBButton.viewDataKey;
             CorrectButtonKeyCategory3 = OptionCButton.viewDataKey;
 
-            OptionATextCategory1 = Cat0ButtonAText;
-            OptionBTextCategory1 = Cat0ButtonBText;
-            OptionCTextCategory1 = Cat0ButtonCText;
+            OptionATextCategory1 = ButtonAText;
+            OptionBTextCategory1 = ButtonBText;
+            OptionCTextCategory1 = ButtonCText;
 
-            OptionATextCategory2 = Cat1ButtonAText;
-            OptionBTextCategory2 = Cat1ButtonBText;
-            OptionCTextCategory2 = Cat1ButtonCText;
+            OptionATextCategory2 = ButtonAText;
+            OptionBTextCategory2 = ButtonBText;
+            OptionCTextCategory2 = ButtonCText;
 
-            OptionATextCategory3 = Cat2ButtonAText;
-            OptionBTextCategory3 = Cat2ButtonBText;
-            OptionCTextCategory3 = Cat2ButtonCText;
+            OptionATextCategory3 = ButtonAText;
+            OptionBTextCategory3 = ButtonBText;
+            OptionCTextCategory3 = ButtonCText;
         }
 
         protected override void ConfigureToastInfoMap()
         {
-            // Category 1 - Add empty toast for correct answer (A)
+            // Category 1 Feedback
             ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
-                ToastFeedback = string.Empty
+                ToastFeedback = OptionAFeedback,
             });
-
-            // Category 1 incorrect answers
-            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
+            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation    
             {
                 ToastTimeout = ToastTimeout,
-                ToastFeedback = Feedback
+                ToastFeedback = string.Empty    // Correct answer
             });
             ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
-                ToastFeedback = Feedback
+                ToastFeedback = OptionCFeedback
             });
 
-            // Category 2 - Add empty toast for correct answer (B)
-            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
-            {
-                ToastTimeout = ToastTimeout,
-                ToastFeedback = string.Empty
-            });
-
-            // Category 2 incorrect answers
+            // Category 2 Feedback
             ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
-                ToastFeedback = Feedback
-            });
-            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
-            {
-                ToastTimeout = ToastTimeout,
-                ToastFeedback = Feedback
-            });
-
-            // Category 3 - Add empty toast for correct answer (C)
-            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
-            {
-                ToastTimeout = ToastTimeout,
-                ToastFeedback = string.Empty
-            });
-
-            // Category 3 incorrect answers
-            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
-            {
-                ToastTimeout = ToastTimeout,
-                ToastFeedback = Feedback
+                ToastFeedback = OptionAFeedback
             });
             ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
             {
                 ToastTimeout = ToastTimeout,
-                ToastFeedback = Feedback
+                ToastFeedback = string.Empty    // Correct answer
+            });
+
+            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = OptionCFeedback
+            });
+
+            // Category 3 Feedback
+            ToastInfoMap[OptionAButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = OptionAFeedback
+            });
+            ToastInfoMap[OptionBButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = OptionBFeedback
+            });
+            ToastInfoMap[OptionCButton.viewDataKey].Add(new ToastInformation
+            {
+                ToastTimeout = ToastTimeout,
+                ToastFeedback = string.Empty    // Correct answer
             });
         }
 
-        public void SetCircuitTestingQuizCompletedStatus(bool status)
+        public void UpdateCloudSaveStatus(bool status)
         {
             isCircuitTestingQuizCompleted = status;
             cloudSaveAdapter.Save();

@@ -340,12 +340,11 @@ namespace VARLab.TradesElectrical
             DisableContractorFeedback?.Invoke(false);
 
             LoadDeviceInstallationTasks();
+            CircuitTestingMenu.OnLoadComplete();
             if (!finalTasksDone) { return; }
 
             SupervisorFeedbackHandler(); // Handle feedback for final stage
             DisableContractorFeedback?.Invoke(false);
-
-            CircuitTestingMenu.OnLoadComplete();
         }
 
         private void MountPreview(Mounter mounter, MountingTask mountingTask)
@@ -608,7 +607,7 @@ namespace VARLab.TradesElectrical
             if (feedbackHandler.AllDeviceTasksCorrectlyComplete)
             {
                 DeviceInstallTasksCorrect?.Invoke();
-                SetUpCircuitTestingQuiz();
+                CompleteDeviceInstall();
 
                 finalTasksDone = true;
                 cloudSaveAdapter.Save();
@@ -625,12 +624,10 @@ namespace VARLab.TradesElectrical
             SupplyCablesTaskCorrect?.Invoke();
         }
 
-        private void SetUpCircuitTestingQuiz()
+        private void CompleteDeviceInstall()
         {
             TaskSelectionMenu.SetInstallDevicesBtnState(false);
             TaskSelectionMenu.SetDeviceInstallBtnStatus(WorkflowStatus.Complete);
-            TaskSelectionMenu.SetCircuitTestingBtnState(true);
-            TaskSelectionMenu.SetCircuitTestingBtnStatus(WorkflowStatus.Available);
         }
 
         /// <summary>

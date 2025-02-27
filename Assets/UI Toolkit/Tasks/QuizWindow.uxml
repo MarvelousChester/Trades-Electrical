@@ -28,7 +28,7 @@
                         <ui:Label text="Category 2" name="LabelCat2" class="category-label" />
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label text="Instructions Text" name="Instructions" class="instructions-text" />
+                <ui:Label text="Instructions Text - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pharetra in nibh id luctus. Integer molestie tincidunt varius. In a velit nec dolor suscipit fermentum." name="Instructions" class="instructions-text" style="max-width: 1200px; align-self: center; min-height: 80px; -unity-text-align: lower-center;" />
                 <ui:VisualElement name="SelectionArray" class="container">
                     <ui:Button name="BtnOptionA" view-data-key="A" class="task-button task-button__tall">
                         <ui:VisualElement name="ImageOption" class="selection-image" />

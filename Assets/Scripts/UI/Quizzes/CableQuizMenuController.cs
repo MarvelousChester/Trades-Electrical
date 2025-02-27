@@ -34,7 +34,9 @@
         private const string OptionCCableLengthMsg = "20\" or 500mm is too long, the excess cable will be wasted.";
 
 
-        // Overriden setup functionality
+        // This quiz only has 2 questions, so the 3rd category marker should be hidden by the parent class
+        protected override int NumQuestions => 2;
+
 
         protected override void ConfigureInformationFields()
         {

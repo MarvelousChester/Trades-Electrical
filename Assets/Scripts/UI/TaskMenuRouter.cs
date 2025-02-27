@@ -153,8 +153,10 @@ namespace VARLab.TradesElectrical
             // but the top-level menu should be shown until the task is "In Progress"
             SceneTransitionDialog.Closed?.AddListener(() => MenuContext = TaskSelectionMenu);
 
-            // Once Device Installation tasks are completed correctly, the menu context is reset
-            TaskHandler.DeviceInstallTasksCorrect?.AddListener(() => MenuContext = TaskSelectionMenu);
+            // Once Device Installation tasks are completed correctly, the "Final" scene transition
+            // dialog should be shown when opening the task list. The Circuit Resistance Testing quiz has
+            // been completed by this point
+            TaskHandler.DeviceInstallTasksCorrect?.AddListener(() => MenuContext = FinalSceneTransitionDialog);
 
             // After the scene transitions, the Task Selection menu is the default, even though there
             // are no more tasks to complete

@@ -52,6 +52,9 @@ namespace VARLab.TradesElectrical
         private const string OptionAButtonId = "BtnOptionA";
         private const string OptionBButtonId = "BtnOptionB";
         private const string OptionCButtonId = "BtnOptionC";
+        private const string ClassCategoryFirst = "category__first"; // Technically unused but including it for consistency
+        private const string ClassCategorySecond = "category__second";
+        private const string ClassCategoryThird = "category__third";
 
 
         // Events
@@ -109,11 +112,17 @@ namespace VARLab.TradesElectrical
         protected string OptionBTextCategory3;
         protected string OptionCTextCategory3;
 
+        
+
         /// <summary>
-        /// Virtual property that determines if the quiz has a third category.
-        /// Override this in derived classes to enable third category functionality.
+        ///     Virtual property that indicates the number of quiz questions. 
+        ///     
+        ///     Default value is 3 as that is the max number of questions that this 
+        ///     class currently supports.
+        ///     
+        ///     Override this in derived classes to restrict category functionality.
         /// </summary>
-        protected virtual bool HasThirdCategory => false;
+        protected virtual int NumQuestions => 3;
 
         /// <summary>
         ///     Indicates which quiz is active.
@@ -165,11 +174,7 @@ namespace VARLab.TradesElectrical
             OptionBButton = Root.Q<Button>(OptionBButtonId);
             OptionCButton = Root.Q<Button>(OptionCButtonId);
 
-            // Set third category visibility based on HasThirdCategory
-            if (thirdCategory != null)
-            {
-                thirdCategory.style.display = HasThirdCategory ? DisplayStyle.Flex : DisplayStyle.None;
-            }
+            ConfigureCategoryDisplay();
 
             // Fetch information fields from child class
             ConfigureInformationFields();
@@ -207,6 +212,18 @@ namespace VARLab.TradesElectrical
         /// </summary>
         protected abstract void ConfigureToastInfoMap();
 
+        private void ConfigureCategoryDisplay()
+        {
+            if (NumQuestions == 2)
+            {
+                secondCategory.RemoveFromClassList(ClassCategorySecond);
+                secondCategory.AddToClassList(ClassCategoryThird);
+            }
+
+            // Set last category visibility based on number of quiz questions (either 2 or 3)
+            thirdCategory.style.display = (NumQuestions == 3) ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         /// <summary>
         ///     Handles the selection of a quiz button, processing it
         ///     based on whether it matches the correct answer for the current quiz.
@@ -217,29 +234,8 @@ namespace VARLab.TradesElectrical
             // Ensure that the state of the UI is set to default
             ResetUIState();
 
-            if (selection.viewDataKey == activeButtonKey)
-            {
-                // Process correct answer based on quiz state
-                if (ActiveQuizCategory == 1)
-                {
-                    ActiveQuizCategory = 2;
-                    OnlyEnableCurrentCategory();
-                    ConfigureQuizInformation();
-                }
-                else if (ActiveQuizCategory == 2 && HasThirdCategory)
-                {
-                    ActiveQuizCategory = 3;
-                    OnlyEnableCurrentCategory();
-                    ConfigureQuizInformation();
-                }
-                else
-                {
-                    QuizFinished?.Invoke();
-                    DisplayAfterQuizFinished?.Invoke();
-                    Display(false);
-                }
-            }
-            else
+            // Handle incorrect answer then exit
+            if (selection.viewDataKey != activeButtonKey)
             {
                 if (!TryGetToastInformation(selection, out ToastInformation toastInfo))
                 {
@@ -249,6 +245,28 @@ namespace VARLab.TradesElectrical
 
                 OpenToast?.Invoke(ToastMessageType.Error, toastInfo.ToastFeedback, toastInfo.ToastTimeout);
                 selection.AddToClassList(UIHelper.ClassTaskOptionWrong);
+
+                return;
+            }
+
+            // Process correct answer based on quiz state
+            if (ActiveQuizCategory == 1)
+            {
+                ActiveQuizCategory = 2;
+                OnlyEnableCurrentCategory();
+                ConfigureQuizInformation();
+            }
+            else if (ActiveQuizCategory == 2 && NumQuestions == 3)
+            {
+                ActiveQuizCategory = 3;
+                OnlyEnableCurrentCategory();
+                ConfigureQuizInformation();
+            }
+            else
+            {
+                QuizFinished?.Invoke();
+                DisplayAfterQuizFinished?.Invoke();
+                Display(false);
             }
         }
 
@@ -352,10 +370,7 @@ namespace VARLab.TradesElectrical
         {
             firstCategory.SetEnabled(ActiveQuizCategory == 1);
             secondCategory.SetEnabled(ActiveQuizCategory == 2);
-            if (HasThirdCategory)
-            {
-                thirdCategory.SetEnabled(ActiveQuizCategory == 3);
-            }
+            thirdCategory.SetEnabled(ActiveQuizCategory == 3);
         }
 
         /// <summary>

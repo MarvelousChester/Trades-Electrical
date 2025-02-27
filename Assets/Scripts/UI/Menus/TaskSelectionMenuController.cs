@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
 namespace VARLab.TradesElectrical
@@ -24,20 +23,16 @@ namespace VARLab.TradesElectrical
         [Description("NOTE: This is information only used during updating not initialization")]
         [Header("Total Tasks Numbers")]
         public int TotalMountingTasks;
-
         public int TotalSupplyCableTasks;
         public int TotalDeviceInstallationTasks;
+        public int TotalCircuitTestingQuizQuestions = 3;
 
 
         // Context-specific Events
 
-        [Header("Task Selection Menu Events")] [FormerlySerializedAs("selectAndMountBoxesButtonPressed")]
+        [Header("Task Selection Menu Events")]
         public UnityEvent SelectAndMountBoxesButtonPressed = new();
-
-        [FormerlySerializedAs("runSupplyCableButtonPressed")]
         public UnityEvent RunSupplyCableButtonPressed = new();
-
-        [FormerlySerializedAs("installDevicesButtonPressed")]
         public UnityEvent InstallDevicesButtonPressed = new();
         public UnityEvent CircuitTestingButtonPressed = new();
 
@@ -166,10 +161,17 @@ namespace VARLab.TradesElectrical
             SetButtonStatus(circuitTestingButton, status);
         }
 
+        public void ActivateCircuitTestingQuiz()
+        {
+            SetCircuitTestingBtnState(true);
+            SetCircuitTestingBtnStatus(WorkflowStatus.Available);
+        }
+
         public void CompleteCircuitTestingQuiz()
         {
             SetCircuitTestingBtnState(false);
             SetCircuitTestingBtnStatus(WorkflowStatus.Complete);
+            SetButtonCompletedTaskCount(circuitTestingButton, 1, 1);
         }
     }
 }
