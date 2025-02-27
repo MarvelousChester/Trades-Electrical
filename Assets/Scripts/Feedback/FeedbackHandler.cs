@@ -8,6 +8,12 @@ namespace VARLab.TradesElectrical
 {
     public class FeedbackHandler : MonoBehaviour
     {
+        private struct BoxTaskStatus
+        {
+            public bool IsLocationCorrect;
+            public bool IsCorrectMountable;
+        }
+
         // Possibly replace these references with the TaskMenuRouter since it holds all relevant UI controller references
         [SerializeField] private TaskSelectionMenuController taskSelectionUI;
         [SerializeField] private TabbedTaskMenuController itemSelectionUI;
@@ -18,7 +24,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private DeviceSelectionMenuController deviceSelectionMenuController;
         
         public UnityEvent<Dictionary<Task, List<RoughInFeedbackInformation>>> TaskFeedbackProcessed = new();
-
+        
         private readonly Dictionary<Task, MountingTask> AllMountingTasksMap = new();
 
         private readonly Dictionary<Task, HashSet<MountableName>> DisabledTaskOption = new();
@@ -33,6 +39,8 @@ namespace VARLab.TradesElectrical
         
         private readonly HashSet<DeviceMountingTask> CorrectlyCompletedDeviceTasks = new();
 
+        private Dictionary<Task, BoxTaskStatus> givenBoxFeedback = new();
+        
         public int TotalSubGangBoxTasks { get; private set; }
         public int TotalBoxMountingTasks { get; private set; }
         public int TotalTerminationTasks { get; private set; }
@@ -107,17 +115,25 @@ namespace VARLab.TradesElectrical
         {
             foreach (BoxMountingTask mountTask in AllMountingTasksMap.Values.OfType<BoxMountingTask>())
             {
-                bool mountAndLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation &&
-                                               mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
-                bool mountAndLocationIncorrect = mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                                                 mountTask.CorrectLocation != mountTask.SelectedLocation;
+                bool isMountLocationCorrect = mountTask.CorrectLocation == mountTask.SelectedLocation;
+                bool isMountCorrect = mountTask.SelectedMountable.Name == mountTask.CorrectMountable;
+                
+                bool mountAndLocationCorrect =  isMountCorrect && isMountLocationCorrect;
+                bool mountAndLocationIncorrect = !isMountCorrect && !isMountLocationCorrect;
 
-                bool mountCorrectAndLocationIncorrect =
-                    mountTask.SelectedMountable.Name == mountTask.CorrectMountable &&
-                    mountTask.CorrectLocation != mountTask.SelectedLocation;
-                bool mountIncorrectAndLocationCorrect =
-                    mountTask.SelectedMountable.Name != mountTask.CorrectMountable &&
-                    mountTask.CorrectLocation == mountTask.SelectedLocation;
+                BoxTaskStatus boxTasksStatus = new BoxTaskStatus
+                {
+                    IsCorrectMountable = isMountCorrect,
+                    IsLocationCorrect = isMountLocationCorrect
+                };
+                
+                if (!givenBoxFeedback.TryAdd(mountTask.TaskName, boxTasksStatus))
+                {
+                    givenBoxFeedback[mountTask.TaskName] = boxTasksStatus;
+                }
+                
+                bool mountIncorrectAndLocationCorrect = !isMountCorrect && isMountLocationCorrect;
+                bool mountCorrectAndLocationIncorrect = isMountCorrect && !isMountLocationCorrect;
 
                 if (mountAndLocationCorrect)
                 {
@@ -144,6 +160,26 @@ namespace VARLab.TradesElectrical
             }
         }
 
+        public bool GetGivenBoxMountStatus(Task task)
+        {
+            if (givenBoxFeedback.TryGetValue(task, out BoxTaskStatus status))
+            {
+                return status.IsCorrectMountable;
+            }
+            Debug.LogWarning("Box Mounting Feedback has not been asked");
+            return false;
+        }
+
+        public bool GetGivenBoxLocationStatus(Task task)
+        {
+            if (givenBoxFeedback.TryGetValue(task, out BoxTaskStatus status))
+            {
+                return status.IsLocationCorrect;
+            }
+            Debug.LogWarning("Box Mounting Feedback has not been asked");
+            return false;
+        }
+        
         public void DisableTaskOption(Task task, MountableName mountableName,
             TabbedTaskMenuController taskMenuController)
         {

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -9,6 +10,7 @@ namespace VARLab.TradesElectrical
     public class EditMountedObject : MonoBehaviour
     {
         [SerializeField] private TaskHandler taskHandler;
+        [SerializeField] private FeedbackHandler feedbackHandler;
         [SerializeField] private RunSupplyCableMenuController runSupplyCableMenuController;
 
         [Header("Backend Events")]
@@ -25,7 +27,7 @@ namespace VARLab.TradesElectrical
         public UnityEvent<ButtonType, Action> AddButton = new();
         public UnityEvent<ButtonType, string> UpdateButtonText = new();
         public UnityEvent<ButtonType, bool> SetEnabledButton = new();
-
+        
         public bool IsGCFeedbackInvoked { private get; set; } = false;
 
         // This flag is used to avoid unintentional mouse clicks on mounted objects when panning
@@ -131,10 +133,11 @@ namespace VARLab.TradesElectrical
 
             if (IsGCFeedbackInvoked)
             {
-                bool isCorrectLocation = task.SelectedLocation == task.CorrectLocation;
+                bool isCorrectLocation = feedbackHandler.GetGivenBoxLocationStatus(task.TaskName);
+                bool isCorrectMountable = feedbackHandler.GetGivenBoxMountStatus(task.TaskName);
+
                 SetEnabledButton?.Invoke(ButtonType.Move, !isCorrectLocation);
-                bool isCorrectMountable = task.SelectedMountable.Name == task.CorrectMountable;
-                SetEnabledButton?.Invoke(ButtonType.Replace, !isCorrectMountable);
+                SetEnabledButton?.Invoke(ButtonType.Replace, !isCorrectMountable); 
             }
             else
             {
