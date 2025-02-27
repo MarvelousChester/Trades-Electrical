@@ -1,3 +1,18 @@
+.icon-colour-transition {
+    transition-duration: 1s;
+    transition-timing-function: ease-in-out;
+}
+
+.Yellow-Blink {
+    -unity-background-image-tint-color: rgb(231, 176, 46);
+    width: 84px;
+    height: 84px;
+    transition-property: all, ignored;
+    transition-duration: 1s, 0s;
+    transition-timing-function: ease-in-out, ease;
+    transition-delay: 0s, 0s;
+}
+
 .toolbar {
     width: 162px;
     height: 100%;

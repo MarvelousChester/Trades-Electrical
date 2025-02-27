@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
@@ -19,6 +20,7 @@ namespace VARLab.TradesElectrical
         public const string SettingsButtonId = "BtnSettings";
         public const string HelpButtonId = "BtnHelp";
 
+        private bool _alertActive = false;
 
         [Header("Navigation Events")]
         public UnityEvent ProjectSpecsButtonPressed = new();
@@ -49,6 +51,52 @@ namespace VARLab.TradesElectrical
             settingsBtn = GetTaskButton(Root, SettingsButtonId, SettingsButtonPressed);
 
             helpBtn = GetTaskButton(Root, HelpButtonId, HelpButtonPressed);
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        public void StartAlertCoroutine()
+        {
+            StartCoroutine(AlertFlash());
+        }
+
+        /// <summary>
+        /// function to be used by external unity event to start notification. this is so it can be activated by the first inspection but not every inspection. <see cref="InspectableManager.OnInspectionChanged"/>
+        /// </summary>
+        public void PrimeAlert()
+        {
+            _alertActive = true;
+        }
+        
+        /// <summary>
+        /// function to be used by external unity event to start notification."/>
+        /// </summary>
+        public void PrimeAlertOFF()
+        {
+            _alertActive = false;
+            var imgTaskIcon = taskListBtn.Q<VisualElement>("Icon");
+            imgTaskIcon.RemoveFromClassList("icon-colour-transition");
+        }
+
+        /// <summary>
+        /// coroutine to alternate colors on a 1 second delay. 1 second time is being used to avoid triggering epilepsy 
+        /// </summary>
+        /// <returns></returns>
+        public IEnumerator AlertFlash()
+        {
+            yield return new WaitUntil(() => _alertActive == true);
+            var imgTaskIcon = taskListBtn.Q<VisualElement>("Icon");
+            while (_alertActive == true)
+            {
+                imgTaskIcon.AddToClassList("Yellow-Blink");
+                imgTaskIcon.AddToClassList("icon-colour-transition");
+                imgTaskIcon.RemoveFromClassList("icon");
+                yield return new WaitForSeconds(1);
+                imgTaskIcon.RemoveFromClassList("Yellow-Blink");
+                imgTaskIcon.AddToClassList("icon");
+                yield return new WaitForSeconds(1);
+            }
         }
 
         /// <summary>
@@ -88,10 +136,13 @@ namespace VARLab.TradesElectrical
                 // Button is marked as selected when clicked
                 SetOptionSelected(button, true);
                 // A little hacky but the style option needs to be applied before the event is invoked, 
-
+                if (_alertActive)
+                {
+                    PrimeAlertOFF();
+                }
                 action?.Invoke();
             };
-
+            
             return button;
         }
 
@@ -123,7 +174,7 @@ namespace VARLab.TradesElectrical
                 button.RemoveFromClassList(ClassTaskButtonSelected);
             }
         }
-
+        
         public void ResetSelectedButton()
         {
             SetOptionSelected(taskListBtn, false);
@@ -150,7 +201,6 @@ namespace VARLab.TradesElectrical
             projectSpecsBtn.SetEnabled(true);
         }
 
-
         /// <summary>
         /// Invoked by <see cref="BoxMounter.OnMountConfirm"/>
         ///            <see cref="TaskSelectionMenuController.CloseButtonPressed"/>
@@ -163,7 +213,6 @@ namespace VARLab.TradesElectrical
             taskListBtn.SetEnabled(true);
             projectSpecsBtn.SetEnabled(true);
         }
-
 
         /// <summary>
         /// Invoked by<see cref="ConfirmSelectionMenuController.MenuOpened"/>

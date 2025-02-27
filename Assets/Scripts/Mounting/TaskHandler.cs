@@ -45,8 +45,9 @@ namespace VARLab.TradesElectrical
         public UnityEvent<ConfirmSelectionInfo> ConfirmInfoChanged = new();
 
         public UnityEvent<bool> DisableContractorFeedback = new();
-
-
+        
+        public UnityEvent BlinkTaskListIcon = new();
+        
         [Header("Box Mounting Task Events")]
 
         public UnityEvent<Task> ShowBoxSelectionMenu = new();
@@ -99,9 +100,10 @@ namespace VARLab.TradesElectrical
 
         // This flag will be set when a mountable is being mounted for the first time
         private bool isMountingFirstTime;
-
+        [JsonProperty] private bool isTerminationStarted = false;
+        [JsonProperty] private bool isCircuitQuizStarted = false;
         private bool isSetupCableTaskComplete = false;
-
+        
         public int GetCompletedTasksNum()
         {
             return CompletedMountingTasks.Count;
@@ -330,7 +332,7 @@ namespace VARLab.TradesElectrical
 
             LoadAllCableMountingTasksStates();
             if (!RunSupplyCableMenu.IsTerminateQuizCompleted) { return; }
-
+        
             LoadWireTerminationTasks();
             if (!roughInTasksDone) { return; }
 
@@ -412,6 +414,11 @@ namespace VARLab.TradesElectrical
                 {
                     // Indicates the status of the next workflow
                     SupplyCableMountingTasksCompleted?.Invoke();
+                    if (!isTerminationStarted)
+                    {
+                        BlinkTaskListIcon.Invoke();
+                        isTerminationStarted = true;
+                    }
                 }
 
             }
@@ -441,6 +448,11 @@ namespace VARLab.TradesElectrical
                 if (HasAllDeviceMountingTasksComplete())
                 {
                     DeviceInstallTasksCompleted?.Invoke();
+                    if (!isCircuitQuizStarted)
+                    {
+                        BlinkTaskListIcon.Invoke();
+                        isCircuitQuizStarted = true;
+                    }
                 }
             }
 
