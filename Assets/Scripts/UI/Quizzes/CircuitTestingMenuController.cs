@@ -1,5 +1,6 @@
 ﻿using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.Events;
 using VARLab.CloudSave;
 
 namespace VARLab.TradesElectrical
@@ -14,6 +15,11 @@ namespace VARLab.TradesElectrical
         [JsonProperty] private bool isCircuitTestingQuizCompleted;
 
         [SerializeField] private CloudSaveAdapter cloudSaveAdapter;
+
+        /// <summary>
+        ///     Event invoked by the TaskHandler when this quiz should be made available to the learner
+        /// </summary>
+        public UnityEvent QuizEnabled = new();
 
         // Instructions
         private const string Cat1InstructionsText = "What is the <b>expected resistance reading</b> when the meter leads are connected \nbetween the Breaker screw (Hot conductor) and the Bond bar?";
@@ -121,6 +127,17 @@ namespace VARLab.TradesElectrical
                 ToastTimeout = ToastTimeout,
                 ToastFeedback = string.Empty    // Correct answer
             });
+        }
+
+        /// <summary>
+        ///     Invokes the <see cref="QuizEnabled"/> event only if the quiz
+        ///     has not already been completed
+        /// </summary>
+        public void EnableQuiz()
+        {
+            if (isCircuitTestingQuizCompleted) { return; }
+
+            QuizEnabled?.Invoke();
         }
 
         public void UpdateCloudSaveStatus(bool status)
