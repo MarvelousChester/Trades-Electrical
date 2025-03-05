@@ -68,7 +68,6 @@ namespace VARLab.TradesElectrical
 
 
         // Menu View Controls
-
         public override void Open()
         {
             base.Open();
@@ -81,8 +80,16 @@ namespace VARLab.TradesElectrical
             }
         }
 
-        // No need for custom Close behaviour, can be handled by parent class
-
+        /// <summary>
+        /// Sets focus mode to false after calling base functionality to prevent issues where focus persists if they exist
+        /// instead of continuing through selection workflow.
+        /// </summary>
+        public override void Close()
+        {
+            base.Close();
+            FocusMode = false;
+        }
+        
         public virtual void Cancel()
         {
             Cancelled?.Invoke();
