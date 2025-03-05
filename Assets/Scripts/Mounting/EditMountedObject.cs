@@ -75,6 +75,10 @@ namespace VARLab.TradesElectrical
         public void OnAllBoxMountingTasksCorrect()
         {
             isAllBoxMountingTasksCorrect = true;
+            if (currentlyEditingTask != null)
+            {
+                OnCancelButtonClick();
+            }
         }
 
         private void HideUIWidget()
@@ -131,18 +135,31 @@ namespace VARLab.TradesElectrical
             UpdateButtonText?.Invoke(ButtonType.Move, $"Move {taskName}");
             UpdateButtonText?.Invoke(ButtonType.Replace, $"Replace {taskName}");
 
+            SetWidgetForEditingBoxesBtnStates();
+        }
+        
+        private void SetWidgetForEditingBoxesBtnStates()
+        {
             if (IsGCFeedbackInvoked)
             {
-                bool isCorrectLocation = feedbackHandler.GetGivenBoxLocationStatus(task.TaskName);
-                bool isCorrectMountable = feedbackHandler.GetGivenBoxMountStatus(task.TaskName);
+                bool isCorrectLocation = feedbackHandler.GetGivenBoxLocationStatus(currentlyEditingTask.TaskName);
+                bool isCorrectMountable = feedbackHandler.GetGivenBoxMountStatus(currentlyEditingTask.TaskName);
 
                 SetEnabledButton?.Invoke(ButtonType.Move, !isCorrectLocation);
-                SetEnabledButton?.Invoke(ButtonType.Replace, !isCorrectMountable); 
+                SetEnabledButton?.Invoke(ButtonType.Replace, !isCorrectMountable);
             }
             else
             {
                 SetEnabledButton?.Invoke(ButtonType.Move, true);
                 SetEnabledButton?.Invoke(ButtonType.Replace, true);
+            }
+        }
+
+        public void RefreshWidgetForEditingBoxes()
+        {
+            if (currentlyEditingTask != null)
+            {
+                SetWidgetForEditingBoxesBtnStates();
             }
         }
 
