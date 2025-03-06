@@ -432,6 +432,8 @@ namespace VARLab.TradesElectrical
                 WireMountingTask wireMountingTask = deviceMountingTask.GetComponent<WireMountingTask>();
                 TryCleanTaskFeedbackMapWithKey(wireMountingTask);
                 TaskFeedbackProcessed?.Invoke(TaskFeedbackMap);
+                deviceSelectionMenuController.SetTaskOptionEnabledInvert(deviceMountingTask.TaskName,
+                    deviceMountingTask.SelectedMountable.Name, false); // Disable the current selected option if incorrect
             }
             else
             {
