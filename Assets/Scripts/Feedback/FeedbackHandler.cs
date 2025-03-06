@@ -22,6 +22,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private TerminateCablesMenuController terminateCablesMenuController;
         [SerializeField] private TerminateGangBoxSubMenuController terminateGangBoxSubMenuController;
         [SerializeField] private DeviceSelectionMenuController deviceSelectionMenuController;
+        [SerializeField] private SceneInteractions sceneInteractions;
         
         public UnityEvent<Dictionary<Task, List<RoughInFeedbackInformation>>> TaskFeedbackProcessed = new();
         
@@ -210,6 +211,9 @@ namespace VARLab.TradesElectrical
                 if (cableMountCorrect)
                 {
                     supplyCableSelectionUI.SetTaskOptionsEnabled(mountTask.TaskName, false);
+                    mountTask.SelectedMountable.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
+                    sceneInteractions.supplyCablesCollidersToIgnore.Add(mountTask.SelectedMountable.gameObject
+                        .GetComponent<Collider>());
                     CorrectlyCompletedSupplyTasks.Add(mountTask);
                     TotalSupplyCablesTasksCorrectlyCompleted += 1;
                 }

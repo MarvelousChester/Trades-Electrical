@@ -33,6 +33,7 @@ namespace VARLab.TradesElectrical
 
         public HashSet<Collider> boxColliders { get; private set; }= new HashSet<Collider>();
         private List<Collider> supplyCableColliders = new List<Collider>();
+        public HashSet<Collider> supplyCablesCollidersToIgnore = new HashSet<Collider>();
         private bool isPanning = false;
         
         private void Start()
@@ -113,6 +114,7 @@ namespace VARLab.TradesElectrical
         {
             foreach (var collider in supplyCableColliders)
             {
+                if(supplyCablesCollidersToIgnore.Contains(collider)){continue;}
                 collider.gameObject.layer = LayerMask.NameToLayer(enable ? LayerDefault : LayerIgnoreRaycast);
             }
         }
