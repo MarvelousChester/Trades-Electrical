@@ -29,6 +29,9 @@ namespace VARLab.TradesElectrical
         public UnityEvent UpdatingGangBoxConductors = new();
         public UnityEvent<WireMountingTask> UpdateTerminationMenu = new();
         public UnityEvent<Task> UpdateGangBoxTerminationMenu = new();
+        public UnityEvent<bool> ShowSupervisorFeedbackUI = new();
+
+        public bool TerminationFeedbackInvoked = false; // This is used for when the feedback UI needs to be enabled post feedback invoked.
 
         private static readonly MountableName[] TerminationSequence = new[]
         {
@@ -160,6 +163,8 @@ namespace VARLab.TradesElectrical
             {
                 SetActiveTerminationOptions(mountingTask, true);
                 SetActiveWires(mountingTask, false);
+                // Hide SupervisorFeedback button
+                ShowSupervisorFeedbackUI?.Invoke(false);
                 return;
             }
 
@@ -291,6 +296,11 @@ namespace VARLab.TradesElectrical
 
             }
 
+            // Show SupervisorFeedback button if TerminationFeedback was invoked by the learner
+            if (TerminationFeedbackInvoked)
+            {
+                ShowSupervisorFeedbackUI?.Invoke(true);
+            }
             SetActiveWires(previewingMountingTask, true);
             SetWireInteractable(previewingMountingTask.SelectedMountable, true);
 
@@ -493,6 +503,14 @@ namespace VARLab.TradesElectrical
                 if (!wire.isActiveAndEnabled) { continue; }
 
                 SetWireInteractable(wire, interactable);
+            }
+
+            if (wireMountingTask.ConductorCorrectlyCompleted.Count != 0 && interactable == true ) 
+            { 
+                foreach (InteractableWire wire in wireMountingTask.ConductorCorrectlyCompleted)
+                {
+                    SetWireInteractable(wire, false);
+                }
             }
         }
 

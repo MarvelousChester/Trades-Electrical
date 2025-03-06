@@ -488,11 +488,12 @@ namespace VARLab.TradesElectrical
                 {
                     overriddenName = name;
                 }
-                
+
                 TranslateFeedback(overriddenName, ref wireFeedback);
             }
             else
             {
+                task.ConductorCorrectlyCompleted.Add(wire);
                 wire.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
                 interactableWireCorrect = true;
             }
@@ -515,6 +516,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
+                task.ConductorCorrectlyCompleted.Add(wire);
                 wire.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
                 interactableWireCorrect = true;
             }

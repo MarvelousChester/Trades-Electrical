@@ -507,12 +507,57 @@ public class TaskHandlerTests
         Assert.IsFalse(AreSelectedOptionsFresh(wireMountingTask));
         Assert.AreEqual(selectedTerminationOption.Option, wireMountingTask.SelectedOptionsMap[selectedMountableName].Option);
     }
-  
-  //***********************************************************************************************************************************************************
-  //NOTE: due to time constraints the tests were not able to be complete but code coverage can be improved in the wire mounter class by testing the following:
-  // terminate gang box from menu
-  // terminte gang box from scene
-  //************************************************************************************************************************************************************
+
+    //***********************************************************************************************************************************************************
+    //NOTE: due to time constraints the tests were not able to be complete but code coverage can be improved in the wire mounter class by testing the following:
+    // terminate gang box from menu
+    // terminte gang box from scene
+    //************************************************************************************************************************************************************
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator TerminateGangBoxFromMenu()
+    {
+        // Constants for test
+        const Task selectedTask = Task.TerminateGangBoxBonds;
+        const MountableName selectedMountableName = MountableName.BondWire;
+        const MountableName connectedBox = MountableName.DeviceBox;
+
+        // Get the GangBoxWireMountingTask component
+        GangBoxWireMountingTask gangBoxWireMountingTask =
+            GameObject.Find("Terminate Gang Box Bonds Task").GetComponent<GangBoxWireMountingTask>();
+
+        // Assume all the box mounting tasks are completed. We will manually spawn the required box.
+        yield return SkipBoxMountingTasks();
+        // Init the WireMounter to fetch newly spawned boxes
+        wireMounter.Init();
+        yield return null;
+
+        // Simulate selecting the task tab in the menu
+        taskHandler.OnMountingTaskClick(selectedTask);
+        yield return new WaitForSeconds(0.1f);
+
+        // Find and select a gang box conductor (bond wire)
+        GangBoxConductor gangBoxConductor =
+            GameObject.Find("Wire_Outlet_Bond_Initial").GetComponent<GangBoxConductor>();
+        wireMounter.OnInteractableWireClick(gangBoxConductor);
+        yield return null;
+
+        // Find and select a termination option (yellow orb)
+        GangBoxTerminationOption terminationOption =
+            GameObject.Find("Outlet - Tied To Bond").GetComponent<GangBoxTerminationOption>();
+        wireMounter.OnTerminationOptionClick(terminationOption);
+        yield return null;
+
+        // Confirm the selection
+        taskHandler.OnMountConfirm();
+        yield return null;
+
+        // Verify the wire was correctly terminated
+        Assert.IsTrue(gangBoxWireMountingTask.GangBoxSelectedOptionsMap.ContainsKey(connectedBox));
+        Assert.AreEqual(selectedMountableName, gangBoxWireMountingTask.GangBoxSelectedOptionsMap[connectedBox].Conductor);
+        Assert.AreEqual(terminationOption.Option, gangBoxWireMountingTask.GangBoxSelectedOptionsMap[connectedBox].TerminationOption);
+    }
 
     /// <summary>
     ///     Workflow for installing a device:

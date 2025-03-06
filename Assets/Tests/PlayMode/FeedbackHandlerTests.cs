@@ -361,6 +361,64 @@ public class FeedbackHandlerTests
         Assert.That(feedbackHandler.TotalSubGangBoxTasksCorrectlyCompleted.Equals(0));
         Assert.That(HasAllTaskButtonsInState(terminateCablesMenuController, true));
         Assert.That(HasAllTaskButtonsInState(terminateGangBoxSubMenuController, true));
+
+    }
+
+    [UnityTest]
+    [Category("BuildServer")]
+    public IEnumerator VerifyGangBoxConductorDisabledAfterFeedback()
+    {
+        // Arrange
+        taskHandler.SkipBoxMountingTask();
+        yield return null;
+
+        feedbackHandler.SupplyCableTaskFeedbackInit();
+        yield return null;
+
+        FindTerminationTasks();
+        yield return null;
+
+        FetchInteractableWires();
+        yield return null;
+
+        // Setup the gang box bond wires with correct termination options
+        terminateGangBoxBondsTask.GangBoxSelectedOptionsMap[MountableName.DeviceBox].TerminationOption =
+            TerminationOptionType.TiedToBond;
+        terminateGangBoxBondsTask.GangBoxSelectedOptionsMap[MountableName.FanBox].TerminationOption =
+            TerminationOptionType.TiedToBond;
+        terminateGangBoxBondsTask.GangBoxSelectedOptionsMap[MountableName.OctagonalBracketBox].TerminationOption =
+            TerminationOptionType.TiedToBond;
+        terminateGangBoxBondsTask.GangBoxSelectedOptionsMap[MountableName.Panel].TerminationOption =
+            TerminationOptionType.TiedToBond;
+
+        // Set the conductor type for all gang boxes
+        SetGangBoxSubTaskConductor(terminateGangBoxBondsTask, MountableName.BondWire);
+
+        // Process feedback to mark the wires as correctly completed
+        feedbackHandler.ProcessTerminationWireForFeedback(terminateGangBoxBondsTask);
+        yield return null;
+
+        // Get the interactable wires for the gang box bonds task
+        List<InteractableWire> interactableWires = taskWireMap[terminateGangBoxBondsTask.TaskName];
+
+        // Find a bond wire with TiedToBond termination option
+        InteractableWire gangBoxBondWire = GetInteractableWire(interactableWires, MountableName.BondWire, TerminationOptionType.TiedToBond);
+
+        // Verify the wire was found
+        Assert.IsNotNull(gangBoxBondWire, "Could not find a bond wire with TiedToBond termination option");
+
+        // Check if the wire is now on the ignore raycast layer (disabled)
+        int ignoreRaycastLayer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
+        Assert.AreEqual(ignoreRaycastLayer, gangBoxBondWire.gameObject.layer,
+            "Conductor should be on ignore raycast layer after feedback processing");
+
+        // Then select the task again
+        taskHandler.OnMountingTaskClick(Task.TerminateGangBoxBonds);
+        yield return new WaitForSeconds(0.1f);
+
+        // Verify the wire is still on the ignore raycast layer
+        Assert.AreEqual(ignoreRaycastLayer, gangBoxBondWire.gameObject.layer,
+            "Conductor should remain on ignore raycast layer after reselecting the task");
     }
 
     [UnityTest]

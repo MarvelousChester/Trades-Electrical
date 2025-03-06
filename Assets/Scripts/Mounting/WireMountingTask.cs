@@ -31,7 +31,8 @@ namespace VARLab.TradesElectrical
         public Dictionary<MountableName, WireTerminationOption> SelectedOrbOptions;
         
         public Dictionary<MountableName, WireTerminationOption> OptionsToDisable = new();
-        
+        public List<InteractableWire> ConductorCorrectlyCompleted { get; set; } = new();
+
         [Header("Expected Selections")] 
         [SerializeField] private TerminationOptionType correctOptionBondWire;
         [SerializeField] private TerminationOptionType correctOptionNeutralWire;
