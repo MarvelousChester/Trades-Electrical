@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using VARLab.CloudSave;
@@ -32,6 +33,8 @@ namespace VARLab.TradesElectrical
 
         [Header("Error Handling")]
         public UnityEvent CloudSaveNetworkError = new();
+
+        public float FailedAttemptDelaySeconds = 1f;
 
         public bool InternalsSyncing { private get; set; }
 
@@ -81,7 +84,7 @@ namespace VARLab.TradesElectrical
                 yield break;
             }
 
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(FailedAttemptDelaySeconds);
 
             List();
         }
@@ -112,8 +115,10 @@ namespace VARLab.TradesElectrical
                 return;
             }
 
-            // Call the appropriate events
-            (args.Data.Contains(Blob) ? SaveFileFound : SaveFileNotFound)?.Invoke();
+            // Call the appropriate events if the Blob name is one of
+            // the available save files.
+            var tokens = args.Data.Split("\"");
+            (tokens.Contains(Blob) ? SaveFileFound : SaveFileNotFound)?.Invoke();
         }
     }
 }
