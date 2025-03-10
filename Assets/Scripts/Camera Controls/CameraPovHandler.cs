@@ -12,6 +12,12 @@ namespace VARLab.TradesElectrical
 
         public CinemachinePOV Pov { get; private set; }
 
+        /// <summary>
+        ///     Public reference to the <see cref="CinemachinePan"/> controller
+        ///     which is used by all of the Task Preview cameras
+        /// </summary>
+        public CinemachinePan TaskCameraPanSettings => cmBrainPan;
+
         private MouseHandler mouseHandler = new();
         private CinemachineCameraPriorityManager camPriorityManager;
         private CinemachineBrain cmBrain;

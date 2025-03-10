@@ -127,9 +127,18 @@ namespace VARLab.TradesElectrical
 
         private void UpdateMouseSensitivity(float sensitivity)
         {
-            if (CameraPovHandler != null)
+            if (CameraPovHandler)
             {
                 CameraPovHandler.CameraPanSensitivity = sensitivity;
+
+                // Set this controller value when sensitivity changes.
+                // Though it will not be read from for the settings menu, 
+                // only CameraPovHandler will be used
+                if (CameraPovHandler.TaskCameraPanSettings)
+                {
+                    CameraPovHandler.TaskCameraPanSettings.MouseSensitivity = sensitivity;
+                }
+
             }
         }
 
@@ -180,7 +189,7 @@ namespace VARLab.TradesElectrical
         /// </summary>
         private void UpdateMouseSensitivitySliderValue()
         {
-            if (CameraPovHandler != null)
+            if (CameraPovHandler)
             {
                 mouseSensitivitySlider.SetValueWithoutNotify(CameraPovHandler.CameraPanSensitivity);
             }

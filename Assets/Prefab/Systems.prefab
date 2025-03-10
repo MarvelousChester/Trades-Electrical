@@ -6167,6 +6167,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  FailedAttemptDelaySeconds: 1
 --- !u!114 &5577618779739469509
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6292,11 +6293,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4459144410179286737}
     m_Modifications:
-    - target: {fileID: 783443992898216104, guid: 066442ac7683a5f4d82b843302e5bfc2,
-        type: 3}
-      propertyPath: CameraPanSensitivity
-      value: 1.75
-      objectReference: {fileID: 0}
     - target: {fileID: 2218127765542661827, guid: 066442ac7683a5f4d82b843302e5bfc2,
         type: 3}
       propertyPath: m_Name
