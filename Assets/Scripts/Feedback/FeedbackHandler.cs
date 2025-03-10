@@ -24,7 +24,7 @@ namespace VARLab.TradesElectrical
         [SerializeField] private DeviceSelectionMenuController deviceSelectionMenuController;
         [SerializeField] private SceneInteractions sceneInteractions;
         
-        public UnityEvent<Dictionary<Task, List<RoughInFeedbackInformation>>> TaskFeedbackProcessed = new();
+        public UnityEvent<SortedDictionary<Task, List<RoughInFeedbackInformation>>> TaskFeedbackProcessed = new();
         
         private readonly Dictionary<Task, MountingTask> AllMountingTasksMap = new();
 
@@ -32,7 +32,7 @@ namespace VARLab.TradesElectrical
 
         private readonly Dictionary<Task, List<InteractableWire>> TaskWireMap = new();
 
-        private readonly Dictionary<Task, List<RoughInFeedbackInformation>> TaskFeedbackMap = new();
+        private readonly SortedDictionary<Task, List<RoughInFeedbackInformation>> TaskFeedbackMap = new();
 
         private readonly HashSet<WireMountingTask> CorrectlyCompletedWireMountingTasks = new();
 

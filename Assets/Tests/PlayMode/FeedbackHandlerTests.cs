@@ -31,7 +31,7 @@ public class FeedbackHandlerTests
     private DeviceSelectionMenuController deviceMenuSelectionController;
 
     // Event Listeners
-    private Dictionary<Task, List<RoughInFeedbackInformation>> currentTaskFeedbackMap = new();
+    private SortedDictionary<Task, List<RoughInFeedbackInformation>> currentTaskFeedbackMap = new();
 
     // Mounting Tasks
 

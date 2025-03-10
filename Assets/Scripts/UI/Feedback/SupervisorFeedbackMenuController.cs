@@ -64,7 +64,7 @@ namespace VARLab.TradesElectrical
 
         public List<BoxMountingFeedback> BoxMountingFeedbackCollection = new();
 
-        private Dictionary<Task, List<RoughInFeedbackInformation>> roughInFeedbackCollection = new();
+        private SortedDictionary<Task, List<RoughInFeedbackInformation>> roughInFeedbackCollection = new();
 
 
         // Visual Elements
@@ -293,7 +293,7 @@ namespace VARLab.TradesElectrical
             BoxMountingFeedbackCollection.Find((element) => element.Task == task)?.Update(box, location);
         }
 
-        public void SetFeedback(Dictionary<Task, List<RoughInFeedbackInformation>> taskFeedbackMap)
+        public void SetFeedback(SortedDictionary<Task, List<RoughInFeedbackInformation>> taskFeedbackMap)
         {
             roughInFeedbackCollection = taskFeedbackMap;
         }
