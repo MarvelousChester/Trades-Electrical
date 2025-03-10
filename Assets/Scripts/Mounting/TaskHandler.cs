@@ -100,8 +100,11 @@ namespace VARLab.TradesElectrical
 
         // This flag will be set when a mountable is being mounted for the first time
         private bool isMountingFirstTime;
+        [JsonProperty] private bool isRunSupplyCableStarted = false;
         [JsonProperty] private bool isTerminationStarted = false;
+        [JsonProperty] private bool isDeviceInstallStarted = false;
         [JsonProperty] private bool isCircuitQuizStarted = false;
+        [JsonProperty] private bool isFinalTransitionStarted = false;
         private bool isSetupCableTaskComplete = false;
         
         public int GetCompletedTasksNum()
@@ -127,6 +130,11 @@ namespace VARLab.TradesElectrical
             {
                 AllMountingTasksMap.Add(mountingTask.TaskName, mountingTask);
             }
+
+            // Sets up event listeners to animate the task list icon when the previous task is fully correct
+            BoxMountingTasksCorrect?.AddListener(() => BroadcastTaskStartState(ref isRunSupplyCableStarted));
+            SupplyCablesTaskCorrect?.AddListener(() => BroadcastTaskStartState(ref isDeviceInstallStarted));
+            DeviceInstallTasksCorrect?.AddListener(() => BroadcastTaskStartState(ref isFinalTransitionStarted));
         }
 
         /// <summary>
@@ -544,6 +552,20 @@ namespace VARLab.TradesElectrical
             {
                 int completionCount = CompletedMountingTasks.OfType<BoxMountingTask>().Count();
                 TaskSelectionMenu.SetMountingCompleteTasksNum(completionCount);
+            }
+        }
+
+        /// <summary>
+        ///     Invokes the <see cref="BlinkTaskListIcon"/> event if the provided
+        ///     <paramref name="taskFlag"/> is false, then sets the value to true by reference
+        /// </summary>
+        /// <param name="taskFlag"></param>
+        private void BroadcastTaskStartState(ref bool taskFlag)
+        {
+            if (!taskFlag)
+            {
+                BlinkTaskListIcon?.Invoke();
+                taskFlag = true;
             }
         }
 
