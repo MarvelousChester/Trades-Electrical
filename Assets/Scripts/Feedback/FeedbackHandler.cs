@@ -495,7 +495,10 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                task.ConductorCorrectlyCompleted.Add(wire);
+                if (task.TaskName <= DeviceMountingTask.FirstDeviceConnectionMember)
+                {
+                    task.ConductorCorrectlyCompleted.Add(wire);
+                }
                 wire.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
                 interactableWireCorrect = true;
             }
@@ -518,7 +521,10 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                task.ConductorCorrectlyCompleted.Add(wire);
+                if (task.TaskName <= DeviceMountingTask.FirstDeviceConnectionMember)
+                {
+                    task.ConductorCorrectlyCompleted.Add(wire);
+                }
                 wire.gameObject.layer = LayerMask.NameToLayer(SceneInteractions.LayerIgnoreRaycast);
                 interactableWireCorrect = true;
             }
