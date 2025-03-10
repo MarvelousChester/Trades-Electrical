@@ -243,7 +243,6 @@ namespace VARLab.TradesElectrical
                 }
 
                 ProcessTerminationWireForFeedback(mountTask);
-                AddTerminationCurrentSelectedOrbOptionsToDisableList();
                 if (!mountTask.IsCorrect()) continue;
 
                 if (mountTask is GangBoxWireMountingTask gangBoxWireMountingTask)
@@ -645,41 +644,6 @@ namespace VARLab.TradesElectrical
 
             return false;
         }
-
-        /// <summary>
-        ///     For each task it will add to the data structure the orbs that should be disabled
-        /// </summary>
-        public void AddTerminationCurrentSelectedOrbOptionsToDisableList()
-        {
-            foreach (var task in AllMountingTasksMap.Values.OfType<WireMountingTask>())
-            {
-                if (task is GangBoxWireMountingTask gangBoxWireMountingTask)
-                {
-                    // Clear if not empty
-                    if ((gangBoxWireMountingTask.GangBoxOrbOptionsToDisable).Count != 0)
-                    {
-                        gangBoxWireMountingTask.GangBoxOrbOptionsToDisable.Clear();
-                    }
-
-                    foreach (var conductor in gangBoxWireMountingTask.GangBoxSelectedOptionsMap)
-                    {
-                        gangBoxWireMountingTask.GangBoxOrbOptionsToDisable.Add(conductor.Value
-                            .currentSelectedOrbOption);
-                    }
-                }
-                else
-                {
-                    if (task.OptionsToDisable.Count != 0)
-                    {
-                        task.OptionsToDisable.Clear();
-                    }
-
-                    task.OptionsToDisable =
-                        new Dictionary<MountableName, WireTerminationOption>(task.SelectedOrbOptions);
-                }
-            }
-        }
-
 
         private void FetchInteractableWires()
         {

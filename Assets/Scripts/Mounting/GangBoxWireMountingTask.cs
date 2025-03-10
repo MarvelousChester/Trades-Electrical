@@ -50,8 +50,6 @@ namespace VARLab.TradesElectrical
         // Key = Connected box, Value = Conductors and selected options
         [JsonProperty]
         public Dictionary<MountableName, ConductorSelection> GangBoxSelectedOptionsMap;
-        
-        public HashSet<GangBoxTerminationOption> GangBoxOrbOptionsToDisable = new();
 
         [NonSerialized] public WireNut PreviewingWireNut;
 

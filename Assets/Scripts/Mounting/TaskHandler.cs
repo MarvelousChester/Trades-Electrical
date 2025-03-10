@@ -620,7 +620,6 @@ namespace VARLab.TradesElectrical
             if (HasAllWireMountingTasksCompleted() && !feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {
                 feedbackHandler.ProcessTerminationTasks();
-                wireMounter.TerminationFeedbackInvoked = true;// Set the flag when termination tasks starts (for wire mounting feedback UI control)
                 roughInTasksDone = feedbackHandler.AllTerminationTasksCorrectlyComplete &&
                                    feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted;
                 cloudSaveAdapter.Save();
@@ -635,7 +634,6 @@ namespace VARLab.TradesElectrical
             if (!deviceTaskStart && feedbackHandler.AllSupplyCablesTasksCorrectlyCompleted
                                  && feedbackHandler.AllTerminationTasksCorrectlyComplete)
             {
-                wireMounter.TerminationFeedbackInvoked = false;// Reset the flag when device tasks starts
                 SetUpInstallDeviceTask();
             }
 
