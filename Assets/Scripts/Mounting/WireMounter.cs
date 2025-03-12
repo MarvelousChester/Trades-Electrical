@@ -482,6 +482,7 @@ namespace VARLab.TradesElectrical
 
         private void SetWireInteractable(Mountable wire, bool interactable)
         {
+            if (!wire) { return; }
             string layerMaskName = interactable ? SceneInteractions.LayerDefault : SceneInteractions.LayerIgnoreRaycast;
             wire.gameObject.layer = LayerMask.NameToLayer(layerMaskName);
         }

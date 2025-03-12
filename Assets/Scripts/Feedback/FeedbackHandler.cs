@@ -494,7 +494,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                if (task.TaskName <= DeviceMountingTask.FirstDeviceConnectionMember)
+                if (task.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
                 {
                     task.ConductorCorrectlyCompleted.Add(wire);
                 }
@@ -520,7 +520,7 @@ namespace VARLab.TradesElectrical
             }
             else
             {
-                if (task.TaskName <= DeviceMountingTask.FirstDeviceConnectionMember)
+                if (task.TaskName < DeviceMountingTask.FirstDeviceConnectionMember)
                 {
                     task.ConductorCorrectlyCompleted.Add(wire);
                 }
