@@ -6,3 +6,6 @@ This is the project repository for the Trades Electrical DLX. The objective of t
 <br>  
 # Contributors
 Katrina Fraser, Carolina Naoum Junqueira, Topher Rouleau, Balazs Karner, Anzhelika Kostyuk, Juniper Inglis, Jordan Partridge, Juhwan Seo, Karandeep Sandhu, Salman Nouman Abulqasim
+
+# Original Project
+https://github.com/CC-Open-Learning/DLX-tattoo-piercing-inspection
